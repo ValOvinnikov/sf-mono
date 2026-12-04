@@ -52,9 +52,8 @@ export const usePublish = (
     const memberRevisions = await flushSections();
     if (!memberRevisions) return undefined;
     const action =
-      choice === PUBLISH_SET_CHOICE.COPY
-        ? publishSet.copyForThisPage
-        : publishSet.publish;
+      (choice === PUBLISH_SET_CHOICE.COPY && publishSet.copyForThisPage) ||
+      publishSet.publish;
 
     return action({
       revision,

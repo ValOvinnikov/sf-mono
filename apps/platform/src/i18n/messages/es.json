@@ -42,6 +42,7 @@
     "contentList": "Contenido",
     "contentSiteDetails": "Detalles del sitio",
     "contentPages": "Páginas",
+    "contentTemplates": "Plantillas",
     "contentMedia": "Multimedia",
     "contentTrash": "Papelera"
   },
@@ -283,6 +284,7 @@
     "contentSections": {
       "pages": "Páginas",
       "posts": "Entradas",
+      "templates": "Plantillas",
       "media": "Multimedia"
     },
     "contentMore": "Más"
@@ -3154,6 +3156,10 @@
         "noFilterMatches": "Ninguna entrada coincide con este filtro.",
         "emptyInLanguage": "Aún no hay entradas en {language}."
       },
+      "templates": {
+        "name": "Plantillas",
+        "description": "Las secciones que comparten todas las páginas de un tipo."
+      },
       "pages": {
         "name": "Páginas",
         "description": "Las páginas fijas de tu sitio y las páginas que añades.",
@@ -3778,6 +3784,78 @@
     "fixed": "Fija",
     "changed": "Cambiada en la plantilla",
     "empty": "La plantilla de esta página aún no añade nada."
+  },
+  "templateEditor": {
+    "title": "Plantillas",
+    "description": "Las secciones que comparten todas las páginas de un tipo. Cámbialas aquí y todas esas páginas se actualizan.",
+    "tabsLabel": "Tipos de página",
+    "kinds": {
+      "template_home": {
+        "name": "Inicio",
+        "one": "página de inicio",
+        "other": "páginas de inicio"
+      },
+      "template_post": {
+        "name": "Entrada del blog",
+        "one": "entrada",
+        "other": "entradas"
+      },
+      "template_postIndex": {
+        "name": "Índice del blog",
+        "one": "índice del blog",
+        "other": "índices del blog"
+      },
+      "template_topic": {
+        "name": "Tema",
+        "one": "página de tema",
+        "other": "páginas de tema"
+      },
+      "template_topicIndex": {
+        "name": "Índice de temas",
+        "one": "índice de temas",
+        "other": "índices de temas"
+      },
+      "template_tag": {
+        "name": "Etiqueta",
+        "one": "página de etiqueta",
+        "other": "páginas de etiqueta"
+      },
+      "template_tagIndex": {
+        "name": "Índice de etiquetas",
+        "one": "índice de etiquetas",
+        "other": "índices de etiquetas"
+      },
+      "template_landing": {
+        "name": "Página",
+        "one": "página",
+        "other": "páginas"
+      },
+      "template_privacyIndex": {
+        "name": "Privacidad",
+        "one": "página de privacidad",
+        "other": "páginas de privacidad"
+      },
+      "template_legalIndex": {
+        "name": "Legal",
+        "one": "página legal",
+        "other": "páginas legales"
+      }
+    },
+    "usedBy": "Usada en {count, plural, one {# {kind}} other {# {kindPlural}}}",
+    "postPlacement": "El título y el cuerpo de cada entrada siempre van primero. Estas secciones los siguen en cada entrada.",
+    "pagePlacement": "Estas secciones van antes de las secciones propias de cada página.",
+    "hero": "Cabecera",
+    "noHero": "Sin cabecera en {kindPlural}.",
+    "chooseHero": "Elegir una",
+    "removeHero": "Quitar",
+    "sections": "Secciones en cada {kind}",
+    "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}",
+    "template": "Plantilla",
+    "templateOption": "{title} · {usedBy}",
+    "previewHeading": "Vista previa · ejemplo de {kind}",
+    "samplePage": "Página de ejemplo",
+    "dimmedNote": "El contenido propio ({kind}) aparece atenuado. La plantilla añade lo que sigue.",
+    "noSamplePage": "Aún no hay {kindPlural} que usen esta plantilla, así que no hay nada que previsualizar."
   },
   "contentModel": {
     "blog_topic": {
@@ -5216,7 +5294,18 @@
       }
     },
     "template_post": {
-      "title": "Plantilla de entrada"
+      "title": "Plantilla de entrada",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "module_cta": {
       "title": "Llamada a la acción",
@@ -5592,7 +5681,18 @@
       }
     },
     "template_home": {
-      "title": "Plantilla de inicio"
+      "title": "Plantilla de inicio",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "module_content": {
       "title": "Contenido",
@@ -6193,7 +6293,18 @@
       }
     },
     "template_landing": {
-      "title": "Plantilla de destino"
+      "title": "Plantilla de destino",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "module_sectionPages": {
       "title": "Páginas de la sección",
@@ -6264,7 +6375,18 @@
       }
     },
     "template_postIndex": {
-      "title": "Plantilla del índice de entradas"
+      "title": "Plantilla del índice de entradas",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "module_postList": {
       "title": "Lista de entradas",
@@ -6341,22 +6463,88 @@
       }
     },
     "template_topic": {
-      "title": "Plantilla de tema"
+      "title": "Plantilla de tema",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "template_topicIndex": {
-      "title": "Plantilla del índice de temas"
+      "title": "Plantilla del índice de temas",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "template_tag": {
-      "title": "Plantilla de etiqueta"
+      "title": "Plantilla de etiqueta",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "template_tagIndex": {
-      "title": "Plantilla del índice de etiquetas"
+      "title": "Plantilla del índice de etiquetas",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "template_privacyIndex": {
-      "title": "Plantilla del índice de privacidad"
+      "title": "Plantilla del índice de privacidad",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "template_legalIndex": {
-      "title": "Plantilla del índice legal"
+      "title": "Plantilla del índice legal",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "module_heroBlog": {
       "title": "Cabecera de blog",

@@ -69,5 +69,5 @@ type TPublishSet = (input: TPublishSetInput) => Promise<TPublishSetResult>;
 
 export type TPublishSetActions = {
   publish: TPublishSet;
-  copyForThisPage: TPublishSet;
+  copyForThisPage?: TPublishSet;
 };

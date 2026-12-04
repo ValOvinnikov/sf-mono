@@ -42,6 +42,7 @@ type TListRowProps = IWithChildren & {
   remove: TListRowRemove;
   isReadOnly: boolean;
   isPanelKeptMounted?: boolean;
+  isReorderable?: boolean;
 };
 
 export const ListRow = ({
@@ -52,6 +53,7 @@ export const ListRow = ({
   remove: { label: removeLabel, onRemove },
   isReadOnly,
   isPanelKeptMounted,
+  isReorderable = true,
   children,
 }: TListRowProps) => {
   const t = useTranslations('sortableListField');
@@ -79,7 +81,9 @@ export const ListRow = ({
     <li ref={rowRef} style={rowStyle} className={classes.row()}>
       <Collapsible.Root open={isOpen} onOpenChange={onOpenChange}>
         <div className={classes.head()}>
-          {!isReadOnly && <SortableRowGrip title={title} {...sortable} />}
+          {!isReadOnly && isReorderable && (
+            <SortableRowGrip title={title} {...sortable} />
+          )}
           <span id={titleId} className={classes.title()}>
             {title}
           </span>
@@ -91,7 +95,7 @@ export const ListRow = ({
             </span>
           )}
           <div className={classes.actions()}>
-            {!isReadOnly && (
+            {!isReadOnly && isReorderable && (
               <SortableRowMoves id={key} title={title} position={position} />
             )}
             <Button

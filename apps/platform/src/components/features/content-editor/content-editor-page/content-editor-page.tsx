@@ -1,7 +1,3 @@
-import { ContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form';
-import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
-import { LinkPageLanguagesNote } from '@platform/components/features/content-editor/link-page-languages-note';
-import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
 import { PostEditorView } from '@platform/components/features/content-editor/post-editor-view';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
@@ -23,15 +19,13 @@ import {
   withContentLanguageParam,
 } from '@platform/utils/content-language-param/content-language-param';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
-import {
-  INTERNAL_REFERENCE_FIELD,
-  LINK_DOCUMENT_TYPE,
-} from '@platform/utils/link-document-type/link-document-type';
 import type { TSearchParam } from '@shinefold/config/types';
 import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
 import { loadTranslationMissing } from './load-translation-missing';
+import { SectionsEditorPage } from './sections-editor-page';
+import { StandardEditorView } from './standard-editor-view';
 
 export type TContentEditorPageProps = {
   context: TTenantMembershipContext;
@@ -40,6 +34,7 @@ export type TContentEditorPageProps = {
   listPath: string;
   listHref: string;
   previewHref: string;
+  previewHrefOf?: (documentId: string) => string;
   language: TSearchParam;
 };
 
@@ -50,6 +45,7 @@ export const ContentEditorPage = async ({
   listPath,
   listHref,
   previewHref,
+  previewHrefOf = () => previewHref,
   language,
 }: TContentEditorPageProps) => {
   const {
@@ -127,28 +123,23 @@ export const ContentEditorPage = async ({
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {
     return inLanguage(
-      <ContentEditorView {...viewProps}>
-        {loaded.document._type === LINK_DOCUMENT_TYPE ? (
-          <ContentDocumentForm
-            afterField={{
-              [INTERNAL_REFERENCE_FIELD]: (
-                <LinkPageLanguagesNote initial={linkPageLanguages} />
-              ),
-            }}
-          />
-        ) : undefined}
-      </ContentEditorView>,
+      <StandardEditorView
+        viewProps={viewProps}
+        linkPageLanguages={linkPageLanguages}
+      />,
     );
   }
 
   return inLanguage(
-    <PageEditorPage
+    <SectionsEditorPage
+      isTemplate={view === CONTENT_EDITOR_VIEW.TEMPLATE}
       tenant={tenant}
       section={section}
       documentId={documentId}
       listPath={listPath}
       languageTag={languageTag}
       viewProps={viewProps}
+      previewHrefOf={previewHrefOf}
     />,
   );
 };

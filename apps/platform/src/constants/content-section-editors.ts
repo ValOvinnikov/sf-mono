@@ -14,9 +14,27 @@ export const CONTENT_EDITOR_VIEW = {
   STANDARD: 'STANDARD',
   PAGE: 'PAGE',
   POST: 'POST',
+  TEMPLATE: 'TEMPLATE',
 } as const;
 
 type TContentEditorView = TValueOf<typeof CONTENT_EDITOR_VIEW>;
+
+export const TEMPLATE_KIND_TYPES = [
+  'template_home',
+  'template_post',
+  'template_postIndex',
+  'template_topic',
+  'template_topicIndex',
+  'template_tag',
+  'template_tagIndex',
+  'template_landing',
+  'template_privacyIndex',
+  'template_legalIndex',
+] as const satisfies readonly `template_${string}`[];
+
+export type TTemplateKindType = (typeof TEMPLATE_KIND_TYPES)[number];
+
+const MODULE_TYPES = keys(MODULE_PACK_BY_TYPE);
 
 export type TContentSectionEditor = {
   types: readonly string[];
@@ -28,12 +46,17 @@ export type TContentSectionEditor = {
 export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.PAGES]: {
     types: PAGE_TREE_TYPES,
-    inPlaceTypes: keys(MODULE_PACK_BY_TYPE),
+    inPlaceTypes: MODULE_TYPES,
     view: CONTENT_EDITOR_VIEW.PAGE,
   },
   [CONTENT_SECTION.POSTS]: {
     types: [POST_PAGE_TYPE],
     view: CONTENT_EDITOR_VIEW.POST,
+  },
+  [CONTENT_SECTION.TEMPLATES]: {
+    types: TEMPLATE_KIND_TYPES,
+    inPlaceTypes: MODULE_TYPES,
+    view: CONTENT_EDITOR_VIEW.TEMPLATE,
   },
   [CONTENT_SECTION.TOPICS]: {
     types: ['blog_topic'],

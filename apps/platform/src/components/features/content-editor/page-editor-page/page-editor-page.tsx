@@ -7,11 +7,8 @@ import { PageEditorView } from '@platform/components/features/content-editor/pag
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { copySectionsForPageAction } from '@platform/server/content/copy-sections-for-page-action';
-import { createModuleAction } from '@platform/server/content/create-module-action';
-import { listLibraryModulesAction } from '@platform/server/content/list-library-modules-action';
-import { loadContentDocumentAction } from '@platform/server/content/load-content-document-action';
 import { publishWithSectionsAction } from '@platform/server/content/publish-with-sections-action';
-import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
+import { bindSectionEditorActions } from '@platform/server/content-editor/bind-section-editor-actions';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
@@ -62,7 +59,12 @@ export const PageEditorPage = async ({
       actions={{
         ...viewProps.actions,
         publishSet: {
-          publish: publishWithSectionsAction.bind(null, id, documentId),
+          publish: publishWithSectionsAction.bind(
+            null,
+            id,
+            section,
+            documentId,
+          ),
           copyForThisPage: copySectionsForPageAction.bind(null, id, documentId),
         },
       }}
@@ -83,14 +85,7 @@ export const PageEditorPage = async ({
             />
           )
         }
-        inPlaceActions={{
-          loadDocument: loadContentDocumentAction.bind(null, id, section),
-          saveDraft: saveContentDraftAction.bind(null, id, section),
-        }}
-        pickerActions={{
-          createModule: createModuleAction.bind(null, id, section),
-          listLibraryModules: listLibraryModulesAction.bind(null, id),
-        }}
+        {...bindSectionEditorActions(id, section)}
         templateSections={
           hasTemplate && (
             <TemplateSectionsCard

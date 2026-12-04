@@ -36,6 +36,12 @@ import { useId } from 'react';
 
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
+export type TContentEditorHeading = {
+  title: string;
+  description: string;
+  crumb: string;
+};
+
 type TContentEditorLinks = {
   back: { href: string; label: string };
   preview: string;
@@ -52,6 +58,7 @@ export type TContentEditorViewProps = Partial<IWithChildren> & {
   archivedAt: TMaybeUndefined<Date>;
   links: TContentEditorLinks;
   hasPreviewPane?: boolean;
+  heading?: TContentEditorHeading;
 };
 
 export const ContentEditorView = ({
@@ -64,6 +71,7 @@ export const ContentEditorView = ({
     preview,
   },
   hasPreviewPane = false,
+  heading,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
@@ -92,7 +100,8 @@ export const ContentEditorView = ({
         <PageStack className={root()}>
           <BackLink href={listHref}>{backLabel}</BackLink>
           <PageHeader
-            title={<DocumentTitle listHref={listHref} />}
+            title={<DocumentTitle listHref={listHref} heading={heading} />}
+            description={heading?.description}
             badges={<DocumentStatusBadge />}
             isActionsFullWidthBelowMd={true}
             actions={

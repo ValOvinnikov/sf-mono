@@ -1,0 +1,80 @@
+import 'server-only';
+
+import {
+  TEMPLATE_KIND_TYPES,
+  type TTemplateKindType,
+} from '@platform/constants/content-section-editors';
+import { representativePage } from '@platform/server/content/publish-set/find-shared-changes';
+import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
+import {
+  documentTitlePathsByType,
+  listContentRows,
+} from '@platform/server/content-editor/list-content-rows';
+import {
+  otherPageGroups,
+  SECTION_HOLDER_TYPES,
+} from '@platform/server/content-editor/load-module-section-uses';
+import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
+import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+import { queries } from '@shinefold/db';
+import { CONTENT_COPY } from '@shinefold/db/constants';
+import { hasLength } from '@shinefold/utils/primitives';
+import { sortBy } from 'remeda';
+
+export type TTemplateChoice = {
+  id: string;
+  title: TMaybeUndefined<string>;
+  useCount: number;
+};
+
+type TTemplateKind = {
+  type: TTemplateKindType;
+  templates: TTemplateChoice[];
+};
+
+export type TTemplateKinds = {
+  kinds: TTemplateKind[];
+  pagesOf: (templateId: string) => TSharedChangePage[];
+};
+
+const NO_OWN_IDS: ReadonlySet<string> = new Set();
+
+export const loadTemplateKinds = async (
+  tenant: Pick<TPlatformTenant, 'id' | 'locale'>,
+): Promise<TTemplateKinds> => {
+  const { id: tenantId, locale } = tenant;
+  const rows = await listContentRows(tenantId, TEMPLATE_KIND_TYPES);
+  const uses = await queries.contentDocuments.listContentDocumentUses(
+    tenantId,
+    rows.map(({ id }) => id),
+    CONTENT_COPY.DRAFT,
+    documentTitlePathsByType(SECTION_HOLDER_TYPES),
+  );
+  const pageGroupsOf = (templateId: string) => {
+    const use = uses[templateId];
+
+    return use ? otherPageGroups(use, NO_OWN_IDS) : [];
+  };
+  const kinds = TEMPLATE_KIND_TYPES.map((type) => ({
+    type,
+    templates: sortBy(
+      rows
+        .filter((row) => row.type === type)
+        .map(({ id, title }) => ({
+          id,
+          title: contentTitleText(title, locale),
+          useCount: pageGroupsOf(id).length,
+        })),
+      [({ useCount }) => useCount, 'desc'],
+    ),
+  })).filter(({ templates }) => hasLength(templates));
+
+  return {
+    kinds,
+    pagesOf: (templateId) =>
+      pageGroupsOf(templateId).flatMap((group) =>
+        representativePage(group, tenant),
+      ),
+  };
+};

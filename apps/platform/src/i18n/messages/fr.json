@@ -42,6 +42,7 @@
     "contentList": "Contenu",
     "contentSiteDetails": "Détails du site",
     "contentPages": "Pages",
+    "contentTemplates": "Modèles",
     "contentMedia": "Médias",
     "contentTrash": "Corbeille"
   },
@@ -283,6 +284,7 @@
     "contentSections": {
       "pages": "Pages",
       "posts": "Articles",
+      "templates": "Modèles",
       "media": "Médias"
     },
     "contentMore": "Plus"
@@ -3154,6 +3156,10 @@
         "noFilterMatches": "Aucun article ne correspond à ce filtre.",
         "emptyInLanguage": "Aucun article en {language} pour l’instant."
       },
+      "templates": {
+        "name": "Modèles",
+        "description": "Les sections que partagent toutes les pages d’un même type."
+      },
       "pages": {
         "name": "Pages",
         "description": "Les pages fixes de votre site, et les pages que vous ajoutez.",
@@ -3778,6 +3784,78 @@
     "fixed": "Fixe",
     "changed": "Modifié dans le modèle",
     "empty": "Le modèle de cette page n’ajoute encore rien."
+  },
+  "templateEditor": {
+    "title": "Modèles",
+    "description": "Les sections que partagent toutes les pages d’un même type. Modifiez-les ici et toutes ces pages suivent.",
+    "tabsLabel": "Types de page",
+    "kinds": {
+      "template_home": {
+        "name": "Accueil",
+        "one": "page d’accueil",
+        "other": "pages d’accueil"
+      },
+      "template_post": {
+        "name": "Article du blog",
+        "one": "article",
+        "other": "articles"
+      },
+      "template_postIndex": {
+        "name": "Index du blog",
+        "one": "index du blog",
+        "other": "index du blog"
+      },
+      "template_topic": {
+        "name": "Thème",
+        "one": "page de thème",
+        "other": "pages de thème"
+      },
+      "template_topicIndex": {
+        "name": "Index des thèmes",
+        "one": "index des thèmes",
+        "other": "index des thèmes"
+      },
+      "template_tag": {
+        "name": "Étiquette",
+        "one": "page d’étiquette",
+        "other": "pages d’étiquette"
+      },
+      "template_tagIndex": {
+        "name": "Index des étiquettes",
+        "one": "index des étiquettes",
+        "other": "index des étiquettes"
+      },
+      "template_landing": {
+        "name": "Page",
+        "one": "page",
+        "other": "pages"
+      },
+      "template_privacyIndex": {
+        "name": "Confidentialité",
+        "one": "page de confidentialité",
+        "other": "pages de confidentialité"
+      },
+      "template_legalIndex": {
+        "name": "Mentions légales",
+        "one": "page légale",
+        "other": "pages légales"
+      }
+    },
+    "usedBy": "Utilisé par {count, plural, one {# {kind}} other {# {kindPlural}}}",
+    "postPlacement": "Le titre et le corps de chaque article viennent toujours en premier. Ces sections les suivent sur chaque article.",
+    "pagePlacement": "Ces sections précèdent les sections propres à chaque page.",
+    "hero": "Bandeau",
+    "noHero": "Aucun bandeau sur les {kindPlural}.",
+    "chooseHero": "En choisir un",
+    "removeHero": "Retirer",
+    "sections": "Sections sur chaque {kind}",
+    "sectionCount": "{count, plural, =0 {Aucune section} one {# section} other {# sections}}",
+    "template": "Modèle",
+    "templateOption": "{title} · {usedBy}",
+    "previewHeading": "Aperçu · exemple : {kind}",
+    "samplePage": "Page d’exemple",
+    "dimmedNote": "Le contenu propre ({kind}) est estompé. Le modèle ajoute ce qui suit.",
+    "noSamplePage": "Aucun élément de type « {kind} » n’utilise encore ce modèle : rien à prévisualiser."
   },
   "contentModel": {
     "blog_topic": {
@@ -5216,7 +5294,18 @@
       }
     },
     "template_post": {
-      "title": "Modèle d’article"
+      "title": "Modèle d’article",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_cta": {
       "title": "Appel à l’action",
@@ -5592,7 +5681,18 @@
       }
     },
     "template_home": {
-      "title": "Modèle d’accueil"
+      "title": "Modèle d’accueil",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_content": {
       "title": "Contenu",
@@ -6193,7 +6293,18 @@
       }
     },
     "template_landing": {
-      "title": "Modèle d’atterrissage"
+      "title": "Modèle d’atterrissage",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_sectionPages": {
       "title": "Pages de la section",
@@ -6264,7 +6375,18 @@
       }
     },
     "template_postIndex": {
-      "title": "Modèle d’index des articles"
+      "title": "Modèle d’index des articles",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_postList": {
       "title": "Liste d’articles",
@@ -6341,22 +6463,88 @@
       }
     },
     "template_topic": {
-      "title": "Modèle de thème"
+      "title": "Modèle de thème",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_topicIndex": {
-      "title": "Modèle d’index des thèmes"
+      "title": "Modèle d’index des thèmes",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_tag": {
-      "title": "Modèle d’étiquette"
+      "title": "Modèle d’étiquette",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_tagIndex": {
-      "title": "Modèle d’index des étiquettes"
+      "title": "Modèle d’index des étiquettes",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_privacyIndex": {
-      "title": "Modèle d’index de confidentialité"
+      "title": "Modèle d’index de confidentialité",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_legalIndex": {
-      "title": "Modèle d’index juridique"
+      "title": "Modèle d’index juridique",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_heroBlog": {
       "title": "Bandeau de blog",

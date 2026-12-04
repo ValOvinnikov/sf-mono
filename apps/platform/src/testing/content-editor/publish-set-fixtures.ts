@@ -48,7 +48,7 @@ const publishedSet = async ({ revision }: TPublishSetInput) => ({
 
 export const mockPublishSetActions = () => ({
   publish: vi.fn<TPublishSetActions['publish']>(publishedSet),
-  copyForThisPage: vi.fn<TPublishSetActions['copyForThisPage']>(publishedSet),
+  copyForThisPage: vi.fn<TPublishSetActions['publish']>(publishedSet),
 });
 
 export const mockPublishSetInput = (

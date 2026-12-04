@@ -1,4 +1,7 @@
-import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import {
+  CONTENT_EDITOR_LOG,
+  CONTENT_SECTION,
+} from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
@@ -76,6 +79,7 @@ const { publishContentDocuments } = vi.mocked(queries.contentDocuments);
 const publish = (isEverywhere = false) =>
   publishWithSectionsAction(
     MOCK_TENANT_ID,
+    CONTENT_SECTION.PAGES,
     MOCK_CONTENT_DOCUMENT_ID,
     mockPublishSetInput({ isEverywhere }),
   );
@@ -284,6 +288,7 @@ describe(publishWithSectionsAction, () => {
 
     await publishWithSectionsAction(
       MOCK_TENANT_ID,
+      CONTENT_SECTION.PAGES,
       MOCK_CONTENT_DOCUMENT_ID,
       mockPublishSetInput({
         memberRevisions: { [MOCK_SECTION_ID]: MOCK_SECTION_REVISION + 1 },

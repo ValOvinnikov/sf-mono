@@ -70,7 +70,10 @@ export const PublishAction = ({ reasonId, publish }: TPublishActionProps) => {
             })
           }
           onPublishEverywhere={() => void start(PUBLISH_SET_CHOICE.EVERYWHERE)}
-          onCopy={() => void start(PUBLISH_SET_CHOICE.COPY)}
+          onCopy={
+            publishSet.copyForThisPage &&
+            (() => void start(PUBLISH_SET_CHOICE.COPY))
+          }
           onClose={closeSharedChanges}
         />
       )}

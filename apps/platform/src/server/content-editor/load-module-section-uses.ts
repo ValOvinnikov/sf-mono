@@ -41,7 +41,10 @@ export const otherPageGroups = (
 ): TContentDocumentListRow[][] =>
   values(
     groupBy(
-      [...referrers, ...templatePages].filter(
+      [
+        ...referrers,
+        ...templatePages.filter(({ templateId }) => !ownIds.has(templateId)),
+      ].filter(
         ({ id, type }) =>
           isOneOf(SECTION_HOLDER_TYPES, type) && !ownIds.has(id),
       ),

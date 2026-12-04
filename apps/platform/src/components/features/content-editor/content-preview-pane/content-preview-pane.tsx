@@ -15,7 +15,7 @@ import {
 import { usePreviewColorScheme } from '@platform/utils/use-preview-color-scheme/use-preview-color-scheme';
 import type { TColorMode } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
-import { useRef, useState } from 'react';
+import { type ReactNode, useRef, useState } from 'react';
 
 import { useContentPreview } from './use-content-preview';
 import { usePreviewFrameMessages } from './use-preview-frame-messages';
@@ -29,7 +29,10 @@ type TContentPreviewPaneProps = {
   pageTitle: string;
   siteColorMode: TColorMode;
   focusedModuleId?: string;
+  keptModuleIds?: readonly string[];
   savedAt?: Date;
+  heading?: ReactNode;
+  note?: string;
 };
 
 export const ContentPreviewPane = ({
@@ -38,7 +41,10 @@ export const ContentPreviewPane = ({
   pageTitle,
   siteColorMode,
   focusedModuleId,
+  keptModuleIds,
   savedAt,
+  heading,
+  note,
 }: TContentPreviewPaneProps) => {
   const t = useTranslations('contentPreview');
   const { preview, fetchFrameUrl } = useContentPreview(tenantId, documentId);
@@ -51,6 +57,7 @@ export const ContentPreviewPane = ({
     siteOrigin: preview?.isReady ? new URL(preview.siteUrl).origin : undefined,
     colorMode: PREVIEW_MODE_COLOR_MODE[mode],
     focusedModuleId,
+    keptModuleIds,
     savedAt,
     fetchFrameUrl,
   });
@@ -59,9 +66,11 @@ export const ContentPreviewPane = ({
     <PreviewFrame
       ariaLabel={t('paneHeading')}
       controls={
-        <Heading level={2} size="previewTitle">
-          {t('paneHeading')}
-        </Heading>
+        heading ?? (
+          <Heading level={2} size="previewTitle">
+            {t('paneHeading')}
+          </Heading>
+        )
       }
       actions={
         <PreviewFrame.Toolbar
@@ -75,7 +84,12 @@ export const ContentPreviewPane = ({
         preview &&
         !preview.isReady && <DraftPreviewRefusal refusal={preview.refusal} />
       }
-      notes={<p>{t('note')}</p>}
+      notes={
+        <>
+          {note && <p>{note}</p>}
+          <p>{t('note')}</p>
+        </>
+      }
     >
       {preview?.isReady && (
         <PreviewFrame.Stage>
