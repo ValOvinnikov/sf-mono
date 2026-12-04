@@ -12,10 +12,13 @@ import { loadPageTranslations } from '@platform/server/content/load-page-transla
 import { resolveContentLanguageState } from '@platform/server/content/resolve-content-language-state';
 import { loadContentTitle } from '@platform/server/content-editor/load-content-title';
 import { loadGuide } from '@platform/server/content-editor/load-guide';
+import { loadGuidePage } from '@platform/server/content-editor/load-guide-page';
 import { loadSiteColorMode } from '@platform/server/content-editor/load-site-color-mode';
 import type { TContentLanguageSearchParams } from '@platform/utils/content-language-param/content-language-param';
 import { contentRowLanguage } from '@platform/utils/content-row-language/content-row-language';
 import { firstSearchParam } from '@platform/utils/list-search-param/list-search-param';
+import { isLocaleIsoCode } from '@shinefold/config/constants';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { notFound } from 'next/navigation';
 
 export type TGuideBuilderPageProps = {
@@ -32,13 +35,14 @@ export const GuideBuilderPage = async ({
   search,
 }: TGuideBuilderPageProps) => {
   const { tenant } = context;
+  const { id: tenantId, locale, additionalLocales, isArchived } = tenant;
   const { current, ...languages } = resolveContentLanguageState(
     context,
     search.language,
   );
   const [guide, siteColorMode] = await Promise.all([
     loadGuide(tenant, guideId, pagesPath, current),
-    loadSiteColorMode(tenant.id),
+    loadSiteColorMode(tenantId),
   ]);
 
   if (!guide) {
@@ -46,7 +50,7 @@ export const GuideBuilderPage = async ({
   }
 
   const { id, type, title, language } = guide;
-  const guideLanguage = contentRowLanguage(language, tenant.locale);
+  const guideLanguage = contentRowLanguage(language, locale);
   const translations = await loadPageTranslations(tenant, {
     _id: id,
     _type: type,
@@ -64,26 +68,44 @@ export const GuideBuilderPage = async ({
         <TranslationMissing
           title={await loadContentTitle(title, type)}
           source={{
-            tenantId: tenant.id,
+            tenantId,
             section: CONTENT_SECTION.PAGES,
             documentId: id,
             language: guideLanguage,
           }}
           state={translations?.states[current] ?? TRANSLATION_STATE.MISSING}
-          isArchived={tenant.isArchived}
+          isArchived={isArchived}
         />
       </ContentLanguageProvider>
     );
   }
 
+  const top = await loadGuidePage(tenantId, locale, id);
+
+  if (!top) {
+    notFound();
+  }
+
   return (
     <ContentLanguageProvider value={languageState}>
       <GuideBuilderView
-        key={guide.id}
-        tenantId={tenant.id}
+        key={`${guide.id}:${top.loaded.revision}`}
+        target={{
+          tenantId,
+          listPath: pagesPath,
+          isArchived,
+        }}
         guide={guide}
+        top={top}
         chosenPageId={firstSearchParam(search[GUIDE_SEARCH_PARAM.PAGE])}
         siteColorMode={siteColorMode}
+        languages={{
+          defaultLanguage: locale,
+          shown:
+            hasArrayGotItems(additionalLocales) && isLocaleIsoCode(language)
+              ? language
+              : undefined,
+        }}
       />
     </ContentLanguageProvider>
   );
