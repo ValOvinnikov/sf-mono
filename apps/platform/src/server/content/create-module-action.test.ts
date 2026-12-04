@@ -27,12 +27,11 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./kind-template');
-vi.mock(
-  '@shinefold/db',
-  () => import('@platform/testing/content-editor/new-document-db'),
-);
+vi.mock('@shinefold/db');
 
-const MOCK_PAGE_TITLE = createMockFaker(84821).lorem.words(2);
+const moduleFaker = createMockFaker(84821);
+const MOCK_PAGE_TITLE = moduleFaker.lorem.words(2);
+const MOCK_LONG_PAGE_TITLE = moduleFaker.string.alpha({ length: 400 });
 const CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),
 );
@@ -98,6 +97,18 @@ describe(createModuleAction, () => {
     ).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: MODULE_PICKER_REFUSAL.NOT_FOUND,
+    });
+  });
+
+  it('creates a module for a page with a very long title', async () => {
+    await expect(
+      createModuleAction(MOCK_TENANT_ID, CONTENT_SECTION.PAGES, {
+        type: MOCK_CTA_MODULE_TYPE,
+        pageTitle: MOCK_LONG_PAGE_TITLE,
+      }),
+    ).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      id: MOCK_NEW_DOCUMENT_ID,
     });
   });
 });

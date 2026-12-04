@@ -21,9 +21,11 @@ export const useLibraryModules = (
     if (!isOpen || result) return;
 
     let isCurrent = true;
-    void listLibraryModules(types).then((loaded) => {
-      if (isCurrent) setResult(loaded);
-    });
+    void listLibraryModules(types)
+      .catch((): TListLibraryModulesResult => ({ isLoaded: false }))
+      .then((loaded) => {
+        if (isCurrent) setResult(loaded);
+      });
 
     return () => {
       isCurrent = false;

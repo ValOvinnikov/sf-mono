@@ -3,8 +3,12 @@ import {
   CONTENT_EDITOR_LOG,
 } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { listModuleUses } from '@platform/server/content-editor/load-module-section-uses';
-import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_CONTENT_MODEL_CONTEXT,
+  MOCK_LINK_TITLE,
+} from '@platform/testing/content-editor/fixtures';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_CTA_MODULE_TYPE,
@@ -16,7 +20,7 @@ import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
 import { mockTenant } from '@platform/testing/tenants/mock-tenant';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
 import { logger } from '@platform/utils/logger/logger';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { LOCALE_ISO_CODES, MODULE_PACK } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
 
@@ -32,6 +36,7 @@ vi.mock(
     listModuleUses: vi.fn(),
   }),
 );
+vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -41,6 +46,7 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const libraryFaker = createMockFaker(84822);
+const MOCK_NEWSLETTER_MODULE_TYPE = 'module_newsletter';
 const MOCK_CTA_ID = mockPageId();
 const MOCK_PAGE_ID = mockPageId();
 const MOCK_ERROR = new Error(libraryFaker.lorem.sentence());
@@ -52,6 +58,10 @@ describe(listLibraryModulesAction, () => {
     vi.mocked(requireContentEditor).mockResolvedValue(
       mockMembershipContext(mockTenant()),
     );
+    vi.mocked(buildContentModelContext).mockResolvedValue({
+      ...MOCK_CONTENT_MODEL_CONTEXT,
+      entitledModulePacks: [MODULE_PACK.CORE],
+    });
   });
 
   it('lists the tenant’s modules with their languages and page uses', async () => {
@@ -84,12 +94,13 @@ describe(listLibraryModulesAction, () => {
     });
   });
 
-  it('reads only module types the plan includes', async () => {
+  it('reads only module types the plan includes and the features allow', async () => {
     listRows.mockResolvedValueOnce([]);
 
     await listLibraryModulesAction(MOCK_TENANT_ID, [
       MOCK_FAQ_MODULE_TYPE,
       MOCK_PRICING_MODULE_TYPE,
+      MOCK_NEWSLETTER_MODULE_TYPE,
       'page_home',
     ]);
 

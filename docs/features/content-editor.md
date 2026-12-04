@@ -476,12 +476,13 @@ and Publish as the standard view, laid out in two columns.
   "See what Growth adds" upgrade link; a type whose feature is off reads
   "Turn on {feature} in Features", linked to the Features page. A locked
   tile stays focusable and can never be chosen. "From the library ·
-  {count}" (`listLibraryModulesAction`) lists the tenant's entitled modules
-  not in the trash and not already on the page, each with its glyph, title,
+  {count}" (`listLibraryModulesAction`) lists the tenant's modules of an
+  unlocked type, not in the trash and not already on the page, each with its glyph, title,
   type, languages and "Used on {count} pages" or "Not used", with a search
   ("No module matches "{search}"." / "No modules to add yet."). The footer's
   Add button reads "Add {type}" or "Add {title}" and is disabled until a
-  choice. A new module goes through `createModuleAction`
+  choice; a failed request shows "The section couldn't be added." or the
+  library's Try again. A new module goes through `createModuleAction`
   (`requireContentEditor`, refusing a locked type, a non-module type and an
   archived site), which saves a draft with the type's defaults titled
   "{type} for {page title}"; a library module is added as a reference only,

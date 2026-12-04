@@ -7,12 +7,18 @@ type TOptionNode = TMaybeNull<HTMLButtonElement>;
 
 type TLockedArrowFocusOptions = {
   hasVerticalArrows?: boolean;
+  lockedIndices?: ReadonlySet<number>;
 };
 
-// Base UI's toggle and radio groups skip `aria-disabled` items in arrow navigation, so a locked group moves focus itself.
+const NO_LOCKED_INDICES: ReadonlySet<number> = new Set();
+
+// Base UI's toggle and radio groups skip `aria-disabled` items in arrow navigation, so a locked group, or a step onto or off a locked option, moves focus itself.
 export const useLockedArrowFocus = (
   isLocked: boolean,
-  { hasVerticalArrows = false }: TLockedArrowFocusOptions = {},
+  {
+    hasVerticalArrows = false,
+    lockedIndices = NO_LOCKED_INDICES,
+  }: TLockedArrowFocusOptions = {},
 ) => {
   const optionRefs = useRef<TOptionNode[]>([]);
 
@@ -21,7 +27,6 @@ export const useLockedArrowFocus = (
   };
 
   const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
-    if (!isLocked) return;
     const options = optionRefs.current;
     const current = options.findIndex((option) => option === event.target);
     const next = arrowKeyIndex(
@@ -31,7 +36,11 @@ export const useLockedArrowFocus = (
       hasVerticalArrows,
     );
     if (current === -1 || isUndefined(next)) return;
+    const touchesLockedOption =
+      lockedIndices.has(current) || lockedIndices.has(next);
+    if (!isLocked && !touchesLockedOption) return;
     event.preventDefault();
+    event.stopPropagation();
     options[next]?.focus();
   };
 

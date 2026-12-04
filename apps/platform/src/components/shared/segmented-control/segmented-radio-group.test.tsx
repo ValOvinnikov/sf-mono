@@ -283,8 +283,37 @@ describe(`<${SegmentedRadioGroup.name}/>`, () => {
         lockedRadio = screen.getByRole('radio', { name: MOCK_SECOND_LABEL });
       });
 
-      it('describes the locked tile by its lock reason', () => {
+      it('announces the locked tile disabled and describes it by its reason', () => {
+        expect(lockedRadio).toHaveAttribute(
+          ARIA_ATTRIBUTE.DISABLED,
+          String(true),
+        );
         expect(lockedRadio).toHaveAccessibleDescription(MOCK_LOCK_REASON);
+      });
+
+      describe('from the keyboard', () => {
+        beforeEach(async () => {
+          await user.tab();
+        });
+
+        it('moves focus onto the locked tile without choosing it', async () => {
+          await user.keyboard(USER_EVENT_KEY.ARROW_RIGHT);
+
+          expect(lockedRadio).toHaveFocus();
+          expect(onChange).not.toHaveBeenCalled();
+        });
+
+        it('chooses the next tile when moving past the locked one', async () => {
+          await user.keyboard(
+            `${USER_EVENT_KEY.ARROW_RIGHT}${USER_EVENT_KEY.ARROW_RIGHT}`,
+          );
+          const thirdRadio = screen.getByRole('radio', {
+            name: MOCK_THIRD_LABEL,
+          });
+
+          expect(thirdRadio).toHaveFocus();
+          expect(onChange).toHaveBeenCalledExactlyOnceWith(MOCK_THIRD_VALUE);
+        });
       });
 
       it('ignores a click on the locked tile', async () => {

@@ -14,12 +14,11 @@ import type { TModulePickerChoice } from '@platform/components/features/content-
 import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import {
-  isReferenceField,
+  readReferenceMemberFields,
   readReferenceMembers,
-  toReferenceMember,
+  toReferenceMemberOf,
   toReferenceSource,
 } from '@platform/utils/reference-value/reference-value';
-import { FIELD_KIND } from '@shinefold/config/constants';
 import { isString } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useContext, useMemo } from 'react';
@@ -40,21 +39,16 @@ export const ArrayOfModulesKind = ({
   const uses = useContext(ModuleSectionUsesContext);
   const copyKey = useContentField(path)?.at.copyKey ?? '';
   const members = readReferenceMembers(value);
-  const memberFields = useMemo(
-    () =>
-      field.kind === FIELD_KIND.ARRAY ? field.of.filter(isReferenceField) : [],
-    [field],
-  );
+  const memberFields = useMemo(() => readReferenceMemberFields(field), [field]);
   const acceptedTypes = useMemo(
     () => toReferenceSource(memberFields).types,
     [memberFields],
   );
 
-  const addMember = ({ id, type }: TModulePickerChoice) => {
-    const memberField = memberFields.find(({ to }) => to.includes(type));
-    if (!memberField) return undefined;
+  const addMember = (choice: TModulePickerChoice) => {
+    const member = toReferenceMemberOf(memberFields, choice);
+    if (!member) return undefined;
 
-    const member = toReferenceMember(id, memberField);
     onChange([...members, member]);
     return isString(member._key) ? member._key : undefined;
   };

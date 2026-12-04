@@ -6,10 +6,16 @@ import {
   type TModulePickerRefusal,
 } from '@platform/constants/module-picker';
 import { MODULE_PICKER_VIEWS } from '@platform/constants/view-tabs';
+import type { TCreateModuleResult } from '@platform/server/content/create-module-action';
 import type { TLibraryModule } from '@platform/server/content/list-library-modules-action';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
+import { REFUSAL_KEYS } from '@platform/utils/use-new-content-document/use-new-content-document';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
-import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
+import {
+  ACTION_OUTCOME,
+  isOutcomeRefused,
+  isOutcomeSuccess,
+} from '@shinefold/config';
 import type { TModuleType } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
@@ -19,9 +25,8 @@ import { useModulePickerActions } from './module-picker-actions-context';
 
 const [NEW_MODULE_VIEW, LIBRARY_VIEW] = MODULE_PICKER_VIEWS;
 
-const REFUSAL_KEYS = {
-  [MODULE_PICKER_REFUSAL.NOT_FOUND]: 'refusal.NOT_FOUND',
-  [MODULE_PICKER_REFUSAL.ARCHIVED]: 'refusal.ARCHIVED',
+const PICKER_REFUSAL_KEYS = {
+  ...REFUSAL_KEYS,
   [MODULE_PICKER_REFUSAL.LOCKED]: 'refusal.LOCKED',
 } as const satisfies Record<TModulePickerRefusal, string>;
 
@@ -65,7 +70,9 @@ export const useModulePicker = ({ onAdd, onClose }: TModulePickerHandlers) => {
   const createNew = (type: TModuleType) =>
     startTransition(async () => {
       setFailure(undefined);
-      const result = await createModule({ type, pageTitle });
+      const result = await createModule({ type, pageTitle }).catch(
+        (): TCreateModuleResult => ({ outcome: ACTION_OUTCOME.SERVER_ERROR }),
+      );
 
       if (isOutcomeSuccess(result)) {
         rememberReferences([
@@ -82,7 +89,7 @@ export const useModulePicker = ({ onAdd, onClose }: TModulePickerHandlers) => {
 
       setFailure(
         isOutcomeRefused(result)
-          ? t(REFUSAL_KEYS[result.reason])
+          ? t(PICKER_REFUSAL_KEYS[result.reason])
           : t('addFailed'),
       );
     });

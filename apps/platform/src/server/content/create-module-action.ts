@@ -23,7 +23,11 @@ const MAX_PAGE_TITLE_LENGTH = 200;
 
 const createModuleInputSchema = z.object({
   type: z.string().min(1),
-  pageTitle: z.string().trim().min(1).max(MAX_PAGE_TITLE_LENGTH),
+  pageTitle: z
+    .string()
+    .trim()
+    .min(1)
+    .transform((title) => title.slice(0, MAX_PAGE_TITLE_LENGTH)),
 });
 
 type TCreateModuleInput = z.input<typeof createModuleInputSchema>;

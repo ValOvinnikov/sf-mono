@@ -46,6 +46,7 @@ const MOCK_ACCEPTED_TYPES = [
 const MOCK_LIBRARY_TITLE = pickerFaker.lorem.words(3);
 const MOCK_LIBRARY_MODULE = mockLibraryModule({ title: MOCK_LIBRARY_TITLE });
 const MOCK_PLACED_MODULE = mockLibraryModule();
+const MOCK_ERROR = new Error(pickerFaker.lorem.sentence());
 const PICKED_FAQ_NAME = t('add', { name: FAQ_NAME });
 
 let user: UserEvent;
@@ -180,6 +181,16 @@ describe(`<${ModulePicker.name}/>`, () => {
       expect(refusal).toBeVisible();
       expect(handleAdd).not.toHaveBeenCalled();
     });
+    it('says the module was not added when creating it fails', async () => {
+      vi.mocked(actions.createModule).mockRejectedValue(MOCK_ERROR);
+      const add = addButton(PICKED_FAQ_NAME);
+
+      await user.click(add);
+
+      const failure = await screen.findByText(t('addFailed'));
+      expect(failure).toBeVisible();
+      expect(handleAdd).not.toHaveBeenCalled();
+    });
   });
 
   describe('on the library tab', () => {
@@ -235,6 +246,17 @@ describe(`<${ModulePicker.name}/>`, () => {
 
     const empty = screen.getByText(t('libraryEmpty'));
     expect(empty).toBeVisible();
+  });
+
+  it('offers to try again when the library fails to load', async () => {
+    vi.mocked(actions.listLibraryModules).mockRejectedValue(MOCK_ERROR);
+    renderPicker();
+    const libraryTab = screen.getByRole('tab', { name: tTabs('libraryTab') });
+
+    await user.click(libraryTab);
+
+    const retry = await screen.findByRole('button', { name: t('retry') });
+    expect(retry).toBeVisible();
   });
 
   it('names the library tab before the library loads', () => {

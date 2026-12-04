@@ -22,10 +22,7 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./kind-template');
-vi.mock(
-  '@shinefold/db',
-  () => import('@platform/testing/content-editor/new-document-db'),
-);
+vi.mock('@shinefold/db');
 
 const CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),

@@ -32,10 +32,7 @@ vi.mock('@platform/utils/logger/logger');
 vi.mock('./added-page-forest', () => ({ loadAddedPageForest: vi.fn() }));
 vi.mock('./rank-section-pages');
 vi.mock('./kind-template');
-vi.mock(
-  '@shinefold/db',
-  () => import('@platform/testing/content-editor/new-document-db'),
-);
+vi.mock('@shinefold/db');
 
 const CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),

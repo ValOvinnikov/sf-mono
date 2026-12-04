@@ -2,11 +2,14 @@
 
 import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { documentTitlePathsByType } from '@platform/server/content-editor/list-content-rows';
 import {
   countPageUses,
   listModuleUses,
 } from '@platform/server/content-editor/load-module-section-uses';
+import { tenantContentLanguages } from '@platform/server/content-editor/tenant-content-languages';
+import { moduleTypeLock } from '@platform/utils/content-field-lock/content-field-lock';
 import { listRowLanguages } from '@platform/utils/content-list-row/content-list-row';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
@@ -15,11 +18,7 @@ import {
   type TReferenceCandidate,
   toReferenceCandidate,
 } from '@platform/utils/reference-candidate/reference-candidate';
-import {
-  isModuleTypeEntitled,
-  type TLocaleIsoCode,
-  type TModuleType,
-} from '@shinefold/config/constants';
+import type { TLocaleIsoCode, TModuleType } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { sortBy } from 'remeda';
@@ -51,20 +50,13 @@ export const listLibraryModulesAction = async (
   if (!parsed.success) return { isLoaded: false };
 
   const { tenant } = await requireContentEditor(parsed.data.tenantId);
-  const contentLanguages = {
-    defaultLanguage: tenant.locale,
-    languages: queries.tenants.selectLiveLocalesWithin(
-      tenant,
-      tenant.entitlements,
-    ),
-  };
-  const moduleTypes = parsed.data.types.filter(
-    (type) =>
-      findModuleType(type) &&
-      isModuleTypeEntitled(type, tenant.entitlements.modulePacks),
-  );
+  const contentLanguages = tenantContentLanguages(tenant);
 
   try {
+    const modelContext = await buildContentModelContext(tenant);
+    const moduleTypes = parsed.data.types.filter(
+      (type) => findModuleType(type) && !moduleTypeLock(type, modelContext),
+    );
     const rows = await queries.contentDocuments.listContentDocumentRows(
       tenant.id,
       documentTitlePathsByType(moduleTypes),

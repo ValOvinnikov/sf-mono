@@ -62,3 +62,15 @@ export const toReferenceMember = (
   _key: crypto.randomUUID(),
   _type: memberField.name ?? SANITY_BUILT_IN_TYPE.REFERENCE,
 });
+
+export const readReferenceMemberFields = (field: TField): TReferenceField[] =>
+  field.kind === FIELD_KIND.ARRAY ? field.of.filter(isReferenceField) : [];
+
+export const toReferenceMemberOf = (
+  memberFields: readonly TReferenceField[],
+  { id, type }: { id: string; type: string },
+): TMaybeUndefined<TContentValue> => {
+  const memberField = memberFields.find(({ to }) => to.includes(type));
+
+  return memberField && toReferenceMember(id, memberField);
+};

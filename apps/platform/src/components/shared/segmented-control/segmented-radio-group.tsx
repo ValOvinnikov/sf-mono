@@ -57,18 +57,17 @@ export const SegmentedRadioGroup = <TValue extends string>({
       selectedIndex,
       fadeWidth: SEGMENTED_FADE_WIDTH_PX,
     });
+  const lockedIndices = new Set(
+    options.flatMap(({ lockReason }, index) => (lockReason ? [index] : [])),
+  );
   const { setOptionRef, onKeyDown } = useLockedArrowFocus(isInactive, {
     hasVerticalArrows: true,
+    lockedIndices,
   });
   const { descriptionId, description, groupDescribedBy } =
     useSelectedDescription(options, value, describedBy);
   const { root, track, fade, fadeStart, fadeEnd } = segmentedRadioGroupVariants(
     { layout },
-  );
-  const lockedValues = new Set(
-    options
-      .filter(({ lockReason }) => lockReason)
-      .map(({ value: optionValue }) => optionValue),
   );
 
   const setRef = (index: number) => (node: TMaybeNull<HTMLButtonElement>) => {
@@ -82,14 +81,17 @@ export const SegmentedRadioGroup = <TValue extends string>({
         ref={trackRef}
         value={value}
         onValueChange={(nextValue: TValue) => {
-          if (!lockedValues.has(nextValue)) onChange(nextValue);
+          const isLockedValue = options.some(
+            (option) => option.value === nextValue && option.lockReason,
+          );
+          if (!isLockedValue) onChange(nextValue);
         }}
         readOnly={isInactive}
         aria-label={ariaLabel}
         aria-labelledby={labelledBy}
         aria-describedby={isTiles ? groupDescribedBy : describedBy}
         onScroll={onScroll}
-        onKeyDown={onKeyDown}
+        onKeyDownCapture={onKeyDown}
         className={track()}
       >
         {options.map((option, index) => (

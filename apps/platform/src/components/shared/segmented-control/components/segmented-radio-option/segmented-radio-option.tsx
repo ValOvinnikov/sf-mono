@@ -60,7 +60,7 @@ export const SegmentedRadioOption = <TValue extends string>({
       render={<button type="button" />}
       aria-labelledby={ids.labelId}
       aria-describedby={inlineDescription ? ids.descriptionId : undefined}
-      aria-disabled={isGroupLocked || isDisabled || undefined}
+      aria-disabled={isInactive || undefined}
       className={slots.option()}
     >
       <OptionBody
