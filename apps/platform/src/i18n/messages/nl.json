@@ -4838,7 +4838,7 @@
       "LANDING_SLUG": "Gebruik alleen kleine letters, cijfers en koppeltekens.",
       "LEGAL_DOCUMENT_SLUG": "Gebruik alleen kleine letters, cijfers en koppeltekens.",
       "MAX_WORDS": "Gebruik maximaal {limit} woorden.",
-      "MODULES_ENTITLED": "{level, select, ERROR {{module} hoort bij het {modulePack, select, GROWTH {Growth} other {Core}}-abonnement. Verwijder het, of upgrade om het te publiceren.} other {Een van deze secties zit niet in je abonnement.}}",
+      "MODULES_ENTITLED": "{level, select, ERROR {{module} hoort bij het {plan}-abonnement. Verwijder het, of upgrade om het te publiceren.} other {Een van deze secties zit niet in je abonnement.}}",
       "PRICING_COMPARE_AT_ABOVE_AMOUNT": "Maak de oude prijs hoger dan de prijs.",
       "PRICING_PRICE_PERIODS_UNIQUE": "Gebruik elke factuurperiode maar één keer.",
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Laat maximaal één abonnement opvallen.",

@@ -5,11 +5,15 @@ import { changedElsewhereValues } from '@platform/server/content/changed-elsewhe
 import { revalidatePublished } from '@platform/server/content/revalidate-published';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import type { TContentModelContext } from '@shinefold/config/content-model';
+import type {
+  TContentModelContext,
+  TContentProblem,
+} from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
 import type { TContentWriteRefusal } from '@shinefold/db/queries/content-documents';
+import { okResult } from '@shinefold/utils';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { isDefined } from 'remeda';
 
@@ -29,6 +33,7 @@ type TDocumentSetPublish = {
   set: TPublishDocumentSet;
   context: TContentModelContext;
   checks?: readonly TPublishSetCheck[];
+  checkedProblems?: TContentProblem[];
 };
 
 export const staleDocumentRefusal = ({
@@ -71,8 +76,11 @@ export const publishDocumentSet = async ({
   set,
   context,
   checks = [],
+  checkedProblems,
 }: TDocumentSetPublish): Promise<TPublishSetResult> => {
-  const checked = await checkDocumentSet(tenantId, set, context);
+  const checked = checkedProblems
+    ? okResult(checkedProblems)
+    : await checkDocumentSet(tenantId, set, context);
   if (!checked.ok) return checked.error;
 
   const listed = listedDocuments(set);

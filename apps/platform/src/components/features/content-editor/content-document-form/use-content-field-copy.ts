@@ -2,7 +2,7 @@ import {
   contentModelCopy,
   toRuleMessageValues,
 } from '@platform/utils/content-model-copy/content-model-copy';
-import { typeInSentence } from '@platform/utils/untitled-content-title/untitled-content-title';
+import { contentTypeNames } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { isLocaleIsoCode, RULE_LEVEL } from '@shinefold/config/constants';
 import type {
   TContentProblem,
@@ -57,6 +57,7 @@ const readLanguages = ({ languages }: TContentRuleParams) =>
 export const useContentProblemMessage = () => {
   const t = useTranslations('contentModel');
   const tLanguage = useTranslations('languageNames');
+  const tPlan = useTranslations('planNames');
   const format = useFormatter();
 
   return (
@@ -64,13 +65,12 @@ export const useContentProblemMessage = () => {
     problem: TContentProblem,
     typeName: string,
   ): string => {
-    const { language, moduleType, kind } = problem.params;
+    const { language, moduleType, modulePack, kind } = problem.params;
     const labelKey = contentModelCopy.label(copyKey);
     const kindKey = isString(kind) && contentModelCopy.option(copyKey, kind);
 
     return contentProblemMessage(t, copyKey, problem, {
-      type: t(contentModelCopy.typeTitle(typeName)),
-      typeInSentence: typeInSentence(t, typeName),
+      ...contentTypeNames(t, typeName),
       ...(t.has(labelKey) && { field: t(labelKey) }),
       ...(kindKey && t.has(kindKey) && { kind: t(kindKey) }),
       ...(isString(language) &&
@@ -78,6 +78,8 @@ export const useContentProblemMessage = () => {
       ...(isString(moduleType) && {
         module: t(contentModelCopy.typeTitle(moduleType)),
       }),
+      ...(isString(modulePack) &&
+        tPlan.has(modulePack) && { plan: tPlan(modulePack) }),
       languages: format.list(
         readLanguages(problem.params).map((code) => tLanguage(code)),
       ),

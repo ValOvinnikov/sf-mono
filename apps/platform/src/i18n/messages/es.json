@@ -4838,7 +4838,7 @@
       "LANDING_SLUG": "Usa solo minúsculas, números y guiones.",
       "LEGAL_DOCUMENT_SLUG": "Usa solo minúsculas, números y guiones.",
       "MAX_WORDS": "Usa {limit} palabras como máximo.",
-      "MODULES_ENTITLED": "{level, select, ERROR {{module} forma parte del plan {modulePack, select, GROWTH {Growth} other {Core}}. Quítalo o mejora tu plan para publicarlo.} other {Tu plan no incluye una de estas secciones.}}",
+      "MODULES_ENTITLED": "{level, select, ERROR {{module} forma parte del plan {plan}. Quítalo o mejora tu plan para publicarlo.} other {Tu plan no incluye una de estas secciones.}}",
       "PRICING_COMPARE_AT_ABOVE_AMOUNT": "El precio anterior debe ser mayor que el precio.",
       "PRICING_PRICE_PERIODS_UNIQUE": "Usa cada periodo de facturación una sola vez.",
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Destaca un plan como máximo.",

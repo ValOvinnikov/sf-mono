@@ -4838,7 +4838,7 @@
       "LANDING_SLUG": "Verwende nur Kleinbuchstaben, Ziffern und Bindestriche.",
       "LEGAL_DOCUMENT_SLUG": "Verwende nur Kleinbuchstaben, Ziffern und Bindestriche.",
       "MAX_WORDS": "Höchstens {limit} Wörter.",
-      "MODULES_ENTITLED": "{level, select, ERROR {{module} gehört zum Tarif {modulePack, select, GROWTH {Growth} other {Core}}. Entferne es oder führe ein Upgrade durch, um es zu veröffentlichen.} other {Einer dieser Abschnitte ist in deinem Tarif nicht enthalten.}}",
+      "MODULES_ENTITLED": "{level, select, ERROR {{module} gehört zum Tarif {plan}. Entferne es oder führe ein Upgrade durch, um es zu veröffentlichen.} other {Einer dieser Abschnitte ist in deinem Tarif nicht enthalten.}}",
       "PRICING_COMPARE_AT_ABOVE_AMOUNT": "Der frühere Preis muss höher sein als der Preis.",
       "PRICING_PRICE_PERIODS_UNIQUE": "Verwende jeden Abrechnungszeitraum nur einmal.",
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Hebe höchstens einen Tarif hervor.",

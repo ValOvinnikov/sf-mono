@@ -933,7 +933,8 @@ publishes a document together with others can pass its own.
   looks at other documents (`listContentLookupRules`, each through
   `@shinefold/db`'s `contentRules`), at its own level. The plan gate raises
   `MODULES_ENTITLED` to an error for a module whose `_key` is not in the
-  published copy, so a module already live stays a warning. Any error
+  published copy, so a module already live stays a warning; the error
+  names the plan the module belongs to (`planNames`). Any error
   returns `INVALID` with every problem; warnings never block and come back
   with the success. A check that throws is logged as
   `content_editor.publish_check_failed` and returns `SERVER_ERROR` with
@@ -980,9 +981,11 @@ publishes a document together with others can pass its own.
   their field alongside the form's own, as warnings after a success too;
   each clears when its field, or a field under or above it, changes, and
   all clear on the next publish. A section edited in place sees its own,
-  scoped by its place on the page. A problem with no field shows as an
-  error alert under the header (`content-editor/document-problem-alert/`),
-  and choosing it in the dialog focuses that alert.
+  scoped by its place on the page. A problem with no field shows in an
+  alert under the header (`content-editor/document-problem-alert/`), an
+  error as an error and a warning as a warning, and choosing it in the
+  dialog focuses that alert. The form reveals returned problems only when
+  there are some, so a clean publish opens nothing.
 
 ### Publishing a page with its sections
 

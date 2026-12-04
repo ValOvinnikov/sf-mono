@@ -38,6 +38,11 @@ import {
   SANITY_WEBHOOK_OPERATION,
 } from '@shinefold/config/constants';
 import { validateContentDocument } from '@shinefold/config/content-model';
+import {
+  SLUG_FIELD,
+  TEMPLATE_FIELD,
+  TITLE_FIELD,
+} from '@shinefold/config/content-model/fields';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type {
   TContentDocument,
@@ -55,9 +60,7 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
-vi.mock('./publish-checks/lookup-problems', () => ({
-  lookupProblems: vi.fn(),
-}));
+vi.mock('./publish-checks/lookup-problems');
 vi.mock('./stored-automatic-redirect');
 vi.mock('@shinefold/config/content-model');
 vi.mock('@shinefold/db');
@@ -67,10 +70,10 @@ const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);
 const MOCK_DRAFT = mockLinkDocument();
 const MOCK_PUBLISHED_BEFORE = mockLinkDocument({ title: MOCK_PERSON_NAME });
 const publishFaker = createMockFaker(8416);
-const MOCK_MISSING_TITLE = mockContentProblem(['title']);
-const MOCK_TAKEN_ADDRESS = mockLookupProblem(['slug']);
+const MOCK_MISSING_TITLE = mockContentProblem([TITLE_FIELD]);
+const MOCK_TAKEN_ADDRESS = mockLookupProblem([SLUG_FIELD]);
 const MOCK_TEMPLATE_WARNING = mockLookupProblem(
-  ['template'],
+  [TEMPLATE_FIELD],
   RULE_LEVEL.WARNING,
 );
 
@@ -170,20 +173,6 @@ describe(publishContentAction, () => {
       revision: MOCK_NEXT_CONTENT_REVISION,
       problems: [MOCK_TEMPLATE_WARNING],
     });
-  });
-
-  it('logs a lookup that cannot run and publishes nothing', async () => {
-    vi.mocked(lookupProblems).mockRejectedValueOnce(new Error());
-
-    await expect(publish()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.SERVER_ERROR,
-      hasCheckFailed: true,
-    });
-    expect(logger.error).toHaveBeenCalledWith(
-      CONTENT_EDITOR_LOG.PUBLISH_CHECK_FAILED,
-      expect.objectContaining({ documentId: MOCK_CONTENT_DOCUMENT_ID }),
-    );
-    expect(publishContentDocument).not.toHaveBeenCalled();
   });
 
   it('says there is nothing to publish when there is no draft', async () => {

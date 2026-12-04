@@ -41,6 +41,7 @@ export const copySectionsForPageAction = async (
         userId,
         set: copied.data,
         context,
+        checkedProblems: checked.data,
       });
     },
   );

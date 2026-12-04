@@ -4838,7 +4838,7 @@
       "LANDING_SLUG": "Use lowercase letters, numbers and hyphens only.",
       "LEGAL_DOCUMENT_SLUG": "Use lowercase letters, numbers and hyphens only.",
       "MAX_WORDS": "Keep this to {limit} words or fewer.",
-      "MODULES_ENTITLED": "{level, select, ERROR {{module} is part of the {modulePack, select, GROWTH {Growth} other {Core}} plan. Remove it, or upgrade to publish it.} other {Your plan doesn’t include one of these sections.}}",
+      "MODULES_ENTITLED": "{level, select, ERROR {{module} is part of the {plan} plan. Remove it, or upgrade to publish it.} other {Your plan doesn’t include one of these sections.}}",
       "PRICING_COMPARE_AT_ABOVE_AMOUNT": "Make the earlier price higher than the price.",
       "PRICING_PRICE_PERIODS_UNIQUE": "Use each billing period once.",
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Highlight one plan at most.",

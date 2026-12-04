@@ -12,8 +12,7 @@ import type {
   TPublishSetResult,
   TSharedChange,
 } from '@platform/server/content/publish-set/publish-set-types';
-import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
-import { typeInSentence } from '@platform/utils/untitled-content-title/untitled-content-title';
+import { contentTypeNames } from '@platform/utils/untitled-content-title/untitled-content-title';
 import {
   isOutcomeInvalid,
   isOutcomeRefused,
@@ -22,6 +21,7 @@ import {
 } from '@shinefold/config';
 import type { TContentProblem } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
 import { useSectionPublish } from './use-section-publish';
@@ -80,7 +80,9 @@ export const usePublishResult = ({
 
       if (result && isOutcomeSuccess(result)) {
         showReturnedProblems(result.problems);
-        revealProblemsUnder([]);
+        if (hasArrayGotItems(result.problems)) {
+          revealProblemsUnder([]);
+        }
         await showPublished(result.published, publishedAt, choice);
       } else if (result && isOutcomeInvalid(result)) {
         showReturnedProblems(result.problems);
@@ -92,10 +94,7 @@ export const usePublishResult = ({
         'hasCheckFailed' in result
       ) {
         toast.error({
-          message: t('checkFailed', {
-            type: tModel(contentModelCopy.typeTitle(document._type)),
-            typeInSentence: typeInSentence(tModel, document._type),
-          }),
+          message: t('checkFailed', contentTypeNames(tModel, document._type)),
         });
       } else if (refusal?.reason === CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES) {
         showSharedChanges(refusal.sharedChanges);

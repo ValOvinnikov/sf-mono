@@ -21,7 +21,7 @@ import { errorResult, okResult } from '@shinefold/utils';
 import { lookupProblems } from './lookup-problems';
 import { runPublishChecks } from './run-publish-checks';
 
-vi.mock('./lookup-problems', () => ({ lookupProblems: vi.fn() }));
+vi.mock('./lookup-problems');
 vi.mock('@platform/utils/env/env');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@shinefold/config/content-model', async (importOriginal) => ({

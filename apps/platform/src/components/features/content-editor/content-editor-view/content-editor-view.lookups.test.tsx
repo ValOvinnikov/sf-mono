@@ -11,6 +11,7 @@ import {
   typeInLinkTitle,
 } from '@platform/testing/content-editor/editor-view-fixtures';
 import {
+  MOCK_LINK_TYPE_NAME,
   MOCK_NEXT_CONTENT_REVISION,
   mockLinkDocument,
 } from '@platform/testing/content-editor/fixtures';
@@ -22,6 +23,7 @@ import {
   within,
 } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { contentTypeNames } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   CONTENT_LOOKUP_RULE,
@@ -38,8 +40,8 @@ vi.mock('@platform/i18n/base-navigation');
 
 const tRules = makeEnTranslator('contentModel.rules');
 const tPublish = makeEnTranslator('contentEditor.publish');
-const LINK_TYPE_TITLE = messages.contentModel.link.title;
-const LINK_IN_SENTENCE = LINK_TYPE_TITLE.toLowerCase();
+const { type: LINK_TYPE_TITLE, typeInSentence: LINK_IN_SENTENCE } =
+  contentTypeNames(makeEnTranslator('contentModel'), MOCK_LINK_TYPE_NAME);
 const PUBLISH_NAME = { name: messages.contentEditor.publish.publishAction };
 const ADDRESS_TAKEN = tRules(CONTENT_LOOKUP_RULE.SLUG_UNIQUE_IN_LANGUAGE, {
   typeInSentence: LINK_IN_SENTENCE,

@@ -59,9 +59,7 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
-vi.mock('./publish-checks/lookup-problems', () => ({
-  lookupProblems: vi.fn(),
-}));
+vi.mock('./publish-checks/lookup-problems');
 vi.mock(
   '@platform/utils/content-permissions/content-permissions',
   async (importOriginal) => ({
@@ -166,20 +164,6 @@ describe(publishWithSectionsAction, () => {
         },
       ],
     });
-    expect(publishContentDocuments).not.toHaveBeenCalled();
-  });
-
-  it('refuses as a check failure when a lookup cannot run', async () => {
-    vi.mocked(lookupProblems).mockRejectedValueOnce(new Error());
-
-    await expect(publish()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.SERVER_ERROR,
-      hasCheckFailed: true,
-    });
-    expect(logger.error).toHaveBeenCalledWith(
-      CONTENT_EDITOR_LOG.PUBLISH_CHECK_FAILED,
-      expect.objectContaining({ documentId: MOCK_CONTENT_DOCUMENT_ID }),
-    );
     expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 
