@@ -1,14 +1,13 @@
 const IS_CONTENT_EDITABLE = 'isContentEditable';
-const CONTENT_EDITABLE_ATTRIBUTE = 'contenteditable';
-const CONTENT_EDITABLE_SELECTOR = `[${CONTENT_EDITABLE_ATTRIBUTE}]`;
+const CONTENT_EDITABLE = 'contenteditable';
 
 export const stubIsContentEditable = () => {
   Object.defineProperty(HTMLElement.prototype, IS_CONTENT_EDITABLE, {
     configurable: true,
     get(this: HTMLElement) {
       return (
-        this.closest(CONTENT_EDITABLE_SELECTOR)?.getAttribute(
-          CONTENT_EDITABLE_ATTRIBUTE,
+        this.closest(`[${CONTENT_EDITABLE}]`)?.getAttribute(
+          CONTENT_EDITABLE,
         ) === String(true)
       );
     },

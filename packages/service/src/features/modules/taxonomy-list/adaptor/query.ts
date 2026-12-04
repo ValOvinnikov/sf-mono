@@ -14,6 +14,8 @@ import { publishedPostsInLocale } from '@shinefold/service/shared/localization/p
 import { z } from 'zod';
 
 const LATEST_POSTS_LIMIT = 2;
+const REFERENCES_ENTRY_FILTER = 'references(^._id)';
+const NEWEST_FIRST_ORDER = 'publishedAt desc';
 
 const taxonomyParser = z
   .enum([TAXONOMY_KIND.TOPICS, TAXONOMY_KIND.TAGS])
@@ -32,8 +34,8 @@ const topicEntriesQuery = q
   .project((sub) => ({
     ...topicWithPostCountFragment,
     latestPosts: publishedPostsInLocale(sub.star)
-      .filterBy('references(^._id)')
-      .order('publishedAt desc')
+      .filterBy(REFERENCES_ENTRY_FILTER)
+      .order(NEWEST_FIRST_ORDER)
       .slice(0, LATEST_POSTS_LIMIT)
       .project(postLinkFragment),
   }))
@@ -45,8 +47,8 @@ const tagEntriesQuery = q
   .project((sub) => ({
     ...tagWithPostCountFragment,
     latestPosts: publishedPostsInLocale(sub.star)
-      .filterBy('references(^._id)')
-      .order('publishedAt desc')
+      .filterBy(REFERENCES_ENTRY_FILTER)
+      .order(NEWEST_FIRST_ORDER)
       .slice(0, LATEST_POSTS_LIMIT)
       .project(postLinkFragment),
   }))

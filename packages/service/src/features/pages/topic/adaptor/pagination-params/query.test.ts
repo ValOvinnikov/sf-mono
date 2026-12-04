@@ -4,10 +4,8 @@ import {
   MOCK_TOPIC_ID,
   MOCK_TOPIC_SLUG,
 } from '@shinefold/service/testing/entities/fixtures';
-import {
-  mockListModuleRefs,
-  mockSlugPageDocument,
-} from '@shinefold/service/testing/pages/fixtures';
+import { mockSlugPageDocument } from '@shinefold/service/testing/pages/fixtures';
+import { mockListModuleRefs } from '@shinefold/service/testing/pages/list-module';
 import { mockReference } from '@shinefold/service/testing/shared/fixtures';
 import { evaluateGroqExpression } from '@shinefold/service/testing/shared/groq';
 import { MOCK_TRANSLATED_POST_DOCUMENTS } from '@shinefold/service/testing/shared/translated-posts-dataset';

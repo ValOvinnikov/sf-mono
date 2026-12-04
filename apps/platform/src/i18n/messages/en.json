@@ -3231,12 +3231,15 @@
     },
     "publish": {
       "publishAction": "Publish",
+      "scheduleAction": "Schedule",
       "publishing": "Publishing…",
+      "scheduling": "Scheduling…",
       "nothingToPublish": "Nothing to publish",
       "problemsTitle": "Fix {count, plural, one {# thing} other {# things}} before publishing",
       "problemLink": "{card} · {field}",
       "backToEditing": "Back to editing",
       "publishedToast": "Published.",
+      "scheduledToast": "Scheduled for {date}.",
       "failed": "Couldn’t publish. Try again."
     },
     "changedElsewhere": {
@@ -3412,6 +3415,11 @@
             "name": "Cookie list",
             "hint": "The cookies your site sets",
             "summary": "The cookies your site sets, filled in automatically."
+          },
+          "expandableSection": {
+            "name": "Expandable section",
+            "hint": "Hidden until a reader opens it",
+            "summary": "Untitled section"
           }
         }
       }
@@ -3431,6 +3439,14 @@
         "description": "Readers stop seeing it now. It stays here as a draft.",
         "done": "Unpublished.",
         "failed": "Couldn’t unpublish. Try again."
+      },
+      "CANCEL_SCHEDULE": {
+        "action": "Cancel schedule",
+        "pending": "Cancelling…",
+        "title": "Cancel the schedule for “{title}”?",
+        "description": "It won’t go live on {date}. It stays here as a draft.",
+        "done": "Schedule cancelled.",
+        "failed": "Couldn’t cancel the schedule. Try again."
       },
       "DISCARD": {
         "action": "Discard changes",
@@ -4060,7 +4076,17 @@
       "title": "Cookie list"
     },
     "expandableSection": {
-      "title": "Expandable section"
+      "title": "Expandable section",
+      "fields": {
+        "title": {
+          "label": "Title",
+          "help": "A short heading naming what the section holds — readers see it before they open the section."
+        },
+        "body": {
+          "label": "Content",
+          "help": "The detail readers see once they open the section."
+        }
+      }
     },
     "table": {
       "title": "Table"
@@ -6761,6 +6787,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Preview",
     "publishing": "Publishing",
+    "publishDate": {
+      "empty": "Leave empty to use the moment you publish.",
+      "ahead": "In the future, so it publishes then.",
+      "publishNow": "Publish now instead",
+      "goesLive": "Goes live {date}."
+    },
     "organise": "Organise",
     "searchAndSharing": "SEO and social sharing",
     "layout": "Layout",
@@ -6779,6 +6811,20 @@
       "edit": "Edit",
       "writeYourself": "Write it yourself",
       "allowance": "{left} of {total} left this month",
+      "write": {
+        "again": "Write again",
+        "one": "Write one",
+        "writing": "Writing…",
+        "hint": "Written from the published post.",
+        "confirmTitle": "Write the summary again?",
+        "confirmBody": "{left, plural, one {This replaces the current summary, including your edits, and uses the last one left this month.} other {This replaces the current summary, including your edits, and uses 1 of the # left this month.}}",
+        "written": "New summary written.",
+        "failed": "Couldn't write a summary. Try again.",
+        "locked": {
+          "notLive": "Available once the post is live.",
+          "allowanceUsed": "You've used this month's {total} summaries. More on {date}."
+        }
+      },
       "dialog": {
         "loading": "Loading the summary…",
         "wordCount": "{count} of {max} words",

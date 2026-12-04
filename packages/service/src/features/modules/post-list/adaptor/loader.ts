@@ -4,7 +4,6 @@ import {
   type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
-import { toTotalPages } from '@shinefold/utils';
 
 import {
   postListModulePaginatedPostsQuery,
@@ -38,8 +37,5 @@ export async function getPostList(
     },
   );
 
-  return toPostListModule(raw, rawPosts.posts, {
-    currentPage: page,
-    totalPages: toTotalPages(rawPosts.total, raw.pageSize),
-  });
+  return toPostListModule(raw, rawPosts, page);
 }

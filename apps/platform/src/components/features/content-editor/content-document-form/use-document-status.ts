@@ -2,24 +2,42 @@ import {
   CONTENT_DOCUMENT_STATUS,
   type TContentDocumentStatus,
 } from '@platform/constants/content-editor';
+import {
+  contentDocumentStatus,
+  isLiveContentStatus,
+} from '@platform/utils/content-document-status/content-document-status';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useState } from 'react';
 
+type TLoadedDocumentStatus = {
+  status: TContentDocumentStatus;
+  publishedAt?: Date;
+};
+
 export const useDocumentStatus = (
-  loadedStatus: TContentDocumentStatus,
+  loaded: TLoadedDocumentStatus,
   savedAt: TMaybeUndefined<Date>,
 ) => {
-  const [status, setStatus] = useState(loadedStatus);
+  const [status, setStatus] = useState(loaded.status);
+  const [publishedAt, setPublishedAt] = useState(loaded.publishedAt);
   const [publishCount, setPublishCount] = useState(0);
 
   return {
     status:
-      savedAt && status === CONTENT_DOCUMENT_STATUS.PUBLISHED
+      savedAt && isLiveContentStatus(status)
         ? CONTENT_DOCUMENT_STATUS.CHANGED
         : status,
+    publishedAt,
     publishCount,
-    markPublished: () => {
-      setStatus(CONTENT_DOCUMENT_STATUS.PUBLISHED);
+    markPublished: (at?: Date) => {
+      setPublishedAt(at);
+      setStatus(
+        contentDocumentStatus({
+          hasDraft: false,
+          hasPublished: true,
+          publishedAt: at,
+        }),
+      );
       setPublishCount((count) => count + 1);
     },
     markChanged: () =>
@@ -28,6 +46,9 @@ export const useDocumentStatus = (
           ? current
           : CONTENT_DOCUMENT_STATUS.CHANGED,
       ),
-    markUnpublished: () => setStatus(CONTENT_DOCUMENT_STATUS.DRAFT),
+    markUnpublished: () => {
+      setPublishedAt(undefined);
+      setStatus(CONTENT_DOCUMENT_STATUS.DRAFT);
+    },
   };
 };

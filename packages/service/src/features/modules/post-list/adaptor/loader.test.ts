@@ -2,11 +2,13 @@ import { faker } from '@faker-js/faker';
 import { SANITY_CONTENT_REVALIDATE_SECONDS } from '@shinefold/config';
 import { MOCK_TAG_ID } from '@shinefold/service/testing/entities/fixtures';
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
+import { MOCK_RECENT_POSTS_HEADING } from '@shinefold/service/testing/modules/fixtures';
 import {
+  MOCK_POST_LIST_TOTAL_PAGES,
+  MOCK_POST_LIST_TOTAL_POSTS,
+  mockRawPostListModule,
   MOCK_POST_LIST_PAGE_SIZE,
-  MOCK_RECENT_POSTS_HEADING,
-} from '@shinefold/service/testing/modules/fixtures';
-import { mockRawPostListModule } from '@shinefold/service/testing/modules/post-list/fixtures';
+} from '@shinefold/service/testing/modules/post-list/fixtures';
 import { mockRawPostCard } from '@shinefold/service/testing/pages/fixtures';
 import {
   MOCK_AUTHOR_CACHE_TAG,
@@ -34,8 +36,6 @@ faker.seed(6014);
 
 const MOCK_POST_LIST_ID = faker.string.uuid();
 const MOCK_POST_CARD_ID = faker.string.uuid();
-const MOCK_TOTAL_POSTS = 25;
-const MOCK_TOTAL_PAGES = 3;
 const MOCK_SECOND_PAGE = 2;
 
 describe(getPostList, () => {
@@ -58,7 +58,7 @@ describe(getPostList, () => {
         )
         .mockResolvedValueOnce({
           posts: [mockRawPostCard({ _id: MOCK_POST_CARD_ID })],
-          total: MOCK_TOTAL_POSTS,
+          total: MOCK_POST_LIST_TOTAL_POSTS,
         });
     });
 
@@ -90,7 +90,7 @@ describe(getPostList, () => {
           ).query,
         );
         expect(postList.currentPage).toBe(expectedPage);
-        expect(postList.totalPages).toBe(MOCK_TOTAL_PAGES);
+        expect(postList.totalPages).toBe(MOCK_POST_LIST_TOTAL_PAGES);
       },
     );
 

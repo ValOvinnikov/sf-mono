@@ -24,6 +24,7 @@ import {
   toTranslationMap,
   type TRawTranslationMap,
 } from './transformer';
+import type { TTranslationMap } from './types';
 
 faker.seed(6015108);
 
@@ -95,30 +96,40 @@ async function buildMap(documents: unknown[]) {
 }
 
 describe(toTranslationMap, () => {
-  it('groups every language of a translated page with its slug', async () => {
-    const { groups } = await buildMap(MOCK_DATASET);
+  describe('with the shared dataset', () => {
+    let groups: TTranslationMap['groups'];
 
-    expect(groupWithSlug(groups, EN, MOCK_ABOUT_SLUG)).toEqual([
-      { documentType: 'page_landing', language: EN, slug: MOCK_ABOUT_SLUG },
-      { documentType: 'page_landing', language: NL, slug: MOCK_ABOUT_NL_SLUG },
-      { documentType: 'page_landing', language: DE, slug: MOCK_ABOUT_DE_SLUG },
-    ]);
-  });
+    beforeEach(async () => {
+      ({ groups } = await buildMap(MOCK_DATASET));
+    });
 
-  it('drops a translation that exists only as a draft', async () => {
-    const { groups } = await buildMap(MOCK_DATASET);
+    it('groups every language of a translated page with its slug', () => {
+      expect(groupWithSlug(groups, EN, MOCK_ABOUT_SLUG)).toEqual([
+        { documentType: 'page_landing', language: EN, slug: MOCK_ABOUT_SLUG },
+        {
+          documentType: 'page_landing',
+          language: NL,
+          slug: MOCK_ABOUT_NL_SLUG,
+        },
+        {
+          documentType: 'page_landing',
+          language: DE,
+          slug: MOCK_ABOUT_DE_SLUG,
+        },
+      ]);
+    });
 
-    expect(groupWithSlug(groups, EN, MOCK_PRICING_SLUG)).toEqual([
-      { documentType: 'page_landing', language: EN, slug: MOCK_PRICING_SLUG },
-    ]);
-  });
+    it('drops a translation that exists only as a draft', () => {
+      expect(groupWithSlug(groups, EN, MOCK_PRICING_SLUG)).toEqual([
+        { documentType: 'page_landing', language: EN, slug: MOCK_PRICING_SLUG },
+      ]);
+    });
 
-  it('drops a published translation that has no slug', async () => {
-    const { groups } = await buildMap(MOCK_DATASET);
-
-    expect(groupWithSlug(groups, EN, MOCK_TEAM_SLUG)).toEqual([
-      { documentType: 'page_landing', language: EN, slug: MOCK_TEAM_SLUG },
-    ]);
+    it('drops a published translation that has no slug', () => {
+      expect(groupWithSlug(groups, EN, MOCK_TEAM_SLUG)).toEqual([
+        { documentType: 'page_landing', language: EN, slug: MOCK_TEAM_SLUG },
+      ]);
+    });
   });
 
   it('is empty for a tenant with no translations', async () => {
@@ -209,9 +220,13 @@ describe(toTranslationMap, () => {
 });
 
 describe(findTranslationGroup, () => {
-  it('finds the group from a non-default-language member', async () => {
-    const map = await buildMap(MOCK_DATASET);
+  let map: TTranslationMap;
 
+  beforeEach(async () => {
+    map = await buildMap(MOCK_DATASET);
+  });
+
+  it('finds the group from a non-default-language member', () => {
     expect(
       findTranslationGroup(map, {
         documentType: 'page_landing',
@@ -221,9 +236,7 @@ describe(findTranslationGroup, () => {
     ).toEqual(groupWithSlug(map.groups, EN, MOCK_ABOUT_SLUG));
   });
 
-  it('is undefined when the slug matches no member', async () => {
-    const map = await buildMap(MOCK_DATASET);
-
+  it('is undefined when the slug matches no member', () => {
     expect(
       findTranslationGroup(map, {
         documentType: 'page_landing',
@@ -233,9 +246,7 @@ describe(findTranslationGroup, () => {
     ).toBeUndefined();
   });
 
-  it('is undefined when the document type differs', async () => {
-    const map = await buildMap(MOCK_DATASET);
-
+  it('is undefined when the document type differs', () => {
     expect(
       findTranslationGroup(map, {
         documentType: 'post',

@@ -3231,12 +3231,15 @@
     },
     "publish": {
       "publishAction": "Publier",
+      "scheduleAction": "Planifier",
       "publishing": "Publication…",
+      "scheduling": "Planification…",
       "nothingToPublish": "Rien à publier",
       "problemsTitle": "Corrigez {count, plural, one {# point} other {# points}} avant de publier",
       "problemLink": "{card} · {field}",
       "backToEditing": "Retour à l’édition",
       "publishedToast": "Publié.",
+      "scheduledToast": "Planifié pour le {date}.",
       "failed": "Impossible de publier. Réessayez."
     },
     "changedElsewhere": {
@@ -3412,6 +3415,11 @@
             "name": "Liste des cookies",
             "hint": "Les cookies que votre site dépose",
             "summary": "Les cookies que votre site dépose, remplis automatiquement."
+          },
+          "expandableSection": {
+            "name": "Section dépliable",
+            "hint": "Masquée jusqu’à ce qu’un lecteur l’ouvre",
+            "summary": "Section sans titre"
           }
         }
       }
@@ -3431,6 +3439,14 @@
         "description": "Les lecteurs ne le voient plus dès maintenant. Il reste ici en brouillon.",
         "done": "Dépublié.",
         "failed": "Impossible de dépublier. Réessayez."
+      },
+      "CANCEL_SCHEDULE": {
+        "action": "Annuler la planification",
+        "pending": "Annulation…",
+        "title": "Annuler la planification de « {title} » ?",
+        "description": "Il ne sera pas publié le {date}. Il reste ici en brouillon.",
+        "done": "Planification annulée.",
+        "failed": "Impossible d’annuler la planification. Réessayez."
       },
       "DISCARD": {
         "action": "Annuler les modifications",
@@ -4060,7 +4076,17 @@
       "title": "Liste des cookies"
     },
     "expandableSection": {
-      "title": "Section dépliable"
+      "title": "Section dépliable",
+      "fields": {
+        "title": {
+          "label": "Titre",
+          "help": "Un court intitulé qui dit ce que contient la section — les lecteurs le voient avant de l’ouvrir."
+        },
+        "body": {
+          "label": "Contenu",
+          "help": "Le détail que les lecteurs voient une fois la section ouverte."
+        }
+      }
     },
     "table": {
       "title": "Tableau"
@@ -6761,6 +6787,12 @@
     "addressLine": "<mono>{address}</mono> · {readingTime}",
     "preview": "Aperçu",
     "publishing": "Publication",
+    "publishDate": {
+      "empty": "Laissez vide pour utiliser le moment de la publication.",
+      "ahead": "Dans le futur : il sera publié à cette date.",
+      "publishNow": "Publier maintenant",
+      "goesLive": "Sera mis en ligne le {date}."
+    },
     "organise": "Organiser",
     "searchAndSharing": "SEO et partage sur les réseaux sociaux",
     "layout": "Mise en page",
@@ -6779,6 +6811,20 @@
       "edit": "Modifier",
       "writeYourself": "L’écrire vous-même",
       "allowance": "{left} sur {total} restants ce mois-ci",
+      "write": {
+        "again": "Réécrire",
+        "one": "En rédiger un",
+        "writing": "Rédaction…",
+        "hint": "Rédigé à partir de l’article publié.",
+        "confirmTitle": "Réécrire le résumé ?",
+        "confirmBody": "{left, plural, one {Cela remplace le résumé actuel, y compris vos modifications, et utilise le dernier restant ce mois-ci.} other {Cela remplace le résumé actuel, y compris vos modifications, et utilise 1 des # restants ce mois-ci.}}",
+        "written": "Nouveau résumé rédigé.",
+        "failed": "Impossible de rédiger un résumé. Réessayez.",
+        "locked": {
+          "notLive": "Disponible une fois l’article en ligne.",
+          "allowanceUsed": "Vous avez utilisé les {total} résumés de ce mois-ci. D’autres le {date}."
+        }
+      },
       "dialog": {
         "loading": "Chargement du résumé…",
         "wordCount": "{count} mots sur {max}",
