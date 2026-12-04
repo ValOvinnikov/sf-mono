@@ -6704,6 +6704,20 @@
       "edit": "Bewerken",
       "writeYourself": "Zelf schrijven",
       "allowance": "Nog {left} van {total} deze maand",
+      "write": {
+        "again": "Opnieuw schrijven",
+        "one": "Nu schrijven",
+        "writing": "Wordt geschreven…",
+        "hint": "Geschreven op basis van het gepubliceerde bericht.",
+        "confirmTitle": "Samenvatting opnieuw schrijven?",
+        "confirmBody": "Dit vervangt de huidige samenvatting, inclusief je bewerkingen, en gebruikt 1 van de {left} die deze maand nog over zijn.",
+        "written": "Nieuwe samenvatting geschreven.",
+        "failed": "Er kon geen samenvatting worden geschreven. Probeer het opnieuw.",
+        "locked": {
+          "notLive": "Beschikbaar zodra het bericht live is.",
+          "allowanceUsed": "Je hebt de {total} samenvattingen van deze maand gebruikt. Nieuwe vanaf {date}."
+        }
+      },
       "dialog": {
         "loading": "Samenvatting laden…",
         "wordCount": "{count} van {max} woorden",

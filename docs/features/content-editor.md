@@ -409,6 +409,27 @@ and Publish as the standard view, laid out in two columns.
   so an edited generated summary stays To review until the post is published.
   A save says "Summary saved." and turns a Published post Changed, and so does
   a generated summary arriving, so Publish can approve it.
+- The card also asks for a new summary (`write-summary-control/`): "Write
+  again" where there is one, "Write one" on a live post with none, with the
+  hint "Written from the published post."; nothing on a post without one
+  that is not live, while a summary is being written, or on an archived site.
+  Write again first asks in `ConfirmDialog` "Write the summary again?" ("This
+  replaces the current summary, including your edits, and uses 1 of the
+  {left} left this month."); Write one does not ask. Either reads "Writing…"
+  while it waits, then says "New summary written.", turns the post Changed
+  and re-reads the card, which shows To review with one fewer left; a failure
+  says "Couldn't write a summary. Try again." and leaves the summary as it
+  was. The button is locked (`isAriaDisabled`) with "Available once the post
+  is live." on an unpublished or scheduled post, and with "You've used this
+  month's {total} summaries. More on {date}." (`utcNextMonthStart`) once the
+  allowance is used. `write-post-summary-again-action.ts` refuses an archived
+  site (`ARCHIVED`), a post that is not live (`NOT_LIVE`) or a used allowance
+  (`ALLOWANCE_USED`) from `loadPostSummary`, then `POST`s `{ tenantId,
+postId }` to the web app's `/api/generate-skim/regenerate`
+  (./skim-pipeline.md) through `postToWebApp`, waiting up to 90 seconds: 200
+  is `SUCCESS`, 403 is `ALLOWANCE_USED`, anything else, a lost request or an
+  unconfigured web app logs `content_editor.post_summary_write_failed` (or
+  `_skipped`) and is a `SERVER_ERROR`.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its

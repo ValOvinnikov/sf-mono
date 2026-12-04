@@ -15,6 +15,7 @@ import {
 import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
+import { WriteSummaryControl } from './components/write-summary-control/write-summary-control';
 import { summaryCardVariants } from './summary-card-variants';
 import { useSummaryCard } from './use-summary-card';
 
@@ -71,6 +72,9 @@ export const SummaryCard = ({ summary, isArchived }: TSummaryCardProps) => {
             <Button size={SIZE.SM} onClick={() => void card.openDialog()}>
               {t(ACTION_KEY[state])}
             </Button>
+          )}
+          {!isArchived && !isWriting && (
+            <WriteSummaryControl summary={summary} />
           )}
           <Text as="span" variant="meta" className={allowanceSlot()}>
             {t('allowance', allowance)}

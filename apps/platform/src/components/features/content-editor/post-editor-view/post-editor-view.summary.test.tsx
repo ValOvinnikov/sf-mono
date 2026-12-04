@@ -35,7 +35,8 @@ import {
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { MOCK_ARCHIVED_AT } from '@platform/testing/tenants/fixtures';
-import { ACTION_OUTCOME } from '@shinefold/config';
+import { DAY_MONTH_YEAR_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
+import { ACTION_OUTCOME, LOCALE_ISO_CODES } from '@shinefold/config';
 import {
   CONTENT_RULE,
   POST_SUMMARY_MAX_BLOCKS,
@@ -43,6 +44,7 @@ import {
 } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TPostSummary } from '@shinefold/config/types';
+import { utcNextMonthStart } from '@shinefold/utils/date';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
@@ -73,6 +75,24 @@ const MOCK_WRITTEN = mockPostSummaryRead({
   publication: POST_PUBLICATION.LIVE,
 });
 const MOCK_TO_REVIEW = { ...MOCK_WRITTEN, isToReview: true };
+const tWrite = makeEnTranslator('postEditor.summary.write');
+const WRITE_AGAIN = tWrite('again');
+const WRITE_ONE = tWrite('one');
+const NOT_LIVE_REASON = tWrite('locked.notLive');
+const MOCK_REWRITTEN = mockPostSummaryRead({
+  ...MOCK_TO_REVIEW,
+  allowance: {
+    ...MOCK_SUMMARY_ALLOWANCE,
+    left: MOCK_SUMMARY_ALLOWANCE.left - 1,
+  },
+});
+const MOCK_LIVE_EMPTY = mockPostSummaryRead({
+  publication: POST_PUBLICATION.LIVE,
+});
+const MOCK_ALLOWANCE_USED = {
+  ...MOCK_SUMMARY_ALLOWANCE,
+  left: 0,
+};
 
 const renderView = customRender(PostEditorView, {
   ...mockContentEditorViewProps(),
@@ -102,6 +122,16 @@ const openDialog = async (user: UserEvent, action: string) => {
   const dialog = await screen.findByRole('dialog', { name: TITLE });
   await within(dialog).findByRole('textbox', { name: TITLE });
   return dialog;
+};
+
+const openWriteAgain = async (user: UserEvent) => {
+  await user.click(cardButton(WRITE_AGAIN));
+  return screen.findByRole('alertdialog', { name: tWrite('confirmTitle') });
+};
+
+const confirmWriteAgain = async (user: UserEvent, confirm: HTMLElement) => {
+  const writeAgain = within(confirm).getByRole('button', { name: WRITE_AGAIN });
+  await user.click(writeAgain);
 };
 
 const pressSave = async (user: UserEvent, dialog: HTMLElement) => {
@@ -351,6 +381,117 @@ describe(`<${PostEditorView.name}/> summary`, () => {
 
       expect(message).toBeVisible();
       expect(summary.save).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('writing the summary again', () => {
+    describe('on a published post with a summary', () => {
+      let summary: ReturnType<typeof mockPostSummarySetup>;
+
+      beforeEach(() => {
+        summary = mockPostSummarySetup(MOCK_WRITTEN);
+        summary.read.mockResolvedValue(MOCK_REWRITTEN);
+        setup(summary, CONTENT_DOCUMENT_STATUS.PUBLISHED);
+      });
+
+      it('asks first, saying it uses one of what is left this month', async () => {
+        const confirm = await openWriteAgain(user);
+
+        expect(confirm).toHaveAccessibleDescription(
+          tWrite('confirmBody', { left: MOCK_SUMMARY_ALLOWANCE.left }),
+        );
+      });
+
+      it('once confirmed, replaces the summary and shows it to review', async () => {
+        await confirmWriteAgain(user, await openWriteAgain(user));
+        const written = await screen.findByText(tWrite('written'));
+        const card = summaryCard();
+
+        expect(summary.writeAgain).toHaveBeenCalledOnce();
+        expect(written).toBeVisible();
+        expect(card).toHaveTextContent(TO_REVIEW_BADGE);
+        expect(card).toHaveTextContent(
+          t('allowance', MOCK_REWRITTEN.allowance),
+        );
+      });
+
+      it('says a summary could not be written and keeps the one there', async () => {
+        summary.read.mockResolvedValue(MOCK_WRITTEN);
+        summary.writeAgain.mockResolvedValueOnce(
+          toOutcome(ACTION_OUTCOME.SERVER_ERROR),
+        );
+
+        await confirmWriteAgain(user, await openWriteAgain(user));
+        const failed = await screen.findByText(tWrite('failed'));
+
+        expect(failed).toBeVisible();
+        expect(summaryCard()).toHaveTextContent(
+          t('wordCount', { count: MOCK_WORD_COUNT }),
+        );
+      });
+    });
+
+    it('writes one for a live post with none without asking', async () => {
+      const summary = mockPostSummarySetup(MOCK_LIVE_EMPTY);
+      summary.read.mockResolvedValue(MOCK_REWRITTEN);
+      setup(summary);
+      const writeOne = cardButton(WRITE_ONE);
+
+      await user.click(writeOne);
+
+      await waitFor(() => {
+        expect(summaryCard()).toHaveTextContent(TO_REVIEW_BADGE);
+      });
+      const confirm = screen.queryByRole('alertdialog');
+
+      expect(summary.writeAgain).toHaveBeenCalledOnce();
+      expect(confirm).not.toBeInTheDocument();
+    });
+
+    it('offers nothing to write before a post without a summary goes live', () => {
+      setup();
+      const writeOne = within(summaryCard()).queryByRole('button', {
+        name: WRITE_ONE,
+      });
+
+      expect(writeOne).not.toBeInTheDocument();
+    });
+
+    it.each([
+      {
+        case: 'Write again on an unpublished post',
+        read: { ...MOCK_WRITTEN, publication: POST_PUBLICATION.UNPUBLISHED },
+        action: WRITE_AGAIN,
+        reason: NOT_LIVE_REASON,
+      },
+      {
+        case: 'Write again on a scheduled post',
+        read: { ...MOCK_WRITTEN, publication: POST_PUBLICATION.SCHEDULED },
+        action: WRITE_AGAIN,
+        reason: NOT_LIVE_REASON,
+      },
+      {
+        case: 'the button once the month’s allowance is used',
+        read: { ...MOCK_LIVE_EMPTY, allowance: MOCK_ALLOWANCE_USED },
+        action: WRITE_ONE,
+        reason: tWrite('locked.allowanceUsed', {
+          total: MOCK_ALLOWANCE_USED.total,
+          date: new Intl.DateTimeFormat(
+            LOCALE_ISO_CODES.EN,
+            DAY_MONTH_YEAR_SHORT_UTC,
+          ).format(utcNextMonthStart(new Date())),
+        }),
+      },
+    ])('locks $case and says why', async ({ read, action, reason }) => {
+      const summary = mockPostSummarySetup(read);
+      setup(summary);
+      const button = cardButton(action);
+
+      await user.click(button);
+
+      expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
+      expect(button).toHaveAccessibleDescription(reason);
+      expect(summary.writeAgain).not.toHaveBeenCalled();
     });
   });
 });
