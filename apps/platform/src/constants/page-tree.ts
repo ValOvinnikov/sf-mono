@@ -13,3 +13,5 @@ export const PAGE_TREE_GROUP = {
 export const PAGE_TREE_TYPES = TRANSLATED_PAGES.filter(
   ({ type }) => type !== POST_PAGE_TYPE,
 ).map(({ type }) => type);
+
+export const SUB_PAGE_BATCH_MAX = 50;
