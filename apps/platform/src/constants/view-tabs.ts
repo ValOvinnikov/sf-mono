@@ -7,7 +7,14 @@ export const VIEW_TABS_VARIANT = {
 
 export type TViewTabsVariant = TValueOf<typeof VIEW_TABS_VARIANT>;
 
-export const VIEWS = ['edit', 'preview', 'post', 'details'] as const;
+export const VIEWS = [
+  'edit',
+  'preview',
+  'post',
+  'details',
+  'module',
+  'library',
+] as const;
 
 export type TView = (typeof VIEWS)[number];
 
@@ -17,6 +24,7 @@ export type TViewTab<TPanel extends TView = TView> = {
   view: TPanel;
   tab: string;
   panel: string;
+  label?: string;
 };
 
 export const EDIT_PREVIEW_VIEWS = ['edit', 'preview'] as const;
@@ -24,3 +32,5 @@ export const EDIT_PREVIEW_VIEWS = ['edit', 'preview'] as const;
 export type TEditPreviewView = (typeof EDIT_PREVIEW_VIEWS)[number];
 
 export const POST_DETAILS_VIEWS = ['post', 'details'] as const;
+
+export const MODULE_PICKER_VIEWS = ['module', 'library'] as const;

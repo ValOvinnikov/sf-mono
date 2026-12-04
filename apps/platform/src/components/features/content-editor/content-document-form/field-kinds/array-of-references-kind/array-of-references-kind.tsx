@@ -3,13 +3,12 @@
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { ReferenceListField } from '@platform/components/features/content-editor/fields/reference-list-field';
 import {
-  isReferenceField,
+  readReferenceMemberFields,
   readReferenceMembers,
   toChosenReferences,
-  toReferenceMember,
+  toReferenceMemberOf,
   toReferenceSource,
 } from '@platform/utils/reference-value/reference-value';
-import { FIELD_KIND } from '@shinefold/config/constants';
 
 export const ArrayOfReferencesKind = ({
   field,
@@ -18,20 +17,16 @@ export const ArrayOfReferencesKind = ({
   copy,
   access,
 }: TFieldKindProps) => {
-  const memberFields =
-    field.kind === FIELD_KIND.ARRAY ? field.of.filter(isReferenceField) : [];
+  const memberFields = readReferenceMemberFields(field);
   const members = readReferenceMembers(value);
 
   return (
     <ReferenceListField
       source={toReferenceSource(memberFields)}
       chosen={toChosenReferences(members)}
-      onAdd={({ id, type }) => {
-        const memberField = memberFields.find(({ to }) => to.includes(type));
-
-        if (memberField) {
-          onChange([...members, toReferenceMember(id, memberField)]);
-        }
+      onAdd={(choice) => {
+        const member = toReferenceMemberOf(memberFields, choice);
+        if (member) onChange([...members, member]);
       }}
       onRemove={(key) =>
         onChange(members.filter(({ _key: memberKey }) => memberKey !== key))

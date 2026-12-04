@@ -13,6 +13,10 @@ import {
   ModuleSectionFocusContext,
   ModuleSectionUsesContext,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
+import {
+  ModulePickerActionsContext,
+  type TModulePickerActions,
+} from '@platform/components/features/content-editor/module-picker';
 import { ViewSplit } from '@platform/components/shared/view-split';
 import { useViewTabs } from '@platform/components/shared/view-tabs';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
@@ -29,6 +33,7 @@ type TPageEditorViewProps = {
   moduleUses: Record<string, number>;
   siteColorMode: TColorMode;
   inPlaceActions: TInPlaceDocumentActions;
+  pickerActions: TModulePickerActions;
 };
 
 export const PageEditorView = ({
@@ -38,6 +43,7 @@ export const PageEditorView = ({
   moduleUses,
   siteColorMode,
   inPlaceActions,
+  pickerActions,
 }: TPageEditorViewProps) => {
   const {
     document,
@@ -54,31 +60,33 @@ export const PageEditorView = ({
 
   return (
     <InPlaceDocumentsContext value={inPlaceActions}>
-      <ModuleSectionUsesContext value={moduleUses}>
-        <ModuleSectionFocusContext value={setFocusedModuleId}>
-          <ViewSplit
-            tabs={tabs}
-            edit={
-              <PageEditorCards
-                guideCard={guideCard}
-                templateSections={templateSections}
-                hasTemplateHero={hasTemplateHero}
-              />
-            }
-            preview={
-              <ContentPreviewPane
-                tenantId={tenantId}
-                documentId={document._id}
-                pageTitle={pageTitle}
-                siteColorMode={siteColorMode}
-                focusedModuleId={focusedModuleId}
-                savedAt={savedAt}
-              />
-            }
-            isPreviewSticky={true}
-          />
-        </ModuleSectionFocusContext>
-      </ModuleSectionUsesContext>
+      <ModulePickerActionsContext value={pickerActions}>
+        <ModuleSectionUsesContext value={moduleUses}>
+          <ModuleSectionFocusContext value={setFocusedModuleId}>
+            <ViewSplit
+              tabs={tabs}
+              edit={
+                <PageEditorCards
+                  guideCard={guideCard}
+                  templateSections={templateSections}
+                  hasTemplateHero={hasTemplateHero}
+                />
+              }
+              preview={
+                <ContentPreviewPane
+                  tenantId={tenantId}
+                  documentId={document._id}
+                  pageTitle={pageTitle}
+                  siteColorMode={siteColorMode}
+                  focusedModuleId={focusedModuleId}
+                  savedAt={savedAt}
+                />
+              }
+              isPreviewSticky={true}
+            />
+          </ModuleSectionFocusContext>
+        </ModuleSectionUsesContext>
+      </ModulePickerActionsContext>
     </InPlaceDocumentsContext>
   );
 };
