@@ -10,7 +10,7 @@ import {
   MOCK_LINK_TARGET_CACHE_TAGS,
   MOCK_MODULES_FAQ_CACHE_TAG,
 } from '@shinefold/service/testing/sanity/query/cache-tags';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 
 import { getFaqQuestions } from './loader';
 import { faqQuestionsQuery } from './query';
@@ -20,7 +20,6 @@ vi.mock('@shinefold/service/sanity/query/query');
 faker.seed(6020);
 
 const MOCK_SECOND_FAQ_MODULE_ID = faker.string.uuid();
-const MOCK_TENANT = mockTenant();
 
 describe(getFaqQuestions, () => {
   it('queries the ids once with cache tags scoped to the tenant', async () => {

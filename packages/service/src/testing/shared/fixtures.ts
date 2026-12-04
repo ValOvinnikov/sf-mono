@@ -15,7 +15,6 @@ import type {
   TRawWideLayout,
 } from '@shinefold/service/shared/transformers/layout/to-layout';
 import type { TRawLinkDocument } from '@shinefold/service/shared/transformers/link/to-link-document';
-import type { TRawPersonProfile } from '@shinefold/service/shared/transformers/person/to-person-profile';
 import type { TRawPortableTextBody } from '@shinefold/service/shared/transformers/portable-text/to-portable-text-body';
 import type { TRawPortableTextMarkDef } from '@shinefold/service/shared/transformers/portable-text/to-portable-text-mark-def';
 import type { TRawSeo } from '@shinefold/service/shared/transformers/seo/resolve-seo';
@@ -88,29 +87,6 @@ export function mockRawPortableTextMarkDef(
     link: mockRawExternalLinkDocument(),
     ...overrides,
   };
-}
-
-type TRawPersonBioBlock = NonNullable<TRawPersonProfile['bio']>[number];
-
-export function mockRawParagraphTextBlock<
-  T extends { _type: 'block'; _key: string },
->(overrides: Partial<T> & { text?: string } = {}): T {
-  const { text = 'Hi.', ...rest } = overrides;
-
-  return {
-    _type: 'block',
-    _key: 'block-1',
-    style: 'normal',
-    children: [{ _type: 'span', _key: 'span-1', text }],
-    markDefs: null,
-    ...rest,
-  } as unknown as T;
-}
-
-export function mockRawPersonBioBlock(
-  overrides: Partial<TRawPersonBioBlock> & { text?: string } = {},
-): TRawPersonBioBlock {
-  return mockRawParagraphTextBlock<TRawPersonBioBlock>(overrides);
 }
 
 export function mockRawHeadingBlock(

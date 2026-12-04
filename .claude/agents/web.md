@@ -90,7 +90,10 @@ Before writing code:
 ### Logging
 
 CLAUDE.md → "No bare `console.*`" and `SPEC.md` §17 govern; the logger is
-`import { logger } from '@web/utils/logger/logger';`. On top of them:
+`import { logger } from '@web/utils/logger/logger';`, which adds `tenantId`
+inside a `[tenant]/[locale]` render. Code outside a render that holds its
+tenant — a route handler, a Server Action, a webhook — logs through
+`tenantLogger(tenantId)` from the same module. On top of them:
 
 - Event names come from the domain's `<DOMAIN>_LOG` const in
   `src/constants/<domain>.ts` (CLAUDE.md → "No bare `console.*`"), never a

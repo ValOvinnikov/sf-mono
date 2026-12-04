@@ -3,6 +3,9 @@ import {
   BRAND_VARIANT,
   LOCALE_ISO_CODES,
   PORTABLE_TEXT_BLOCK_TYPE,
+  RICH_TEXT_DECORATOR,
+  RICH_TEXT_LIST,
+  RICH_TEXT_STYLE,
 } from '@shinefold/config/constants';
 import {
   MOCK_CONTENT_MODULE_ID,
@@ -66,8 +69,8 @@ describe('contentModuleQuery', () => {
     const richBlock = {
       _type: 'block',
       _key: faker.string.uuid(),
-      style: 'h2',
-      listItem: 'bullet',
+      style: RICH_TEXT_STYLE.H2,
+      listItem: RICH_TEXT_LIST.BULLET,
       level: 1,
       markDefs: [
         {
@@ -81,7 +84,7 @@ describe('contentModuleQuery', () => {
           _type: 'span',
           _key: faker.string.uuid(),
           text: faker.lorem.word(),
-          marks: ['strong'],
+          marks: [RICH_TEXT_DECORATOR.STRONG],
         },
       ],
     };
@@ -96,7 +99,7 @@ describe('contentModuleQuery', () => {
 
   it('keeps a code block alongside a resolved body image block', () => {
     const codeBlock = {
-      _type: 'code',
+      _type: PORTABLE_TEXT_BLOCK_TYPE.CODE,
       _key: faker.string.uuid(),
       language: 'ts',
       filename: faker.system.commonFileName('ts'),

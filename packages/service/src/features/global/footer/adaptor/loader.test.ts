@@ -18,7 +18,7 @@ import {
   mockLinkView,
   mockRawExternalLinkDocument,
 } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
 import { isNull } from '@shinefold/utils/primitives';
 
 import { getFooter } from './loader';
@@ -30,7 +30,6 @@ faker.seed(6015107);
 
 const MOCK_SOCIAL_LABEL = faker.lorem.word();
 const MOCK_SOCIAL_URL = faker.internet.url();
-const MOCK_TENANT = mockTenant();
 const MOCK_HEADING = faker.lorem.word();
 const MOCK_FIRST_URL = faker.internet.url();
 const MOCK_SECOND_URL = faker.internet.url();

@@ -3398,6 +3398,11 @@
         "movedDown": "{kind} nach unten verschoben.",
         "removed": "{kind} entfernt.",
         "kinds": {
+          "aside": {
+            "name": "Infokasten",
+            "hint": "Eine Notiz abseits des Textes",
+            "summary": "{kind}: {text}"
+          },
           "cookieList": {
             "name": "Cookie-Liste",
             "hint": "Die Cookies, die deine Website setzt",
@@ -3986,7 +3991,25 @@
       "title": "Codeblock"
     },
     "aside": {
-      "title": "Infokasten"
+      "title": "Infokasten",
+      "fields": {
+        "kind": {
+          "label": "Art",
+          "help": "Wähle die Art, die zur Notiz passt: ein Tipp für eine nützliche Abkürzung, ein Hinweis für Wissenswertes, eine Warnung für etwas, das schiefgehen kann, „Warum nicht X“ für eine Option, gegen die du dich entschieden hast, ein Exkurs für ein verwandtes Thema und Kontext für Hintergrundwissen, das Lesende brauchen könnten.",
+          "options": {
+            "WHY_NOT": "Warum nicht X",
+            "DIGRESSION": "Exkurs",
+            "CONTEXT": "Kontext",
+            "TIP": "Tipp",
+            "NOTE": "Hinweis",
+            "WARNING": "Warnung"
+          }
+        },
+        "body": {
+          "label": "Text",
+          "help": "Der Inhalt des Infokastens."
+        }
+      }
     },
     "cookieList": {
       "title": "Cookie-Liste"
@@ -6711,6 +6734,20 @@
       "edit": "Bearbeiten",
       "writeYourself": "Selbst schreiben",
       "allowance": "{left} von {total} diesen Monat übrig",
+      "write": {
+        "again": "Neu schreiben",
+        "one": "Jetzt schreiben",
+        "writing": "Wird geschrieben…",
+        "hint": "Aus dem veröffentlichten Beitrag geschrieben.",
+        "confirmTitle": "Zusammenfassung neu schreiben?",
+        "confirmBody": "{left, plural, one {Das ersetzt die aktuelle Zusammenfassung samt deinen Änderungen und verbraucht die letzte, die diesen Monat übrig ist.} other {Das ersetzt die aktuelle Zusammenfassung samt deinen Änderungen und verbraucht 1 der # in diesem Monat übrigen.}}",
+        "written": "Neue Zusammenfassung geschrieben.",
+        "failed": "Die Zusammenfassung konnte nicht geschrieben werden. Versuche es noch einmal.",
+        "locked": {
+          "notLive": "Verfügbar, sobald der Beitrag online ist.",
+          "allowanceUsed": "Du hast die {total} Zusammenfassungen dieses Monats aufgebraucht. Weitere ab dem {date}."
+        }
+      },
       "dialog": {
         "loading": "Zusammenfassung wird geladen…",
         "wordCount": "{count} von {max} Wörtern",

@@ -1,3 +1,4 @@
+import { TYPESCRIPT_TYPE } from '@shinefold/config/constants';
 import {
   MOCK_IMAGE_FOCAL_POINT,
   mockRawSanityImage,
@@ -90,7 +91,7 @@ describe(toSanityImage, () => {
   });
 
   it.each([
-    { input: 'null', raw: null },
+    { input: TYPESCRIPT_TYPE.NULL, raw: null },
     { input: 'undefined', raw: undefined },
     {
       input: 'an image with no asset',
