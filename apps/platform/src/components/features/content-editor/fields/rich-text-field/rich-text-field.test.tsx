@@ -876,11 +876,9 @@ describe(`<${RichTextField.name}/>`, () => {
     setup({
       shape: codeShape,
       value: [
-        {
-          _type: PORTABLE_TEXT_BLOCK_TYPE.CODE,
-          _key: faker.string.alphanumeric(8),
+        mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.CODE, {
           code: faker.lorem.word(),
-        },
+        }),
       ],
     });
     const kind = await screen.findByText(messages.contentModel.code.title);

@@ -1,37 +1,38 @@
 import { faker } from '@faker-js/faker';
-import { ContentField } from '@platform/components/features/content-editor/content-document-form';
-import { MEDIA_QUERY } from '@platform/constants/media-query';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { getFieldImagesAction } from '@platform/server/content/media/get-field-images-action';
 import { listMediaAction } from '@platform/server/content/media/list-media-action';
-import { resolveRichTextLinksAction } from '@platform/server/content/resolve-rich-text-links-action';
-import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
-import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
+import { DocumentProbe } from '@platform/testing/content-editor/document-probe';
+import { renderPostContent } from '@platform/testing/content-editor/render-post-content';
 import { screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { stubMatchingMediaQuery } from '@platform/testing/match-media';
 import {
   MOCK_MEDIA_ALT_TEXT,
-  mockMediaLibrary,
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
-import { mockMediaUploadLimits } from '@platform/testing/media/storage';
+import {
+  mockFieldImagesResult,
+  mockMediaTileWithAltText,
+  mockPickerListing,
+} from '@platform/testing/media/picker-fixtures';
 import {
   mockBlockObject,
   mockTextBlock,
 } from '@platform/testing/portable-text-editor/fixtures';
-import { stubIsContentEditable } from '@platform/testing/portable-text-editor/stub-is-content-editable';
 import { IMAGE_ALT_FIELD } from '@platform/utils/image-field-value/image-field-value';
 import { toAssetReference } from '@platform/utils/reference-value/reference-value';
 import {
   IMAGE_LAYOUT,
   IMAGE_LAYOUT_FIELD,
-  LOCALE_ISO_CODES,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
+import { readMembers, readObject } from '@shinefold/config/content-model';
+import type {
+  TContentDocument,
+  TMaybeUndefined,
+} from '@shinefold/config/types';
 import userEvent from '@testing-library/user-event';
-import { omit } from 'remeda';
 
 import { IMAGE_INSERT_COPY_KEY } from './image-insert-copy';
 
@@ -46,16 +47,9 @@ const tPicker = makeEnTranslator('contentEditor.mediaPicker');
 const FIELD = { field: messages.contentModel.bodyImage.title };
 const MOCK_PARAGRAPH = faker.lorem.words(4);
 const MOCK_ALT = faker.lorem.words(3);
-const MOCK_TILE = mockMediaTile({
-  altText: { [LOCALE_ISO_CODES.EN]: MOCK_MEDIA_ALT_TEXT },
-});
+const MOCK_TYPED_ALT = faker.lorem.words(2);
+const MOCK_TILE = mockMediaTileWithAltText();
 const MOCK_OTHER_TILE = mockMediaTile();
-
-await vi.hoisted(async () => {
-  const { stubEditorGeometry } =
-    await import('@platform/testing/portable-text-editor/stub-editor-geometry');
-  stubEditorGeometry();
-});
 
 vi.mock('@platform/server/content/resolve-rich-text-links-action');
 vi.mock('@platform/server/content/media/get-field-images-action');
@@ -68,16 +62,16 @@ const mockBodyImage = (fields: Record<string, unknown> = {}) =>
   });
 
 const answerImages = (images = [MOCK_TILE, MOCK_OTHER_TILE]) =>
-  vi.mocked(getFieldImagesAction).mockResolvedValue({
-    isLoaded: true,
-    askedIds: [MOCK_TILE.id],
-    images,
-  });
+  vi
+    .mocked(getFieldImagesAction)
+    .mockResolvedValue(
+      mockFieldImagesResult({ images, askedIds: [MOCK_TILE.id] }),
+    );
 
-const setup = (content: readonly unknown[]) =>
-  renderInContentDocumentForm(<ContentField path={[POST_FIELD.CONTENT]} />, {
-    document: { ...mockPostDocument(), [POST_FIELD.CONTENT]: content },
-  });
+const storedImageOf = (document: TMaybeUndefined<TContentDocument>) =>
+  readMembers(readObject(document)[POST_FIELD.CONTENT])
+    .map(readObject)
+    .find(({ _type }) => _type === PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE);
 
 const pickTile = async (filename: string) => {
   const picker = await screen.findByRole('dialog', { name: tPicker('title') });
@@ -99,32 +93,24 @@ const openImageMenuItem = async () => {
 };
 
 describe('the image insert', () => {
+  const onDocument = vi.fn<(document: TContentDocument) => void>();
+
   beforeEach(() => {
-    stubIsContentEditable();
-    stubMatchingMediaQuery(MEDIA_QUERY.MD_UP);
+    onDocument.mockClear();
     answerImages();
-    vi.mocked(resolveRichTextLinksAction).mockResolvedValue({
-      isLoaded: true,
-      links: [],
-    });
-    vi.mocked(listMediaAction).mockResolvedValue({
-      isLoaded: true,
-      canUpgrade: false,
-      ...omit(
-        mockMediaLibrary({
-          tiles: [MOCK_TILE, MOCK_OTHER_TILE],
-          uploadLimits: mockMediaUploadLimits(),
-        }),
-        ['openImage'],
-      ),
-    });
+    vi.mocked(listMediaAction).mockResolvedValue(
+      mockPickerListing([MOCK_TILE, MOCK_OTHER_TILE]),
+    );
   });
 
   describe('from the insert menu', () => {
     let item: HTMLElement;
 
     beforeEach(async () => {
-      setup([mockTextBlock({ text: MOCK_PARAGRAPH })]);
+      renderPostContent(
+        [mockTextBlock({ text: MOCK_PARAGRAPH })],
+        <DocumentProbe onDocument={onDocument} />,
+      );
       item = await openImageMenuItem();
     });
 
@@ -137,15 +123,33 @@ describe('the image insert', () => {
         await userEvent.click(item);
       });
 
-      it('adds the image picked and opens on its alt text', async () => {
-        await pickTile(MOCK_TILE.filename);
-        const alt = await screen.findByRole('textbox', {
-          name: fieldsCopy.alt.label,
+      describe('with an image picked', () => {
+        let alt: HTMLElement;
+
+        beforeEach(async () => {
+          await pickTile(MOCK_TILE.filename);
+          alt = await screen.findByRole('textbox', {
+            name: fieldsCopy.alt.label,
+          });
         });
 
-        expect(alt).toHaveValue(MOCK_MEDIA_ALT_TEXT);
-        await waitFor(() => {
-          expect(alt).toHaveFocus();
+        it('adds it and opens on its alt text from Media', async () => {
+          expect(alt).toHaveValue(MOCK_MEDIA_ALT_TEXT);
+          await waitFor(() => {
+            expect(alt).toHaveFocus();
+          });
+        });
+
+        it('keeps every character typed into its alt text', async () => {
+          await userEvent.clear(alt);
+          await userEvent.type(alt, MOCK_TYPED_ALT);
+
+          expect(alt).toHaveValue(MOCK_TYPED_ALT);
+          await waitFor(() => {
+            expect(storedImageOf(onDocument.mock.lastCall?.[0])).toMatchObject({
+              [IMAGE_ALT_FIELD]: MOCK_TYPED_ALT,
+            });
+          });
         });
       });
 
@@ -167,19 +171,22 @@ describe('the image insert', () => {
   });
 
   describe('with an image written in the Studio', () => {
+    let content: readonly unknown[];
+
     beforeEach(async () => {
-      setup([
+      content = [
         mockTextBlock({ text: MOCK_PARAGRAPH }),
         mockBodyImage({
           [IMAGE_ALT_FIELD]: MOCK_ALT,
           [IMAGE_LAYOUT_FIELD]: IMAGE_LAYOUT.FLOAT_LEFT,
         }),
-      ]);
+      ];
+      renderPostContent(content, <DocumentProbe onDocument={onDocument} />);
       await screen.findByText(MOCK_TILE.filename);
     });
 
-    it('shows its alt text with Focal point and Replace', async () => {
-      const block = await screen.findByRole('group', {
+    it('shows its alt text with Focal point and Replace', () => {
+      const block = screen.getByRole('group', {
         name: `${imageCopy.name} ${MOCK_ALT}`,
       });
       const caption = within(block).getByText(
@@ -195,6 +202,12 @@ describe('the image insert', () => {
       expect(caption).toBeVisible();
       expect(focalPoint).toBeVisible();
       expect(replace).toBeVisible();
+    });
+
+    it('keeps the image unchanged while it is left untouched', () => {
+      const document = onDocument.mock.lastCall?.[0];
+
+      expect(document?.[POST_FIELD.CONTENT]).toEqual(content);
     });
 
     describe('once opened', () => {
@@ -216,29 +229,26 @@ describe('the image insert', () => {
         expect(layout).toHaveTextContent(fieldsCopy.layout.options.FLOAT_LEFT);
       });
 
-      it('keeps its alt text and layout when the image is replaced', async () => {
+      it('stores the new image with its alt text and layout kept on Replace', async () => {
         const replace = screen.getByRole('button', {
           name: tField('replaceNamed', FIELD),
         });
         await userEvent.click(replace);
         await pickTile(MOCK_OTHER_TILE.filename);
-        const filename = await screen.findByText(MOCK_OTHER_TILE.filename);
-        const alt = within(form).getByRole('textbox', {
-          name: fieldsCopy.alt.label,
-        });
-        const layout = within(form).getByRole('combobox', {
-          name: fieldsCopy.layout.label,
-        });
 
-        expect(filename).toBeVisible();
-        expect(alt).toHaveValue(MOCK_ALT);
-        expect(layout).toHaveTextContent(fieldsCopy.layout.options.FLOAT_LEFT);
+        await waitFor(() => {
+          expect(storedImageOf(onDocument.mock.lastCall?.[0])).toMatchObject({
+            asset: toAssetReference(MOCK_OTHER_TILE.id),
+            [IMAGE_ALT_FIELD]: MOCK_ALT,
+            [IMAGE_LAYOUT_FIELD]: IMAGE_LAYOUT.FLOAT_LEFT,
+          });
+        });
       });
     });
   });
 
   it('opens on Fix with the message under Alt text for an image without one', async () => {
-    setup([mockBodyImage()]);
+    renderPostContent([mockBodyImage()]);
     const summary = await screen.findByText(
       tInsert(IMAGE_INSERT_COPY_KEY.NO_ALT_TEXT),
     );
@@ -255,7 +265,10 @@ describe('the image insert', () => {
 
   it('takes out an image deleted from Media on Remove', async () => {
     answerImages([]);
-    setup([mockTextBlock({ text: MOCK_PARAGRAPH }), mockBodyImage()]);
+    renderPostContent([
+      mockTextBlock({ text: MOCK_PARAGRAPH }),
+      mockBodyImage(),
+    ]);
     const note = await screen.findByText(tField('deleted'));
     const remove = screen.getByRole('button', {
       name: tField('removeNamed', FIELD),

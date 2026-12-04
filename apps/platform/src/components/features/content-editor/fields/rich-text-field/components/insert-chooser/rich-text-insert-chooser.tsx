@@ -1,6 +1,6 @@
 'use client';
 
-import { usePlaceBlock } from '@platform/components/features/content-editor/fields/rich-text-field/components/insert-control/use-insert-block';
+import { usePlaceBlock } from '@platform/components/features/content-editor/fields/rich-text-field/components/insert-control/use-place-block';
 import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
 import { useEditor } from '@portabletext/editor';
 import { Suspense } from 'react';

@@ -1,5 +1,6 @@
 'use client';
 
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { ImageField } from '@platform/components/features/content-editor/fields/image-field';
 import type { TRichTextInsertPreviewProps } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
 import { Text } from '@platform/components/shared/text';
@@ -19,6 +20,7 @@ export const ImageInsertPreview = ({
 }: TRichTextInsertPreviewProps) => {
   const t = useTranslations('contentEditor.richText.insert');
   const tModel = useTranslations('contentModel');
+  const { readOnlyNoticeId } = useContentDocumentForm();
   const alt = readBodyImageAlt(member);
 
   return (
@@ -38,7 +40,11 @@ export const ImageInsertPreview = ({
         warning: undefined,
         optionName: (value) => value,
       }}
-      access={{ isReadOnly, lockReason: undefined, describedBy: undefined }}
+      access={{
+        isReadOnly,
+        lockReason: undefined,
+        describedBy: readOnlyNoticeId,
+      }}
       isRequired={true}
       altText={
         alt && (
