@@ -3,9 +3,10 @@ import { tv } from '@platform/utils/tv/tv';
 export const imageFieldThumbnailVariants = tv({
   slots: {
     frame: [
-      'relative aspect-[3/2] w-18 shrink-0 overflow-hidden rounded-platform-control',
+      'relative flex aspect-[3/2] w-18 shrink-0 items-center justify-center overflow-hidden rounded-platform-control',
     ],
     image: ['object-cover'],
+    placeholder: ['text-platform-faint'],
   },
   variants: {
     hasImage: {

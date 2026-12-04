@@ -74,6 +74,7 @@ export const MediaDetailPanel = ({
           <Card>
             <Card.Header
               title={<span className={title()}>{filename}</span>}
+              supportingText={sizeText}
               actions={<AssetSaveStatus />}
             />
             <Card.Body>
@@ -88,7 +89,6 @@ export const MediaDetailPanel = ({
                   isReadOnly={isArchived}
                 />
                 <DetailList>
-                  <DetailList.Row label={t('size')}>{sizeText}</DetailList.Row>
                   <DetailList.Row label={t('uploadedOn')}>
                     {createdByName
                       ? t('uploadedBy', { date, name: createdByName })

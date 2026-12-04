@@ -3292,6 +3292,8 @@
       "title": "Multimedia",
       "description": "Imágenes que puedes usar en cualquier parte de tu sitio.",
       "upload": "Subir",
+      "imagesTitle": "Imágenes",
+      "imageCount": "{count, plural, one {# imagen} other {# imágenes}}",
       "searchLabel": "Buscar",
       "sortLabel": "Ordenar",
       "sorts": {
@@ -3314,7 +3316,6 @@
       "noMatches": "Ninguna imagen coincide con «{search}».",
       "updating": "Actualizando imágenes…",
       "detailsLabel": "Detalles de la imagen",
-      "size": "Tamaño",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",
       "uploadedOn": "Subida",
@@ -3326,7 +3327,8 @@
         "value": "{used} de {allowance}",
         "nearlyFull": "Casi lleno.",
         "full": "Almacenamiento lleno. Elimina las imágenes que no uses o cámbiate a un plan mayor.",
-        "seePlans": "Ver planes"
+        "seePlans": "Ver planes",
+        "allowance": "Tu plan incluye {size}."
       },
       "usedOn": "Se usa en",
       "notUsedYet": "Aún no se usa.",
@@ -3355,11 +3357,10 @@
       "label": "Texto alternativo",
       "labelInLanguage": "Texto alternativo · {language}",
       "hint": "Describe la imagen para quienes no pueden verla. Se copia en cada nuevo uso.",
-      "notTranslated": "{language}: aún sin traducir",
-      "translated": "{language}: <preview>{text}</preview>",
+      "notTranslated": "Sin traducir",
       "tooLong": "El texto alternativo tiene como máximo 250 caracteres.",
-      "editLanguage": "Editar el texto alternativo en {language}",
-      "tooLongInLanguage": "El texto alternativo en {language} tiene como máximo 250 caracteres."
+      "tooLongInLanguage": "El texto alternativo en {language} tiene como máximo 250 caracteres.",
+      "languages": "Idioma del texto alternativo"
     },
     "automaticRedirectNotice": "Se creó cuando una página publicada cambió de dirección, para que los enlaces antiguos sigan funcionando. No se puede editar.",
     "richText": {
@@ -4260,7 +4261,8 @@
           "label": "Página superior"
         },
         "slug": {
-          "label": "Dirección"
+          "label": "URL",
+          "help": "La última parte de la dirección web de esta página, creada a partir de su título."
         },
         "headingBlock": {
           "label": "Encabezado"
@@ -4315,8 +4317,8 @@
           "label": "Título"
         },
         "slug": {
-          "label": "Dirección",
-          "help": "Dónde vive la entrada en tu sitio, creada a partir de su título."
+          "label": "URL",
+          "help": "La última parte de la dirección web de esta entrada, creada a partir de su título."
         },
         "headingBlock": {
           "label": "Encabezado"
@@ -6860,7 +6862,7 @@
       "LEGAL": "Legal"
     },
     "columnPage": "Página",
-    "columnAddress": "Dirección",
+    "columnUrl": "URL",
     "fixedTitles": {
       "page_home": "Inicio",
       "page_postIndex": "Blog",
@@ -6941,11 +6943,11 @@
     "layout": "Diseño",
     "summary": {
       "title": "Resumen",
-      "toReview": "Por revisar",
+      "notPublished": "Sin publicar",
       "notes": {
         "BEFORE_FIRST_PUBLISH": "Se escribe un resumen para ti cuando publicas por primera vez.",
         "WAITING_TO_GO_LIVE": "Se escribe un resumen cuando esta entrada se publica.",
-        "TO_REVIEW": "Se ha escrito un resumen a partir de esta entrada. Revísalo antes de que lo vean los lectores: al publicar, lo apruebas.",
+        "TO_REVIEW": "Los lectores aún no ven este resumen. Publica la entrada para mostrarlo.",
         "NO_SUMMARY": "Aún no hay resumen."
       },
       "writing": "Escribiendo un resumen…",

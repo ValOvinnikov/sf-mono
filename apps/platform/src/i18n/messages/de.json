@@ -3292,6 +3292,8 @@
       "title": "Medien",
       "description": "Bilder, die du überall auf deiner Website verwenden kannst.",
       "upload": "Hochladen",
+      "imagesTitle": "Bilder",
+      "imageCount": "{count, plural, one {# Bild} other {# Bilder}}",
       "searchLabel": "Suchen",
       "sortLabel": "Sortieren",
       "sorts": {
@@ -3314,7 +3316,6 @@
       "noMatches": "Keine Bilder passen zu „{search}“.",
       "updating": "Bilder werden aktualisiert…",
       "detailsLabel": "Bilddetails",
-      "size": "Größe",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",
       "uploadedOn": "Hochgeladen",
@@ -3326,7 +3327,8 @@
         "value": "{used} von {allowance}",
         "nearlyFull": "Fast voll.",
         "full": "Speicher voll. Lösche Bilder, die du nicht nutzt, oder wechsle zu einem größeren Tarif.",
-        "seePlans": "Tarife ansehen"
+        "seePlans": "Tarife ansehen",
+        "allowance": "Dein Tarif umfasst {size}."
       },
       "usedOn": "Verwendet auf",
       "notUsedYet": "Noch nicht verwendet.",
@@ -3355,11 +3357,10 @@
       "label": "Alt-Text",
       "labelInLanguage": "Alt-Text · {language}",
       "hint": "Beschreibt das Bild für Menschen, die es nicht sehen können. Wird in jede neue Verwendung übernommen.",
-      "notTranslated": "{language}: noch nicht übersetzt",
-      "translated": "{language}: <preview>{text}</preview>",
+      "notTranslated": "Nicht übersetzt",
       "tooLong": "Alt-Text darf höchstens 250 Zeichen lang sein.",
-      "editLanguage": "Alt-Text auf {language} bearbeiten",
-      "tooLongInLanguage": "Der Alt-Text auf {language} darf höchstens 250 Zeichen lang sein."
+      "tooLongInLanguage": "Der Alt-Text auf {language} darf höchstens 250 Zeichen lang sein.",
+      "languages": "Sprache des Alt-Texts"
     },
     "automaticRedirectNotice": "Entstanden, als eine veröffentlichte Seite umgezogen ist, damit alte Links weiter funktionieren. Sie kann nicht bearbeitet werden.",
     "richText": {
@@ -4260,7 +4261,8 @@
           "label": "Übergeordnete Seite"
         },
         "slug": {
-          "label": "Adresse"
+          "label": "URL",
+          "help": "Der letzte Teil der Webadresse dieser Seite, aus ihrem Titel erstellt."
         },
         "headingBlock": {
           "label": "Überschrift"
@@ -4315,8 +4317,8 @@
           "label": "Titel"
         },
         "slug": {
-          "label": "Adresse",
-          "help": "Wo der Beitrag auf deiner Website liegt, aus seinem Titel erstellt."
+          "label": "URL",
+          "help": "Der letzte Teil der Webadresse dieses Beitrags, aus seinem Titel erstellt."
         },
         "headingBlock": {
           "label": "Überschrift"
@@ -6860,7 +6862,7 @@
       "LEGAL": "Rechtliches"
     },
     "columnPage": "Seite",
-    "columnAddress": "Adresse",
+    "columnUrl": "URL",
     "fixedTitles": {
       "page_home": "Startseite",
       "page_postIndex": "Blog",
@@ -6941,11 +6943,11 @@
     "layout": "Layout",
     "summary": {
       "title": "Zusammenfassung",
-      "toReview": "Zu prüfen",
+      "notPublished": "Nicht veröffentlicht",
       "notes": {
         "BEFORE_FIRST_PUBLISH": "Beim ersten Veröffentlichen wird eine Zusammenfassung für dich geschrieben.",
         "WAITING_TO_GO_LIVE": "Eine Zusammenfassung wird geschrieben, sobald dieser Beitrag online geht.",
-        "TO_REVIEW": "Aus diesem Beitrag wurde eine Zusammenfassung geschrieben. Prüfe sie, bevor Leser sie sehen – mit dem Veröffentlichen gibst du sie frei.",
+        "TO_REVIEW": "Leser sehen diese Zusammenfassung noch nicht. Veröffentliche den Beitrag, um sie anzuzeigen.",
         "NO_SUMMARY": "Noch keine Zusammenfassung."
       },
       "writing": "Zusammenfassung wird geschrieben…",

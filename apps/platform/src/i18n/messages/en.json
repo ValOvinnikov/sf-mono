@@ -3292,6 +3292,8 @@
       "title": "Media",
       "description": "Images you can use anywhere on your site.",
       "upload": "Upload",
+      "imagesTitle": "Images",
+      "imageCount": "{count, plural, one {# image} other {# images}}",
       "searchLabel": "Search",
       "sortLabel": "Sort",
       "sorts": {
@@ -3314,7 +3316,6 @@
       "noMatches": "No images match \"{search}\".",
       "updating": "Updating images…",
       "detailsLabel": "Image details",
-      "size": "Size",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",
       "uploadedOn": "Uploaded",
@@ -3326,7 +3327,8 @@
         "value": "{used} of {allowance}",
         "nearlyFull": "Nearly full.",
         "full": "Storage full. Delete images you don't use, or move to a bigger plan.",
-        "seePlans": "See plans"
+        "seePlans": "See plans",
+        "allowance": "Your plan holds {size}."
       },
       "usedOn": "Used on",
       "notUsedYet": "Not used yet.",
@@ -3355,11 +3357,10 @@
       "label": "Alt text",
       "labelInLanguage": "Alt text · {language}",
       "hint": "Describes the image for people who can't see it. Copied into each new use.",
-      "notTranslated": "{language}: not translated yet",
-      "translated": "{language}: <preview>{text}</preview>",
+      "notTranslated": "Not translated",
       "tooLong": "Alt text is at most 250 characters.",
-      "editLanguage": "Edit {language} alt text",
-      "tooLongInLanguage": "{language} alt text is at most 250 characters."
+      "tooLongInLanguage": "{language} alt text is at most 250 characters.",
+      "languages": "Alt text language"
     },
     "automaticRedirectNotice": "Made when a published page moved, so old links keep working. It can’t be edited.",
     "richText": {
@@ -4260,7 +4261,8 @@
           "label": "Parent page"
         },
         "slug": {
-          "label": "Address"
+          "label": "URL",
+          "help": "The last part of this page's web address, made from its title."
         },
         "headingBlock": {
           "label": "Heading"
@@ -4315,8 +4317,8 @@
           "label": "Title"
         },
         "slug": {
-          "label": "Address",
-          "help": "Where the post lives on your site, made from its title."
+          "label": "URL",
+          "help": "The last part of this post's web address, made from its title."
         },
         "headingBlock": {
           "label": "Heading"
@@ -6860,7 +6862,7 @@
       "LEGAL": "Legal"
     },
     "columnPage": "Page",
-    "columnAddress": "Address",
+    "columnUrl": "URL",
     "fixedTitles": {
       "page_home": "Home",
       "page_postIndex": "Blog",
@@ -6941,11 +6943,11 @@
     "layout": "Layout",
     "summary": {
       "title": "Summary",
-      "toReview": "To review",
+      "notPublished": "Not published",
       "notes": {
         "BEFORE_FIRST_PUBLISH": "A summary is written for you when you first publish.",
         "WAITING_TO_GO_LIVE": "A summary is written when this post goes live.",
-        "TO_REVIEW": "A summary was written from this post. Check it before readers see it — publishing approves it.",
+        "TO_REVIEW": "Readers don't see this summary yet. Publish the post to show it.",
         "NO_SUMMARY": "No summary yet."
       },
       "writing": "Writing a summary…",

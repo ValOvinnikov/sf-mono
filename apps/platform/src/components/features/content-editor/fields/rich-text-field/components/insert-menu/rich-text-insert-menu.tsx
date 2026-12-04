@@ -10,7 +10,9 @@ import {
   MENU_SIDE_OFFSET,
   menuSurfaceVariants,
 } from '@platform/components/shared/menu-surface';
+import { useToolbarLayout } from '@platform/components/shared/portable-text-editor';
 import { portableTextEditorToggleButtonVariants } from '@platform/components/shared/portable-text-editor/components/toolbar/components/toggle-button/portable-text-editor-toggle-button-variants';
+import { Tooltip } from '@platform/components/shared/tooltip';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { ICONS } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
@@ -25,8 +27,23 @@ export const RichTextInsertMenu = () => {
   const hasInserted = useRef(false);
   const { button } = portableTextEditorToggleButtonVariants();
   const { positioner, popup, item } = menuSurfaceVariants();
-  const { trigger, item: insertItem } = richTextInsertMenuVariants();
+  const { isCompact } = useToolbarLayout();
+  const {
+    trigger,
+    label: labelSlot,
+    item: insertItem,
+  } = richTextInsertMenuVariants({ isCompact });
   const label = t('insert');
+  const triggerButton = (
+    <Toolbar.Button
+      render={<Menu.Trigger />}
+      className={button({ class: trigger() })}
+    >
+      <Icon name={ICONS.PLUS} size={ICON_SIZE.XS} />
+      <span className={labelSlot()}>{label}</span>
+      <Icon name={ICONS.CHEVRON_DOWN} size={ICON_SIZE.XS} />
+    </Toolbar.Button>
+  );
 
   return (
     <Menu.Root
@@ -34,14 +51,16 @@ export const RichTextInsertMenu = () => {
         if (isOpen) hasInserted.current = false;
       }}
     >
-      <Toolbar.Button
-        render={<Menu.Trigger />}
-        className={button({ class: trigger() })}
-      >
-        <Icon name={ICONS.PLUS} size={ICON_SIZE.XS} />
-        {label}
-        <Icon name={ICONS.CHEVRON_DOWN} size={ICON_SIZE.XS} />
-      </Toolbar.Button>
+      {isCompact ? (
+        <Tooltip
+          label={label}
+          side="top"
+          align="center"
+          trigger={triggerButton}
+        />
+      ) : (
+        triggerButton
+      )}
       <Menu.Portal>
         <Menu.Positioner
           side="bottom"

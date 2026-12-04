@@ -3,6 +3,7 @@
 import { Collapsible } from '@base-ui/react/collapsible';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
 import { pageTreeListVariants } from '@platform/components/features/content-editor/page-tree-view/components/fixed-pages/fixed-pages-variants';
+import { PageTreeGripSpacer } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-grip-spacer/page-tree-grip-spacer';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
@@ -44,11 +45,14 @@ export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
               : undefined
           }
           leading={
-            <PageTreeToggle
-              title={title}
-              isOpen={isOpen}
-              hasChildren={hasArrayGotItems(children)}
-            />
+            <>
+              <PageTreeGripSpacer />
+              <PageTreeToggle
+                title={title}
+                isOpen={isOpen}
+                hasChildren={hasArrayGotItems(children)}
+              />
+            </>
           }
           actions={
             hasMenu && (

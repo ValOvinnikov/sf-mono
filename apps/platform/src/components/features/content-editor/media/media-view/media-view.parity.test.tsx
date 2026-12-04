@@ -58,7 +58,6 @@ const [OPEN_TILE, OTHER_TILE] = MOCK_MEDIA_BOARD_TILES;
 const OPEN_FILENAME = OPEN_TILE?.filename ?? '';
 const OTHER_FILENAME = OTHER_TILE?.filename ?? '';
 const WIDTH_PROPERTIES = ['left', 'width'] as const;
-const CROP_PREVIEW_SIZE_PROPERTIES = ['left', 'top', 'height'] as const;
 const BELOW_FOCAL_POINT_PROPERTIES = ['top'] as const;
 const SELECTED_OUTLINE_PROPERTIES = [
   'border-top-color',
@@ -139,7 +138,7 @@ const panelElements = () => [
   {
     name: NAME.CROP_PREVIEWS,
     locator: page.getByTestId(FOCAL_POINT_PREVIEWS_TEST_ID),
-    skipped: CROP_PREVIEW_SIZE_PROPERTIES,
+    skipped: BELOW_FOCAL_POINT_PROPERTIES,
   },
   {
     name: NAME.ALT_TEXT,
@@ -151,6 +150,26 @@ const panelElements = () => [
     skipped: BELOW_FOCAL_POINT_PROPERTIES,
   },
 ];
+
+const openPanel = () => (
+  <MediaDetailPanel
+    tenantId={MOCK_TENANT_ID}
+    image={mockMediaImageDetails({
+      id: OPEN_TILE?.id,
+      filename: OPEN_FILENAME,
+      sizeBytes: 284 * BYTES_PER_KB,
+      altText: { [LOCALE_ISO_CODES.EN]: MOCK_MEDIA_BOARD_ALT_TEXT },
+    })}
+    uses={[mockMediaImageUse(), mockMediaImageUse()]}
+    uploadLimits={mockMediaUploadLimits()}
+    isArchived={false}
+    gridHref={MOCK_MEDIA_BASE_PATH}
+    languages={{
+      defaultLanguage: LOCALE_ISO_CODES.EN,
+      liveLanguages: [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL],
+    }}
+  />
+);
 
 const renderMedia = (device: TPreviewDevice, panel?: ReactNode) =>
   renderScreen(
@@ -180,26 +199,7 @@ describe(`<${MediaView.name}/> against the Media board`, () => {
   });
 
   it('matches the board with an image open in the panel', async () => {
-    await renderMedia(
-      PREVIEW_DEVICE.DESKTOP,
-      <MediaDetailPanel
-        tenantId={MOCK_TENANT_ID}
-        image={mockMediaImageDetails({
-          id: OPEN_TILE?.id,
-          filename: OPEN_FILENAME,
-          sizeBytes: 284 * BYTES_PER_KB,
-          altText: { [LOCALE_ISO_CODES.EN]: MOCK_MEDIA_BOARD_ALT_TEXT },
-        })}
-        uses={[mockMediaImageUse(), mockMediaImageUse()]}
-        uploadLimits={mockMediaUploadLimits()}
-        isArchived={false}
-        gridHref={MOCK_MEDIA_BASE_PATH}
-        languages={{
-          defaultLanguage: LOCALE_ISO_CODES.EN,
-          liveLanguages: [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL],
-        }}
-      />,
-    );
+    await renderMedia(PREVIEW_DEVICE.DESKTOP, openPanel());
 
     await expectScreenMatchesBoard({
       board: BOARD,
@@ -207,5 +207,26 @@ describe(`<${MediaView.name}/> against the Media board`, () => {
       elements: [...pageElements(), ...panelElements()],
       outdatedOnBoard: MEDIA_BOARD_OUT_OF_DATE,
     });
+  });
+
+  it.each([
+    PREVIEW_DEVICE.DESKTOP,
+    PREVIEW_DEVICE.TABLET,
+    PREVIEW_DEVICE.PHONE,
+  ])('keeps the crop previews inside the panel at %s', async (device) => {
+    await renderMedia(device, openPanel());
+    const panelBox = page
+      .getByRole('complementary', { name: t('detailsLabel') })
+      .element()
+      .getBoundingClientRect();
+    const previewBoxes = Array.from(
+      page.getByTestId(FOCAL_POINT_PREVIEWS_TEST_ID).element().children,
+      (preview) => preview.getBoundingClientRect(),
+    );
+
+    for (const preview of previewBoxes) {
+      expect(preview.left).toBeGreaterThanOrEqual(panelBox.left);
+      expect(preview.right).toBeLessThanOrEqual(panelBox.right);
+    }
   });
 });
