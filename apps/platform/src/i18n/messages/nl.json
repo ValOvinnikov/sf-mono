@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Zichtbaarheid tenants",
     "activeOption": "Actief",
-    "allOption": "Alle",
-    "loading": "Tenants worden geladen…"
+    "allOption": "Alle"
+  },
+  "dataTableShell": {
+    "loading": "Laden"
   },
   "confirmDialog": {
     "confirmLabel": "Typ \"{name}\" om te bevestigen",
@@ -3315,7 +3317,6 @@
       "emptyTitle": "Nog geen afbeeldingen.",
       "emptyDescription": "Upload er een om hem overal op je site te gebruiken.",
       "noMatches": "Geen afbeeldingen gevonden voor ‘{search}’.",
-      "updating": "Afbeeldingen bijwerken…",
       "detailsLabel": "Afbeeldingsdetails",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",
@@ -3556,7 +3557,6 @@
     "duplicateAction": "Dupliceren",
     "rowActionsLabel": "Acties voor {title}",
     "showing": "{from, number}–{to, number} van {count, number}",
-    "loading": "Lijst wordt bijgewerkt",
     "creating": "Wordt gemaakt",
     "duplicating": "Wordt gedupliceerd",
     "newKindLabel": "Kies wat je wilt maken",

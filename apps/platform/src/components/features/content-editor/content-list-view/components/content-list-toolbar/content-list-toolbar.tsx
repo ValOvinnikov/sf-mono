@@ -2,7 +2,6 @@
 
 import { ListSearch } from '@platform/components/shared/list-search';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
-import { Spinner } from '@platform/components/shared/spinner';
 import {
   CONTENT_LIST_SEARCH_INPUT_ID,
   type TContentListStatus,
@@ -13,7 +12,6 @@ import {
   type TContentListQuery,
 } from '@platform/utils/content-list-query/content-list-query';
 import { useListNavigation } from '@platform/utils/use-list-navigation/use-list-navigation';
-import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 import { useOptimistic } from 'react';
 
@@ -35,9 +33,8 @@ export const ContentListToolbar = ({
   searchPlaceholder,
 }: TContentListToolbarProps) => {
   const t = useTranslations('contentList');
-  const { isPending, navigate, navigateInPlace } = useListNavigation(
-    query,
-    (next) => contentListHref(listPath, next),
+  const { navigate, navigateInPlace } = useListNavigation(query, (next) =>
+    contentListHref(listPath, next),
   );
   const [status, setOptimisticStatus] = useOptimistic(query.status);
   const { filter } = contentListToolbarVariants();
@@ -56,7 +53,6 @@ export const ContentListToolbar = ({
         onSearch={(search) => navigateInPlace({ search })}
       />
       <div className={filter()}>
-        {isPending && <Spinner label={t('loading')} size={SIZE.SM} />}
         <SegmentedControl<TContentListStatus>
           aria={{ label: t('columnStatus') }}
           options={statuses.map((value) => ({

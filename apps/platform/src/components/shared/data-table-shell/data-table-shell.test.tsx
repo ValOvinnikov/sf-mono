@@ -1,7 +1,9 @@
 import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
+import { DATA_TABLE_SHELL_ROWS_TEST_ID } from '@platform/constants/data-table';
 import { renderWithIntl, screen } from '@platform/testing/custom-render';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import { SORT_DIRECTION } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
@@ -41,6 +43,7 @@ const MOCK_NAME_COLUMN = faker.string.alpha(8);
 const MOCK_STATUS_COLUMN = faker.string.alpha(8);
 const MOCK_ID_COLUMN = faker.string.alpha(8);
 const MOCK_ACTIONS_COLUMN = faker.string.alpha(8);
+const LOADING = makeEnTranslator('dataTableShell')('loading');
 
 const ItemRow = ({ item }: { item: TItem }) => (
   <DataTableShell.Row>
@@ -64,8 +67,10 @@ const renderTable = (
   {
     sort,
     isStacked,
+    isLoading,
     children,
-  }: Pick<TColumn, 'sort'> & Pick<TShellProps, 'isStacked' | 'children'> = {},
+  }: Pick<TColumn, 'sort'> &
+    Pick<TShellProps, 'isStacked' | 'isLoading' | 'children'> = {},
 ) =>
   renderWithIntl(
     <DataTableShell
@@ -73,6 +78,7 @@ const renderTable = (
       emptyMessage={MOCK_EMPTY_MESSAGE}
       ariaLabel={MOCK_ARIA_LABEL}
       isStacked={isStacked}
+      isLoading={isLoading}
       columns={[
         { key: MOCK_NAME_COLUMN, label: MOCK_COLUMN_LABEL, sort },
         { key: MOCK_STATUS_COLUMN, label: MOCK_STATUS_LABEL },
@@ -272,6 +278,38 @@ describe(`<${DataTableShell.name}/>`, () => {
 
       expect(toolbarControl).toBeVisible();
       expect(card).not.toContainElement(toolbarControl);
+    });
+  });
+
+  describe.each([
+    ['items', MOCK_ITEMS],
+    ['no items', []],
+  ])('loading with %s', (_case, items) => {
+    it('marks the rows busy and says the list is loading', () => {
+      renderTable(items, { isLoading: true });
+      const rows = screen.getByTestId(DATA_TABLE_SHELL_ROWS_TEST_ID);
+      const status = screen.getByRole('status');
+
+      expect(rows).toHaveAttribute(ARIA_ATTRIBUTE.BUSY, String(true));
+      expect(status).toHaveTextContent(LOADING);
+    });
+
+    it('drops the busy mark and the announcement once the rows arrive', () => {
+      const { rerender } = renderTable(items, { isLoading: true });
+      rerender(
+        <DataTableShell
+          items={items}
+          emptyMessage={MOCK_EMPTY_MESSAGE}
+          ariaLabel={MOCK_ARIA_LABEL}
+          columns={[{ key: MOCK_NAME_COLUMN, label: MOCK_COLUMN_LABEL }]}
+          renderRow={(item) => <ItemRow key={item.id} item={item} />}
+        />,
+      );
+      const rows = screen.getByTestId(DATA_TABLE_SHELL_ROWS_TEST_ID);
+      const status = screen.getByRole('status');
+
+      expect(rows).not.toHaveAttribute(ARIA_ATTRIBUTE.BUSY);
+      expect(status).toBeEmptyDOMElement();
     });
   });
 });

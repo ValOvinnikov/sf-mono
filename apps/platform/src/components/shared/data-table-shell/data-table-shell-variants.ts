@@ -7,6 +7,7 @@ export const dataTableShellVariants = tv({
     root: ['flex flex-col gap-4'],
     card: ['@container/data-table overflow-hidden'],
     visuallyHidden: ['sr-only'],
+    rows: ['transition-opacity motion-reduce:transition-none'],
     scrollRegion: [
       'overflow-x-auto',
       insetFocusRingClasses(FOCUS_RING_GROUND.SURFACE),
@@ -50,6 +51,9 @@ export const dataTableShellVariants = tv({
     ],
   },
   variants: {
+    isLoading: {
+      true: { rows: ['opacity-50'] },
+    },
     isAscending: {
       true: { sortIcon: ['rotate-180'] },
     },

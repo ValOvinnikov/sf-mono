@@ -8,9 +8,8 @@ import { DeleteMenuItem } from '@platform/components/features/content-editor/con
 import { DuplicateMenuItem } from '@platform/components/features/content-editor/content-actions-menu/components/duplicate-menu-item/duplicate-menu-item';
 import type { TDocumentDuplicate } from '@platform/components/features/content-editor/content-document-form';
 import { MoreActionsMenu } from '@platform/components/shared/more-actions-menu';
-import { Spinner } from '@platform/components/shared/spinner';
+import { SpinnerSlot } from '@platform/components/shared/spinner-slot';
 import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
-import { SIZE } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useId } from 'react';
@@ -56,7 +55,7 @@ export const ContentActionsMenu = ({
 
   return (
     <div className={root()}>
-      {isPending && <Spinner label={t('duplicating')} size={SIZE.SM} />}
+      <SpinnerSlot isPending={isPending} label={t('duplicating')} />
       {deletion ? (
         <DeleteConfirmDialog deletion={deletion} returnFocusId={menuTriggerId}>
           {menu}

@@ -8,7 +8,7 @@ import {
   MENU_SIDE_OFFSET,
   menuSurfaceVariants,
 } from '@platform/components/shared/menu-surface';
-import { Spinner } from '@platform/components/shared/spinner';
+import { SpinnerSlot } from '@platform/components/shared/spinner-slot';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { useContentLanguage } from '@platform/context/content-language-provider';
@@ -57,7 +57,7 @@ export const LanguageSwitcher = ({
 
   return (
     <div className={root({ class: className })}>
-      {isPending && <Spinner label={tSkeleton('label')} size={SIZE.SM} />}
+      <SpinnerSlot isPending={isPending} label={tSkeleton('label')} />
       <Menu.Root>
         <Menu.Trigger
           aria-label={label}

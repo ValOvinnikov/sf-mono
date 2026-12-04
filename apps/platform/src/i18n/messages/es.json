@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Visibilidad de clientes",
     "activeOption": "Activos",
-    "allOption": "Todos",
-    "loading": "Cargando clientes…"
+    "allOption": "Todos"
+  },
+  "dataTableShell": {
+    "loading": "Cargando"
   },
   "confirmDialog": {
     "confirmLabel": "Escriba «{name}» para confirmar",
@@ -3315,7 +3317,6 @@
       "emptyTitle": "Aún no hay imágenes.",
       "emptyDescription": "Sube una para usarla en cualquier parte de tu sitio.",
       "noMatches": "Ninguna imagen coincide con «{search}».",
-      "updating": "Actualizando imágenes…",
       "detailsLabel": "Detalles de la imagen",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",
@@ -3556,7 +3557,6 @@
     "duplicateAction": "Duplicar",
     "rowActionsLabel": "Acciones de {title}",
     "showing": "Mostrando {from, number}–{to, number} de {count, number}",
-    "loading": "Actualizando la lista",
     "creating": "Creando",
     "duplicating": "Duplicando",
     "newKindLabel": "Elige qué crear",

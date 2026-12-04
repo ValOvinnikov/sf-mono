@@ -1,3 +1,4 @@
+import { useDataTableShellLoading } from '@platform/components/shared/data-table-shell/data-table-shell-loading-context';
 import { useRouter } from '@platform/i18n/navigation';
 import { useTransition } from 'react';
 
@@ -6,7 +7,9 @@ export const useListNavigation = <TQuery extends { page: number }>(
   toHref: (query: TQuery) => string,
 ) => {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const shell = useDataTableShellLoading();
+  const [isOwnPending, startOwnTransition] = useTransition();
+  const startTransition = shell?.startTransition ?? startOwnTransition;
   const hrefWith = (changes: Partial<TQuery>) =>
     toHref({ ...query, page: 1, ...changes });
 
@@ -23,5 +26,9 @@ export const useListNavigation = <TQuery extends { page: number }>(
     });
   };
 
-  return { isPending, navigate, navigateInPlace };
+  return {
+    isPending: shell?.isLoading ?? isOwnPending,
+    navigate,
+    navigateInPlace,
+  };
 };

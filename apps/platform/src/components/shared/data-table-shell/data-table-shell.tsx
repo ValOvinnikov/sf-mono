@@ -10,8 +10,10 @@ import type { ElementType, ReactElement } from 'react';
 
 import { DataTableShellCell } from './components/cell/data-table-shell-cell';
 import { DataTableShellFooter } from './components/footer/data-table-shell-footer';
+import { DataTableShellLoadingProvider } from './components/loading-provider/data-table-shell-loading-provider';
 import { DataTableShellNote } from './components/note/data-table-shell-note';
 import { DataTableShellRow } from './components/row/data-table-shell-row';
+import { DataTableShellRows } from './components/rows/data-table-shell-rows';
 import {
   DataTableShellTable,
   type TDataTableShellTableProps,
@@ -42,6 +44,7 @@ type TDataTableShellProps<TItem> = Omit<
 > & {
   emptyMessage: string;
   isStacked?: boolean;
+  isLoading?: boolean;
   children?: TCompoundChildren<typeof DataTableShellSlots>;
 };
 
@@ -49,6 +52,7 @@ const DataTableShellRoot = <TItem,>({
   items,
   emptyMessage,
   isStacked = false,
+  isLoading = false,
   children,
   ...table
 }: TDataTableShellProps<TItem>) => {
@@ -62,24 +66,34 @@ const DataTableShellRoot = <TItem,>({
     <Card className={card()} aria-labelledby={title?.props.id}>
       <>
         {title}
-        {hasLength(items) ? (
-          <DataTableShellTable items={items} isStacked={isStacked} {...table} />
-        ) : (
-          <p className={empty()}>{emptyMessage}</p>
-        )}
+        <DataTableShellRows>
+          {hasLength(items) ? (
+            <DataTableShellTable
+              items={items}
+              isStacked={isStacked}
+              {...table}
+            />
+          ) : (
+            <p className={empty()}>{emptyMessage}</p>
+          )}
+        </DataTableShellRows>
         {slots.Note}
         {slots.Footer}
       </>
     </Card>
   );
 
-  return slots.Toolbar ? (
-    <div className={root()}>
-      {slots.Toolbar}
-      {tableCard}
-    </div>
-  ) : (
-    tableCard
+  return (
+    <DataTableShellLoadingProvider isLoading={isLoading}>
+      {slots.Toolbar ? (
+        <div className={root()}>
+          {slots.Toolbar}
+          {tableCard}
+        </div>
+      ) : (
+        tableCard
+      )}
+    </DataTableShellLoadingProvider>
   );
 };
 

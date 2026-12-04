@@ -69,12 +69,12 @@ export const SummaryCard = ({ summary, isArchived }: TSummaryCardProps) => {
           }
         />
         <Card.Body className={body()}>
-          {isWriting && <Spinner label={t('writing')} hasLabel={true} />}
           {!isArchived && (
             <Button size={SIZE.SM} onClick={() => void card.openDialog()}>
               {t(ACTION_KEY[state])}
             </Button>
           )}
+          {isWriting && <Spinner label={t('writing')} hasLabel={true} />}
           {!isArchived && !isWriting && (
             <WriteSummaryControl summary={summary} />
           )}

@@ -72,7 +72,6 @@ export const MediaGrid = ({
         key={search}
         search={search}
         sort={sort}
-        isPending={isPending}
         onSearch={onSearch}
         onSort={onSort}
       />

@@ -1804,8 +1804,10 @@
   "archivedTenantsToggle": {
     "ariaLabel": "Visibilité des locataires",
     "activeOption": "Actifs",
-    "allOption": "Tous",
-    "loading": "Chargement des locataires…"
+    "allOption": "Tous"
+  },
+  "dataTableShell": {
+    "loading": "Chargement"
   },
   "confirmDialog": {
     "confirmLabel": "Saisissez « {name} » pour confirmer",
@@ -3315,7 +3317,6 @@
       "emptyTitle": "Aucune image pour l’instant.",
       "emptyDescription": "Importez-en une pour l’utiliser partout sur votre site.",
       "noMatches": "Aucune image ne correspond à « {search} ».",
-      "updating": "Mise à jour des images…",
       "detailsLabel": "Détails de l’image",
       "dimensions": "{width, number} × {height, number} · {size}",
       "svgSize": "SVG · {size}",
@@ -3556,7 +3557,6 @@
     "duplicateAction": "Dupliquer",
     "rowActionsLabel": "Actions pour {title}",
     "showing": "{from, number}–{to, number} sur {count, number}",
-    "loading": "Mise à jour de la liste",
     "creating": "Création",
     "duplicating": "Duplication",
     "newKindLabel": "Choisir quoi créer",
