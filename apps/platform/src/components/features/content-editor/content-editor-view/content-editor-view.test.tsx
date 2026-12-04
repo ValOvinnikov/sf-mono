@@ -62,6 +62,7 @@ import {
   waitFor as waitForExpect,
   within,
 } from '@platform/testing/custom-render';
+import { MOCK_ARCHIVED_AT } from '@platform/testing/tenants/fixtures';
 import { HOUR_MINUTE } from '@platform/utils/date-format-options/date-format-options';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -225,7 +226,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
   });
 
   it('shows the archived notice on an archived site', () => {
-    setup({ archivedAt: new Date(0) });
+    setup({ archivedAt: MOCK_ARCHIVED_AT });
     const notice = screen.getByText(messages.archivedTenantNotice.title);
 
     expect(notice).toBeInTheDocument();
@@ -275,7 +276,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
       ['a document', mockLinkDocument()],
       ['a redirect the site made', mockAutomaticRedirectDocument()],
     ])('offers none for %s on an archived site', (_, document) => {
-      setup({ moveToTrash, document, archivedAt: new Date(0) });
+      setup({ moveToTrash, document, archivedAt: MOCK_ARCHIVED_AT });
       const moreActions = screen.queryByRole('button', MORE_ACTIONS_NAME);
 
       expect(moreActions).not.toBeInTheDocument();
@@ -457,33 +458,32 @@ describe(`<${ContentEditorView.name}/>`, () => {
     });
 
     it.each([
-      [CONTENT_DOCUMENT_STATUS.PUBLISHED, CONTENT_DOCUMENT_STATUS.CHANGED],
-      [CONTENT_DOCUMENT_STATUS.DRAFT, CONTENT_DOCUMENT_STATUS.DRAFT],
+      [
+        CONTENT_DOCUMENT_STATUS.PUBLISHED,
+        false,
+        CONTENT_DOCUMENT_STATUS.CHANGED,
+      ],
+      [CONTENT_DOCUMENT_STATUS.DRAFT, false, CONTENT_DOCUMENT_STATUS.DRAFT],
+      [
+        CONTENT_DOCUMENT_STATUS.PUBLISHED,
+        true,
+        CONTENT_DOCUMENT_STATUS.PUBLISHED,
+      ],
+      [
+        CONTENT_DOCUMENT_STATUS.CHANGED,
+        true,
+        CONTENT_DOCUMENT_STATUS.PUBLISHED,
+      ],
     ])(
-      'shows a %s document as %s after its first save',
-      async (status, after) => {
-        await saveAnEdit({ status });
-
-        const badge = screen.getByText(STATUS[after]);
-        expect(badge).toBeInTheDocument();
-      },
-    );
-
-    it.each([
-      CONTENT_DOCUMENT_STATUS.PUBLISHED,
-      CONTENT_DOCUMENT_STATUS.CHANGED,
-    ])(
-      'shows a %s document as Published once its draft matches it again',
-      async (status) => {
+      'shows a %s document, matching published %s, as %s after a save',
+      async (status, matchesPublished, after) => {
         saveDraft.mockResolvedValueOnce({
           ...MOCK_DRAFT_SAVED,
-          matchesPublished: true,
+          matchesPublished,
         });
         await saveAnEdit({ status });
 
-        const badge = screen.getByText(
-          STATUS[CONTENT_DOCUMENT_STATUS.PUBLISHED],
-        );
+        const badge = screen.getByText(STATUS[after]);
         expect(badge).toBeInTheDocument();
       },
     );
@@ -652,7 +652,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
     });
 
     it.each([
-      ['on an archived site', { archivedAt: new Date(0) }],
+      ['on an archived site', { archivedAt: MOCK_ARCHIVED_AT }],
       ['an automatic redirect', { document: mockAutomaticRedirectDocument() }],
     ])('keeps Publish from publishing %s', async (_label, props) => {
       await publishDraft(props);

@@ -10954,6 +10954,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.matching_draft_discard_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.MATCHING_DRAFT_DISCARD_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_editor.save_draft_refused": [
       {
         "ref": "CONTENT_EDITOR_LOG.SAVE_DRAFT_REFUSED",

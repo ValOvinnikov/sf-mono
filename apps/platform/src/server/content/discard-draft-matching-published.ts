@@ -1,10 +1,9 @@
 import 'server-only';
 
-import type { TMaybeUndefined } from '@shinefold/config/types';
+import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
+import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
+import { logger } from '@platform/utils/logger/logger';
 import { queries } from '@shinefold/db';
-import { CONTENT_COPY } from '@shinefold/db/constants';
-import { isUndefined } from '@shinefold/utils/primitives';
-import { isDeepEqual } from 'remeda';
 
 type TSavedDraft = {
   tenantId: string;
@@ -13,42 +12,37 @@ type TSavedDraft = {
   userId: string;
 };
 
-const discardDraftMatchingPublished = async ({
-  tenantId,
-  documentId,
-  revision,
-  userId,
-}: TSavedDraft): Promise<TMaybeUndefined<number>> => {
-  const { getContentDocument, discardContentDocumentDraft } =
+type TSettledDraft = { revision: number; matchesPublished: boolean };
+
+export const settleSavedDraft = async (
+  saved: TSavedDraft,
+): Promise<TSettledDraft> => {
+  const { tenantId, documentId, revision, userId } = saved;
+  const kept = { revision, matchesPublished: false };
+  const { contentDraftMatchesPublished, discardContentDocumentDraft } =
     queries.contentDocuments;
-  const [draft, published] = await Promise.all([
-    getContentDocument(tenantId, documentId, CONTENT_COPY.DRAFT),
-    getContentDocument(tenantId, documentId, CONTENT_COPY.PUBLISHED),
-  ]);
 
-  if (
-    !draft ||
-    !published ||
-    !isDeepEqual(draft.document, published.document)
-  ) {
-    return undefined;
+  try {
+    if (!(await contentDraftMatchesPublished(tenantId, documentId))) {
+      return kept;
+    }
+
+    const discarded = await discardContentDocumentDraft(
+      tenantId,
+      documentId,
+      revision,
+      userId,
+    );
+
+    return discarded.ok
+      ? { revision: discarded.data.revision, matchesPublished: true }
+      : kept;
+  } catch (error) {
+    logger.error(CONTENT_EDITOR_LOG.MATCHING_DRAFT_DISCARD_FAILED, {
+      tenantId,
+      documentId,
+      ...toLoggableError(error),
+    });
+    return kept;
   }
-
-  const discarded = await discardContentDocumentDraft(
-    tenantId,
-    documentId,
-    revision,
-    userId,
-  );
-
-  return discarded.ok ? discarded.data.revision : undefined;
-};
-
-export const settleSavedDraft = async (saved: TSavedDraft) => {
-  const discardedRevision = await discardDraftMatchingPublished(saved);
-
-  return {
-    revision: discardedRevision ?? saved.revision,
-    matchesPublished: !isUndefined(discardedRevision),
-  };
 };

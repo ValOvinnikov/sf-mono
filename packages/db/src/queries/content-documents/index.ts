@@ -8,6 +8,7 @@ export type {
   TContentWriteRefusal,
 } from './content-document-write-refusal';
 export * from './copy-modules-for-page';
+export * from './content-draft-matches-published';
 export * from './count-content-documents';
 export * from './count-pages-and-posts';
 export * from './count-pages-and-posts-per-tenant';

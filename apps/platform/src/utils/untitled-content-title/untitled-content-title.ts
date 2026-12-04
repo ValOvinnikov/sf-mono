@@ -1,6 +1,12 @@
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 
+const inSentence = (title: string) =>
+  title
+    .split(' ')
+    .map((word) => (word === word.toUpperCase() ? word : word.toLowerCase()))
+    .join(' ');
+
 export const untitledContentTitle = (
   tEditor: TLooseTranslator,
   tModel: TLooseTranslator,
@@ -11,6 +17,6 @@ export const untitledContentTitle = (
   return tEditor('untitled', {
     typeName,
     type,
-    typeInSentence: type.toLowerCase(),
+    typeInSentence: inSentence(type),
   });
 };

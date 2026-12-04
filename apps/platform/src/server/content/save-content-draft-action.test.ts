@@ -6,9 +6,11 @@ import {
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import { findContentEditor } from '@platform/server/auth/require-content-editor';
+import { MOCK_DRAFT_SAVED } from '@platform/testing/content-editor/action-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
+  MOCK_NEXT_CONTENT_REVISION,
   MOCK_PERSON_NAME,
   mockLinkDocument,
   mockPostDocument,
@@ -55,8 +57,7 @@ const saveDraftFaker = createMockFaker(8415);
 const MOCK_OTHER_DOCUMENT_ID = saveDraftFaker.string.uuid();
 const MOCK_OTHER_TYPE = saveDraftFaker.lorem.word();
 const MOCK_SAVED_AT = saveDraftFaker.date.past();
-const NEXT_REVISION = MOCK_CONTENT_REVISION + 1;
-const DISCARDED_REVISION = NEXT_REVISION + 1;
+const MOCK_DISCARDED_REVISION = MOCK_NEXT_CONTENT_REVISION + 1;
 
 const { getContentDocument, saveContentDocumentDraft } = vi.mocked(
   queries.contentDocuments,
@@ -86,16 +87,12 @@ describe(saveContentDraftAction, () => {
       mockStoredContentDocument({ document: MOCK_DOCUMENT }),
     );
     saveContentDocumentDraft.mockResolvedValue(
-      okResult({ revision: NEXT_REVISION }),
+      okResult({ revision: MOCK_NEXT_CONTENT_REVISION }),
     );
   });
 
   it('saves the draft as the editor at the revision it read', async () => {
-    await expect(save()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.SUCCESS,
-      revision: NEXT_REVISION,
-      matchesPublished: false,
-    });
+    await expect(save()).resolves.toEqual(MOCK_DRAFT_SAVED);
     expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
       MOCK_DOCUMENT,
@@ -107,19 +104,19 @@ describe(saveContentDraftAction, () => {
 
   it('reports a draft matching its published copy at the discarding revision', async () => {
     vi.mocked(settleSavedDraft).mockResolvedValueOnce({
-      revision: DISCARDED_REVISION,
+      revision: MOCK_DISCARDED_REVISION,
       matchesPublished: true,
     });
 
     await expect(save()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
-      revision: DISCARDED_REVISION,
+      revision: MOCK_DISCARDED_REVISION,
       matchesPublished: true,
     });
     expect(settleSavedDraft).toHaveBeenCalledExactlyOnceWith({
       tenantId: MOCK_TENANT_ID,
       documentId: MOCK_CONTENT_DOCUMENT_ID,
-      revision: NEXT_REVISION,
+      revision: MOCK_NEXT_CONTENT_REVISION,
       userId: MOCK_CONTEXT.membership.userId,
     });
   });
@@ -265,7 +262,7 @@ describe(saveContentDraftAction, () => {
   it('says who saved last when the revision has moved', async () => {
     saveContentDocumentDraft.mockResolvedValueOnce(
       errorResult({
-        revision: NEXT_REVISION,
+        revision: MOCK_NEXT_CONTENT_REVISION,
         updatedAt: MOCK_SAVED_AT,
         updatedByName: MOCK_PERSON_NAME,
       }),
@@ -275,7 +272,7 @@ describe(saveContentDraftAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_DRAFT_SAVE_REFUSAL.CHANGED_ELSEWHERE,
       values: {
-        revision: NEXT_REVISION,
+        revision: MOCK_NEXT_CONTENT_REVISION,
         savedAt: MOCK_SAVED_AT.getTime(),
         savedBy: MOCK_PERSON_NAME,
       },

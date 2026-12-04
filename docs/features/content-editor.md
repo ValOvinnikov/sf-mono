@@ -140,8 +140,8 @@ rest of epic #8390.
   a `brand` "Sample" badge after its title in every list and in the Pages
   tree, by id alone, so it
   keeps it once edited, as the Studio's `SampleBadge` does. An untitled row
-  reads "Untitled {type}" in sentence case ("Untitled topic", "Untitled post",
-  "Untitled FAQ item") in `platform-muted`.
+  reads "Untitled {type}" in sentence case, keeping an all-capitals word
+  ("Untitled topic", "Untitled post", "Untitled FAQ item") in `platform-muted`.
 - In People, the member's linked person carries a `neutral` "You" badge after
   its title, and the row menu adds "This is me" or "This is not me"
   ([posts](./posts.md)).
