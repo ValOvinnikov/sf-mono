@@ -7,7 +7,6 @@ import {
   SUBSCRIBER_OUTCOME,
 } from '@shinefold/config';
 import { TENANT_PLAN } from '@shinefold/config/constants';
-import { TENANT_STATUS } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 import { FORWARDED_FOR_HEADER } from '@shinefold/utils/client-key';
 import { FIELD_ERROR } from '@web/constants/field-error';
@@ -20,6 +19,7 @@ import { mockSettingsFeaturesRow } from '@web/testing/server/settings-features/f
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import { mockSubscriber } from '@web/testing/shared/subscriber/fixtures';
 import {
+  MOCK_SUSPENDED_TENANT,
   MOCK_TENANT_ID,
   mockTenant,
 } from '@web/testing/shared/tenant/fixtures';
@@ -193,9 +193,7 @@ describe(subscribeToNewsletterAction, () => {
       () =>
         vi
           .mocked(resolveRequestTenant)
-          .mockResolvedValueOnce(
-            mockTenant({ status: TENANT_STATUS.SUSPENDED }),
-          ),
+          .mockResolvedValueOnce(MOCK_SUSPENDED_TENANT),
     ],
     [
       'unavailable with the newsletter switched off',
@@ -221,6 +219,19 @@ describe(subscribeToNewsletterAction, () => {
     expect(result).toEqual(expected);
     expect(createPendingSubscriberMock).not.toHaveBeenCalled();
     expect(setCookieMock).not.toHaveBeenCalled();
+  });
+
+  it('warns naming the tenant when it is not active', async () => {
+    vi.mocked(resolveRequestTenant).mockResolvedValueOnce(
+      MOCK_SUSPENDED_TENANT,
+    );
+
+    await subscribeToNewsletterAction(MOCK_SUBSCRIBER.email);
+
+    expect(vi.mocked(logger.warn)).toHaveBeenCalledWith(
+      NEWSLETTER_LOG.SUBSCRIBE_TENANT_NOT_ACTIVE,
+      { tenantId: MOCK_TENANT_ID },
+    );
   });
 
   it('warns naming the tenant when the newsletter is switched off', async () => {

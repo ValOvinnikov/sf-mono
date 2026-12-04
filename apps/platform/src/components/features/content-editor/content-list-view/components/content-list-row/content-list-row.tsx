@@ -101,6 +101,7 @@ export const ContentListRow = ({
         <ContentRowMenu
           target={target}
           documentId={id}
+          type={type}
           title={shownTitle}
           status={status}
         >

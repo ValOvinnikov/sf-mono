@@ -2,6 +2,7 @@ export const queries = {
   contentDocuments: {
     saveContentDocumentDraft: vi.fn(),
     getContentDocument: vi.fn(),
+    getContentDocumentDraft: vi.fn(),
     getContentDocuments: vi.fn(),
     listContentDocumentRows: vi.fn(),
     listContentDocumentUses: vi.fn(),

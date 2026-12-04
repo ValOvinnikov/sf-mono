@@ -76,7 +76,7 @@ export const MediaGrid = ({
         onSearch={onSearch}
         onSort={onSort}
       />
-      {total === 0 && (
+      {total === 0 && !isPending && (
         <div className={empty()}>
           {search ? (
             <Text variant="supporting">{t('noMatches', { search })}</Text>

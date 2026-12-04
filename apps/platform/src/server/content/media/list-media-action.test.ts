@@ -10,7 +10,7 @@ import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { MEDIA_SORT } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
-import { mockContentAssetRow } from '@shinefold/db/testing/content-assets/fixtures';
+import { mockMediaContentAssetRow } from '@shinefold/db/testing/content-assets/fixtures';
 
 import { listMediaAction } from './list-media-action';
 import { loadMediaStorageState } from './load-media-storage-state';
@@ -25,7 +25,7 @@ vi.mock('@shinefold/db', () => ({
   queries: { contentAssets: { listContentAssetsPage: vi.fn() } },
 }));
 
-const MOCK_ROW = mockContentAssetRow(MOCK_TENANT_ID, {
+const MOCK_ROW = mockMediaContentAssetRow(MOCK_TENANT_ID, {
   originalFilename: MOCK_MEDIA_FILENAME,
 });
 const MOCK_STORAGE_STATE = {

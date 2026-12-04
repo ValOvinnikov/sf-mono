@@ -90,12 +90,17 @@ export const recordMediaUploadAction = async (
     if (stored.data.url !== blob.url) await storedFiles.discard(blob.url);
     storedFiles.add(stored.data.url);
 
-    const saved = await saveMediaUpload(allowance, {
-      ...stored.data,
-      originalFilename:
-        toMediaFilename(input.data.filename) || toMediaFilename(blob.pathname),
-      createdBy: allowance.userId,
-    });
+    const saved = await saveMediaUpload(
+      allowance,
+      {
+        ...stored.data,
+        originalFilename:
+          toMediaFilename(input.data.filename) ||
+          toMediaFilename(blob.pathname),
+        createdBy: allowance.userId,
+      },
+      logContext,
+    );
     if (!saved.ok) {
       const { failure, isStoredFileTaken } = saved.error;
       return await refuse(
@@ -103,11 +108,11 @@ export const recordMediaUploadAction = async (
         isStoredFileTaken ? stored.data.url : undefined,
       );
     }
-    const { asset, replacedUrl } = saved.data;
+    const { asset, isReplace } = saved.data;
     await storedFiles.deleteAll(asset.url);
     await retireReplacedMediaFile(allowance.tenantId, saved.data, logContext);
     logger.info(
-      replacedUrl ? MEDIA_LOG.FILE_REPLACED : MEDIA_LOG.UPLOAD_RECORDED,
+      isReplace ? MEDIA_LOG.FILE_REPLACED : MEDIA_LOG.UPLOAD_RECORDED,
       { ...logContext, assetId: asset.id },
     );
 

@@ -4,14 +4,11 @@ import { CONTENT_EDITOR_LOG } from '@platform/constants/content-editor';
 import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
-import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
-import { isErrorProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { validateContentDocument } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 import { hasLength } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
@@ -21,6 +18,7 @@ import {
   findSectionDocument,
   type TContentRevisionInput,
 } from './admit-content-revision-action';
+import { blockingContentProblems } from './blocking-content-problems';
 import { changedElsewhereValues } from './changed-elsewhere-values';
 import type {
   TPublishContentRefusal,
@@ -75,12 +73,17 @@ export const publishContentAction = async (
       return refuse(CONTENT_PUBLISH_REFUSAL.READ_ONLY);
     }
 
+    const isCurrent = entry.revision === revision;
+    const draft = await queries.contentDocuments.getContentDocumentDraft(
+      tenant.id,
+      documentId,
+    );
+    if (!draft && isCurrent) {
+      return refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
+    }
     const problems =
-      entry.revision === revision
-        ? validateContentDocument(
-            entry.document,
-            await buildContentModelContext(tenant),
-          ).filter(isErrorProblem)
+      draft && isCurrent
+        ? await blockingContentProblems(tenant, draft.document)
         : [];
     if (hasLength(problems)) {
       return { outcome: ACTION_OUTCOME.INVALID, problems };

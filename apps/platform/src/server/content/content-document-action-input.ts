@@ -61,6 +61,9 @@ export const admitContentDocumentAction = async (
   };
 };
 
+type TDocumentTypeRefusal = (typeof CONTENT_DOCUMENT_REFUSAL)[
+  'NOT_FOUND' | 'PERMANENT' | 'OWNER_ONLY'];
+
 type TContentActionAsk = {
   viewer: TPlatformViewer;
   action: TContentAction;
@@ -70,7 +73,7 @@ export const documentTypeRefusal = (
   types: readonly string[],
   type: TMaybeUndefined<string>,
   { viewer, action }: TContentActionAsk,
-): TMaybeUndefined<TContentDocumentRefusal> => {
+): TMaybeUndefined<TDocumentTypeRefusal> => {
   if (!type || !isOneOf(types, type)) return CONTENT_DOCUMENT_REFUSAL.NOT_FOUND;
   if (isPermanentContentType(type)) return CONTENT_DOCUMENT_REFUSAL.PERMANENT;
 

@@ -1,7 +1,4 @@
-import {
-  TENANT_WRITE_REFUSAL,
-  type TTenantWriteRefusal,
-} from '@shinefold/config';
+import { TENANT_WRITE_REFUSAL } from '@shinefold/config';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { isTenantWritable } from '@shinefold/db/utils/is-tenant-writable/is-tenant-writable';
 import {
@@ -28,18 +25,25 @@ export const isRequestTenantActive = async (): Promise<boolean> => {
   return !isUndefined(tenant) && isTenantActive(tenant);
 };
 
+export type TTenantWriteRefusalDetail =
+  | { reason: typeof TENANT_WRITE_REFUSAL.UNRESOLVED }
+  | { reason: typeof TENANT_WRITE_REFUSAL.INACTIVE; tenantId: string };
+
 export const resolveWritableTenant = async (
   site: string,
-): Promise<TResult<string, TTenantWriteRefusal>> => {
+): Promise<TResult<string, TTenantWriteRefusalDetail>> => {
   const tenant = await resolveRequestTenant();
 
   if (!tenant) {
     logger.error(TENANT_WRITE_LOG.UNRESOLVED, { site });
-    return errorResult(TENANT_WRITE_REFUSAL.UNRESOLVED);
+    return errorResult({ reason: TENANT_WRITE_REFUSAL.UNRESOLVED });
   }
 
   if (!isTenantActive(tenant)) {
-    return errorResult(TENANT_WRITE_REFUSAL.INACTIVE);
+    return errorResult({
+      reason: TENANT_WRITE_REFUSAL.INACTIVE,
+      tenantId: tenant.id,
+    });
   }
 
   return okResult(tenant.id);

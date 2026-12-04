@@ -13,6 +13,7 @@ type TProps = {
 };
 
 export async function generateMetadata(): Promise<Metadata> {
+  await requireDashboardContentEditor();
   return pageMetadata('contentMedia');
 }
 

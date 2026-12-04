@@ -48,7 +48,8 @@ export const MediaPicker = ({
     useMediaPickerListing(isOpen);
   const loaded = listing?.result.isLoaded ? listing.result : undefined;
   const tiles = loaded?.tiles ?? [];
-  const findSearchInput = useMediaPickerFocus(isOpen && Boolean(loaded));
+  const hasFailed = Boolean(listing) && !loaded && !isPending;
+  const findSearchInput = useMediaPickerFocus(isOpen && !hasFailed);
 
   const uploadChoice = usePickerUploadChoice(tenantId, isOpen);
 
@@ -120,11 +121,13 @@ export const MediaPicker = ({
       {uploadChoice.hasChoiceFailed && (
         <Alert type={ALERT_TYPE.ERROR} description={t('uploadNotChosen')} />
       )}
-      {loaded ? (
+      {hasFailed ? (
+        <MediaPickerStatus onRetry={reload} />
+      ) : (
         <MediaGrid
           tiles={tiles}
-          total={loaded.total}
-          totalPages={loaded.totalPages}
+          total={loaded?.total ?? 0}
+          totalPages={loaded?.totalPages ?? 0}
           listQuery={query}
           upload={
             gridUpload && {
@@ -140,11 +143,6 @@ export const MediaPicker = ({
             onPick: setPickedId,
             onChoose: chooseId,
           }}
-        />
-      ) : (
-        <MediaPickerStatus
-          hasFailed={Boolean(listing) && !isPending}
-          onRetry={reload}
         />
       )}
       {gridUpload && (

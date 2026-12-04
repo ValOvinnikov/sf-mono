@@ -2348,6 +2348,12 @@
         "file": "packages/config/src/constants/currency.ts"
       },
       {
+        "ref": "MEDIA_USAGE.ALL",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/media-usage.ts"
+      },
+      {
         "ref": "DATA_REQUEST_KIND_FILTER.ALL",
         "scope": "app:platform",
         "from": "@platform/constants/data-request",
@@ -5990,6 +5996,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/link.ts"
+      },
+      {
+        "ref": "TRANSLATION_STATE.MISSING",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-language",
+        "file": "apps/platform/src/constants/content-language.ts"
       }
     ],
     "NETWORK_LIMIT": [
@@ -6104,6 +6116,22 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/media-sort.ts"
+      }
+    ],
+    "USED": [
+      {
+        "ref": "MEDIA_USAGE.USED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/media-usage.ts"
+      }
+    ],
+    "UNUSED": [
+      {
+        "ref": "MEDIA_USAGE.UNUSED",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/media-usage.ts"
       }
     ],
     "CORE": [
@@ -8680,6 +8708,12 @@
         "scope": "db",
         "from": "@shinefold/db/constants",
         "file": "packages/db/src/constants/content.ts"
+      },
+      {
+        "ref": "TRANSLATION_STATE.IN_TRASH",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-language",
+        "file": "apps/platform/src/constants/content-language.ts"
       }
     ],
     "ID_TAKEN": [
@@ -11340,6 +11374,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.create_translation_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.CREATE_TRANSLATION_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_export.arguments_invalid": [
       {
         "ref": "CONTENT_EXPORT_LOG.ARGUMENTS_INVALID",
@@ -11474,6 +11516,14 @@
         "file": "apps/platform/src/constants/content-language.ts"
       }
     ],
+    "BEING_ADDED": [
+      {
+        "ref": "TRANSLATION_STATE.BEING_ADDED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-language",
+        "file": "apps/platform/src/constants/content-language.ts"
+      }
+    ],
     "UNTRANSLATED": [
       {
         "ref": "CONTENT_LIST_STATUS.UNTRANSLATED",
@@ -11485,6 +11535,14 @@
     "page": [
       {
         "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "AT_CEILING": [
+      {
+        "ref": "CONTENT_DOCUMENT_REFUSAL.AT_CEILING",
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
@@ -11614,6 +11672,58 @@
         "scope": "app:web",
         "from": "@web/constants/pricing",
         "file": "apps/web/src/constants/pricing.ts"
+      }
+    ],
+    "TEMPLATES": [
+      {
+        "ref": "OWNER_ONLY_SECTION.TEMPLATES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      },
+      {
+        "ref": "PARITY_BOARD.TEMPLATES",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "NAVIGATION": [
+      {
+        "ref": "OWNER_ONLY_SECTION.NAVIGATION",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      }
+    ],
+    "FOOTER": [
+      {
+        "ref": "OWNER_ONLY_SECTION.FOOTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      },
+      {
+        "ref": "LOOK_ROW.FOOTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/look-row",
+        "file": "apps/platform/src/constants/look-row.ts"
+      }
+    ],
+    "REDIRECTS": [
+      {
+        "ref": "OWNER_ONLY_SECTION.REDIRECTS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
+      }
+    ],
+    "SITE_DETAILS": [
+      {
+        "ref": "OWNER_ONLY_SECTION.SITE_DETAILS",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-permissions",
+        "file": "apps/platform/src/constants/content-permissions.ts"
       }
     ],
     "CREATE": [
@@ -13538,14 +13648,6 @@
         "file": "apps/platform/src/constants/look-row.ts"
       }
     ],
-    "FOOTER": [
-      {
-        "ref": "LOOK_ROW.FOOTER",
-        "scope": "app:platform",
-        "from": "@platform/constants/look-row",
-        "file": "apps/platform/src/constants/look-row.ts"
-      }
-    ],
     "SECOND": [
       {
         "ref": "LOOK_SAMPLE_FAQ_ITEM.SECOND",
@@ -13675,6 +13777,14 @@
     "media.file_replaced": [
       {
         "ref": "MEDIA_LOG.FILE_REPLACED",
+        "scope": "app:platform",
+        "from": "@platform/constants/media",
+        "file": "apps/platform/src/constants/media.ts"
+      }
+    ],
+    "media.replace_limit_recheck_failed": [
+      {
+        "ref": "MEDIA_LOG.REPLACE_LIMIT_RECHECK_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
@@ -14053,14 +14163,6 @@
     "POST_EDITOR": [
       {
         "ref": "PARITY_BOARD.POST_EDITOR",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "TEMPLATES": [
-      {
-        "ref": "PARITY_BOARD.TEMPLATES",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"

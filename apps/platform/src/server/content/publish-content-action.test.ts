@@ -62,9 +62,8 @@ const MOCK_PUBLISHED_BEFORE = mockLinkDocument({ title: MOCK_PERSON_NAME });
 const publishFaker = createMockFaker(8416);
 const MOCK_MISSING_TITLE = mockContentProblem(['title']);
 
-const { getContentDocument, publishContentDocument } = vi.mocked(
-  queries.contentDocuments,
-);
+const { getContentDocument, getContentDocumentDraft, publishContentDocument } =
+  vi.mocked(queries.contentDocuments);
 
 const publish = (section: TEditableContentSection = CONTENT_SECTION.LINKS) =>
   publishContentAction(MOCK_TENANT_ID, section, MOCK_CONTENT_DOCUMENT_ID, {
@@ -84,6 +83,7 @@ describe(publishContentAction, () => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(validateContentDocument).mockReturnValue([]);
     getContentDocument.mockResolvedValue(mockStoredContentDocument());
+    getContentDocumentDraft.mockResolvedValue(mockStoredContentDocument());
     publishContentDocument.mockResolvedValue(
       publishedDocument(MOCK_PUBLISHED_BEFORE),
     );
@@ -136,6 +136,52 @@ describe(publishContentAction, () => {
       problems: [MOCK_MISSING_TITLE],
     });
     expect(publishContentDocument).not.toHaveBeenCalled();
+  });
+
+  it('says there is nothing to publish when there is no draft', async () => {
+    getContentDocumentDraft.mockResolvedValueOnce(undefined);
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH,
+    });
+    expect(validateContentDocument).not.toHaveBeenCalled();
+    expect(publishContentDocument).not.toHaveBeenCalled();
+  });
+
+  it('says the document changed elsewhere when another publish cleared the draft', async () => {
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({ revision: MOCK_NEXT_CONTENT_REVISION }),
+    );
+    getContentDocumentDraft.mockResolvedValueOnce(undefined);
+    publishContentDocument.mockResolvedValueOnce(
+      errorResult({
+        revision: MOCK_NEXT_CONTENT_REVISION,
+        updatedAt: MOCK_STORED_AT,
+        updatedByName: MOCK_PERSON_NAME,
+      }),
+    );
+
+    await expect(publish()).resolves.toEqual(
+      expect.objectContaining({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE,
+      }),
+    );
+  });
+
+  it('validates the draft', async () => {
+    const draft = mockLinkDocument({ title: publishFaker.lorem.words() });
+    getContentDocumentDraft.mockResolvedValueOnce(
+      mockStoredContentDocument({ document: draft }),
+    );
+
+    await publish();
+
+    expect(validateContentDocument).toHaveBeenCalledWith(
+      draft,
+      expect.anything(),
+    );
   });
 
   it('publishes a draft whose only problem is a warning', async () => {

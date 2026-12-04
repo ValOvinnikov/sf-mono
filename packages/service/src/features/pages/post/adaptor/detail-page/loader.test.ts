@@ -18,7 +18,10 @@ import {
 } from '@shinefold/service/testing/entities/fixtures';
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
 import { MOCK_NEWSLETTER_MODULE_ID } from '@shinefold/service/testing/modules/fixtures';
-import { mockRawPostDetail } from '@shinefold/service/testing/pages/post-detail/fixtures';
+import {
+  MOCK_POST_UPDATED_AT,
+  mockRawPostDetail,
+} from '@shinefold/service/testing/pages/post-detail/fixtures';
 import {
   MOCK_AUTHOR_CACHE_TAG,
   MOCK_LINK_TARGET_CACHE_TAGS,
@@ -135,6 +138,26 @@ describe(getPost, () => {
     expect({ title, description }).toEqual({
       title: MOCK_META_TITLE,
       description: MOCK_META_DESCRIPTION,
+    });
+  });
+
+  it('dates a never-published draft by its last edit', async () => {
+    const { publishedAt } = await loadPost({ publishedAt: null });
+
+    expect(publishedAt).toBe(MOCK_POST_UPDATED_AT);
+  });
+
+  it('titles the seo of a post with no authored seo after the post', async () => {
+    const { seo } = await loadPost({
+      headingBlock: mockRawHeadingBlock(MOCK_PAGE_POST_TITLE),
+      seo: null,
+    });
+
+    const { title, description } = seo;
+
+    expect({ title, description }).toEqual({
+      title: MOCK_PAGE_POST_TITLE,
+      description: undefined,
     });
   });
 
