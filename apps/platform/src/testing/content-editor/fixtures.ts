@@ -8,12 +8,8 @@ import {
   LOCALE_ISO_CODES,
   PERSON_TYPE,
   POST_PAGE_TYPE,
-  SOCIAL_PLATFORMS,
 } from '@shinefold/config/constants';
-import type {
-  TContentModelContext,
-  TContentValue,
-} from '@shinefold/config/content-model';
+import type { TContentModelContext } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import type { TContentDocumentEntry } from '@shinefold/db/queries/content-documents/content-document-copy';
@@ -112,16 +108,6 @@ export const mockPersonDocument = (
   _id: MOCK_CONTENT_DOCUMENT_ID,
   _type: PERSON_TYPE,
   name: MOCK_PERSON_NAME,
-  ...overrides,
-});
-
-export const mockSocialProfile = (
-  overrides: Partial<TContentValue> = {},
-): TContentValue => ({
-  _key: contentEditorFaker.string.alphanumeric(12),
-  _type: 'socialProfile',
-  link: { _type: 'reference', _ref: contentEditorFaker.string.uuid() },
-  platform: SOCIAL_PLATFORMS.GITHUB,
   ...overrides,
 });
 

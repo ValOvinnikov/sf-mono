@@ -49,8 +49,10 @@ export const TenantsView = ({
         actions={
           <LinkButton
             href={adminRoutes.newTenant()}
-            variant={BUTTON_VARIANT.PRIMARY}
-            focusGround={FOCUS_RING_GROUND.BG}
+            buttonStyle={{
+              variant: BUTTON_VARIANT.PRIMARY,
+              focusGround: FOCUS_RING_GROUND.BG,
+            }}
           >
             <Icon name={ICONS.PLUS} size={ICON_SIZE.XL} />
             {t('addTenant')}

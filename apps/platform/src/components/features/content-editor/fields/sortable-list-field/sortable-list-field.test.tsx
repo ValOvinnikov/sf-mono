@@ -4,13 +4,13 @@ import messages from '@platform/i18n/messages/en.json';
 import {
   MOCK_SOCIAL_LINKS_PATH,
   mockPersonDocument,
-  mockSocialProfile,
 } from '@platform/testing/content-editor/fixtures';
 import {
   buttonNamed,
   listRowTitles,
 } from '@platform/testing/content-editor/list-rows';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
+import { mockSocialProfile } from '@platform/testing/content-editor/social-profile-fixtures';
 import { screen, within } from '@platform/testing/custom-render';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
 import {

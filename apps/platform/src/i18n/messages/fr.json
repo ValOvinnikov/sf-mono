@@ -38,6 +38,7 @@
     "subscribers": "Abonnés",
     "contentMore": "Plus de contenu",
     "contentEditor": "Modifier le contenu",
+    "contentGuide": "Guide",
     "contentList": "Contenu",
     "contentSiteDetails": "Détails du site",
     "contentPages": "Pages",
@@ -3420,7 +3421,33 @@
         "reloadFailed": "Modifications annulées, mais la page n’a pas pu se recharger. Actualisez-la pour voir ce que voient les lecteurs."
       }
     },
-    "openPreview": "Ouvrir l’aperçu"
+    "openPreview": "Ouvrir l’aperçu",
+    "imageField": {
+      "choose": "Choisir",
+      "replace": "Remplacer",
+      "focalPoint": "Point focal",
+      "remove": "Retirer",
+      "chooseNamed": "Choisir {field}",
+      "replaceNamed": "Remplacer {field}",
+      "focalPointNamed": "Point focal de {field}",
+      "removeNamed": "Retirer {field}",
+      "deleted": "Cette image a été supprimée des Médias. Choisissez-en une autre ou retirez-la.",
+      "noImage": "Aucune image choisie.",
+      "focalPointTitle": "Point focal pour cet usage",
+      "useImageFocalPoint": "Utiliser le point focal de l’image",
+      "done": "Terminé",
+      "loadFailed": "Impossible de charger cette image.",
+      "retry": "Réessayer"
+    },
+    "mediaPicker": {
+      "title": "Choisir une image",
+      "cancel": "Annuler",
+      "choose": "Choisir",
+      "loading": "Chargement des images…",
+      "loadFailed": "Les images n’ont pas pu être chargées. Réessayez.",
+      "retry": "Réessayer",
+      "uploadNotChosen": "Image importée, mais impossible de la choisir. Choisissez-la dans la liste."
+    }
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -3530,10 +3557,6 @@
     "restoreFailed": "Impossible de restaurer. Réessayez."
   },
   "contentDocumentForm": {
-    "show": "Afficher",
-    "hide": "Masquer",
-    "showSection": "Afficher {title}",
-    "hideSection": "Masquer {title}",
     "switchOn": "Oui",
     "switchOff": "Non",
     "comingSoon": "Vous pourrez bientôt modifier ceci ici.",
@@ -3567,10 +3590,14 @@
   },
   "pageEditor": {
     "templatePlacement": "Partagé par toutes les pages qui utilisent ce modèle.",
+    "pageCard": "Page",
+    "titleHint": "Le nom de cette page dans votre liste de pages. Les lecteurs ne le voient jamais.",
+    "headingCoveredByHero": "Le modèle de cette page a un bandeau, les lecteurs voient donc celui-ci à la place de ce titre.",
     "sections": "Sections de cette page",
-    "sectionCount": "{count, plural, one {# section} other {# sections}}",
-    "details": "Détails de la page",
-    "searchAndSharing": "Recherche et partage"
+    "sectionsOptional": "Facultatif. Seule cette page les affiche, après celles du modèle.",
+    "noSections": "Cette page n’a pas de sections propres. Elle affiche celles de son modèle.",
+    "sectionCount": "{count, plural, =0 {Aucune section} one {# section} other {# sections}}",
+    "searchAndSharing": "SEO et partage sur les réseaux sociaux"
   },
   "contentPreview": {
     "paneHeading": "Aperçu · brouillon",
@@ -4002,7 +4029,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4056,7 +4083,7 @@
           "label": "Afficher la navigation de section sur cette page"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4133,7 +4160,7 @@
           "help": "Le court résumé que les lecteurs ouvrent depuis la page de l’article."
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4163,7 +4190,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4199,7 +4226,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4229,7 +4256,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         },
         "taxonomyList": {
           "label": "Liste de taxonomie"
@@ -4268,7 +4295,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4298,7 +4325,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         },
         "taxonomyList": {
           "label": "Liste de taxonomie"
@@ -4331,7 +4358,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4368,7 +4395,7 @@
           "label": "Contenu"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4398,7 +4425,7 @@
           "label": "Sections"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4436,7 +4463,7 @@
           "label": "Contenu"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4463,7 +4490,7 @@
           "label": "Contenu"
         },
         "seo": {
-          "label": "Recherche et partage"
+          "label": "SEO et partage sur les réseaux sociaux"
         }
       }
     },
@@ -4485,7 +4512,11 @@
       "fields": {
         "summary": {
           "label": "Contenu",
-          "help": "Les lecteurs voient exactement ceci. Rédigez en prose et n’utilisez une liste que là où l’article énumère."
+          "help": "Les lecteurs voient exactement ceci. Rédigez en prose et n’utilisez une liste que là où l’article énumère.",
+          "problems": {
+            "MAX_WORDS": "{limit} mots au maximum.",
+            "MAX": "{limit} paragraphes ou éléments de liste au maximum."
+          }
         },
         "generatedAt": {
           "label": "Généré le"
@@ -4496,34 +4527,34 @@
       }
     },
     "seo": {
-      "title": "Recherche et partage",
+      "title": "SEO et partage sur les réseaux sociaux",
       "fields": {
         "metaTitle": {
-          "label": "Titre pour la recherche",
+          "label": "Titre Meta",
           "help": "Le titre affiché dans les résultats de recherche et les onglets du navigateur."
         },
         "metaDescription": {
-          "label": "Description pour la recherche",
+          "label": "Description Meta",
           "help": "Le résumé affiché sous le titre dans les résultats de recherche. Visez une ou deux phrases."
         },
         "openGraph": {
-          "label": "Aperçu de partage"
+          "label": "Partage sur les réseaux sociaux (Open Graph)"
         }
       }
     },
     "openGraph": {
-      "title": "Aperçu de partage",
+      "title": "Partage sur les réseaux sociaux (Open Graph)",
       "fields": {
         "ogTitle": {
-          "label": "Titre de partage",
+          "label": "Titre pour les réseaux sociaux",
           "help": "Le titre affiché quand la page est partagée sur les réseaux sociaux."
         },
         "ogDescription": {
-          "label": "Description de partage",
+          "label": "Description pour les réseaux sociaux",
           "help": "La description affichée quand la page est partagée sur les réseaux sociaux."
         },
         "ogImage": {
-          "label": "Image de partage",
+          "label": "Image pour les réseaux sociaux",
           "help": "L’image affichée quand la page est partagée. 1200×630 px conviennent le mieux."
         }
       }
@@ -6557,6 +6588,15 @@
           "label": "Texte"
         }
       }
+    },
+    "imageWithAlt": {
+      "title": "Image",
+      "fields": {
+        "alt": {
+          "label": "Texte alternatif",
+          "help": "Décrivez l’image pour les lecteurs d’écran et les moteurs de recherche."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -6639,6 +6679,16 @@
     "moveFailed": "Le déplacement a échoué. Réessayez.",
     "changedElsewhere": "Cette page a été modifiée ailleurs. Rechargez la page pour voir la dernière version."
   },
+  "guide": {
+    "sidebar": "Barre latérale",
+    "openGuide": "Ouvrir le guide",
+    "openGuideAriaLabel": "Ouvrir le guide {title}",
+    "editPage": "Modifier la page",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "description": "Un guide : un ensemble de pages avec une barre latérale, comme une documentation ou un manuel.",
+    "topOf": "Cette page est la page principale de {title}.",
+    "partOf": "Cette page fait partie de {title}."
+  },
   "postEditor": {
     "editPost": "Modifier l’article",
     "tabsLabel": "Article ou détails",
@@ -6650,8 +6700,38 @@
     "preview": "Aperçu",
     "publishing": "Publication",
     "organise": "Organiser",
-    "searchAndSharing": "Recherche et partage",
-    "layout": "Mise en page"
+    "searchAndSharing": "SEO et partage sur les réseaux sociaux",
+    "layout": "Mise en page",
+    "summary": {
+      "title": "Résumé",
+      "toReview": "À relire",
+      "notes": {
+        "BEFORE_FIRST_PUBLISH": "Un résumé est rédigé pour vous lors de la première publication.",
+        "WAITING_TO_GO_LIVE": "Un résumé est rédigé quand cet article est mis en ligne.",
+        "TO_REVIEW": "Un résumé a été rédigé à partir de cet article. Relisez-le avant que les lecteurs le voient : publier l’approuve.",
+        "NO_SUMMARY": "Pas encore de résumé."
+      },
+      "writing": "Rédaction d’un résumé…",
+      "wordCount": "{count, plural, one {# mot} other {# mots}}",
+      "review": "Relire",
+      "edit": "Modifier",
+      "writeYourself": "L’écrire vous-même",
+      "allowance": "{left} sur {total} restants ce mois-ci",
+      "dialog": {
+        "loading": "Chargement du résumé…",
+        "wordCount": "{count} mots sur {max}",
+        "save": "Enregistrer le résumé",
+        "cancel": "Annuler",
+        "saved": "Résumé enregistré.",
+        "saveFailed": "Impossible d’enregistrer le résumé. Réessayez."
+      }
+    }
+  },
+  "contentLanguage": {
+    "switcherLabel": "Langue : {language}",
+    "defaultLanguage": "Langue par défaut",
+    "keptTitle": "{language} n'est pas en ligne avec votre formule",
+    "keptDescription": "Les lecteurs ne voient pas ce que vous écrivez en {language}. C'est conservé et remis en ligne dès que votre formule l'inclut."
   },
   "postNewsletter": {
     "title": "Newsletter",

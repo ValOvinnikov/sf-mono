@@ -24,7 +24,7 @@ type TUseMediaUploadOptions = {
   tenantId: string;
   uploadLimitBytes: number;
   remainingBytes: number;
-  onUploaded?: () => void;
+  onUploaded?: (assetId: string) => void;
 };
 
 export const useMediaUpload = ({
@@ -60,7 +60,7 @@ export const useMediaUpload = ({
       );
       if (isOutcomeSuccess(result)) {
         update(id, { phase: MEDIA_UPLOAD_PHASE.DONE });
-        onUploaded?.();
+        onUploaded?.(result.asset.id);
       } else if (isOutcomeRefused(result)) {
         update(id, {
           phase: MEDIA_UPLOAD_PHASE.REFUSED,

@@ -5,7 +5,11 @@ import {
   type TPreviewDevice,
 } from '@platform/constants/preview';
 import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
-import { boxOf, isOnOneLine } from '@platform/testing/parity/element-box';
+import {
+  boxOf,
+  boxOfButton,
+  isOnOneLine,
+} from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { page } from 'vitest/browser';
 
@@ -112,8 +116,6 @@ const renderTable = (
 
 const boxOfText = (text: string) =>
   boxOf(page.getByText(text, { exact: true }));
-
-const boxOfButton = (name: string) => boxOf(page.getByRole('button', { name }));
 
 const expectPhoneRow = () => {
   const title = boxOfText(MOCK_TITLE);

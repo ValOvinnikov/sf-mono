@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 
 import { paginationVariants } from './pagination-variants';
 
-type TPaginationTarget =
+export type TPaginationTarget =
   | { pageHref: TPageHref; onPageChange?: never }
   | { onPageChange: (page: number) => void; pageHref?: never };
 
@@ -39,8 +39,7 @@ export const Pagination = ({
       return (
         <LinkButton
           href={pageHref(target)}
-          size={SIZE.SM}
-          focusGround={focusGround}
+          buttonStyle={{ size: SIZE.SM, focusGround }}
         >
           {label}
         </LinkButton>

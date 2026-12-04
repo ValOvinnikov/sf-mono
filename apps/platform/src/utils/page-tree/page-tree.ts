@@ -60,6 +60,7 @@ export const buildPageTree = (
   pageRows: readonly TPageListRow[],
   contentLanguages: TContentListLanguages,
   documentHref: (id: string) => string,
+  shownLanguage: TLocaleIsoCode = contentLanguages.defaultLanguage,
 ): TPageTree => {
   const listRowsById = indexBy(
     toContentListRows(
@@ -70,7 +71,7 @@ export const buildPageTree = (
     ({ id }) => id,
   );
   const inputs: TPageTreeInput[] = pageRows
-    .filter(({ language }) => language === contentLanguages.defaultLanguage)
+    .filter(({ language }) => language === shownLanguage)
     .flatMap((row) => {
       const listRow = listRowsById[row.id];
       if (!listRow) return [];
@@ -78,7 +79,7 @@ export const buildPageTree = (
       return [
         {
           ...listRow,
-          language: contentLanguages.defaultLanguage,
+          language: shownLanguage,
           revision: row.revision,
           parentId: row.parentId ?? null,
           isGuide: row.hasSectionNavigation,

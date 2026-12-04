@@ -1,3 +1,4 @@
+import { SANITY_BUILT_IN_TYPE } from '@platform/constants/content-editor';
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import {
   MOCK_LINK_TITLE,
@@ -40,7 +41,10 @@ describe(loadReferencedDocuments, () => {
     const documents = await loadReferencedDocuments(
       MOCK_TENANT,
       mockLinkDocument({
-        internalReference: { _type: 'reference', _ref: MOCK_PAGE_ID },
+        internalReference: {
+          _type: SANITY_BUILT_IN_TYPE.REFERENCE,
+          _ref: MOCK_PAGE_ID,
+        },
       }),
     );
 

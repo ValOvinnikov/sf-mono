@@ -41,7 +41,7 @@ Landing pages are the site's free-form pages, and they nest: an editor puts a pa
 
 - **Public** — `[tenant]/[locale]/[...slug]` renders every Landing page at its full path. Home is not part of the tree; top-level pages sit directly under `/`.
 - **Studio** — Pages → Landing is a page tree: each page with children opens as "Page" plus a drag-orderable "Section pages" list (`@sanity/orderable-document-list`). Redirects live under Settings → Redirect.
-- **Platform** — on a Postgres site, More → Redirects lists every redirect with its from and to addresses, kind and who added it when; an automatic one is read-only (see [content-editor](./content-editor.md)).
+- **Platform** — on a Postgres site, More → Redirects lists every redirect with its from and to addresses, kind and who added it when; a manual one is edited and published there, and an automatic one is read-only, refused on save, publish and duplicate by the server, but can still be deleted (see [content-editor](./content-editor.md)).
 - Moving a page (slug or parent) and publishing it runs the wrapped Publish action, which writes the redirect before the publish.
 
 ## Data

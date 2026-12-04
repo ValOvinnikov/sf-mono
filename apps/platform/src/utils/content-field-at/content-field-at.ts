@@ -1,5 +1,5 @@
 import { formedMemberType } from '@platform/utils/content-field-at/formed-member-type';
-import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
+import { getNestedFields } from '@platform/utils/content-field-kind/content-field-kind';
 import { contentFieldCopyKey } from '@platform/utils/content-model-copy/content-model-copy';
 import { isMemberSegment } from '@platform/utils/content-path/content-path';
 import { FIELD_KIND } from '@shinefold/config/constants';
@@ -44,7 +44,7 @@ const walkFields = (
   }
 
   const copyKey = contentFieldCopyKey(walk.copyKey, field.name);
-  const group = getGroupFields(field);
+  const group = getNestedFields(field);
   const steps = [
     ...walk.steps,
     { name: field.name, containerType: group?.typeName },
@@ -111,7 +111,7 @@ const walkMember = (
   }
 
   const memberField = findMemberField(field.of, member);
-  const group = memberField && getGroupFields(memberField);
+  const group = memberField && getNestedFields(memberField);
 
   return group
     ? walkFields(

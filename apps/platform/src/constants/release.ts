@@ -92,3 +92,10 @@ export const RELEASE_LOG = {
   TENANT_MIGRATIONS_DISPATCH_SKIPPED:
     'releases.tenant_migrations_dispatch_skipped',
 } as const;
+
+export const RELEASE_COMMITS_COLUMN = {
+  SHA: 'SHA',
+  MESSAGE: 'MESSAGE',
+  AUTHOR: 'AUTHOR',
+  DATE: 'DATE',
+} as const;
