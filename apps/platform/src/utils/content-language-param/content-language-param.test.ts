@@ -15,7 +15,7 @@ import {
   chosenContentLanguageTag,
   contentLanguageTag,
   knownContentLanguageTag,
-  readContentLanguageParam,
+  requestedContentLanguage,
   withContentLanguageParam,
 } from './content-language-param';
 
@@ -26,33 +26,35 @@ const MOCK_FRAGMENT = '#body';
 const LIST_PATH = adminRoutes.dashboardContent(CONTENT_SECTION.POSTS);
 const FRENCH_QUERY = `${CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE}=${LOCALE_BCP47_TAGS.FR}`;
 
-describe(readContentLanguageParam, () => {
+describe(requestedContentLanguage, () => {
   it.each([
-    ['absent', undefined, MOCK_LANGUAGES],
-    ['an unknown tag', MOCK_UNKNOWN_TAG, MOCK_LANGUAGES],
+    ['absent', undefined, MOCK_LANGUAGES.offered],
+    ['an unknown tag', MOCK_UNKNOWN_TAG, MOCK_LANGUAGES.offered],
     [
       'a language the site does not offer',
       LOCALE_BCP47_TAGS.FR,
-      MOCK_LANGUAGES,
+      MOCK_LANGUAGES.offered,
     ],
-    ['the default language’s own tag', LOCALE_BCP47_TAGS.EN, MOCK_LANGUAGES],
-    [
-      'any tag on a site with one language',
-      LOCALE_BCP47_TAGS.NL,
-      mockContentLanguageState({ offered: [EN], live: [EN] }),
-    ],
-  ])('reads %s as the default language', (_case, param, languages) => {
-    expect(readContentLanguageParam(param, languages)).toBe(EN);
-  });
+    ['any other tag on a site with one language', LOCALE_BCP47_TAGS.NL, [EN]],
+  ])(
+    'requests no language when the parameter is %s',
+    (_case, param, offered) => {
+      expect(requestedContentLanguage(param, offered)).toBeUndefined();
+    },
+  );
 
   it.each([
-    ['an offered language’s tag', LOCALE_BCP47_TAGS.NL],
+    ['the default language’s own tag', LOCALE_BCP47_TAGS.EN, EN],
+    ['an offered language’s tag', LOCALE_BCP47_TAGS.NL, NL],
     [
       'the first of a repeated parameter',
       [LOCALE_BCP47_TAGS.NL, LOCALE_BCP47_TAGS.EN],
+      NL,
     ],
-  ])('reads %s', (_case, param) => {
-    expect(readContentLanguageParam(param, MOCK_LANGUAGES)).toBe(NL);
+  ])('requests %s', (_case, param, expected) => {
+    expect(requestedContentLanguage(param, MOCK_LANGUAGES.offered)).toBe(
+      expected,
+    );
   });
 });
 

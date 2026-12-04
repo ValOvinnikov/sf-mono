@@ -34,12 +34,6 @@ export const requestedContentLanguage = (
   return offered.find((language) => LOCALE_BCP47_TAGS[language] === tag);
 };
 
-export const readContentLanguageParam = (
-  param: TSearchParam,
-  { defaultLanguage, offered }: Omit<TContentLanguages, 'live'>,
-): TLocaleIsoCode =>
-  requestedContentLanguage(param, offered) ?? defaultLanguage;
-
 export const contentLanguageTag = ({
   current,
   defaultLanguage,
