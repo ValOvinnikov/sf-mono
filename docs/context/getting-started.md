@@ -208,6 +208,7 @@ dev; no CI job runs them.
 | `content-rich-text.spec.ts`     | the Postgres owner            | bold, italic, a list and links in a bio and an FAQ answer survive publish and reload                                                                              |
 | `media.spec.ts`                 | the Postgres owner            | an uploaded image's focal point and alt text save, the picker fills a person's image, an image in use cannot be deleted, and a renamed text file is refused       |
 | `post-editor.spec.ts`           | the Postgres owner            | a published post reaches the blog index; a post scheduled a day ahead shows Scheduled and stays off it                                                            |
+| `pages-and-modules.spec.ts`     | the Postgres owner            | a new call to action shows in the preview and, published, on the site with its bold word; a library module edited on a second page is copied, leaving the first   |
 | `sign-up-and-edit-home.spec.ts` | the siteless QA user          | a site created through onboarding reaches ready, and a published home-page heading reaches the site                                                               |
 
 `sign-up-and-edit-home.spec.ts` needs dev's platform on
