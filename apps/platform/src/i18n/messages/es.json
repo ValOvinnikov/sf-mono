@@ -7433,7 +7433,6 @@
       "review": "Revisar",
       "edit": "Editar",
       "writeYourself": "Escribirlo tú",
-      "allowance": "Quedan {left} de {total} este mes",
       "write": {
         "again": "Volver a escribir",
         "one": "Escribir uno",
@@ -7456,6 +7455,26 @@
         "saved": "Resumen guardado.",
         "saveFailed": "No se ha podido guardar el resumen. Inténtalo de nuevo."
       }
+    },
+    "aiAssist": {
+      "suggest": "Sugerir",
+      "suggestAgain": "Sugerir de nuevo",
+      "againShort": "De nuevo",
+      "suggestLabel": "{field, select, INTRODUCTION {Sugerir una introducción} META_TITLE {Sugerir un metatítulo} META_DESCRIPTION {Sugerir una metadescripción} SOCIAL_TITLE {Sugerir un título para redes sociales} SOCIAL_DESCRIPTION {Sugerir una descripción para redes sociales} other {}}",
+      "suggestAgainLabel": "Sugerir de nuevo: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} other {}}",
+      "writing": "Escribiendo…",
+      "writingStatus": "Escribiendo una sugerencia para: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} other {}}",
+      "suggested": "Sugerido",
+      "keep": "Conservar",
+      "clear": "Borrar",
+      "failed": "Ahora mismo no hemos podido escribir una sugerencia. Inténtalo de nuevo o escríbela tú.",
+      "usedUp": "No te quedan asistencias de IA este mes. Llegan más el {date}.",
+      "plansLink": "Ver planes",
+      "placeholder": "Escribe uno o pulsa Sugerir",
+      "usedUpPlaceholder": "Escribe uno",
+      "count": "Te quedan {left} de {total} asistencias de IA este mes",
+      "fillEmpty": "{count, plural, one {Sugerir el campo vacío} other {Sugerir los # campos vacíos}}",
+      "toReview": "{count} por revisar"
     }
   },
   "contentLanguage": {

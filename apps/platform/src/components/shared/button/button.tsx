@@ -41,7 +41,7 @@ export const Button = ({
   type = 'button',
   isDisabled,
   isAriaDisabled = false,
-  isPending = false,
+  isPending: isPendingProp,
   pendingLabel,
   onClick,
   children,
@@ -56,6 +56,8 @@ export const Button = ({
   hasArrow,
   ref,
 }: TButtonProps) => {
+  const isPending = isPendingProp ?? false;
+  const canBePending = !isUndefined(isPendingProp);
   const { root, faces, idleFace, busyFace, busyGlyph, srOnlyStatus } =
     buttonVariants({ variant, size, focusGround, isPending });
   const hasPendingLabel = !isUndefined(pendingLabel);
@@ -112,7 +114,7 @@ export const Button = ({
         aria-label={ariaLabel}
         title={title}
       >
-        {isUnstyled ? (
+        {isUnstyled || !canBePending ? (
           <>{isPending ? busyContent : children}</>
         ) : (
           <span className={faces()}>

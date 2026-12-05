@@ -34,7 +34,9 @@ import { toEditorSchema } from './to-editor-schema';
 import { toStoredRichText } from './to-stored-rich-text';
 
 export type TRichTextFieldProps = {
-  formField: Omit<TFormFieldProps, 'children' | 'actions'>;
+  formField: Omit<TFormFieldProps, 'children' | 'actions' | 'label'> & {
+    label: string;
+  };
   shape: TRichTextShape;
   path: TContentPath;
   value: readonly unknown[];

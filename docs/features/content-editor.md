@@ -714,7 +714,8 @@ and Publish as the standard view, laid out in two columns.
 - The writing column is one card: a labelled "Title" input in 20px semibold
   bound to `headingBlock.heading`, which also keeps the internal `title`
   equal to it on every change; a labelled auto-growing "Introduction"
-  (`headingBlock.supportingText`, placeholder "Add an introduction"); and the
+  (`headingBlock.supportingText`, placeholder "Add an introduction", at
+  least two lines tall, its text muted); and the
   body through `ContentField`, whose "Text" label and hint are for screen
   readers only. Title and Introduction are outlined in `platform-line` at
   rest, the field border on hover and the focus ring on focus.
@@ -754,8 +755,9 @@ and Publish as the standard view, laid out in two columns.
   and after every publish, reload and summary save
   (`read-post-summary-action.ts`: the draft's summary, its word count, the
   post as unpublished, scheduled or live from its published copy, and
-  "{left} of {total} left this month" from
-  `countAiAssistsThisMonth` and `aiAssistsPerMonth`). It says a
+  the shared count "{left} of {total} AI assists left this month"
+  (`ai-assists-left/`) from `countAiAssistsThisMonth` and
+  `aiAssistsPerMonth`). It says a
   summary comes with the first publish, or at go-live for a post dated
   ahead; after the first publish of a live post with none it shows "Writing
   a summary…" and re-reads every 10 seconds, six times, then falls to "No
@@ -767,7 +769,7 @@ and Publish as the standard view, laid out in two columns.
   it shows the word count and no buttons.
 - With the site's AI assistance mode Off (`isAiOff` on the read, from
   `getAiAssistanceMode`), the card mentions no AI: no Review, Write again,
-  Write one or "{left} of {total} left this month", no "written for you"
+  Write one or the AI assists count, no "written for you"
   note and no "Writing a summary…" after a first publish. A summary already
   in the draft stays as text with Edit and its word count; a post without one
   says "No summary yet." and offers "Write it yourself".
@@ -817,6 +819,36 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   or "Available once the post is live."); only a failure says "Couldn't write
   a summary. Try again." The confirm text says "the last one" when one is
   left.
+- AI suggestions (`post-ai-assist-provider/`) reach Introduction, Meta
+  title, Meta description, Social title and Social description
+  (`AI_TEXT_FIELDS`, located by `AI_TEXT_FIELD_PATH`). The provider hands
+  each field its header action, mark, notes and control state through
+  `ContentFieldAssistContext`, which `ContentFieldControl` and
+  `HeadingTextField` read. Suggest shows only while the field is empty or
+  still marked ("Suggest again"); a typed field has none. Writing keeps the
+  button's size and place ("Writing…"), makes the field read-only and leaves
+  the rest of the form usable. A suggestion fills the field as a draft change,
+  tints it, puts "Suggested" in its label and offers Keep and Clear; Keep or
+  any edit drops the mark, Clear empties the field. The mark is the hidden
+  `aiSuggestedFields` list, saved with the draft. A failed try says "We
+  couldn't write a suggestion just now…" under the field until the next try
+  or the first typed character. With no assists left the button is locked and
+  the field says when more arrive, with "See plans" (`plansPageUrl`); the
+  field itself is never locked. Below `md` the buttons sit in a row under the
+  field ("Suggest", or "Again" beside Keep and Clear). The SEO card footer
+  offers "Suggest the {n} empty fields" (one request, capped at the assists
+  left; hidden below `md`) beside the shared count, and its header counts the
+  fields "to review". With the mode Off, or on an archived site, nothing AI
+  renders. Each press first flushes the draft (`draftSave.saveNow()`), since
+  the web app writes from the stored draft, then calls
+  `suggest-post-fields-action.ts`: it refuses a malformed request
+  (`NOT_FOUND`), an archived site, AI Off or fewer assists left than fields,
+  then `POST`s `{ tenantId, postId, language, fields }` to the web app's
+  `/api/generate-skim/suggest` (`request-post-suggestions.ts`, 90 seconds).
+  A 403 re-checks the refusal; anything else is logged as
+  `ai_suggest.failed` (or `_skipped`) and fails every field asked for. A
+  field the answer leaves unfilled fails alone. The count re-reads after
+  every answer.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
@@ -2286,7 +2318,9 @@ view and reorder, move and sub-page actions, what an Editor sees on owner-only c
 section cards, sections opened in place and their shared save status, layout, preview pane, frame messages and preview action, template card and their loaders, the form
 engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the post's Summary card, dialog and its read and
-save actions, the reference pickers, their
+save actions, the post's AI suggestions and their action (with a parity test
+against the AiField board's field states, SEO card, introduction and Summary
+count), the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,

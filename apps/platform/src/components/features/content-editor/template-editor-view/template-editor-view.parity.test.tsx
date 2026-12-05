@@ -19,23 +19,6 @@ import { page } from 'vitest/browser';
 
 import { TemplateEditorView } from './template-editor-view';
 
-vi.mock('@platform/server/content/media/get-field-images-action', () => ({}));
-vi.mock('@platform/server/content/media/list-media-action', () => ({}));
-vi.mock(
-  '@platform/server/content/list-reference-candidates-action',
-  () => ({}),
-);
-vi.mock('@platform/server/content/list-saved-links-action', () => ({}));
-vi.mock(
-  '@platform/server/content/media/record-media-upload-action',
-  () => ({}),
-);
-vi.mock('@platform/server/content/resolve-rich-text-links-action', () => ({}));
-vi.mock(
-  '@platform/server/content/save-pasted-rich-text-links-action',
-  () => ({}),
-);
-vi.mock('@platform/server/content/save-rich-text-link-action', () => ({}));
 vi.mock('@platform/server/content/resolve-content-preview-action');
 
 const t = makeEnTranslator('templateEditor');

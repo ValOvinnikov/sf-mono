@@ -9698,6 +9698,12 @@
         "file": "apps/platform/src/constants/accordion.ts"
       },
       {
+        "ref": "AI_SUGGEST_PLACEMENT.ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-assistance",
+        "file": "apps/platform/src/constants/ai-assistance.ts"
+      },
+      {
         "ref": "MODULE_TYPE_GLYPH_SIZE.ROW",
         "scope": "app:platform",
         "from": "@platform/constants/module-type-glyph",
@@ -9846,6 +9852,204 @@
         "scope": "app:platform",
         "from": "@platform/constants/activity",
         "file": "apps/platform/src/constants/activity.ts"
+      }
+    ],
+    "ai_suggest.skipped": [
+      {
+        "ref": "AI_SUGGEST_LOG.SKIPPED",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-assistance",
+        "file": "apps/platform/src/constants/ai-assistance.ts"
+      }
+    ],
+    "ai_suggest.failed": [
+      {
+        "ref": "AI_SUGGEST_LOG.FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-assistance",
+        "file": "apps/platform/src/constants/ai-assistance.ts"
+      }
+    ],
+    "HEADER": [
+      {
+        "ref": "AI_SUGGEST_PLACEMENT.HEADER",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-assistance",
+        "file": "apps/platform/src/constants/ai-assistance.ts"
+      },
+      {
+        "ref": "LOOK_ROW.HEADER",
+        "scope": "app:platform",
+        "from": "@platform/constants/look-row",
+        "file": "apps/platform/src/constants/look-row.ts"
+      }
+    ],
+    "suggest-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGEST_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "field-rest": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_REST",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "writing-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.WRITING_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "field-writing": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_WRITING",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "suggested-badge": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGESTED_BADGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "suggest-again-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGEST_AGAIN_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "field-suggested": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_SUGGESTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "keep-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.KEEP_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "clear-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.CLEAR_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "field-failed": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "failed-message": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FAILED_MESSAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "used-up-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.USED_UP_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "field-used-up": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_USED_UP",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "used-up-message": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.USED_UP_MESSAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "field-off": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_OFF",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "seo-to-review": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SEO_TO_REVIEW",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "seo-footer-action": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SEO_FOOTER_ACTION",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "seo-footer-count": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SEO_FOOTER_COUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "introduction-suggest": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.INTRODUCTION_SUGGEST",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "introduction-field": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.INTRODUCTION_FIELD",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "summary-count": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUMMARY_COUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
       }
     ],
     "aria-activedescendant": [
@@ -10140,6 +10344,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "alert": [
+      {
+        "ref": "ARIA_ROLE.ALERT",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-role",
+        "file": "apps/platform/src/constants/aria-role.ts"
       }
     ],
     "list": [
@@ -13990,14 +14202,6 @@
         "file": "apps/platform/src/constants/look-row.ts"
       }
     ],
-    "HEADER": [
-      {
-        "ref": "LOOK_ROW.HEADER",
-        "scope": "app:platform",
-        "from": "@platform/constants/look-row",
-        "file": "apps/platform/src/constants/look-row.ts"
-      }
-    ],
     "SECOND": [
       {
         "ref": "LOOK_SAMPLE_FAQ_ITEM.SECOND",
@@ -14546,6 +14750,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/page-tree",
         "file": "apps/platform/src/constants/page-tree.ts"
+      }
+    ],
+    "AI_FIELD": [
+      {
+        "ref": "PARITY_BOARD.AI_FIELD",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "AI_MARK": [
@@ -15151,6 +15363,46 @@
     "contentAlignment": [
       {
         "ref": "POST_FIELD.CONTENT_ALIGNMENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "metaTitle": [
+      {
+        "ref": "SEO_FIELD_NAME.META_TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "metaDescription": [
+      {
+        "ref": "SEO_FIELD_NAME.META_DESCRIPTION",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "openGraph": [
+      {
+        "ref": "SEO_FIELD_NAME.OPEN_GRAPH",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "ogTitle": [
+      {
+        "ref": "SEO_FIELD_NAME.OG_TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "ogDescription": [
+      {
+        "ref": "SEO_FIELD_NAME.OG_DESCRIPTION",
         "scope": "app:platform",
         "from": "@platform/constants/post-editor",
         "file": "apps/platform/src/constants/post-editor.ts"

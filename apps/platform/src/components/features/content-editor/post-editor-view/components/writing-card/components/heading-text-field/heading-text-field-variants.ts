@@ -11,8 +11,8 @@ export const headingTextFieldVariants = tv({
         'h-auto text-platform-20 leading-7 font-semibold md:text-platform-20 md:leading-7',
       ],
       false: [
-        'resize-none field-sizing-content',
-        'text-platform-16 leading-6 md:text-platform-15',
+        'min-h-[68px] resize-none field-sizing-content',
+        'text-platform-16 leading-6 text-platform-muted md:text-platform-15',
         'placeholder:text-platform-muted',
       ],
     },

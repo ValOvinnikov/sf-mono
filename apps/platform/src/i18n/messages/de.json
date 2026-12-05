@@ -7433,7 +7433,6 @@
       "review": "Prüfen",
       "edit": "Bearbeiten",
       "writeYourself": "Selbst schreiben",
-      "allowance": "{left} von {total} diesen Monat übrig",
       "write": {
         "again": "Neu schreiben",
         "one": "Jetzt schreiben",
@@ -7456,6 +7455,26 @@
         "saved": "Zusammenfassung gespeichert.",
         "saveFailed": "Die Zusammenfassung konnte nicht gespeichert werden. Versuche es noch einmal."
       }
+    },
+    "aiAssist": {
+      "suggest": "Vorschlagen",
+      "suggestAgain": "Erneut vorschlagen",
+      "againShort": "Erneut",
+      "suggestLabel": "{field, select, INTRODUCTION {Einleitung vorschlagen} META_TITLE {Meta-Titel vorschlagen} META_DESCRIPTION {Meta-Beschreibung vorschlagen} SOCIAL_TITLE {Social-Media-Titel vorschlagen} SOCIAL_DESCRIPTION {Social-Media-Beschreibung vorschlagen} other {}}",
+      "suggestAgainLabel": "Erneut vorschlagen: {field, select, INTRODUCTION {Einleitung} META_TITLE {Meta-Titel} META_DESCRIPTION {Meta-Beschreibung} SOCIAL_TITLE {Social-Media-Titel} SOCIAL_DESCRIPTION {Social-Media-Beschreibung} other {}}",
+      "writing": "Wird geschrieben…",
+      "writingStatus": "Vorschlag für {field, select, INTRODUCTION {Einleitung} META_TITLE {Meta-Titel} META_DESCRIPTION {Meta-Beschreibung} SOCIAL_TITLE {Social-Media-Titel} SOCIAL_DESCRIPTION {Social-Media-Beschreibung} other {}} wird geschrieben",
+      "suggested": "Vorgeschlagen",
+      "keep": "Behalten",
+      "clear": "Leeren",
+      "failed": "Wir konnten gerade keinen Vorschlag schreiben. Versuch es noch einmal oder schreib ihn selbst.",
+      "usedUp": "Für diesen Monat sind keine KI-Hilfen mehr übrig. Neue gibt es am {date}.",
+      "plansLink": "Tarife ansehen",
+      "placeholder": "Schreib einen oder tippe auf Vorschlagen",
+      "usedUpPlaceholder": "Schreib einen",
+      "count": "{left} von {total} KI-Hilfen in diesem Monat übrig",
+      "fillEmpty": "{count, plural, one {Das leere Feld vorschlagen} other {Die # leeren Felder vorschlagen}}",
+      "toReview": "{count} zu prüfen"
     }
   },
   "contentLanguage": {

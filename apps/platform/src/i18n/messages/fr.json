@@ -7433,7 +7433,6 @@
       "review": "Relire",
       "edit": "Modifier",
       "writeYourself": "L’écrire vous-même",
-      "allowance": "{left} sur {total} restants ce mois-ci",
       "write": {
         "again": "Réécrire",
         "one": "En rédiger un",
@@ -7456,6 +7455,26 @@
         "saved": "Résumé enregistré.",
         "saveFailed": "Impossible d’enregistrer le résumé. Réessayez."
       }
+    },
+    "aiAssist": {
+      "suggest": "Suggérer",
+      "suggestAgain": "Suggérer à nouveau",
+      "againShort": "À nouveau",
+      "suggestLabel": "{field, select, INTRODUCTION {Suggérer une introduction} META_TITLE {Suggérer un méta-titre} META_DESCRIPTION {Suggérer une méta-description} SOCIAL_TITLE {Suggérer un titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {Suggérer une description pour les réseaux sociaux} other {}}",
+      "suggestAgainLabel": "Suggérer à nouveau : {field, select, INTRODUCTION {introduction} META_TITLE {méta-titre} META_DESCRIPTION {méta-description} SOCIAL_TITLE {titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {description pour les réseaux sociaux} other {}}",
+      "writing": "Rédaction…",
+      "writingStatus": "Rédaction d’une suggestion : {field, select, INTRODUCTION {introduction} META_TITLE {méta-titre} META_DESCRIPTION {méta-description} SOCIAL_TITLE {titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {description pour les réseaux sociaux} other {}}",
+      "suggested": "Suggéré",
+      "keep": "Garder",
+      "clear": "Effacer",
+      "failed": "Nous n’avons pas pu rédiger de suggestion pour le moment. Réessayez, ou rédigez-la vous-même.",
+      "usedUp": "Il ne vous reste plus d’aides IA ce mois-ci. Les prochaines arrivent le {date}.",
+      "plansLink": "Voir les offres",
+      "placeholder": "Rédigez-en une, ou appuyez sur Suggérer",
+      "usedUpPlaceholder": "Rédigez-en une",
+      "count": "{left} aides IA sur {total} restantes ce mois-ci",
+      "fillEmpty": "{count, plural, one {Suggérer le champ vide} other {Suggérer les # champs vides}}",
+      "toReview": "{count} à vérifier"
     }
   },
   "contentLanguage": {

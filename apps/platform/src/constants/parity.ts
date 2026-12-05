@@ -9,6 +9,7 @@ export const PARITY_ANCHOR_ATTRIBUTE = 'data-parity-anchor';
 export const PARITY_LENGTH_TOLERANCE_PX = 1;
 
 export const PARITY_BOARD = {
+  AI_FIELD: 'AI_FIELD',
   AI_MARK: 'AI_MARK',
   AI_PUBLISH: 'AI_PUBLISH',
   MAIN: 'MAIN',
@@ -74,6 +75,7 @@ export const PAGE_EDITOR_BOARD_FIELD_ANCHOR = 'button-label';
 const PARITY_BOARD_DIRECTORY = 'docs/design-reference/content-editor';
 
 export const PARITY_BOARD_PATH = {
+  [PARITY_BOARD.AI_FIELD]: `${PARITY_BOARD_DIRECTORY}/AiField.html`,
   [PARITY_BOARD.AI_MARK]: `${PARITY_BOARD_DIRECTORY}/AiMark.html`,
   [PARITY_BOARD.AI_PUBLISH]: `${PARITY_BOARD_DIRECTORY}/AiPublish.html`,
   [PARITY_BOARD.MAIN]: `${PARITY_BOARD_DIRECTORY}/Main.html`,

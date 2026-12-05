@@ -16,6 +16,7 @@ import {
   mockInPlaceActions,
   mockModulePickerActions,
 } from '@platform/testing/content-editor/page-editor-fixtures';
+import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import { mockUnsettledPostNewsletterSetup } from '@platform/testing/content-editor/post-newsletter-fixtures';
 import { mockPostSummarySetup } from '@platform/testing/content-editor/post-summary-fixtures';
 import { mockPublishSetActions } from '@platform/testing/content-editor/publish-set-fixtures';
@@ -51,6 +52,7 @@ export const mockPostEditorViewProps = (): TPostEditorViewProps => ({
   post: {
     summary: mockPostSummarySetup(),
     newsletter: mockUnsettledPostNewsletterSetup(),
+    aiAssist: mockPostAiAssistSetup(),
   },
   sections: {
     moduleUses: {},

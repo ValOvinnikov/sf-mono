@@ -1,3 +1,4 @@
+import type { TContentFieldAssist } from '@platform/components/features/content-editor/content-document-form/content-field/content-field-assist-context';
 import type { TContentFieldCopy } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import type { TContentPath, TField } from '@shinefold/config/content-model';
@@ -19,4 +20,5 @@ export type TFieldKindProps = {
   copy: TContentFieldCopy;
   access: TFieldKindAccess;
   dependentFields?: ReactNode;
+  assist?: TContentFieldAssist;
 };

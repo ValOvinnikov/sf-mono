@@ -1,3 +1,5 @@
+import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
+import type { TContentPath } from '@shinefold/config/content-model';
 import {
   HEADING_BLOCK_FIELD,
   HERO_IMAGE_FIELD,
@@ -53,3 +55,47 @@ export const POST_SIDE_PANEL_FIELDS: readonly string[] = [
   ...POST_SEARCH_AND_SHARING_FIELDS,
   ...POST_LAYOUT_FIELDS,
 ];
+
+export const SEO_FIELD_NAME = {
+  META_TITLE: 'metaTitle',
+  META_DESCRIPTION: 'metaDescription',
+  OPEN_GRAPH: 'openGraph',
+  OG_TITLE: 'ogTitle',
+  OG_DESCRIPTION: 'ogDescription',
+} as const;
+
+export const AI_TEXT_FIELDS = [
+  AI_ASSIST_FIELD.INTRODUCTION,
+  AI_ASSIST_FIELD.META_TITLE,
+  AI_ASSIST_FIELD.META_DESCRIPTION,
+  AI_ASSIST_FIELD.SOCIAL_TITLE,
+  AI_ASSIST_FIELD.SOCIAL_DESCRIPTION,
+] as const;
+
+export type TAiTextField = (typeof AI_TEXT_FIELDS)[number];
+
+export const AI_SEO_FIELDS = AI_TEXT_FIELDS.filter(
+  (field) => field !== AI_ASSIST_FIELD.INTRODUCTION,
+);
+
+export const AI_TEXT_FIELD_PATH = {
+  [AI_ASSIST_FIELD.INTRODUCTION]: [
+    POST_FIELD.HEADING_BLOCK,
+    POST_FIELD.SUPPORTING_TEXT,
+  ],
+  [AI_ASSIST_FIELD.META_TITLE]: [POST_FIELD.SEO, SEO_FIELD_NAME.META_TITLE],
+  [AI_ASSIST_FIELD.META_DESCRIPTION]: [
+    POST_FIELD.SEO,
+    SEO_FIELD_NAME.META_DESCRIPTION,
+  ],
+  [AI_ASSIST_FIELD.SOCIAL_TITLE]: [
+    POST_FIELD.SEO,
+    SEO_FIELD_NAME.OPEN_GRAPH,
+    SEO_FIELD_NAME.OG_TITLE,
+  ],
+  [AI_ASSIST_FIELD.SOCIAL_DESCRIPTION]: [
+    POST_FIELD.SEO,
+    SEO_FIELD_NAME.OPEN_GRAPH,
+    SEO_FIELD_NAME.OG_DESCRIPTION,
+  ],
+} as const satisfies Record<TAiTextField, TContentPath>;

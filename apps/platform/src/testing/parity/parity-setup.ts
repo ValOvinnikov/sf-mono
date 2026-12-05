@@ -25,6 +25,23 @@ vi.mock('@platform/server/platform-admins/invite-admin-action');
 vi.mock('@platform/server/platform-admins/remove-admin-action');
 vi.mock('@platform/server/platform-admins/resend-admin-invite-action');
 vi.mock('@platform/server/platform-admins/cancel-admin-invite-action');
+vi.mock('@platform/server/content/media/get-field-images-action', () => ({}));
+vi.mock('@platform/server/content/media/list-media-action', () => ({}));
+vi.mock(
+  '@platform/server/content/list-reference-candidates-action',
+  () => ({}),
+);
+vi.mock('@platform/server/content/list-saved-links-action', () => ({}));
+vi.mock(
+  '@platform/server/content/media/record-media-upload-action',
+  () => ({}),
+);
+vi.mock('@platform/server/content/resolve-rich-text-links-action', () => ({}));
+vi.mock(
+  '@platform/server/content/save-pasted-rich-text-links-action',
+  () => ({}),
+);
+vi.mock('@platform/server/content/save-rich-text-link-action', () => ({}));
 vi.mock('next/navigation', async () =>
   (await import('@platform/testing/next-navigation-mock')).nextNavigationMock(),
 );

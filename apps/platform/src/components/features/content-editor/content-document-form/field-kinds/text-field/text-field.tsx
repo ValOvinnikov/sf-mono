@@ -14,13 +14,20 @@ export const TextField = ({
   onChange,
   copy,
   access,
+  assist,
 }: TFieldKindProps) => (
-  <FormField {...toFormFieldProps(copy, access)}>
+  <FormField {...toFormFieldProps(copy, access, false, assist)}>
     <Textarea
       rows={field.kind === FIELD_KIND.TEXT ? field.rows : undefined}
       value={readText(value)}
       onChange={(text) => onChange(toStoredText(text))}
-      isReadOnly={access.isReadOnly || Boolean(access.lockReason)}
+      isReadOnly={
+        access.isReadOnly ||
+        Boolean(access.lockReason) ||
+        assist?.control.isReadOnly
+      }
+      className={assist?.control.className}
+      placeholder={assist?.control.placeholder}
     />
   </FormField>
 );

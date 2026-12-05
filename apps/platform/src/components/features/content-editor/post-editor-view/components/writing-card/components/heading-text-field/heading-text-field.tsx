@@ -1,6 +1,10 @@
 'use client';
 
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import {
+  ContentFieldAssistContext,
+  useContentDocumentForm,
+} from '@platform/components/features/content-editor/content-document-form';
+import { withAssistBadge } from '@platform/components/features/content-editor/content-document-form/field-kinds/form-field-props';
 import {
   readText,
   toStoredText,
@@ -12,6 +16,7 @@ import { FormField } from '@platform/components/shared/form-field';
 import { TextInput } from '@platform/components/shared/text-input';
 import { Textarea } from '@platform/components/shared/textarea';
 import { POST_FIELD } from '@platform/constants/post-editor';
+import { useContext } from 'react';
 
 import { headingTextFieldVariants } from './heading-text-field-variants';
 
@@ -38,7 +43,11 @@ export const HeadingTextField = ({
   const titleRevealId = useRevealFocus([POST_FIELD.TITLE]);
   const blockRevealId = useRevealFocus([POST_FIELD.HEADING_BLOCK]);
   const { readOnlyNoticeId } = useContentDocumentForm();
-  const control = headingTextFieldVariants({ isTitle });
+  const assist = useContext(ContentFieldAssistContext)?.(path);
+  const control = headingTextFieldVariants({
+    isTitle,
+    class: assist?.control.className,
+  });
 
   if (!state) {
     return null;
@@ -49,6 +58,7 @@ export const HeadingTextField = ({
   const changeText = (text: string) => {
     setValue(toStoredText(text));
     if (isTitle) titleState?.setValue(toStoredText(text));
+    assist?.onType();
   };
 
   return (
@@ -56,8 +66,10 @@ export const HeadingTextField = ({
       <div id={isTitle ? titleRevealId : undefined}>
         <div id={isTitle ? blockRevealId : undefined}>
           <FormField
-            label={label}
+            label={withAssistBadge(label, assist)}
             error={problem}
+            actions={assist?.actions}
+            footer={assist?.footer}
             control={{ describedBy: readOnlyNoticeId }}
           >
             {isTitle ? (
@@ -73,7 +85,7 @@ export const HeadingTextField = ({
                 onChange={changeText}
                 placeholder={placeholder}
                 rows={1}
-                isReadOnly={isReadOnly}
+                isReadOnly={isReadOnly || assist?.control.isReadOnly}
                 className={control}
               />
             )}

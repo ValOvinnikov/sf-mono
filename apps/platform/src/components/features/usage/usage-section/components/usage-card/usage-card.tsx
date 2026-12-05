@@ -1,12 +1,11 @@
 import { Card } from '@platform/components/shared/card';
 import { CardFooterNote } from '@platform/components/shared/card-footer-note';
 import { TextLink } from '@platform/components/shared/text-link';
+import { plansPageUrl } from '@platform/server/billing/plans-page-url';
 import { loadUsageMeters } from '@platform/server/usage/load-usage-meters';
 import type { TUsageLinks } from '@platform/server/usage/usage-meter-sources';
 import { allowanceResetsOn } from '@platform/utils/allowance-resets-on/allowance-resets-on';
-import { env } from '@platform/utils/env/env';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
-import { toPricingPageUrl } from '@platform/utils/pricing-page-url/pricing-page-url';
 import { TENANT_PLAN } from '@shinefold/config';
 import { getFormatter, getTranslations } from 'next-intl/server';
 
@@ -32,10 +31,7 @@ export const UsageCard = async ({
   const resetsOn = allowanceResetsOn(format);
   const plansUrl =
     hasPlansFooter && tenant.plan !== TENANT_PLAN.GROWTH
-      ? toPricingPageUrl({
-          marketingSiteUrl: env.MARKETING_SITE_URL,
-          rootDomain: env.TENANT_ROOT_DOMAIN,
-        })
+      ? plansPageUrl()
       : undefined;
   const { body, band } = usageCardVariants();
 

@@ -579,6 +579,15 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ACTIVITY_DETAIL**: `CHANGED_FIELDS`, `STUDIO_INVITE_SENT`, `STUDIO_INVITE_UNSENT`, `MAIN_ADDRESS_CHANGED`, `CUSTOM_DOMAIN_REQUESTED`, `CUSTOM_DOMAIN_REMOVED`, `ADDITIONAL_LANGUAGES`, `SUSPENSION_REASON`, `SUSPENSION_REFERENCE`, `PLAN`, `PLAN_CHANGED`, `SIGN_IN_PROVIDER`, `CLIENT_SECRET_REPLACED`, `GRANT_ITEM`, `GRANT_EXPIRY`, `GRANT_UNTIL_REVOKED`, `GRANT_NOTE`
 
+### `@platform/constants/ai-assistance` — `apps/platform/src/constants/ai-assistance.ts`
+
+- **AI_SUGGEST_LOG**: `SKIPPED`=`"ai_suggest.skipped"`, `FAILED`=`"ai_suggest.failed"`
+- **AI_SUGGEST_PLACEMENT**: `HEADER`, `ROW`
+
+### `@platform/constants/ai-field-parity` — `apps/platform/src/constants/ai-field-parity.ts`
+
+- **AI_FIELD_BOARD_PARITY_NAME**: `SUGGEST_BUTTON`=`"suggest-button"`, `FIELD_REST`=`"field-rest"`, `WRITING_BUTTON`=`"writing-button"`, `FIELD_WRITING`=`"field-writing"`, `SUGGESTED_BADGE`=`"suggested-badge"`, `SUGGEST_AGAIN_BUTTON`=`"suggest-again-button"`, `FIELD_SUGGESTED`=`"field-suggested"`, `KEEP_BUTTON`=`"keep-button"`, `CLEAR_BUTTON`=`"clear-button"`, `FIELD_FAILED`=`"field-failed"`, `FAILED_MESSAGE`=`"failed-message"`, `USED_UP_BUTTON`=`"used-up-button"`, `FIELD_USED_UP`=`"field-used-up"`, `USED_UP_MESSAGE`=`"used-up-message"`, `FIELD_OFF`=`"field-off"`, `SEO_TO_REVIEW`=`"seo-to-review"`, `SEO_FOOTER_ACTION`=`"seo-footer-action"`, `SEO_FOOTER_COUNT`=`"seo-footer-count"`, `INTRODUCTION_SUGGEST`=`"introduction-suggest"`, `INTRODUCTION_FIELD`=`"introduction-field"`, `SUMMARY_COUNT`=`"summary-count"`
+
 ### `@platform/constants/aria-attribute` — `apps/platform/src/constants/aria-attribute.ts`
 
 - **ARIA_ATTRIBUTE**: `ACTIVEDESCENDANT`=`"aria-activedescendant"`, `BUSY`=`"aria-busy"`, `CHECKED`=`"aria-checked"`, `CONTROLS`=`"aria-controls"`, `CURRENT`=`"aria-current"`, `DESCRIBEDBY`=`"aria-describedby"`, `DISABLED`=`"aria-disabled"`, `EXPANDED`=`"aria-expanded"`, `HASPOPUP`=`"aria-haspopup"`, `HIDDEN`=`"aria-hidden"`, `INVALID`=`"aria-invalid"`, `KEYSHORTCUTS`=`"aria-keyshortcuts"`, `LABEL`=`"aria-label"`, `LABELLEDBY`=`"aria-labelledby"`, `LIVE`=`"aria-live"`, `MODAL`=`"aria-modal"`, `MULTILINE`=`"aria-multiline"`, `POSINSET`=`"aria-posinset"`, `PRESSED`=`"aria-pressed"`, `READONLY`=`"aria-readonly"`, `SELECTED`=`"aria-selected"`, `SETSIZE`=`"aria-setsize"`, `SORT`=`"aria-sort"`, `VALUEMAX`=`"aria-valuemax"`, `VALUENOW`=`"aria-valuenow"`, `VALUETEXT`=`"aria-valuetext"`
@@ -589,7 +598,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/aria-role` — `apps/platform/src/constants/aria-role.ts`
 
-- **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `ROWHEADER`=`"rowheader"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `LIST`=`"list"`, `RADIO`=`"radio"`
+- **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `ROWHEADER`=`"rowheader"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `ALERT`=`"alert"`, `LIST`=`"list"`, `RADIO`=`"radio"`
 
 ### `@platform/constants/asset-upload` — `apps/platform/src/constants/asset-upload.ts`
 
@@ -984,7 +993,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
-- **PARITY_BOARD**: `AI_MARK`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
+- **PARITY_BOARD**: `AI_FIELD`, `AI_MARK`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
 - **AI_MARK_BOARD_PARITY_NAME**: `MARK_TEXT`=`"mark-text"`, `MARK_BRAND`=`"mark-brand"`, `MARK_ON_DARK`=`"mark-on-dark"`, `MARK_14`=`"mark-14"`, `MARK_16`=`"mark-16"`, `MARK_20`=`"mark-20"`, `MARK_24`=`"mark-24"`, `MARK_48`=`"mark-48"`, `SPINNER_14`=`"spinner-14"`, `SPINNER_18`=`"spinner-18"`, `SPINNER_24`=`"spinner-24"`
 - **AI_PUBLISH_BOARD_PARITY_NAME**: `MODE_AUTOMATIC`=`"mode-automatic"`, `MODE_ON_REQUEST`=`"mode-on-request"`, `MODE_OFF`=`"mode-off"`, `ASSIST_COUNT`=`"assist-count"`
@@ -1011,6 +1020,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/post-editor` — `apps/platform/src/constants/post-editor.ts`
 
 - **POST_FIELD**: `HEADING`=`"heading"`, `SUPPORTING_TEXT`=`"supportingText"`, `CONTENT`=`"content"`, `AUTHOR`=`"author"`, `TAGS`=`"tags"`, `SEND_TO_SUBSCRIBERS`=`"sendToSubscribers"`, `SEO`=`"seo"`, `CONTENT_ALIGNMENT`=`"contentAlignment"`
+- **SEO_FIELD_NAME**: `META_TITLE`=`"metaTitle"`, `META_DESCRIPTION`=`"metaDescription"`, `OPEN_GRAPH`=`"openGraph"`, `OG_TITLE`=`"ogTitle"`, `OG_DESCRIPTION`=`"ogDescription"`
 
 ### `@platform/constants/post-summary` — `apps/platform/src/constants/post-summary.ts`
 

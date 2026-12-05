@@ -66,7 +66,7 @@ type TFormFieldControl = {
 };
 
 export type TFormFieldProps = {
-  label: string;
+  label: ReactNode;
   hint?: ReactNode;
   error?: string;
   children: ReactNode;

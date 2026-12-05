@@ -8,7 +8,7 @@ import {
   mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
-import { mockGeneratedPostTakeaways } from '@platform/testing/content-editor/post-summary-fixtures';
+import { mockGeneratedPostTakeaways } from '@platform/testing/content-editor/post-takeaways-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import {
   MOCK_TENANT_ID,

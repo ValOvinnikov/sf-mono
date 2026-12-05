@@ -12,12 +12,15 @@ export const StringField = ({
   onChange,
   copy,
   access,
+  assist,
 }: TFieldKindProps) => (
-  <FormField {...toFormFieldProps(copy, access)}>
+  <FormField {...toFormFieldProps(copy, access, false, assist)}>
     <TextInput
       value={readText(value)}
       onChange={(text) => onChange(toStoredText(text))}
-      isReadOnly={access.isReadOnly}
+      isReadOnly={access.isReadOnly || assist?.control.isReadOnly}
+      className={assist?.control.className}
+      placeholder={assist?.control.placeholder}
     />
   </FormField>
 );
