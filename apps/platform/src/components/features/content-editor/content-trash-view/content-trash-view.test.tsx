@@ -16,8 +16,10 @@ import {
 } from '@platform/testing/content-editor/trash-fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { MOCK_TRASHED_IMAGE_BYTES } from '@platform/testing/media/storage';
 import { mockRouterRefresh } from '@platform/testing/mock-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -198,6 +200,29 @@ describe(`<${ContentTrashView.name}/>`, () => {
       CONTENT_TRASH_ITEM_KIND.IMAGE,
       MOCK_CONTENT_ASSET_ID,
     );
+  });
+
+  it('shows each image size and the storage images in Trash use', () => {
+    const image = {
+      itemKind: CONTENT_TRASH_ITEM_KIND.IMAGE,
+      sizeBytes: MOCK_TRASHED_IMAGE_BYTES,
+    };
+    setup({
+      rows: [
+        mockContentTrashRow({ ...image, id: MOCK_CONTENT_ASSET_ID }),
+        mockContentTrashRow({ ...image, id: MOCK_CONTENT_DOCUMENT_ID }),
+        mockContentTrashRow(),
+      ],
+    });
+    const sizes = screen.getAllByText(formatByteSize(MOCK_TRASHED_IMAGE_BYTES));
+    const storage = screen.getByText(
+      t('imagesStorage', {
+        size: formatByteSize(2 * MOCK_TRASHED_IMAGE_BYTES),
+      }),
+    );
+
+    expect(sizes).toHaveLength(2);
+    expect(storage).toBeInTheDocument();
   });
 
   it('offers an editor restore only and says who can delete for good', () => {

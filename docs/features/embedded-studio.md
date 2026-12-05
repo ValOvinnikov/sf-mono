@@ -290,10 +290,12 @@ https://sanity-cdn.com`, `img-src https://cdn.sanity.io` plus GitHub and
   Studio), show no Preview action.
 - The preview CSP comes from `next.config` `headers()`, so it applies only to a
   full page load: a client-side navigation into a preview route keeps the
-  Stripe-only `frame-src` and the frame is blocked. Anything that opens the
-  preview or a page editor (the Studio's preview action included) uses a full
-  navigation, never `Link` or `router.push`; `TextLink` does so by itself for
-  any route `isFramingRoute` matches.
+  Stripe-only `frame-src` and the frame is blocked. The Studio's preview
+  action uses a full navigation. Every other way in goes through `navigateTo`
+  or the app's `Link` (`GuardedLink`, which `TextLink` renders), and
+  `needsNewDocument(from, to)` decides: a framing route reached from a page
+  without the policy loads the whole document; one reached from another
+  framing route is an in-place `router.push`, since both share the policy.
 - The preview frame: a draft render can be steered by the editor framing it.
   The draft routes' layout (`~preview/layout.tsx`) wraps the page in
   `apps/web`'s `DraftPreviewFrame`, which listens for `postMessage` only from

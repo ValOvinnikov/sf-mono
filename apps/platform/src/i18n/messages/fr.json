@@ -1978,7 +1978,8 @@
     "postTab": "Article",
     "detailsTab": "Détails",
     "moduleTab": "Nouveau module",
-    "libraryTab": "Depuis la bibliothèque"
+    "libraryTab": "Depuis la bibliothèque",
+    "editLoading": "Chargement de la page…"
   },
   "languageNames": {
     "EN": "Anglais",
@@ -3697,6 +3698,8 @@
     "columnItem": "Élément",
     "columnKind": "Type",
     "kindImage": "Image",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Les images de la corbeille occupent {size} de votre stockage.",
     "columnDeleted": "Supprimé",
     "columnKeptFor": "Conservé",
     "columnActions": "Actions",
