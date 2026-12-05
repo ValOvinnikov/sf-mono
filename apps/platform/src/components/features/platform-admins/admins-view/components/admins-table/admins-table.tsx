@@ -4,6 +4,7 @@ import { Text } from '@platform/components/shared/text';
 import {
   DATA_TABLE_COLUMN,
   DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
 } from '@platform/constants/data-table';
 import {
   ADMINS_COLUMN,
@@ -27,7 +28,7 @@ export const AdminsTable = ({ admins }: TAdminsTableProps) => {
       items={admins}
       emptyMessage={t('empty')}
       ariaLabel={t('title')}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.ROWS}
       columns={[
         {
           key: ADMINS_COLUMN.NAME,

@@ -3,7 +3,10 @@ import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { LinkButton } from '@platform/components/shared/link-button';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
+import {
+  DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
+} from '@platform/constants/data-table';
 import { FINDINGS_COLUMN } from '@platform/constants/findings';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { adminRoutes } from '@platform/utils/routes/routes';
@@ -32,7 +35,7 @@ export const FindingsTable = ({ findings }: TFindingsTableProps) => {
       items={findings}
       emptyMessage={t('empty')}
       ariaLabel={tView('title')}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.ROWS}
       columns={[
         {
           key: FINDINGS_COLUMN.TENANT,

@@ -4,7 +4,11 @@ import {
   isString,
 } from '@shinefold/utils/primitives';
 
-import type { TContentRule, TRuleLevel } from '@shinefold/config/constants';
+import type {
+  TContentLookupRule,
+  TContentRule,
+  TRuleLevel,
+} from '@shinefold/config/constants';
 
 import type { TContentValue, TFieldScope } from './content-model-context';
 import type { TContentRuleParams } from './rule';
@@ -13,12 +17,18 @@ type TContentPathSegment = string | number | { _key: string };
 
 export type TContentPath = readonly TContentPathSegment[];
 
-export type TContentProblem = {
+type TContentProblemCode = TContentRule | TContentLookupRule;
+
+export type TContentProblem<
+  TCode extends TContentProblemCode = TContentProblemCode,
+> = {
   path: TContentPath;
   level: TRuleLevel;
-  code: TContentRule;
+  code: TCode;
   params: TContentRuleParams;
 };
+
+export type TRuleProblem = TContentProblem<TContentRule>;
 
 export type TRuleFinding = { path?: TContentPath; params?: TContentRuleParams };
 

@@ -2,10 +2,8 @@ export { ContentDocumentCard } from './components/content-document-card/content-
 export { ContentDocumentForm } from './content-document-form';
 export { useEditorDraftSave } from './draft-save-group';
 export { useDraftAutosave } from './use-draft-autosave';
-export {
-  ContentDocumentFormProvider,
-  useContentDocumentForm,
-} from './content-document-form-provider';
+export { useContentDocumentForm } from './content-document-form-context';
+export { ContentDocumentFormProvider } from './content-document-form-provider';
 export type {
   TContentDocumentActions,
   TContentDocumentSetup,

@@ -1,5 +1,5 @@
 import { ContentField } from '@platform/components/features/content-editor/content-document-form';
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-provider';
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-context';
 import { Card } from '@platform/components/shared/card';
 import { GrowthBadge } from '@platform/components/shared/growth-badge';
 import { Text } from '@platform/components/shared/text';

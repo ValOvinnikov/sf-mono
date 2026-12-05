@@ -43,7 +43,8 @@
     "contentSiteDetails": "Sitegegevens",
     "contentPages": "Pagina’s",
     "contentMedia": "Media",
-    "contentTrash": "Prullenbak"
+    "contentTrash": "Prullenbak",
+    "contentNavigation": "Navigatie"
   },
   "signInPage": {
     "heading": "Inloggen",
@@ -283,7 +284,8 @@
     "contentSections": {
       "pages": "Pagina’s",
       "posts": "Berichten",
-      "media": "Media"
+      "media": "Media",
+      "navigation": "Navigatie"
     },
     "contentMore": "Meer"
   },
@@ -3225,6 +3227,10 @@
         "name": "Prullenbak",
         "description": "Verwijderde items, 30 dagen bewaard.",
         "count": "{count, plural, one {# item} other {# items}}"
+      },
+      "navigation": {
+        "name": "Navigatie",
+        "description": "Het menu en de merkregel die elke pagina toont."
       }
     },
     "untitled": "{typeName, select, page_post {Bericht zonder titel} other {{type} zonder titel}}",
@@ -3255,6 +3261,7 @@
       "publishedToast": "Gepubliceerd.",
       "scheduledToast": "Ingepland voor {date}.",
       "failed": "Publiceren is mislukt. Probeer het opnieuw.",
+      "checkFailed": "Kon deze {type} niet controleren voor het publiceren. Probeer het opnieuw.",
       "sharedTitle": "Dit wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}",
       "sharedUsedOn": "“{title}” wordt op meer pagina’s dan deze gebruikt.",
       "updatesEverywhere": "Publiceren werkt het overal bij.",
@@ -3263,7 +3270,8 @@
       "copyForThisPage": "Kopie maken voor deze pagina",
       "copyTitle": "{title} (kopie)",
       "copiedToast": "Kopie gemaakt voor deze pagina en gepubliceerd.",
-      "cancel": "Annuleren"
+      "cancel": "Annuleren",
+      "linkSharedTitle": "Deze link wordt ook op {count, plural, one {# andere plek} other {# andere plekken}} gebruikt"
     },
     "changedElsewhere": {
       "savedBy": "{name} heeft {thing} {time} opgeslagen",
@@ -3284,7 +3292,8 @@
         "redirects": "deze doorverwijzing",
         "site-details": "deze websitegegevens",
         "other": "dit item",
-        "section": "deze sectie"
+        "section": "deze sectie",
+        "navigation": "het menu"
       },
       "trashed": {
         "pages": "Deze pagina is naar de prullenbak verplaatst.",
@@ -3297,7 +3306,8 @@
         "redirects": "Deze doorverwijzing is naar de prullenbak verplaatst.",
         "site-details": "Deze websitegegevens zijn naar de prullenbak verplaatst.",
         "other": "Dit item is naar de prullenbak verplaatst.",
-        "section": "Deze sectie is naar de prullenbak verplaatst."
+        "section": "Deze sectie is naar de prullenbak verplaatst.",
+        "navigation": "Het menu is naar de prullenbak verplaatst."
       }
     },
     "media": {
@@ -3410,7 +3420,6 @@
         "findSavedLink": "Zoek een opgeslagen link",
         "noPageMatch": "Geen pagina of bericht komt overeen met ‘{search}’.",
         "noSavedLinkMatch": "Geen opgeslagen link komt overeen met ‘{search}’.",
-        "savedLinkMeta": "{kind} · {destination}",
         "addressHint": "Begin met https://",
         "openInNewTab": "Openen in een nieuw tabblad",
         "cookieInstead": "Liever naar de cookie-instellingen linken",
@@ -3566,7 +3575,10 @@
       "retry": "Opnieuw proberen",
       "uploadNotChosen": "Geüpload, maar kon niet worden gekozen. Kies hem uit de lijst."
     },
-    "everythingTranslated": "Alles is vertaald in het {language}."
+    "everythingTranslated": "Alles is vertaald in het {language}.",
+    "navigation": {
+      "title": "Menu"
+    }
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -3804,6 +3816,9 @@
           "label": "Beschrijving",
           "help": "Een korte uitleg waar dit onderwerp over gaat, getoond op de onderwerppagina."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "Nog geen onderwerppagina toont dit onderwerp."
       }
     },
     "blog_tag": {
@@ -3820,6 +3835,9 @@
           "label": "Beschrijving",
           "help": "Een korte samenvatting, getoond op de tagpagina en gebruikt als zoekbeschrijving."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "Nog geen tagpagina toont deze tag."
       }
     },
     "person": {
@@ -4464,7 +4482,10 @@
           "label": "Adres"
         },
         "topic": {
-          "label": "Onderwerp"
+          "label": "Onderwerp",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Een andere onderwerppagina in deze taal toont dit onderwerp al. Elk onderwerp heeft één pagina per taal."
+          }
         },
         "headingBlock": {
           "label": "Kop"
@@ -4533,7 +4554,10 @@
           "label": "Adres"
         },
         "tag": {
-          "label": "Tag"
+          "label": "Tag",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Een andere tagpagina in deze taal toont deze tag al. Elke tag heeft één pagina per taal."
+          }
         },
         "headingBlock": {
           "label": "Kop"
@@ -4838,7 +4862,7 @@
       "LANDING_SLUG": "Gebruik alleen kleine letters, cijfers en koppeltekens.",
       "LEGAL_DOCUMENT_SLUG": "Gebruik alleen kleine letters, cijfers en koppeltekens.",
       "MAX_WORDS": "Gebruik maximaal {limit} woorden.",
-      "MODULES_ENTITLED": "Een van deze secties zit niet in je abonnement.",
+      "MODULES_ENTITLED": "{level, select, ERROR {{module} hoort bij het {plan}-abonnement. Verwijder het, of upgrade om het te publiceren.} other {Een van deze secties zit niet in je abonnement.}}",
       "PRICING_COMPARE_AT_ABOVE_AMOUNT": "Maak de oude prijs hoger dan de prijs.",
       "PRICING_PRICE_PERIODS_UNIQUE": "Gebruik elke factuurperiode maar één keer.",
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Laat maximaal één abonnement opvallen.",
@@ -4865,7 +4889,24 @@
       "LINK_INTERNAL_PAGE_REQUIRED": "Kies een pagina.",
       "REDIRECT_SOURCE_NOT_HOME": "De homepage kan niet worden doorgestuurd.",
       "REDIRECT_SITE_PATH": "Vul een adres op deze site in dat met / begint.",
-      "REDIRECT_DESTINATION_DIFFERS": "Stuur bezoekers naar een ander adres dan waar ze begonnen."
+      "REDIRECT_DESTINATION_DIFFERS": "Stuur bezoekers naar een ander adres dan waar ze begonnen.",
+      "ONE_PER_LANGUAGE": "Er is al een {type} in het {language}.",
+      "SLUG_UNIQUE_IN_LANGUAGE": "Een andere {type} in deze taal gebruikt dit adres al.",
+      "LANDING_SLUG_UNIQUE_AMONG_SIBLINGS": "Een andere pagina onder dezelfde bovenliggende pagina gebruikt dit adres al.",
+      "LANDING_PARENT": "{case, select, CYCLE {Een pagina kan niet onder zichzelf of een van haar eigen subpagina’s staan. Kies een andere bovenliggende pagina.} LANGUAGE {De bovenliggende pagina moet in dezelfde taal zijn als deze pagina.} other {Pagina’s gaan maximaal {max} niveaus diep, deze pagina en de pagina’s eronder meegeteld. Kies een hoger gelegen bovenliggende pagina.}}",
+      "SETTING_MATCHES_DEFAULT_LANGUAGE": "‘{field}’ staat anders ingesteld dan op de pagina in het {language}.",
+      "TEMPLATE_MATCHES_DEFAULT_LANGUAGE": "Deze pagina gebruikt een andere sjabloon dan de pagina in het {language}.",
+      "UNIQUE_LEGAL_PAGE_KIND": "Er is al een gepubliceerde pagina van het soort {kind} in het {language}. Alleen pagina’s van het soort Overig kunnen een soort delen.",
+      "UNIQUE_TAXONOMY_REFERENCE": "Een andere {type} in deze taal toont dit al. Elk heeft één pagina per taal.",
+      "TERM_HAS_PAGE": "Nog geen pagina toont deze {type}.",
+      "REDIRECT_SOURCE_NOT_CHAINED": "{case, select, DUPLICATE {Een andere doorverwijzing begint al bij dit adres. Bewerk die in plaats daarvan.} SENT_HERE {Een andere doorverwijzing stuurt bezoekers naar dit adres. Laat die direct naar het nieuwe adres wijzen in plaats van twee doorverwijzingen aan elkaar te koppelen.} other {Hierdoor gaat {destination} naar {source} en weer terug. Wijzig een van beide.}}",
+      "REDIRECT_DESTINATION_NOT_CHAINED": "Dit adres wordt zelf doorverwezen. Stuur bezoekers naar het eindadres in plaats van twee doorverwijzingen aan elkaar te koppelen.",
+      "REDIRECT_DESTINATION_PUBLISHED": "Op dit adres is in deze taal geen pagina gepubliceerd. Publiceer eerst de pagina, of stuur bezoekers naar een adres dat bestaat.",
+      "REDIRECT_SOURCE_NOT_SHADOWED": "Op dit adres is een pagina gepubliceerd, dus bezoekers zien die pagina en deze doorverwijzing doet niets.",
+      "AUTOMATIC_REDIRECT_UNCHANGED": "Deze doorverwijzing is automatisch gemaakt toen een pagina verhuisde. Als je hem wijzigt, kunnen oude links breken.",
+      "NEWEST_FEATURED_HAS_CANDIDATE": "Geen enkel gepubliceerd bericht is als Uitgelicht gemarkeerd, dus deze {type} zou niets tonen.",
+      "PINNED_POST_TRANSLATED": "Het vastgezette bericht heeft geen versie in het {languages}, dus deze hero verschijnt niet op pagina’s in het {languages}.",
+      "TAXONOMY_LIST_MATCHES_KIND": "Deze {type} toont {kind, select, TOPICS {onderwerpen} other {tags}}; de module staat ingesteld op {listKind, select, TOPICS {onderwerpen} other {tags}}."
     },
     "pricingTier": {
       "title": "Prijspakket",
@@ -6857,6 +6898,78 @@
           "label": "Alternatieve tekst voorgesteld"
         }
       }
+    },
+    "linkRef": {
+      "title": "Menu-item",
+      "fields": {
+        "link": {
+          "label": "Link",
+          "help": "De opgeslagen link waarnaar dit item verwijst."
+        }
+      }
+    },
+    "linkRefWithSubItems": {
+      "title": "Menu-item",
+      "fields": {
+        "link": {
+          "label": "Link",
+          "help": "De opgeslagen link waarnaar dit item verwijst."
+        },
+        "subItems": {
+          "label": "Eronder",
+          "help": "Items die in het menu onder dit item staan."
+        }
+      }
+    },
+    "brandTaglineItem": {
+      "title": "Regel",
+      "fields": {
+        "text": {
+          "label": "Tekst",
+          "help": "Een paar woorden naast je logo."
+        }
+      }
+    },
+    "brandTagline": {
+      "title": "Merkregel",
+      "fields": {
+        "items": {
+          "label": "Regels",
+          "help": "Naast je logo getoond, één tegelijk."
+        },
+        "separator": {
+          "label": "Scheidingsteken",
+          "help": "Het teken tussen regels als er meer dan één verschijnt.",
+          "options": {
+            "DOT": "·",
+            "PIPE": "|",
+            "BULLET": "•",
+            "SLASH": "/"
+          }
+        }
+      }
+    },
+    "settings_navigation": {
+      "title": "Navigatie",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "items": {
+          "label": "Menu-items"
+        },
+        "headerAction": {
+          "label": "Actie in de koptekst",
+          "help": "Een link die als knop aan het eind van de koptekst staat."
+        },
+        "tagline": {
+          "label": "Merkregel"
+        },
+        "showLanguageSwitcher": {
+          "label": "Taalkeuze tonen",
+          "help": "Laat lezers vanuit de koptekst wisselen tussen de talen van je site."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -6891,7 +7004,8 @@
         "MONTH": "maand",
         "YEAR": "jaar"
       }
-    }
+    },
+    "addLine": "Regel toevoegen"
   },
   "sortableRows": {
     "pickedUp": "{title} opgepakt, positie {position} van {total}.",
@@ -6968,7 +7082,12 @@
     "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen.",
     "moveToChapter": "Naar hoofdstuk verplaatsen…",
     "moveToChapterLabel": "Hoofdstukken waarnaar je {title} kunt verplaatsen",
-    "noOtherChapter": "Voeg nog een hoofdstuk toe om pagina’s tussen hoofdstukken te verplaatsen."
+    "noOtherChapter": "Voeg nog een hoofdstuk toe om pagina’s tussen hoofdstukken te verplaatsen.",
+    "publishChanges": "{count, plural, one {# wijziging} other {# wijzigingen}} publiceren",
+    "publishedPages": "{count, plural, one {# pagina} other {# pagina’s}} gepubliceerd.",
+    "unpublishedTitle": "{count, plural, one {# pagina is} other {# pagina’s zijn}} niet gepubliceerd",
+    "unpublishedPage": "{title}: los {count, plural, one {# punt} other {# punten}} op",
+    "unpublishedShared": "{title}: wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}"
   },
   "postEditor": {
     "editPost": "Bericht bewerken",
@@ -7109,5 +7228,21 @@
     "loading": "Wordt geopend…",
     "loadFailed": "Kon niet worden geopend.",
     "retry": "Opnieuw proberen"
+  },
+  "navigationEditor": {
+    "menu": "Menu",
+    "empty": "Nog geen menu-items.",
+    "addMenuItem": "Menu-item toevoegen",
+    "underIt": "Eronder",
+    "underItem": "Onder {title}",
+    "itemsUnder": "{count, plural, one {# item eronder} other {# items eronder}}",
+    "goesToPage": "Pagina · {title}",
+    "webAddress": "Webadres",
+    "pageDeleted": "De pagina waarnaar het verwees is verwijderd",
+    "brandLine": "Merkregel",
+    "brandLineNote": "Naast je logo getoond, één tegelijk.",
+    "headerCard": "Koptekst",
+    "headerAction": "Actie in de koptekst",
+    "addHeaderAction": "Actie in de koptekst toevoegen"
   }
 }

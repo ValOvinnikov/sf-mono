@@ -8,28 +8,33 @@ import {
 } from '@platform/components/shared/icon';
 import { useToolbarTabStop } from '@platform/components/shared/toolbar-tab-stop';
 import { Tooltip } from '@platform/components/shared/tooltip';
-import { ICON_SIZE, ICON_STROKE_WIDTH } from '@platform/constants/icon';
+import {
+  ICON_SIZE,
+  ICON_SOLO_LOOK,
+  ICON_STROKE_WIDTH,
+  type TIconSoloLook,
+} from '@platform/constants/icon';
 import type { IWithClassName } from '@shinefold/config/types';
 import type { ReactElement } from 'react';
 
 import { iconSoloControlVariants } from './icon-solo-control-variants';
 
-type TIconSoloControlProps = {
+type TIconSoloTooltip = { label?: string; isEndAligned?: boolean };
+
+export type TIconSoloControlProps = {
   control: ReactElement;
   ariaLabel: string;
-  tooltip: string;
+  tooltip?: TIconSoloTooltip;
   icon: TRegisteredIconName;
-  isTooltipEndAligned?: boolean;
-  isInBar?: boolean;
+  look?: TIconSoloLook;
 } & IWithClassName;
 
 export const IconSoloControl = ({
   control,
   ariaLabel,
-  tooltip,
+  tooltip: { label: tooltip = ariaLabel, isEndAligned } = {},
   icon,
-  isTooltipEndAligned,
-  isInBar,
+  look,
   className,
 }: TIconSoloControlProps) => {
   const stop = useToolbarTabStop(ariaLabel);
@@ -38,13 +43,13 @@ export const IconSoloControl = ({
   return (
     <Tooltip
       label={tooltip}
-      align={isTooltipEndAligned ? 'end' : undefined}
+      align={isEndAligned ? 'end' : undefined}
       trigger={
         <Trigger
           render={control}
           aria-label={ariaLabel}
           className={iconSoloControlVariants({
-            isInBar: isInBar || Boolean(stop),
+            look: stop ? ICON_SOLO_LOOK.BAR : look,
             class: className,
           })}
           {...stop}

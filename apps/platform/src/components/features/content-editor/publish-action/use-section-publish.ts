@@ -5,7 +5,7 @@ import {
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import type { TPublishedSetDocument } from '@platform/server/content/publish-set/publish-set-types';
 import { isLiveContentStatus } from '@platform/utils/content-document-status/content-document-status';
-import { sectionMembers } from '@platform/utils/section-members/section-members';
+import { publishSetMembers } from '@platform/utils/section-members/section-members';
 import type { TMaybeUndefined, TReasonValues } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
 import { isDefined, mapToObj } from 'remeda';
@@ -17,7 +17,7 @@ export const useSectionPublish = () => {
     rememberReferences,
   } = useContentDocumentForm();
   const { statuses, documents } = useEditorDraftSave();
-  const sectionIds = sectionMembers(document).map(({ id }) => id);
+  const sectionIds = publishSetMembers(document).map(({ id }) => id);
 
   const flushSections = async (): Promise<
     TMaybeUndefined<Record<string, number>>
