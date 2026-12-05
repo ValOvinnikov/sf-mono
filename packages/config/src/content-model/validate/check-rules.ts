@@ -1,7 +1,7 @@
 import {
   BUILT_IN_CONTENT_RULES,
   type TContentPath,
-  type TContentProblem,
+  type TRuleProblem,
   type TBuiltInRule,
   type TContentRuleDescription,
   type TField,
@@ -58,7 +58,7 @@ const toProblems = (
   { level, code }: TLocalContentRule,
   findings: readonly TRuleFinding[],
   path: TContentPath,
-): TContentProblem[] =>
+): TRuleProblem[] =>
   findings.map((finding) => ({
     path: [...path, ...(finding.path ?? [])],
     level,
@@ -70,7 +70,7 @@ export const checkRules = (
   field: TField,
   scope: TFieldScope,
   path: TContentPath,
-): TContentProblem[] => [
+): TRuleProblem[] => [
   ...(field.rules ?? []).flatMap((rule) =>
     'lookup' in rule
       ? []
@@ -83,7 +83,7 @@ export const checkTypeRules = (
   rules: readonly TTypeRule[],
   scope: TFieldScope,
   path: TContentPath,
-): TContentProblem[] =>
+): TRuleProblem[] =>
   isNullish(scope.value)
     ? []
     : rules.flatMap((rule) =>

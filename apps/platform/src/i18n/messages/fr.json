@@ -3267,6 +3267,7 @@
       "publishedToast": "Publié.",
       "scheduledToast": "Planifié pour le {date}.",
       "failed": "Impossible de publier. Réessayez.",
+      "checkFailed": "Impossible de vérifier cet élément « {type} » avant la publication. Réessayez.",
       "sharedTitle": "Cela modifie aussi {count, plural, one {# autre page} other {# autres pages}}",
       "sharedUsedOn": "« {title} » est utilisée sur d’autres pages que celle-ci.",
       "updatesEverywhere": "La publier la met à jour partout.",
@@ -3895,6 +3896,9 @@
           "label": "Description",
           "help": "Une courte explication de ce que couvre ce thème, affichée sur la page du thème."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "Aucune page de sujet n’affiche encore ce sujet."
       }
     },
     "blog_tag": {
@@ -3911,6 +3915,9 @@
           "label": "Description",
           "help": "Un court résumé, affiché sur la page de l’étiquette et utilisé comme description pour les moteurs de recherche."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "Aucune page d’étiquette n’affiche encore cette étiquette."
       }
     },
     "person": {
@@ -4555,7 +4562,10 @@
           "label": "Adresse"
         },
         "topic": {
-          "label": "Thème"
+          "label": "Thème",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Une autre page de sujet dans cette langue affiche déjà ce sujet. Chaque sujet a une page par langue."
+          }
         },
         "headingBlock": {
           "label": "Titre"
@@ -4624,7 +4634,10 @@
           "label": "Adresse"
         },
         "tag": {
-          "label": "Étiquette"
+          "label": "Étiquette",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Une autre page d’étiquette dans cette langue affiche déjà cette étiquette. Chaque étiquette a une page par langue."
+          }
         },
         "headingBlock": {
           "label": "Titre"
@@ -4929,7 +4942,7 @@
       "LANDING_SLUG": "Utilisez uniquement des minuscules, des chiffres et des tirets.",
       "LEGAL_DOCUMENT_SLUG": "Utilisez uniquement des minuscules, des chiffres et des tirets.",
       "MAX_WORDS": "{limit} mots au maximum.",
-      "MODULES_ENTITLED": "Votre offre n’inclut pas l’une de ces sections.",
+      "MODULES_ENTITLED": "{level, select, ERROR {{module} fait partie de l’offre {plan}. Retirez-le, ou passez à l’offre supérieure pour le publier.} other {Votre offre n’inclut pas l’une de ces sections.}}",
       "PRICING_COMPARE_AT_ABOVE_AMOUNT": "Le prix barré doit être supérieur au prix.",
       "PRICING_PRICE_PERIODS_UNIQUE": "Utilisez chaque période de facturation une seule fois.",
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Mettez en avant une offre au maximum.",
@@ -4956,7 +4969,24 @@
       "LINK_INTERNAL_PAGE_REQUIRED": "Choisissez une page.",
       "REDIRECT_SOURCE_NOT_HOME": "La page d’accueil ne peut pas être redirigée.",
       "REDIRECT_SITE_PATH": "Saisissez une adresse de ce site commençant par /.",
-      "REDIRECT_DESTINATION_DIFFERS": "Envoyez les visiteurs ailleurs que leur point de départ."
+      "REDIRECT_DESTINATION_DIFFERS": "Envoyez les visiteurs ailleurs que leur point de départ.",
+      "ONE_PER_LANGUAGE": "Il existe déjà un élément « {type} » en {language}.",
+      "SLUG_UNIQUE_IN_LANGUAGE": "Un autre élément « {type} » dans cette langue utilise déjà cette adresse.",
+      "LANDING_SLUG_UNIQUE_AMONG_SIBLINGS": "Une autre page sous le même parent utilise déjà cette adresse.",
+      "LANDING_PARENT": "{case, select, CYCLE {Une page ne peut pas se trouver sous elle-même ni sous l’une de ses sous-pages. Choisissez un autre parent.} LANGUAGE {La page parente doit être dans la même langue que cette page.} other {Les pages s’imbriquent sur {max} niveaux au plus, en comptant cette page et celles qui se trouvent en dessous. Choisissez un parent plus haut.}}",
+      "SETTING_MATCHES_DEFAULT_LANGUAGE": "« {field} » est réglé différemment de sa page en {language}.",
+      "TEMPLATE_MATCHES_DEFAULT_LANGUAGE": "Cette page utilise un autre modèle que sa page en {language}.",
+      "UNIQUE_LEGAL_PAGE_KIND": "Il existe déjà une page publiée de type {kind} en {language}. Seules les pages de type Autre peuvent partager un type.",
+      "UNIQUE_TAXONOMY_REFERENCE": "Un autre élément « {type} » dans cette langue affiche déjà ceci. Chacun a une page par langue.",
+      "TERM_HAS_PAGE": "Aucune page n’affiche encore cet élément « {type} ».",
+      "REDIRECT_SOURCE_NOT_CHAINED": "{case, select, DUPLICATE {Une autre redirection part déjà de cette adresse. Modifiez plutôt celle-là.} SENT_HERE {Une autre redirection envoie les visiteurs vers cette adresse. Faites-la pointer directement vers la nouvelle adresse au lieu d’enchaîner deux redirections.} other {Cela enverrait {destination} vers {source}, puis de nouveau vers {destination}. Modifiez l’une des deux.}}",
+      "REDIRECT_DESTINATION_NOT_CHAINED": "Cette adresse est elle-même redirigée. Envoyez les visiteurs vers l’adresse finale au lieu d’enchaîner deux redirections.",
+      "REDIRECT_DESTINATION_PUBLISHED": "Aucune page n’est publiée à cette adresse dans cette langue. Publiez d’abord la page, ou envoyez les visiteurs vers une adresse qui existe.",
+      "REDIRECT_SOURCE_NOT_SHADOWED": "Une page est publiée à cette adresse : les visiteurs voient cette page et cette redirection ne sert à rien.",
+      "AUTOMATIC_REDIRECT_UNCHANGED": "Cette redirection a été créée automatiquement quand une page a été déplacée. La modifier peut casser d’anciens liens.",
+      "NEWEST_FEATURED_HAS_CANDIDATE": "Aucun article publié n’est marqué À la une : cet élément « {type} » n’afficherait donc rien.",
+      "PINNED_POST_TRANSLATED": "L’article épinglé n’a pas de version en {languages} : ce hero ne s’affichera donc pas sur les pages en {languages}.",
+      "TAXONOMY_LIST_MATCHES_KIND": "Cet élément « {type} » liste des {kind, select, TOPICS {sujets} other {étiquettes}} ; le module est réglé sur les {listKind, select, TOPICS {sujets} other {étiquettes}}."
     },
     "pricingTier": {
       "title": "Formule tarifaire",

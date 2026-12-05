@@ -2,7 +2,7 @@ import {
   readObject,
   type TContentModelContext,
   type TContentPath,
-  type TContentProblem,
+  type TRuleProblem,
   type TField,
 } from '@shinefold/config/content-model/format';
 
@@ -15,7 +15,7 @@ export const checkReferenceType = (
   value: unknown,
   { documents = [] }: TContentModelContext,
   path: TContentPath,
-): TContentProblem[] => {
+): TRuleProblem[] => {
   if (field.kind !== FIELD_KIND.REFERENCE) {
     return [];
   }

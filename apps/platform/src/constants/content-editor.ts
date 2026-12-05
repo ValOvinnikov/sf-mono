@@ -96,6 +96,7 @@ export const PUBLISH_DATE_FIELD_BY_TYPE: Partial<Record<string, string>> = {
 
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
 export const CONTENT_SAVE_STATUS_TEST_ID = 'content-save-status';
+export const DOCUMENT_PROBLEM_ALERT_TEST_ID = 'document-problem-alert';
 export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
 
 export const CONTENT_EDITOR_SEARCH_PARAM = {
@@ -104,6 +105,7 @@ export const CONTENT_EDITOR_SEARCH_PARAM = {
 
 export const CONTENT_EDITOR_LOG = {
   PUBLISH_FAILED: 'content_editor.publish_failed',
+  PUBLISH_CHECK_FAILED: 'content_editor.publish_check_failed',
   PUBLISH_REFUSED: 'content_editor.publish_refused',
   UNPUBLISH_FAILED: 'content_editor.unpublish_failed',
   DISCARD_DRAFT_FAILED: 'content_editor.discard_draft_failed',

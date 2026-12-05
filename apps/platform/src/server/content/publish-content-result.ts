@@ -13,15 +13,29 @@ export type TPublishContentRefusal = Exclude<
   typeof CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES
 >;
 
+export type TPublishInvalid = {
+  outcome: typeof ACTION_OUTCOME.INVALID;
+  problems: TContentProblem[];
+};
+
+export type TPublishCheckFailure = TOutcome<
+  typeof ACTION_OUTCOME.SERVER_ERROR
+> & { hasCheckFailed: true };
+
 export type TPublishContentResult =
-  | { outcome: typeof ACTION_OUTCOME.SUCCESS; revision: number }
-  | { outcome: typeof ACTION_OUTCOME.INVALID; problems: TContentProblem[] }
+  | {
+      outcome: typeof ACTION_OUTCOME.SUCCESS;
+      revision: number;
+      problems: TContentProblem[];
+    }
+  | TPublishInvalid
   | {
       outcome: typeof ACTION_OUTCOME.REFUSED;
       reason: TPublishContentRefusal;
       values?: TReasonValues;
     }
-  | TOutcome<typeof ACTION_OUTCOME.SERVER_ERROR>;
+  | TOutcome<typeof ACTION_OUTCOME.SERVER_ERROR>
+  | TPublishCheckFailure;
 
 export type TPublishContent = (
   input: TContentRevisionInput,

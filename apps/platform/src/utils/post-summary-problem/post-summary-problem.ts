@@ -2,7 +2,7 @@ import { isErrorProblem } from '@platform/utils/content-field-problem/content-fi
 import {
   POST_TAKEAWAYS_SUMMARY_FIELD,
   type TContentModelContext,
-  type TContentProblem,
+  type TRuleProblem,
   validateContentValue,
 } from '@shinefold/config/content-model';
 import { postTakeawaysType } from '@shinefold/config/content-model/objects/post-takeaways';
@@ -11,7 +11,7 @@ import type { TMaybeUndefined, TPostSummary } from '@shinefold/config/types';
 export const findPostSummaryProblem = (
   summary: TPostSummary,
   context: TContentModelContext,
-): TMaybeUndefined<TContentProblem> =>
+): TMaybeUndefined<TRuleProblem> =>
   validateContentValue(
     postTakeawaysType.name,
     { [POST_TAKEAWAYS_SUMMARY_FIELD]: summary },

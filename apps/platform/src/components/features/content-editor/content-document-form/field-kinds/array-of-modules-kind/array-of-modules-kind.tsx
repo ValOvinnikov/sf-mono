@@ -1,10 +1,10 @@
 'use client';
 
 import { arrayMove } from '@dnd-kit/sortable';
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-provider';
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-context';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { useContentField } from '@platform/components/features/content-editor/content-document-form/use-content-field';
-import { contentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
+import { useContentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import {
   ModuleSectionsField,
   type TModuleSection,
@@ -31,9 +31,9 @@ export const ArrayOfModulesKind = ({
   copy,
   access,
 }: TFieldKindProps) => {
-  const t = useTranslations('contentModel');
   const tSections = useTranslations('moduleSectionsField');
-  const { problems } = useContentDocumentForm();
+  const problemMessage = useContentProblemMessage();
+  const { document, problems } = useContentDocumentForm();
   const sectionOf = useModuleSectionOf();
   const copyKey = useContentField(path)?.at.copyKey ?? '';
   const members = readReferenceMembers(value);
@@ -68,7 +68,7 @@ export const ArrayOfModulesKind = ({
           key,
           id,
           type,
-          problem: problem && contentProblemMessage(t, copyKey, problem),
+          problem: problem && problemMessage(copyKey, problem, document._type),
         }),
       ];
     },

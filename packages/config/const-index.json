@@ -11330,6 +11330,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.publish_check_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.PUBLISH_CHECK_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_editor.publish_refused": [
       {
         "ref": "CONTENT_EDITOR_LOG.PUBLISH_REFUSED",
