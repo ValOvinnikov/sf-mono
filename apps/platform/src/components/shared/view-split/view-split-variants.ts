@@ -21,10 +21,10 @@ export const viewSplitVariants = tv({
       },
     },
     isPreviewWide: {
-      // 560px is the edit column's reading width; until both halves reach it they split evenly.
+      // 550px is the edit column's reading width: the even split's half at 1440 with the sidebar open.
       true: {
         root: [
-          'lg:grid-cols-[minmax(0,min(560px,calc((100%_-_var(--spacing-platform-split))/2)))_minmax(0,1fr)]',
+          'lg:grid-cols-[minmax(0,min(550px,calc((100%_-_var(--spacing-platform-split))/2)))_minmax(0,1fr)]',
         ],
       },
     },

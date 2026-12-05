@@ -1046,8 +1046,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
 - An editor with a preview is not held to the shell's 1180px column: its
   `ViewSplit` carries `data-shell-wide-content`, and the shell's content
   column and notice slot drop their cap while it is on screen. From `lg` the
-  edit column is 560px wide and the preview takes the rest of the screen;
-  until both halves reach 560px they split evenly, as they always have. The
+  edit column is 550px wide and the preview takes the rest of the screen;
+  until both halves reach 550px they split evenly, as they always have. The
   header and notices above span both columns. Lists, the post editor and
   every screen without a preview keep the 1180px column.
 - The header's Preview button (`preview-toggle-button/`, `aria-pressed`)
@@ -1055,7 +1055,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   is kept in the `platform-content-preview-hidden` cookie, which the content
   layouts read into `EditorPreviewMemoryProvider`, so it holds across
   editors and visits. Hidden, the preview pane is not rendered at all, so no
-  frame loads, and the editor narrows to `max-w-3xl`. Below `lg` the button
+  frame loads, and the editor narrows to `max-w-3xl` (plus the pages panel
+  when a guide page's panel is open). Below `lg` the button
   is gone and the Preview tab still shows the preview.
 - The pane, titled
   "Preview · draft", takes the id of the page to show, so another editor can

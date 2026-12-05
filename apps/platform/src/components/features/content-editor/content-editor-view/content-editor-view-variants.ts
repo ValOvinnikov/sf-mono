@@ -9,7 +9,12 @@ export const contentEditorViewVariants = tv({
       false: { root: ['max-w-3xl'] },
     },
     isPreviewHidden: {
-      true: { root: ['lg:max-w-3xl'] },
+      true: {
+        root: [
+          'lg:max-w-3xl',
+          'lg:has-[[data-pages-panel-open]]:max-w-[calc(48rem+18.25rem+var(--spacing-platform-split))]',
+        ],
+      },
     },
   },
 });
