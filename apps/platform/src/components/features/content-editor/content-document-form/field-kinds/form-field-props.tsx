@@ -11,8 +11,7 @@ export const withAssistBadge = (
 ): ReactNode =>
   assist?.badge ? (
     <>
-      {label}
-      {assist.badge}
+      {label} {assist.badge}
     </>
   ) : (
     label

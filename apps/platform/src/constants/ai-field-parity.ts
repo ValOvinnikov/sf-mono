@@ -21,3 +21,15 @@ export const AI_FIELD_BOARD_PARITY_NAME = {
   INTRODUCTION_FIELD: 'introduction-field',
   SUMMARY_COUNT: 'summary-count',
 } as const;
+
+export const AI_PHONE_BOARD_PARITY_NAME = {
+  FIELD_SUGGESTED: 'phone-field-suggested',
+  KEEP_BUTTON: 'phone-keep-button',
+  CLEAR_BUTTON: 'phone-clear-button',
+  SUGGEST_AGAIN: 'phone-suggest-again',
+  FIELD_REST: 'phone-field-rest',
+  SUGGEST_BUTTON: 'phone-suggest-button',
+  FIELD_WRITING: 'phone-field-writing',
+  WRITING_BUTTON: 'phone-writing-button',
+  COUNT: 'phone-count',
+} as const;

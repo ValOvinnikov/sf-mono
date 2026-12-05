@@ -136,7 +136,7 @@ export const buttonVariants = tv({
         root: [
           PHONE_TAP_FACE,
           'min-w-16 shadow-none',
-          'md:h-7 md:min-w-0 md:px-[10px] md:text-platform-12-5 md:leading-normal',
+          'leading-normal md:h-7 md:min-w-0 md:px-[10px] md:text-platform-12-5',
         ],
       },
     },
@@ -199,7 +199,7 @@ export const buttonVariants = tv({
     {
       variant: STYLED_VARIANTS,
       hasMinWidth: true,
-      class: { root: ['min-w-[104px] md:min-w-[104px]'] },
+      class: { root: ['md:min-w-[104px]'] },
     },
     {
       variant: BUTTON_VARIANT.SECONDARY,

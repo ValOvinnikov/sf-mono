@@ -10058,6 +10058,78 @@
         "file": "apps/platform/src/constants/ai-field-parity.ts"
       }
     ],
+    "phone-field-suggested": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.FIELD_SUGGESTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "phone-keep-button": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.KEEP_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "phone-clear-button": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.CLEAR_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "phone-suggest-again": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.SUGGEST_AGAIN",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "phone-field-rest": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.FIELD_REST",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "phone-suggest-button": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.SUGGEST_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "phone-field-writing": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.FIELD_WRITING",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "phone-writing-button": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.WRITING_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
+    "phone-count": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.COUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-field-parity",
+        "file": "apps/platform/src/constants/ai-field-parity.ts"
+      }
+    ],
     "aria-activedescendant": [
       {
         "ref": "ARIA_ATTRIBUTE.ACTIVEDESCENDANT",
@@ -14823,6 +14895,14 @@
     "AI_MARK": [
       {
         "ref": "PARITY_BOARD.AI_MARK",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "AI_PHONE": [
+      {
+        "ref": "PARITY_BOARD.AI_PHONE",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"

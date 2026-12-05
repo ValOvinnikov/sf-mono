@@ -53,7 +53,7 @@ export const AiSuggestButton = ({
         isEndOfRow: isRow && isAgain,
       })}
     >
-      {!isWriting && <AiMark size={SIZE.SM} />}
+      {!isWriting && <AiMark size={isRow ? SIZE.XS : SIZE.SM} />}
       {label()}
     </Button>
   );
