@@ -7,7 +7,7 @@ import { loadPageTemplates } from '@platform/server/content-editor/load-page-tem
 import { buildTenantPageTree } from '@platform/server/content-editor/load-page-tree';
 import { loadSiteColorMode } from '@platform/server/content-editor/load-site-color-mode';
 import { contentRowLanguage } from '@platform/utils/content-row-language/content-row-language';
-import { findGuideOf } from '@platform/utils/guide/guide';
+import { findGuideOf, findPagesPanelTop } from '@platform/utils/guide/guide';
 import { landingPageAddresses } from '@platform/utils/landing-page-addresses/landing-page-addresses';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
@@ -18,6 +18,7 @@ import { queries } from '@shinefold/db';
 type TLandingPagePlace = {
   pageSite: Pick<TContentEditorSite, 'pageAddresses' | 'hiddenFieldNames'>;
   guide?: TPageTreeRow;
+  pagesPanelTop?: TPageTreeRow;
 };
 
 const loadLandingPagePlace = async (
@@ -38,6 +39,7 @@ const loadLandingPagePlace = async (
         guide && guide.id !== document._id ? [SECTION_NAVIGATION_FIELD] : [],
     },
     guide,
+    pagesPanelTop: findPagesPanelTop(added, document._id),
   };
 };
 
@@ -50,7 +52,7 @@ export const loadPageEditor = async (
     loadModuleSectionUses(tenant.id, document),
     document._type === ADDED_PAGE_TYPE
       ? loadLandingPagePlace(tenant, document, pagesPath)
-      : { pageSite: {}, guide: undefined },
+      : { pageSite: {}, guide: undefined, pagesPanelTop: undefined },
     loadPageTemplates(tenant, document._type),
     loadSiteColorMode(tenant.id),
   ]);

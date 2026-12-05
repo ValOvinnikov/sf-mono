@@ -37,9 +37,6 @@ import { page } from 'vitest/browser';
 
 import { MediaView } from './media-view';
 
-vi.mock('@platform/server/content/media/record-media-upload-action', () => ({
-  recordMediaUploadAction: vi.fn(),
-}));
 vi.mock('@platform/server/content/media/move-asset-to-trash-action', () => ({
   moveAssetToTrashAction: vi.fn(),
 }));

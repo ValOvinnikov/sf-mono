@@ -10494,6 +10494,20 @@
         "file": "apps/platform/src/constants/aria-attribute.ts"
       }
     ],
+    "page": [
+      {
+        "ref": "ARIA_CURRENT.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-current",
+        "file": "apps/platform/src/constants/aria-current.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
     "region": [
       {
         "ref": "ARIA_ROLE.REGION",
@@ -12233,14 +12247,6 @@
     "UNTRANSLATED": [
       {
         "ref": "CONTENT_LIST_STATUS.UNTRANSLATED",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-list",
-        "file": "apps/platform/src/constants/content-list.ts"
-      }
-    ],
-    "page": [
-      {
-        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
@@ -14134,11 +14140,25 @@
         "scope": "app:platform",
         "from": "@platform/constants/guide",
         "file": "apps/platform/src/constants/guide.ts"
+      },
+      {
+        "ref": "GUIDE_TREE_ADD_PLACE.CHAPTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
       }
     ],
     "PROBLEMS": [
       {
         "ref": "GUIDE_PUBLISH_HOLD.PROBLEMS",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
+      }
+    ],
+    "LIST_END": [
+      {
+        "ref": "GUIDE_TREE_ADD_PLACE.LIST_END",
         "scope": "app:platform",
         "from": "@platform/constants/guide",
         "file": "apps/platform/src/constants/guide.ts"
@@ -15175,6 +15195,14 @@
     "POST_EDITOR": [
       {
         "ref": "PARITY_BOARD.POST_EDITOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "SECTION_BUILDER": [
+      {
+        "ref": "PARITY_BOARD.SECTION_BUILDER",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"
@@ -16444,6 +16472,78 @@
         "scope": "app:platform",
         "from": "@platform/constants/sample-part",
         "file": "apps/platform/src/constants/sample-part.ts"
+      }
+    ],
+    "guide-panel": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_PANEL",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-panel-collapse": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_PANEL_COLLAPSE",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-panel-expand": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_PANEL_EXPAND",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-find": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_FIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-top-row": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_TOP_ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-row": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-row-current": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_ROW_CURRENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-add-page": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_ADD_PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-publish-all": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_PUBLISH_ALL",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
       }
     ],
     "FIT": [

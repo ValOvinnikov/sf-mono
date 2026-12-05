@@ -13,8 +13,7 @@ const setup = customRender(IconSoloToggle, {
   ariaLabel: MOCK_LABEL,
   tooltip: { label: faker.lorem.words(3) },
   icon: ICONS.SUN,
-  isPressed: false,
-  onPressedChange: vi.fn(),
+  pressed: { isPressed: false, onPressedChange: vi.fn() },
 });
 
 describe(`<${IconSoloToggle.name}/>`, () => {
@@ -25,7 +24,7 @@ describe(`<${IconSoloToggle.name}/>`, () => {
   });
 
   it('shows the pressed state it is given', () => {
-    setup({ isPressed: true });
+    setup({ pressed: { isPressed: true, onPressedChange: vi.fn() } });
 
     const toggle = screen.getByRole('button', { name: MOCK_LABEL });
 
@@ -34,7 +33,7 @@ describe(`<${IconSoloToggle.name}/>`, () => {
 
   it('reports the next pressed state when clicked', async () => {
     const onPressedChange = vi.fn();
-    setup({ onPressedChange });
+    setup({ pressed: { isPressed: false, onPressedChange } });
 
     const toggle = screen.getByRole('button', { name: MOCK_LABEL });
     await user.click(toggle);
