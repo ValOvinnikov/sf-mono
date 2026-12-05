@@ -2,14 +2,14 @@ import {
   buildGrowthLayer,
   buildQaFixtureDocuments,
   buildStarterDocuments,
+  qaFixtureLiveLocales,
 } from '@shinefold/config/starter-content';
 import { MOCK_PUBLISHED_AT } from '@shinefold/config/testing/starter-published-at';
-import { isNull, isString } from '@shinefold/utils/primitives';
+import { isNull } from '@shinefold/utils/primitives';
 import { values } from 'remeda';
 
 import {
   CAPABILITY,
-  isLocaleIsoCode,
   LOCALE_ISO_CODES,
   MODULE_PACK,
   QA_FIXTURE,
@@ -35,25 +35,22 @@ const HOME_TEMPLATE_TYPE = 'template_home';
 const toEntitledCase = (
   title: string,
   documents: readonly TContentDocument[],
-  defaultLanguage: TLocaleIsoCode,
+  [defaultLanguage, ...additionalLanguages]: [
+    TLocaleIsoCode,
+    ...TLocaleIsoCode[],
+  ],
 ): TFixtureDocumentCase => ({
   case: title,
   documents,
   context: mockContentModelContext({
     defaultLanguage,
-    liveLanguages: [defaultLanguage],
+    liveLanguages: [defaultLanguage, ...additionalLanguages],
     entitledModulePacks: values(MODULE_PACK),
     enabledCapabilities: values(CAPABILITY),
     canLinkPlatformPlans: true,
     documents,
   }),
 });
-
-const isLocaleValue = (value: unknown): value is TLocaleIsoCode =>
-  isString(value) && isLocaleIsoCode(value);
-
-const toDocumentLanguage = (documents: readonly TContentDocument[]) =>
-  documents.map(({ language }) => language).find(isLocaleValue);
 
 export const mockStarterSiteDocuments = (
   siteType: TSiteType,
@@ -73,7 +70,7 @@ const buildStarterCase = (
   toEntitledCase(
     `${siteType} in ${locale} without its Growth layer`,
     mockStarterSiteDocuments(siteType, locale),
-    locale,
+    [locale],
   );
 
 const buildGrowthCases = (
@@ -102,7 +99,7 @@ const buildGrowthCases = (
     toEntitledCase(
       `${siteType} in ${locale} with its Growth layer`,
       [...starterDocuments, ...growth.documents],
-      locale,
+      [locale],
     ),
   ];
 };
@@ -126,7 +123,7 @@ const qaCases = (): TFixtureDocumentCase[] =>
     return toEntitledCase(
       `the ${fixture} QA fixture`,
       documents,
-      toDocumentLanguage(documents) ?? LOCALE_ISO_CODES.EN,
+      qaFixtureLiveLocales(fixture),
     );
   });
 

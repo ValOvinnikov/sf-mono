@@ -6,6 +6,7 @@ import type {
   Module_postFeatured,
   Module_postRelated,
   Page_post,
+  TranslationMetadata,
 } from '@shinefold/config/content-model/generated/content-types';
 
 import type {
@@ -13,7 +14,10 @@ import type {
   TStarterModule,
   TStarterPost,
 } from './starter-document';
-import type { TStarterModuleSlot } from './starter-document-shape';
+import type {
+  TStarterDocument,
+  TStarterModuleSlot,
+} from './starter-document-shape';
 
 export type TQaPost = Omit<TStarterPost, 'modules'> & {
   modules?: TStarterModuleSlot<Page_post>[];
@@ -27,4 +31,5 @@ export type TQaDocumentUnion =
   | TStarterModule<Module_embed>
   | TStarterModule<Module_newsletter>
   | TStarterModule<Module_postFeatured>
-  | TStarterModule<Module_postRelated>;
+  | TStarterModule<Module_postRelated>
+  | TStarterDocument<TranslationMetadata, 'translations' | 'schemaTypes'>;

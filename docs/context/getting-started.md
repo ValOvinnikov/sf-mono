@@ -56,13 +56,13 @@ Manual and Playwright tests run against five dev tenants whose content comes
 from one committed seed. The owner creates the tenants; the seed only fills
 their content.
 
-| Fixture     | Tenant                          | Content                                                        |
-| ----------- | ------------------------------- | -------------------------------------------------------------- |
-| `GROWTH_EN` | Growth, English default + Dutch | Blog starter, two posts, a page per module, navigation, footer |
-| `GROWTH_NL` | Growth, Dutch default + English | The same content, written for a Dutch default                  |
-| `FREE`      | Free                            | Blog starter, the two posts and a page with a Growth module    |
-| `DOCS`      | Docs site                       | Docs starter with a second navigation level under one guide    |
-| `SCRATCH`   | Scratch, for destructive steps  | Blog starter, the two posts and a newsletter signup on home    |
+| Fixture     | Tenant                          | Content                                                                                                                             |
+| ----------- | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `GROWTH_EN` | Growth, English default + Dutch | Blog starter, two posts, a page per module, navigation, footer; a Dutch Home and welcome post, and the home call to action in Dutch |
+| `GROWTH_NL` | Growth, Dutch default + English | The same content, written for a Dutch default                                                                                       |
+| `FREE`      | Free                            | Blog starter, the two posts and a page with a Growth module                                                                         |
+| `DOCS`      | Docs site                       | Docs starter with a second navigation level under one guide                                                                         |
+| `SCRATCH`   | Scratch, for destructive steps  | Blog starter, the two posts and a newsletter signup on home                                                                         |
 
 Seed one fixture into a tenant's dataset with a write token for that tenant's
 Sanity project:

@@ -14,5 +14,7 @@ export const QA_DOCUMENT_IDS = {
   POST_FEATURED: `${QA_DOCUMENT_ID_PREFIX}module.postFeatured`,
   POST_RELATED: `${QA_DOCUMENT_ID_PREFIX}module.postRelated`,
   POST_PREFIX: `${QA_DOCUMENT_ID_PREFIX}post.`,
+  TRANSLATION_PREFIX: `${QA_DOCUMENT_ID_PREFIX}translation.`,
+  TRANSLATION_GROUP_PREFIX: `${QA_DOCUMENT_ID_PREFIX}translationGroup.`,
   DOCS_DEEP_PAGE_PREFIX: `${QA_DOCUMENT_ID_PREFIX}page.docsDeep`,
 } as const;
