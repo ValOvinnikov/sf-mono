@@ -1,4 +1,4 @@
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-provider';
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-context';
 import { useOptionNamer } from '@platform/components/features/content-editor/content-document-form/use-option-name';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { contentTypeFields } from '@platform/utils/content-type-fields/content-type-fields';

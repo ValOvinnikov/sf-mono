@@ -24,7 +24,7 @@ import { loadUsageMeters } from './load-usage-meters';
 
 vi.mock('@shinefold/db', async () => ({
   queries: {
-    takeawayGenerations: { countTakeawayGenerationsThisMonth: vi.fn() },
+    aiAssists: { countAiAssistsThisMonth: vi.fn() },
     emailUsage: { getNewsletterLimits: vi.fn() },
     membershipInvites: { countSeatsInUse: vi.fn() },
     contentAssets: { sumContentAssetStorageBytes: vi.fn() },
@@ -36,7 +36,7 @@ vi.mock('@shinefold/db', async () => ({
   },
 }));
 
-const MOCK_TAKEAWAYS_USED = 12;
+const MOCK_AI_ASSISTS_USED = 12;
 const MOCK_EMAILS_SENT = 4180;
 const MOCK_EMAIL_ALLOWANCE = 15000;
 const MOCK_SEATS_USED = 2;
@@ -54,9 +54,9 @@ const growthTenant = mockTenant({
 
 describe(loadUsageMeters.name, () => {
   beforeEach(() => {
-    vi.mocked(
-      queries.takeawayGenerations.countTakeawayGenerationsThisMonth,
-    ).mockResolvedValue(MOCK_TAKEAWAYS_USED);
+    vi.mocked(queries.aiAssists.countAiAssistsThisMonth).mockResolvedValue(
+      MOCK_AI_ASSISTS_USED,
+    );
     vi.mocked(queries.emailUsage.getNewsletterLimits).mockResolvedValue({
       activeCount: 0,
       bandCeiling: SUBSCRIBER_BAND_CEILINGS[0],
@@ -93,15 +93,15 @@ describe(loadUsageMeters.name, () => {
     ).toHaveBeenCalledWith(tenant.id);
   });
 
-  it('shows only the takeaways row on a Sanity site with no other allowance', async () => {
+  it('shows only the AI assists row on a Sanity site with no other allowance', async () => {
     const meters = await loadUsageMeters(mockTenant(), LINKS);
 
     expect(meters).toEqual([
       {
-        meter: USAGE_METER.TAKEAWAYS,
+        meter: USAGE_METER.AI_ASSISTS,
         reading: {
-          used: MOCK_TAKEAWAYS_USED,
-          allowance: PLAN_ENTITLEMENTS[TENANT_PLAN.FREE].takeawaysPerMonth,
+          used: MOCK_AI_ASSISTS_USED,
+          allowance: PLAN_ENTITLEMENTS[TENANT_PLAN.FREE].aiAssistsPerMonth,
         },
         pausedPostNeeds: undefined,
         isMonthly: true,
@@ -116,12 +116,12 @@ describe(loadUsageMeters.name, () => {
 
   it('reads every meter the plan includes, in the card order', async () => {
     const meters = await loadUsageMeters(growthTenant, LINKS);
-    const { seats, takeawaysPerMonth } = PLAN_ENTITLEMENTS[TENANT_PLAN.GROWTH];
+    const { seats, aiAssistsPerMonth } = PLAN_ENTITLEMENTS[TENANT_PLAN.GROWTH];
 
     expect(meters).toEqual([
       expect.objectContaining({
-        meter: USAGE_METER.TAKEAWAYS,
-        reading: { used: MOCK_TAKEAWAYS_USED, allowance: takeawaysPerMonth },
+        meter: USAGE_METER.AI_ASSISTS,
+        reading: { used: MOCK_AI_ASSISTS_USED, allowance: aiAssistsPerMonth },
       }),
       expect.objectContaining({
         meter: USAGE_METER.EMAILS,
@@ -201,7 +201,7 @@ describe(loadUsageMeters.name, () => {
     const meters = await loadUsageMeters(tenant, LINKS);
 
     expect(meters.map(({ meter, grant }) => ({ meter, grant }))).toEqual([
-      { meter: USAGE_METER.TAKEAWAYS, grant: undefined },
+      { meter: USAGE_METER.AI_ASSISTS, grant: undefined },
       { meter: USAGE_METER.EMAILS, grant: { expiresAt: null } },
       { meter: USAGE_METER.LANGUAGES, grant: { expiresAt: null } },
     ]);
@@ -215,7 +215,7 @@ describe(loadUsageMeters.name, () => {
     const meters = await loadUsageMeters(growthTenant, LINKS);
 
     expect(meters.map(({ meter, reading }) => [meter, reading])).toEqual([
-      [USAGE_METER.TAKEAWAYS, expect.any(Object)],
+      [USAGE_METER.AI_ASSISTS, expect.any(Object)],
       [USAGE_METER.EMAILS, expect.any(Object)],
       [USAGE_METER.SEATS, undefined],
       [USAGE_METER.LANGUAGES, expect.any(Object)],

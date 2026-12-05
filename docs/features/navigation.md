@@ -1,7 +1,7 @@
 ---
 title: Navigation
 status: built
-layers: [studio, service, ui, web]
+layers: [studio, service, ui, web, platform]
 code:
   - packages/studio/src/schema-types/documents/settings/navigation/**
   - packages/service/src/features/global/navigation/**
@@ -13,7 +13,10 @@ code:
   - apps/web/src/hooks/use-mobile-nav-toggle/**
   - apps/web/src/server/site-config/get-header-style/**
   - apps/web/src/server/site-config/get-header-action-look/**
-epics: [4987, 4995, 4998, 5459]
+  - apps/platform/src/components/features/content-editor/navigation-editor-view/**
+  - apps/platform/src/components/features/content-editor/fields/menu-links/**
+  - apps/platform/src/utils/menu-items/**
+epics: [4987, 4995, 4998, 5459, 8488]
 ---
 
 # Navigation
@@ -26,7 +29,7 @@ The site header: the brand lockup with the header tagline, top-level links an ed
 
 - **Public site:** every page rendered inside `app/[tenant]/[locale]/layout.tsx`, which mounts `SiteHeader`. The standalone 404 boundaries (`app/global-not-found.tsx`, `app/[tenant]/not-found.tsx`) render above that layout and have no header.
 - **Studio:** Settings → Navigation, the `settings_navigation` singleton — Header Links, Header Action, Tagline and Show language switcher.
-- **Platform:** no navigation editor. Look styles the header through the theme tokens and picks the switcher style.
+- **Platform:** Content → Navigation (`/dashboard/content/navigation`, `/tenants/{tenantId}/content/navigation`) edits the `settings_navigation` singleton — see ./content-editor.md § Navigation. Look styles the header through the theme tokens and picks the switcher style.
 
 ## Data
 
@@ -37,7 +40,7 @@ The site header: the brand lockup with the header tagline, top-level links an ed
 
 ## Configuration
 
-- **Editors** order the Header Links and turn the switcher on in Studio. A link's label and destination are edited on its `link` document, which updates every place it appears.
+- **Editors** order the menu, its sub-items, the brand line and the header action, and turn the switcher on, in the platform's Navigation editor or in Studio. A link's label and destination are edited on its `link` document, which updates every place it appears.
 - With fewer than two live languages Studio hides the switcher toggle, and the switcher renders nothing anyway (./languages.md).
 - **Look** sets the switcher style and every colour, font and radius the header uses (./look.md), and the header action's style and phone placement — Growth fields, so `FREE` and `STARTER` sites draw it Filled and put it in the phone menu.
 - The account menu shows only when reader accounts are enabled for the tenant (./reader-auth.md). Navigation itself is not plan-gated.
@@ -70,6 +73,7 @@ The site header: the brand lockup with the header tagline, top-level links an ed
 ## Entry points
 
 - `packages/studio/src/schema-types/documents/settings/navigation/navigation.ts`
+- `apps/platform/src/components/features/content-editor/navigation-editor-page/navigation-editor-page.tsx`, `navigation-editor-view/navigation-editor-view.tsx`
 - `packages/service/src/features/global/navigation/adaptor/query.ts`, `transformer.ts`
 - `apps/web/src/components/shared/site-header/site-header.tsx`
 - `apps/web/src/components/shared/site-navigation/site-navigation.tsx`
@@ -88,4 +92,5 @@ The site header: the brand lockup with the header tagline, top-level links an ed
 - #4987 — epic: accessible, correctly rendered text and colour on the public site.
 - #4995 — the current page in navigation is marked by more than colour.
 - #4998 — the header language pill cancels the nav link's current-page cue.
+- #8488 — the platform Navigation editor.
 - #5308 — the header marks the current page with weight; the footer keeps the underline.

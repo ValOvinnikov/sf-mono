@@ -8,11 +8,11 @@ import { InPlaceDocument } from '@platform/components/features/content-editor/fi
 import {
   ListRow,
   ListRowOverlay,
+  useOpenListRows,
 } from '@platform/components/features/content-editor/fields/sortable-list-field';
 import type { TModulePickerChoice } from '@platform/components/features/content-editor/module-picker';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
-import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
 import {
   isMemberSegment,
   toContentPathKey,
@@ -56,10 +56,9 @@ export const ModuleSectionsField = ({
   isReadOnly,
 }: TModuleSectionsFieldProps) => {
   const t = useTranslations('moduleSectionsField');
-  const { statuses, combined } = useEditorDraftSave();
+  const { statuses } = useEditorDraftSave();
   const focusModule = useContext(ModuleSectionFocusContext);
-  const [openKey, setOpenKey] = useState<TMaybeUndefined<string>>();
-  const [openedKeys, setOpenedKeys] = useState<readonly string[]>([]);
+  const rows = useOpenListRows(() => focusModule(undefined));
   const [revealed, setRevealed] = useState<TMaybeUndefined<TRevealedSection>>();
   const { root, list } = moduleSectionsFieldVariants();
 
@@ -69,11 +68,8 @@ export const ModuleSectionsField = ({
   const open = (
     section: TMaybeUndefined<Pick<TModuleSection, 'key' | 'id'>>,
   ) => {
-    setOpenKey(section?.key);
+    rows.open(section?.key);
     focusModule(section?.id);
-    if (section && !openedKeys.includes(section.key)) {
-      setOpenedKeys([...openedKeys, section.key]);
-    }
   };
 
   useRevealOpen((fieldPath, innerPath) => {
@@ -90,12 +86,8 @@ export const ModuleSectionsField = ({
     setRevealed({ key: section.key, path: inner });
   });
 
-  const removeSection = async ({ key }: TModuleSection) => {
-    const isSaved = combined.state === CONTENT_DRAFT_SAVE_STATE.SAVED;
-    if (!isSaved && !(await combined.saveNow())) return;
-    if (openKey === key) open(undefined);
-    onRemove(key);
-  };
+  const removeSection = ({ key }: TModuleSection) =>
+    rows.removeAfterSaving(key, () => onRemove(key));
 
   const addSection = (choice: TModulePickerChoice) => {
     const key = add.onAdd(choice);
@@ -121,8 +113,10 @@ export const ModuleSectionsField = ({
                   statuses[section.id],
                 )}
                 position={{ index, total: sections.length }}
-                isOpen={openKey === section.key}
-                onOpenChange={(isOpen) => open(isOpen ? section : undefined)}
+                disclosure={{
+                  isOpen: rows.openKey === section.key,
+                  onOpenChange: (isOpen) => open(isOpen ? section : undefined),
+                }}
                 remove={{
                   label: t('remove'),
                   onRemove: () => void removeSection(section),
@@ -130,7 +124,7 @@ export const ModuleSectionsField = ({
                 isReadOnly={isReadOnly}
                 isPanelKeptMounted={true}
               >
-                {openedKeys.includes(section.key) && (
+                {rows.hasOpened(section.key) && (
                   <InPlaceDocument
                     documentId={section.id}
                     revealPath={

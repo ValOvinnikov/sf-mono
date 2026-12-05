@@ -4,7 +4,7 @@ import { getImageFields } from '@platform/utils/content-field-kind/content-field
 import { writeLocalizedFieldValue } from '@platform/utils/localized-field-value/localized-field-value';
 import {
   readReferenceId,
-  toAssetReference,
+  toReference,
 } from '@platform/utils/reference-value/reference-value';
 import { FIELD_KIND, type TLocaleIsoCode } from '@shinefold/config/constants';
 import {
@@ -91,7 +91,7 @@ export const chooseImageValue = (
   return {
     ...omit(current, ['hotspot', 'crop']),
     _type: imageTypeName(field),
-    asset: toAssetReference(image.id),
+    asset: toReference(image.id),
     ...(!isUndefined(alt) && { [IMAGE_ALT_FIELD]: alt }),
   };
 };

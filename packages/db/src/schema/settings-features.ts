@@ -1,9 +1,16 @@
-import { boolean, pgTable, uuid } from 'drizzle-orm/pg-core';
+import { AI_ASSISTANCE_MODE } from '@shinefold/config/constants';
+import { DEFAULT_AI_ASSISTANCE_MODE } from '@shinefold/db/constants';
+import { boolean, pgEnum, pgTable, uuid } from 'drizzle-orm/pg-core';
 
 import { timestampColumns } from './columns';
 import { tenants } from './tenants';
 
-// Column defaults mirror `PRESET_REGISTRY`'s `CONSOLE` `featureDefaults`; a
+export const aiAssistanceModeEnum = pgEnum(
+  'ai_assistance_mode',
+  AI_ASSISTANCE_MODE,
+);
+
+// The toggle defaults mirror `PRESET_REGISTRY`'s `CONSOLE` `featureDefaults`; a
 // tenant with no row reads its preset's defaults instead.
 export const settingsFeatures = pgTable('settings_features', {
   id: uuid('id').primaryKey().defaultRandom(),
@@ -23,6 +30,9 @@ export const settingsFeatures = pgTable('settings_features', {
     .notNull()
     .default(false),
   contactFormEnabled: boolean('contact_form_enabled').notNull().default(true),
+  aiAssistanceMode: aiAssistanceModeEnum('ai_assistance_mode')
+    .notNull()
+    .default(DEFAULT_AI_ASSISTANCE_MODE),
   ...timestampColumns,
 });
 

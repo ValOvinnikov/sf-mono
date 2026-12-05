@@ -1,5 +1,6 @@
 import { DEVICE_FRAME_AXIS } from '@platform/constants/device-frame';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
+import { HIDDEN_SCROLLBAR_CLASSES } from '@platform/utils/scrollbar-classes/scrollbar-classes';
 import { tv } from '@platform/utils/tv/tv';
 
 export const deviceFrameVariants = tv({
@@ -12,7 +13,7 @@ export const deviceFrameVariants = tv({
     viewport: ['relative overflow-hidden bg-platform-surface'],
     scroller: [
       'absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain',
-      '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+      HIDDEN_SCROLLBAR_CLASSES,
     ],
     sizer: ['relative'],
     content: ['@container flex origin-top-left flex-col'],

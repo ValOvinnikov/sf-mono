@@ -4,7 +4,7 @@ import {
   type TMaybeNull,
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
-import type { TTakeawayGenerationClaim } from '@shinefold/db/queries/takeaway-generations/claim-takeaway-generation';
+import type { TAiAssistsClaim } from '@shinefold/db/queries/ai-assists/claim-ai-assists';
 import type { TTenantContentContext } from '@shinefold/service';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import type { TTenantWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
@@ -16,7 +16,7 @@ type TSkimWriteGate =
   | {
       isAllowed: true;
       tenant: TTenantWriteContext['tenant'];
-      claim: TMaybeNull<TTakeawayGenerationClaim>;
+      claim: TMaybeNull<TAiAssistsClaim>;
     }
   | { isAllowed: false; refusal: TSkimRefusal };
 
@@ -36,13 +36,13 @@ const claimGeneration = async (
   tenantId: string,
   tenant: TTenantContentContext,
 ): Promise<TSkimWriteGate> => {
-  let claim: TMaybeNull<TTakeawayGenerationClaim>;
+  let claim: TMaybeNull<TAiAssistsClaim>;
   try {
-    claim = await queries.takeawayGenerations.claimTakeawayGeneration(tenantId);
+    claim = await queries.aiAssists.claimAiAssists(tenantId, 1);
   } catch (error) {
     logger.error(GENERATE_SKIM_LOG.CLAIM_FAILED, { postId, tenantId, error });
     return refuse(
-      'Failed to check the takeaways allowance.',
+      'Failed to check the AI assists allowance.',
       HTTP_STATUS.SERVICE_UNAVAILABLE,
     );
   }
@@ -80,13 +80,13 @@ export const gateSkimWrite = async (
 };
 
 export const releaseSkimGeneration = async (
-  claim: TMaybeNull<TTakeawayGenerationClaim>,
+  claim: TMaybeNull<TAiAssistsClaim>,
   postId: string,
 ): Promise<void> => {
   if (!claim) return;
 
   try {
-    await queries.takeawayGenerations.releaseTakeawayGeneration(claim);
+    await queries.aiAssists.releaseAiAssists(claim);
   } catch (error) {
     logger.error(GENERATE_SKIM_LOG.CLAIM_RELEASE_FAILED, {
       postId,

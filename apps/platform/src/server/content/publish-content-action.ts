@@ -10,7 +10,6 @@ import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { queries } from '@shinefold/db';
-import { hasLength } from '@shinefold/utils/primitives';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
 import {
@@ -18,12 +17,13 @@ import {
   findSectionDocument,
   type TContentRevisionInput,
 } from './admit-content-revision-action';
-import { blockingContentProblems } from './blocking-content-problems';
 import { changedElsewhereValues } from './changed-elsewhere-values';
+import { checkDocumentPublish } from './publish-checks/check-document-publish';
 import type {
   TPublishContentRefusal,
   TPublishContentResult,
 } from './publish-content-result';
+import { recordContentPublished } from './record-content-audit-event';
 import { revalidatePublished } from './revalidate-published';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
@@ -81,13 +81,11 @@ export const publishContentAction = async (
     if (!draft && isCurrent) {
       return refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
     }
-    const problems =
+    const checked =
       draft && isCurrent
-        ? await blockingContentProblems(tenant, draft.document)
-        : [];
-    if (hasLength(problems)) {
-      return { outcome: ACTION_OUTCOME.INVALID, problems };
-    }
+        ? await checkDocumentPublish(tenant, documentId, draft.document)
+        : undefined;
+    if (checked && !checked.ok) return checked.error;
 
     const published = await queries.contentDocuments.publishContentDocument(
       tenant.id,
@@ -105,10 +103,16 @@ export const publishContentAction = async (
     }
 
     await revalidatePublished(tenant.id, published.data);
+    await recordContentPublished(tenant.id, {
+      rootId: documentId,
+      documents: [published.data],
+      redirects: [],
+    });
 
     return {
       outcome: ACTION_OUTCOME.SUCCESS,
       revision: published.data.revision,
+      problems: checked?.data ?? [],
     };
   } catch (error) {
     logger.error(CONTENT_EDITOR_LOG.PUBLISH_FAILED, {

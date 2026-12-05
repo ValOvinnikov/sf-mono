@@ -2,7 +2,7 @@ import {
   LOCALIZED_ENTRY_VALUE_FIELD,
   readObject,
   type TContentPath,
-  type TContentProblem,
+  type TRuleProblem,
   type TContentValue,
 } from '@shinefold/config/content-model/format';
 
@@ -12,13 +12,13 @@ type TCheckEntry = (
   entryValue: unknown,
   entryPath: TContentPath,
   entry: TContentValue,
-) => TContentProblem[];
+) => TRuleProblem[];
 
 export const checkLocalizedEntries = (
   value: unknown,
   path: TContentPath,
   checkEntry: TCheckEntry,
-): TContentProblem[] =>
+): TRuleProblem[] =>
   checkMembers(value, path, (member, memberPath) => {
     const entry = readObject(member);
 

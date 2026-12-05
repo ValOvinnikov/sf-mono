@@ -647,13 +647,13 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
 
-- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
+- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `NAVIGATION`=`"navigation"`, `TRASH`=`"trash"`
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `TABLE`, `CODE_LANGUAGE`, `HIGHLIGHTED_LINES`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
 - **SANITY_BUILT_IN_TYPE**: `IMAGE`=`"image"`, `REFERENCE`=`"reference"`
 - **CONTENT_EDITOR_SEARCH_PARAM**: `FIELD`=`"field"`
-- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `PAGE_LANGUAGES_FAILED`=`"content_editor.page_languages_failed"`, `MODULE_LIBRARY_FAILED`=`"content_editor.module_library_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `MATCHING_DRAFT_DISCARD_FAILED`=`"content_editor.matching_draft_discard_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `MATCH_SETTING_FAILED`=`"content_editor.match_setting_failed"`, `MATCH_SETTING_REFUSED`=`"content_editor.match_setting_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`, `POST_SEND_STATUS_FAILED`=`"content_editor.post_send_status_failed"`, `POST_SEND_NOW_FAILED`=`"content_editor.post_send_now_failed"`, `POST_TEST_SEND_FAILED`=`"content_editor.post_test_send_failed"`, `POST_SUMMARY_WRITE_FAILED`=`"content_editor.post_summary_write_failed"`, `POST_SUMMARY_WRITE_SKIPPED`=`"content_editor.post_summary_write_skipped"`, `CREATE_TRANSLATION_FAILED`=`"content_editor.create_translation_failed"`
+- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_CHECK_FAILED`=`"content_editor.publish_check_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `PAGE_LANGUAGES_FAILED`=`"content_editor.page_languages_failed"`, `MODULE_LIBRARY_FAILED`=`"content_editor.module_library_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `MATCHING_DRAFT_DISCARD_FAILED`=`"content_editor.matching_draft_discard_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `MATCH_SETTING_FAILED`=`"content_editor.match_setting_failed"`, `MATCH_SETTING_REFUSED`=`"content_editor.match_setting_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`, `POST_SEND_STATUS_FAILED`=`"content_editor.post_send_status_failed"`, `POST_SEND_NOW_FAILED`=`"content_editor.post_send_now_failed"`, `POST_TEST_SEND_FAILED`=`"content_editor.post_test_send_failed"`, `POST_SUMMARY_WRITE_FAILED`=`"content_editor.post_summary_write_failed"`, `POST_SUMMARY_WRITE_SKIPPED`=`"content_editor.post_summary_write_skipped"`, `CREATE_TRANSLATION_FAILED`=`"content_editor.create_translation_failed"`, `AUDIT_FAILED`=`"content_editor.audit_failed"`
 
 ### `@platform/constants/content-export` — `apps/platform/src/constants/content-export.ts`
 
@@ -694,7 +694,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
-- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`
+- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`, `NAVIGATION`
 
 ### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
 
@@ -704,7 +704,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-type-values` — `apps/platform/src/constants/content-type-values.ts`
 
-- **CONTENT_LIST_VALUE**: `PUBLISHED_AT`, `TOPIC_ID`
+- **CONTENT_LIST_VALUE**: `PUBLISHED_AT`, `TOPIC_ID`, `SLUG`
 
 ### `@platform/constants/contrast-result` — `apps/platform/src/constants/contrast-result.ts`
 
@@ -744,6 +744,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **DATA_TABLE_COLUMN**: `ACTIONS`
 - **DATA_TABLE_PHONE_ROLE**: `TITLE`, `DETAIL`, `ACTION`, `HIDDEN`
+- **DATA_TABLE_STACKING**: `ROWS`, `LINKED_ROWS`
 
 ### `@platform/constants/device-frame` — `apps/platform/src/constants/device-frame.ts`
 
@@ -848,16 +849,18 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/guide` — `apps/platform/src/constants/guide.ts`
 
 - **GUIDE_ROW_KIND**: `GUIDE`, `CHAPTER`, `PAGE`
+- **GUIDE_PUBLISH_HOLD**: `PROBLEMS`, `SHARED_CHANGES`
 
 ### `@platform/constants/html-tag` — `apps/platform/src/constants/html-tag.ts`
 
-- **HTML_TAG**: `BUTTON`=`"button"`
+- **HTML_TAG**: `ANCHOR`=`"a"`, `BUTTON`=`"button"`
 
 ### `@platform/constants/icon` — `apps/platform/src/constants/icon.ts`
 
 - **ICON_SIZE**: `XXXS`, `XXS`, `XS`, `SM`, `MD`, `LG`, `XL`, `XXL`, `XXXL`
 - **ICON_STROKE_WIDTH**: `CONTROL`=`1.8`, `STATUS_LINE`=`2.2`, `CHIP_TICK`=`2.4`, `CHIP_ERROR`=`2.5`, `RAIL_BADGE`=`2.6`, `RADIO_TICK`=`3`
 - **PLATFORM_ICONS**: `LIST_BULLET`, `LIST_NUMBERED`
+- **ICON_SOLO_LOOK**: `TILE`, `BAR`, `PLAIN`, `PLAIN_IN_STACKED_ROW`
 
 ### `@platform/constants/input-type` — `apps/platform/src/constants/input-type.ts`
 
@@ -916,6 +919,11 @@ Every key/value const an agent should reuse before writing a literal. The
 - **IMAGE_FIELD_DIALOG**: `PICKER`, `FOCAL_POINT`
 - **MEDIA_ASSET_CHANGE**: `FOCAL_POINT`, `ALT_TEXT`
 - **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `FILE_REPLACED`=`"media.file_replaced"`, `REPLACE_LIMIT_RECHECK_FAILED`=`"media.replace_limit_recheck_failed"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `FOCAL_POINT_REFUSED`=`"media.focal_point_refused"`, `FOCAL_POINT_FAILED`=`"media.focal_point_failed"`, `ALT_TEXT_REFUSED`=`"media.alt_text_refused"`, `ALT_TEXT_FAILED`=`"media.alt_text_failed"`, `USERS_REVALIDATE_FAILED`=`"media.users_revalidate_failed"`, `USES_FAILED`=`"media.uses_failed"`, `TRASH_FAILED`=`"media.trash_failed"`, `LIST_FAILED`=`"media.list_failed"`, `FIELD_IMAGES_FAILED`=`"media.field_images_failed"`
+
+### `@platform/constants/menu-items` — `apps/platform/src/constants/menu-items.ts`
+
+- **MENU_LINK_DESTINATION**: `SITE_PAGE`, `WEB_ADDRESS`, `DELETED_PAGE`, `NOT_SET`
+- **MENU_ENTRY_LIST_SHAPE**: `MENU`, `SUB_ITEMS`, `SINGLE`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 
@@ -1209,7 +1217,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/usage` — `apps/platform/src/constants/usage.ts`
 
-- **USAGE_METER**: `TAKEAWAYS`, `EMAILS`, `SEATS`, `LANGUAGES`, `STORAGE`
+- **USAGE_METER**: `AI_ASSISTS`, `EMAILS`, `SEATS`, `LANGUAGES`, `STORAGE`
 - **USAGE_LEVEL**: `UNDER`, `NEAR`, `FULL`
 - **USAGE_LOG**: `METER_READ_FAILED`=`"usage.meter_read_failed"`
 
@@ -1422,7 +1430,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **PRICING_LOG**: `MODULE_FETCH_FAILED`=`"pricing_module.fetch_failed"`, `SITE_SETTINGS_FAILED`=`"pricing_module.site_settings_failed"`, `PLAN_PRICES_FETCH_FAILED`=`"pricing_module.plan_prices_fetch_failed"`, `PROMOTION_CODE_LOOKUP_FAILED`=`"pricing_module.promotion_code_lookup_failed"`, `PROMOTION_CODE_FETCH_FAILED`=`"pricing_module.promotion_code_fetch_failed"`, `VISITOR_CURRENCY_FETCH_FAILED`=`"pricing_module.visitor_currency_fetch_failed"`
 - **PRICING_SEARCH_PARAM**: `PROMO`=`"promo"`
-- **PLAN_COMPARISON_ROW**: `LANGUAGES`, `SEATS`, `CUSTOM_DOMAIN`, `NO_POWERED_BY_MARK`, `LOOK_SETTINGS`, `SECTION_TYPES`, `OWN_ANALYTICS`, `OWN_SIGN_IN_APPS`, `CONTACT_FORM`, `READER_ACCOUNTS`, `NEWSLETTER_SUBSCRIBERS`, `TAKEAWAYS_PER_MONTH`, `IMAGE_STORAGE`
+- **PLAN_COMPARISON_ROW**: `LANGUAGES`, `SEATS`, `CUSTOM_DOMAIN`, `NO_POWERED_BY_MARK`, `LOOK_SETTINGS`, `SECTION_TYPES`, `OWN_ANALYTICS`, `OWN_SIGN_IN_APPS`, `CONTACT_FORM`, `READER_ACCOUNTS`, `NEWSLETTER_SUBSCRIBERS`, `AI_ASSISTS_PER_MONTH`, `IMAGE_STORAGE`
 - **STORAGE_UNIT**: `MEGABYTE`=`"megabyte"`, `GIGABYTE`=`"gigabyte"`
 
 ### `@web/constants/provider-link` — `apps/web/src/constants/provider-link.ts`

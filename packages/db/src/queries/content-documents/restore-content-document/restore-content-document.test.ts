@@ -6,6 +6,7 @@ import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_CONTENT_DOCUMENT_TYPE,
   MOCK_DELETED_AT,
   readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
@@ -71,7 +72,9 @@ describe(restoreContentDocument, () => {
     );
 
     const { contentVersion } = await readTestTenant(db(), tenant().id);
-    expect(result).toEqual(okResult({ published }));
+    expect(result).toEqual(
+      okResult({ type: MOCK_CONTENT_DOCUMENT_TYPE, published }),
+    );
     expect(contentVersion).toBe(tenant().contentVersion + 1);
   });
 

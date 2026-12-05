@@ -2,25 +2,21 @@ import 'server-only';
 
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { changedElsewhereValues } from '@platform/server/content/changed-elsewhere-values';
-import { revalidatePublished } from '@platform/server/content/revalidate-published';
-import { isErrorProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import {
-  type TContentModelContext,
-  type TContentProblem,
-  validateContentDocument,
+import type {
+  TContentModelContext,
+  TContentProblem,
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { queries } from '@shinefold/db';
-import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
-import type { TContentWriteRefusal } from '@shinefold/db/queries/content-documents';
-import { hasArrayGotItems, hasLength } from '@shinefold/utils/primitives';
+import { okResult } from '@shinefold/utils';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { isDefined } from 'remeda';
 
+import { checkDocumentSet, isCurrent } from './check-document-set';
+import { publishListedDocuments } from './publish-listed-documents';
 import type {
   TPublishDocumentSet,
-  TPublishSetDocument,
   TPublishSetResult,
 } from './publish-set-types';
 
@@ -34,31 +30,13 @@ type TDocumentSetPublish = {
   set: TPublishDocumentSet;
   context: TContentModelContext;
   checks?: readonly TPublishSetCheck[];
+  checkedProblems?: TContentProblem[];
 };
-
-const isCurrent = ({ revision, stored }: TPublishSetDocument) =>
-  revision === stored.revision;
-
-export const documentSetProblems = (
-  { root, members }: TPublishDocumentSet,
-  context: TContentModelContext,
-): TContentProblem[] =>
-  [
-    ...(root.hasDraft && isCurrent(root)
-      ? validateContentDocument(root.document, context)
-      : []),
-    ...members.filter(isCurrent).flatMap(({ document, prefix }) =>
-      validateContentDocument(document, context).map((problem) => ({
-        ...problem,
-        path: [...prefix, ...problem.path],
-      })),
-    ),
-  ].filter(isErrorProblem);
 
 export const staleDocumentRefusal = ({
   root,
   members,
-}: TPublishDocumentSet): TMaybeUndefined<TPublishSetResult> => {
+}: TPublishDocumentSet) => {
   const stale = [root, ...members].find((document) => !isCurrent(document));
 
   return (
@@ -70,24 +48,11 @@ export const staleDocumentRefusal = ({
   );
 };
 
-const listedDocuments = ({ root, members }: TPublishDocumentSet) =>
+export const listedDocuments = ({ root, members }: TPublishDocumentSet) =>
   [...(root.hasDraft ? [root] : []), ...members].map(({ id, revision }) => ({
     id,
     revision,
   }));
-
-export const writeRefusal = (refusals: readonly TContentWriteRefusal[]) => {
-  const moved = refusals.find(
-    (refusal) => refusal.reason === CONTENT_WRITE_REFUSAL.REVISION_MOVED,
-  );
-
-  return moved?.reason === CONTENT_WRITE_REFUSAL.REVISION_MOVED
-    ? refusedOutcome(CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE, {
-        ...changedElsewhereValues(moved.lastSave),
-        documentId: moved.id,
-      })
-    : refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
-};
 
 export const publishDocumentSet = async ({
   tenantId,
@@ -95,9 +60,12 @@ export const publishDocumentSet = async ({
   set,
   context,
   checks = [],
+  checkedProblems,
 }: TDocumentSetPublish): Promise<TPublishSetResult> => {
-  const problems = documentSetProblems(set, context);
-  if (hasLength(problems)) return { outcome: ACTION_OUTCOME.INVALID, problems };
+  const checked = checkedProblems
+    ? okResult(checkedProblems)
+    : await checkDocumentSet(tenantId, set, context);
+  if (!checked.ok) return checked.error;
 
   const listed = listedDocuments(set);
   if (!hasArrayGotItems(listed)) {
@@ -109,23 +77,21 @@ export const publishDocumentSet = async ({
   );
   if (refusal) return refusal;
 
-  const published = await queries.contentDocuments.publishContentDocuments(
+  const published = await publishListedDocuments({
     tenantId,
-    listed,
     userId,
-  );
-  if (!published.ok) return writeRefusal(published.error);
+    rootId: set.root.id,
+    listed,
+  });
+  if (!published.ok) return published.error;
 
-  const { documents } = published.data;
-  await Promise.all(
-    documents.map((document) => revalidatePublished(tenantId, document)),
-  );
-
+  const documents = published.data;
   return {
     outcome: ACTION_OUTCOME.SUCCESS,
     revision:
       documents.find(({ id }) => id === set.root.id)?.revision ??
       set.root.revision,
-    published: documents.map(({ id, revision }) => ({ id, revision })),
+    published: documents,
+    problems: checked.data,
   };
 };

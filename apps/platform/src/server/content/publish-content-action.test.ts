@@ -14,7 +14,10 @@ import {
   mockLinkDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
-import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import {
+  mockContentProblem,
+  mockLookupProblem,
+} from '@platform/testing/content-editor/problem-fixtures';
 import {
   mockAutomaticRedirectDocument,
   mockRedirectDocument,
@@ -35,6 +38,11 @@ import {
   SANITY_WEBHOOK_OPERATION,
 } from '@shinefold/config/constants';
 import { validateContentDocument } from '@shinefold/config/content-model';
+import {
+  SLUG_FIELD,
+  TEMPLATE_FIELD,
+  TITLE_FIELD,
+} from '@shinefold/config/content-model/fields';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type {
   TContentDocument,
@@ -43,14 +51,18 @@ import type {
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
+import { lookupProblems } from './publish-checks/lookup-problems';
 import { publishContentAction } from './publish-content-action';
+import { recordContentPublished } from './record-content-audit-event';
 import { revalidateContent } from './revalidate-content';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
+vi.mock('./record-content-audit-event');
 vi.mock('./revalidate-content');
+vi.mock('./publish-checks/lookup-problems');
 vi.mock('./stored-automatic-redirect');
 vi.mock('@shinefold/config/content-model');
 vi.mock('@shinefold/db');
@@ -60,7 +72,12 @@ const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);
 const MOCK_DRAFT = mockLinkDocument();
 const MOCK_PUBLISHED_BEFORE = mockLinkDocument({ title: MOCK_PERSON_NAME });
 const publishFaker = createMockFaker(8416);
-const MOCK_MISSING_TITLE = mockContentProblem(['title']);
+const MOCK_MISSING_TITLE = mockContentProblem([TITLE_FIELD]);
+const MOCK_TAKEN_ADDRESS = mockLookupProblem([SLUG_FIELD]);
+const MOCK_TEMPLATE_WARNING = mockLookupProblem(
+  [TEMPLATE_FIELD],
+  RULE_LEVEL.WARNING,
+);
 
 const { getContentDocument, getContentDocumentDraft, publishContentDocument } =
   vi.mocked(queries.contentDocuments);
@@ -82,6 +99,7 @@ describe(publishContentAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(validateContentDocument).mockReturnValue([]);
+    vi.mocked(lookupProblems).mockResolvedValue([]);
     getContentDocument.mockResolvedValue(mockStoredContentDocument());
     getContentDocumentDraft.mockResolvedValue(mockStoredContentDocument());
     publishContentDocument.mockResolvedValue(
@@ -93,6 +111,7 @@ describe(publishContentAction, () => {
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
       revision: MOCK_NEXT_CONTENT_REVISION,
+      problems: [],
     });
     expect(publishContentDocument).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
@@ -102,7 +121,7 @@ describe(publishContentAction, () => {
     );
   });
 
-  it('tells the site the published copy changed', async () => {
+  it('tells the site the published copy changed and records the publish', async () => {
     await publish();
 
     expect(revalidateContent).toHaveBeenCalledExactlyOnceWith({
@@ -111,6 +130,21 @@ describe(publishContentAction, () => {
       before: MOCK_PUBLISHED_BEFORE,
       after: MOCK_DRAFT,
     });
+    expect(recordContentPublished).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      {
+        rootId: MOCK_CONTENT_DOCUMENT_ID,
+        documents: [
+          {
+            id: MOCK_CONTENT_DOCUMENT_ID,
+            revision: MOCK_NEXT_CONTENT_REVISION,
+            before: MOCK_PUBLISHED_BEFORE,
+            after: MOCK_DRAFT,
+          },
+        ],
+        redirects: [],
+      },
+    );
   });
 
   it('tells the site a document was published for the first time', async () => {
@@ -136,6 +170,26 @@ describe(publishContentAction, () => {
       problems: [MOCK_MISSING_TITLE],
     });
     expect(publishContentDocument).not.toHaveBeenCalled();
+  });
+
+  it('refuses with the problem when a lookup rule fails, and publishes nothing', async () => {
+    vi.mocked(lookupProblems).mockResolvedValueOnce([MOCK_TAKEN_ADDRESS]);
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.INVALID,
+      problems: [MOCK_TAKEN_ADDRESS],
+    });
+    expect(publishContentDocument).not.toHaveBeenCalled();
+  });
+
+  it('publishes past a lookup warning and returns it', async () => {
+    vi.mocked(lookupProblems).mockResolvedValueOnce([MOCK_TEMPLATE_WARNING]);
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      revision: MOCK_NEXT_CONTENT_REVISION,
+      problems: [MOCK_TEMPLATE_WARNING],
+    });
   });
 
   it('says there is nothing to publish when there is no draft', async () => {
@@ -288,6 +342,7 @@ describe(publishContentAction, () => {
       reason: CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH,
     });
     expect(revalidateContent).not.toHaveBeenCalled();
+    expect(recordContentPublished).not.toHaveBeenCalled();
   });
 
   it('logs a failed write and reports a server error', async () => {
@@ -300,5 +355,6 @@ describe(publishContentAction, () => {
       CONTENT_EDITOR_LOG.PUBLISH_FAILED,
       expect.objectContaining({ documentId: MOCK_CONTENT_DOCUMENT_ID }),
     );
+    expect(recordContentPublished).not.toHaveBeenCalled();
   });
 });

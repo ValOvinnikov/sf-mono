@@ -1,6 +1,6 @@
 import { arrayMove } from '@dnd-kit/sortable';
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
-import { contentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
+import { useContentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import { getGroupFields } from '@platform/utils/content-field-kind/content-field-kind';
 import { findMemberProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import {
@@ -46,9 +46,11 @@ export const useListMembers = ({
   label,
 }: TListMembersScope) => {
   const t = useTranslations('contentModel');
+  const problemMessage = useContentProblemMessage();
   const tSummary = useTranslations('sortableListField.rowSummary');
   const format = useFormatter();
   const {
+    document,
     context,
     language,
     site: { currency },
@@ -91,7 +93,8 @@ export const useListMembers = ({
         fieldNames: (getGroupFields(memberType.field)?.fields ?? []).map(
           ({ name }) => name,
         ),
-        problem: problem && contentProblemMessage(t, listCopyKey, problem),
+        problem:
+          problem && problemMessage(listCopyKey, problem, document._type),
         ...(rowSummary
           ? rowSummary(member, summaryScope)
           : memberCopy(member, memberType, scope, label)),

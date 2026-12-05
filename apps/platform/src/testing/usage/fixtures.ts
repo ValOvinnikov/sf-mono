@@ -11,7 +11,7 @@ export const MOCK_USAGE_OVER_USED = 23;
 export const mockUsageMeterRow = (
   overrides: Partial<TUsageMeterRow> = {},
 ): TUsageMeterRow => ({
-  meter: USAGE_METER.TAKEAWAYS,
+  meter: USAGE_METER.AI_ASSISTS,
   reading: { used: MOCK_USAGE_USED, allowance: MOCK_USAGE_ALLOWANCE },
   pausedPostNeeds: undefined,
   isMonthly: true,

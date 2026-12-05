@@ -21,7 +21,7 @@ import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
-import { useContentDocumentForm } from './content-document-form-provider';
+import { useContentDocumentForm } from './content-document-form-context';
 import { contentDocumentFormVariants } from './content-document-form-variants';
 import { useRevealOpen } from './use-reveal-open';
 
