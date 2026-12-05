@@ -16,6 +16,7 @@ code:
   - apps/worker/src/utils/document-cap-sweep/**
   - packages/db/scripts/deprovision-tenant/lib/record-*-audit-event.ts
   - apps/platform/src/server/audit/**
+  - apps/platform/src/server/content/record-content-audit-event.ts
   - apps/platform/src/server/findings/**
   - apps/platform/src/app/**/findings/**
   - apps/platform/src/components/features/findings/**
@@ -93,11 +94,6 @@ platform-wide Findings page. Tenant owners see neither.
 - Vocabularies in `@shinefold/config`: `AUDIT_ACTION`, `AUDIT_TARGET_TYPE`,
   `FINDING_SOURCE`, `FINDING_KIND`, `FINDING_SEVERITY`, `FINDING_STATUS`. All
   are stored as plain `text`, so adding a value needs no migration.
-- Named but not yet written: target `CONTENT` (`targetId` the tenant id, the
-  document id in `details`) with the actions `CONTENT_PUBLISHED`,
-  `CONTENT_UNPUBLISHED`, `CONTENT_TRASHED`, `CONTENT_RESTORED`,
-  `CONTENT_DELETED_FOREVER` and `CONTENT_TRASH_EMPTIED`, labelled and given an
-  icon in the activity list.
 - Writers today:
   - Platform Server Actions (actor = the session user): `CREATED`,
     `DEPROVISION_REQUESTED`, `REACTIVATED`, `SUSPENSION_APPLIED`,
@@ -105,6 +101,21 @@ platform-wide Findings page. Tenant owners see neither.
     languages and suspension use target `TENANT`; Look, Voice, brand
     assets, email logo, email config and email templates use `SITE_CONFIG`;
     Features uses `SETTINGS_FEATURES`. `targetId` is always the tenant id.
+  - The Postgres content actions write target `CONTENT` (`targetId` the
+    tenant id, actor the session user, an operator included) after a
+    successful write. Publishing records one `CONTENT_PUBLISHED` per document
+    it puts live — a page with its changed sections records one each — with
+    `documentId`, `documentType`, `isFirstPublish`, and `redirectsCreated` on
+    the page's event when the publish added redirects. Unpublishing records
+    `CONTENT_UNPUBLISHED`, moving to the trash `CONTENT_TRASHED` (with
+    `wasPublished`), restoring `CONTENT_RESTORED` and deleting for good
+    `CONTENT_DELETED_FOREVER`, each with `documentId` and `documentType`;
+    restoring or deleting an image records nothing. Emptying the trash records
+    `CONTENT_TRASH_EMPTIED` with the `count` of documents and images removed.
+    A refusal, a stale revision, a failure, a draft save or discarding
+    changes records nothing, and `details` never holds a title. A lost audit
+    write is logged as `content_editor.audit_failed` and leaves the action's
+    result unchanged.
   - The data-request actions write `PERSONAL_DATA_LOOKED_UP`,
     `PERSONAL_DATA_EXPORTED` and `PERSONAL_DATA_ERASED` against target
     `PERSONAL_DATA`, whose `targetId` is the email's index, never the email

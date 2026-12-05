@@ -2,6 +2,7 @@ import 'server-only';
 
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { changedElsewhereValues } from '@platform/server/content/changed-elsewhere-values';
+import { recordContentPublished } from '@platform/server/content/record-content-audit-event';
 import { revalidatePublished } from '@platform/server/content/revalidate-published';
 import { isErrorProblem } from '@platform/utils/content-field-problem/content-field-problem';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
@@ -116,10 +117,15 @@ export const publishDocumentSet = async ({
   );
   if (!published.ok) return writeRefusal(published.error);
 
-  const { documents } = published.data;
+  const { documents, redirects } = published.data;
   await Promise.all(
     documents.map((document) => revalidatePublished(tenantId, document)),
   );
+  await recordContentPublished(tenantId, {
+    rootId: set.root.id,
+    documents,
+    redirects,
+  });
 
   return {
     outcome: ACTION_OUTCOME.SUCCESS,

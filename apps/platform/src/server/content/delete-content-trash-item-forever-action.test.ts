@@ -22,16 +22,19 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { AUDIT_ACTION } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';
 
 import { deleteContentTrashItemForeverAction } from './delete-content-trash-item-forever-action';
 import { deleteTrashedFiles } from './delete-trashed-files';
+import { recordContentAuditEvent } from './record-content-audit-event';
 
 vi.mock('@platform/utils/env/env');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./delete-trashed-files');
+vi.mock('./record-content-audit-event');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: { deleteContentDocumentForever: vi.fn() },
@@ -82,6 +85,16 @@ describe(deleteContentTrashItemForeverAction, () => {
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
   });
 
+  it('records deleting a document for good in the audit log', async () => {
+    await deleteDocumentForever();
+
+    expect(recordContentAuditEvent).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      AUDIT_ACTION.CONTENT_DELETED_FOREVER,
+      { documentId: MOCK_CONTENT_DOCUMENT_ID, documentType: MOCK_LINK._type },
+    );
+  });
+
   it('refuses an editor without deleting', async () => {
     vi.mocked(requireContentEditor).mockResolvedValueOnce(
       mockEditorMembershipContext(MOCK_TENANT),
@@ -99,6 +112,7 @@ describe(deleteContentTrashItemForeverAction, () => {
     await expect(deleteDocumentForever()).resolves.toEqual(
       MOCK_TRASH_NOT_FOUND,
     );
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
   });
 
   it('lets an operator delete an image for good with its file', async () => {

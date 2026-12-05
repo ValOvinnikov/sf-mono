@@ -41,6 +41,7 @@ import { okResult } from '@shinefold/utils';
 
 import { copySectionsForPageAction } from './copy-sections-for-page-action';
 
+vi.mock('@platform/server/audit/record-audit-event');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
