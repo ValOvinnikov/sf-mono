@@ -1,5 +1,5 @@
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
-import { PUBLISH_DATE_FIELD_BY_TYPE } from '@platform/constants/content-editor';
+import { PUBLISH_DATE_FIELD_BY_TYPE } from '@platform/constants/content-publish';
 import { PUBLISH_DATE_FORMAT } from '@platform/utils/date-format-options/date-format-options';
 import { storedMoment } from '@platform/utils/local-date-time/local-date-time';
 import { useRelativeTimeTick } from '@platform/utils/use-relative-time-tick/use-relative-time-tick';

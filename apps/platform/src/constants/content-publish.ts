@@ -1,6 +1,8 @@
 import { CONTENT_DRAFT_SAVE_REFUSAL } from '@platform/constants/content-draft-save';
 import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import { CONTENT_PERMISSION_REFUSAL } from '@platform/constants/content-permissions';
+import { POST_FIELD } from '@platform/constants/post-editor';
+import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const CONTENT_PUBLISH_REFUSAL = {
@@ -22,3 +24,7 @@ export const PUBLISH_SET_CHOICE = {
 } as const;
 
 export type TPublishSetChoice = TValueOf<typeof PUBLISH_SET_CHOICE>;
+
+export const PUBLISH_DATE_FIELD_BY_TYPE: Partial<Record<string, string>> = {
+  [POST_PAGE_TYPE]: POST_FIELD.PUBLISHED_AT,
+};

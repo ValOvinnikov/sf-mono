@@ -96,10 +96,6 @@ export const KEPT_DRAFT_FIELDS: Partial<Record<string, readonly string[]>> = {
   [REDIRECT_TYPE]: [REDIRECT_IS_AUTOMATIC_FIELD],
 };
 
-export const PUBLISH_DATE_FIELD_BY_TYPE: Partial<Record<string, string>> = {
-  [POST_PAGE_TYPE]: POST_FIELD.PUBLISHED_AT,
-};
-
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
 export const CONTENT_SAVE_STATUS_TEST_ID = 'content-save-status';
 export const DOCUMENT_PROBLEM_ALERT_TEST_ID = 'document-problem-alert';
