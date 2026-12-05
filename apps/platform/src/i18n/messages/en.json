@@ -44,7 +44,8 @@
     "contentPages": "Pages",
     "contentModules": "Modules",
     "contentMedia": "Media",
-    "contentTrash": "Trash"
+    "contentTrash": "Trash",
+    "contentNavigation": "Navigation"
   },
   "signInPage": {
     "heading": "Sign in",
@@ -285,7 +286,8 @@
       "pages": "Pages",
       "posts": "Posts",
       "modules": "Modules",
-      "media": "Media"
+      "media": "Media",
+      "navigation": "Navigation"
     },
     "contentMore": "More"
   },
@@ -3235,6 +3237,10 @@
         "name": "Trash",
         "description": "Deleted items, kept for 30 days.",
         "count": "{count, plural, one {# item} other {# items}}"
+      },
+      "navigation": {
+        "name": "Navigation",
+        "description": "The menu and brand line every page shows."
       }
     },
     "untitled": "{typeName, select, page_post {Untitled post} other {Untitled {typeInSentence}}}",
@@ -3274,7 +3280,8 @@
       "copyForThisPage": "Make a copy for this page",
       "copyTitle": "{title} (copy)",
       "copiedToast": "Made a copy for this page and published.",
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "linkSharedTitle": "This link is also used in {count, plural, one {# other place} other {# other places}}"
     },
     "changedElsewhere": {
       "savedBy": "{name} saved {thing} {time}",
@@ -3296,7 +3303,8 @@
         "redirects": "this redirect",
         "site-details": "these site details",
         "other": "this item",
-        "section": "this section"
+        "section": "this section",
+        "navigation": "the menu"
       },
       "trashed": {
         "pages": "This page was moved to the trash.",
@@ -3310,7 +3318,8 @@
         "redirects": "This redirect was moved to the trash.",
         "site-details": "These site details were moved to the trash.",
         "other": "This item was moved to the trash.",
-        "section": "This section was moved to the trash."
+        "section": "This section was moved to the trash.",
+        "navigation": "The menu was moved to the trash."
       }
     },
     "media": {
@@ -3579,7 +3588,10 @@
       "retry": "Try again",
       "uploadNotChosen": "Uploaded, but it couldn't be chosen. Choose it from the list."
     },
-    "everythingTranslated": "Everything is translated into {language}."
+    "everythingTranslated": "Everything is translated into {language}.",
+    "navigation": {
+      "title": "Menu"
+    }
   },
   "contentList": {
     "searchLabel": "Search",
@@ -6889,6 +6901,78 @@
           "label": "Alternative text suggested"
         }
       }
+    },
+    "linkRef": {
+      "title": "Menu item",
+      "fields": {
+        "link": {
+          "label": "Link",
+          "help": "The saved link this item points to."
+        }
+      }
+    },
+    "linkRefWithSubItems": {
+      "title": "Menu item",
+      "fields": {
+        "link": {
+          "label": "Link",
+          "help": "The saved link this item points to."
+        },
+        "subItems": {
+          "label": "Under it",
+          "help": "Items shown under this one in the menu."
+        }
+      }
+    },
+    "brandTaglineItem": {
+      "title": "Line",
+      "fields": {
+        "text": {
+          "label": "Text",
+          "help": "A few words shown beside your logo."
+        }
+      }
+    },
+    "brandTagline": {
+      "title": "Brand line",
+      "fields": {
+        "items": {
+          "label": "Lines",
+          "help": "Shown beside your logo, one at a time."
+        },
+        "separator": {
+          "label": "Separator",
+          "help": "The mark between lines when more than one shows.",
+          "options": {
+            "DOT": "·",
+            "PIPE": "|",
+            "BULLET": "•",
+            "SLASH": "/"
+          }
+        }
+      }
+    },
+    "settings_navigation": {
+      "title": "Navigation",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "items": {
+          "label": "Menu items"
+        },
+        "headerAction": {
+          "label": "Header action",
+          "help": "A link shown as a button at the end of the header."
+        },
+        "tagline": {
+          "label": "Brand line"
+        },
+        "showLanguageSwitcher": {
+          "label": "Show the language switcher",
+          "help": "Lets readers switch between your site’s languages from the header."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -6923,7 +7007,8 @@
         "MONTH": "month",
         "YEAR": "year"
       }
-    }
+    },
+    "addLine": "Add a line"
   },
   "sortableRows": {
     "pickedUp": "Picked up {title}, position {position} of {total}.",
@@ -7141,5 +7226,21 @@
     "loading": "Opening…",
     "loadFailed": "Couldn’t open it.",
     "retry": "Try again"
+  },
+  "navigationEditor": {
+    "menu": "Menu",
+    "empty": "No menu items yet.",
+    "addMenuItem": "Add a menu item",
+    "underIt": "Under it",
+    "underItem": "Under {title}",
+    "itemsUnder": "{count, plural, one {# item under it} other {# items under it}}",
+    "goesToPage": "Page · {title}",
+    "webAddress": "Web address",
+    "pageDeleted": "The page it pointed to was deleted",
+    "brandLine": "Brand line",
+    "brandLineNote": "Shown beside your logo, one at a time.",
+    "headerCard": "Header",
+    "headerAction": "Header action",
+    "addHeaderAction": "Add a header action"
   }
 }

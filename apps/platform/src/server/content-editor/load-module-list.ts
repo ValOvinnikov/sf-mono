@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { MODULE_SECTION_TYPES } from '@platform/constants/content-section-editors';
+import { MODULE_TYPES } from '@platform/constants/content-section-editors';
 import { listModuleUses } from '@platform/server/content-editor/load-module-section-uses';
 import {
   MODULE_PLACE_TITLE_PATHS,
@@ -43,7 +43,7 @@ export const loadModuleList = async (
   const [documentRows, locale, tEditor, tModel] = await Promise.all([
     queries.contentDocuments.listContentDocumentRows(
       tenant.id,
-      contentTitlePathsByType(MODULE_SECTION_TYPES),
+      contentTitlePathsByType(MODULE_TYPES),
       undefined,
       contentLanguages,
     ),

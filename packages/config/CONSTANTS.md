@@ -647,7 +647,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
 
-- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MODULES`=`"modules"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `TRASH`=`"trash"`
+- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MODULES`=`"modules"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `NAVIGATION`=`"navigation"`, `TRASH`=`"trash"`
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `TABLE`, `CODE_LANGUAGE`, `HIGHLIGHTED_LINES`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
@@ -694,7 +694,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
-- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`, `MODULE`
+- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`, `MODULE`, `NAVIGATION`
 
 ### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
 
@@ -917,6 +917,11 @@ Every key/value const an agent should reuse before writing a literal. The
 - **IMAGE_FIELD_DIALOG**: `PICKER`, `FOCAL_POINT`
 - **MEDIA_ASSET_CHANGE**: `FOCAL_POINT`, `ALT_TEXT`
 - **MEDIA_LOG**: `UPLOAD_REFUSED`=`"media.upload_refused"`, `UPLOAD_RECORDED`=`"media.upload_recorded"`, `FILE_REPLACED`=`"media.file_replaced"`, `REPLACE_LIMIT_RECHECK_FAILED`=`"media.replace_limit_recheck_failed"`, `UPLOAD_FAILED`=`"media.upload_failed"`, `UPLOAD_DELETE_FAILED`=`"media.upload_delete_failed"`, `FOCAL_POINT_REFUSED`=`"media.focal_point_refused"`, `FOCAL_POINT_FAILED`=`"media.focal_point_failed"`, `ALT_TEXT_REFUSED`=`"media.alt_text_refused"`, `ALT_TEXT_FAILED`=`"media.alt_text_failed"`, `USERS_REVALIDATE_FAILED`=`"media.users_revalidate_failed"`, `USES_FAILED`=`"media.uses_failed"`, `TRASH_FAILED`=`"media.trash_failed"`, `LIST_FAILED`=`"media.list_failed"`, `FIELD_IMAGES_FAILED`=`"media.field_images_failed"`
+
+### `@platform/constants/menu-items` — `apps/platform/src/constants/menu-items.ts`
+
+- **MENU_LINK_DESTINATION**: `SITE_PAGE`, `WEB_ADDRESS`, `DELETED_PAGE`, `NOT_SET`
+- **MENU_ENTRY_LIST_SHAPE**: `MENU`, `SUB_ITEMS`, `SINGLE`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 

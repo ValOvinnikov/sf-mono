@@ -9,7 +9,7 @@ import { Icon } from '@platform/components/shared/icon';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_ACTION } from '@platform/constants/content-permissions';
-import { MODULE_SECTION_TYPES } from '@platform/constants/content-section-editors';
+import { MODULE_TYPES } from '@platform/constants/content-section-editors';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { useContentLanguageTag } from '@platform/context/content-language-provider';
@@ -41,7 +41,7 @@ export const NewModuleAction = ({
   const languageTag = useContentLanguageTag();
   const can = useCanTakeContentAction();
   const [isOpen, setIsOpen] = useState(false);
-  const newTypes = MODULE_SECTION_TYPES.filter((type) =>
+  const newTypes = MODULE_TYPES.filter((type) =>
     can(type, CONTENT_ACTION.CREATE),
   );
 

@@ -10,6 +10,8 @@ export const INTERNAL_REFERENCE_FIELD: keyof Link = 'internalReference';
 
 export const LINK_TYPE_FIELD: keyof Link = 'linkType';
 
+export const LINK_LABEL_FIELD: keyof Link = 'label';
+
 export const linkDocumentFields = (): readonly TField[] =>
   contentTypeFields(LINK_DOCUMENT_TYPE);
 

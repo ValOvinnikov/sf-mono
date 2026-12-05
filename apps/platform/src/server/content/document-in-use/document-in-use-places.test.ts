@@ -1,4 +1,8 @@
-import { NAVIGATION_TYPE } from '@platform/constants/content-permissions';
+import {
+  CONTENT_SECTION,
+  NAVIGATION_TYPE,
+} from '@platform/constants/content-editor';
+import { FOOTER_TYPE } from '@platform/constants/content-permissions';
 import {
   MOCK_BIO_FIELD,
   MOCK_REFERRER_ID,
@@ -14,10 +18,15 @@ import {
 import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
 import { contentFieldCopyKey } from '@platform/utils/content-model-copy/content-model-copy';
 import {
+  HEADER_ACTION_FIELD,
+  MENU_LINK_FIELD,
+} from '@platform/utils/menu-items/menu-items';
+import {
   LOCALE_ISO_CODES,
   PERSON_TYPE,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
+import type { TContentDocument } from '@shinefold/config/types';
 
 import { documentInUsePlaces } from './document-in-use-places';
 
@@ -50,7 +59,7 @@ const mockReferrer = (fields: Record<string, unknown>) =>
     ...fields,
   });
 
-const placesIn = (...copies: ReturnType<typeof mockReferrer>[]) =>
+const placesIn = (...copies: TContentDocument[]) =>
   documentInUsePlaces(copies, MOCK_CONTENT_DOCUMENT_ID, LOCALE_ISO_CODES.EN);
 
 describe(documentInUsePlaces, () => {
@@ -86,19 +95,32 @@ describe(documentInUsePlaces, () => {
     ).toEqual([]);
   });
 
+  it('opens a menu place in the navigation section', () => {
+    const [place] = placesIn({
+      _id: MOCK_REFERRER_ID,
+      _type: NAVIGATION_TYPE,
+      [HEADER_ACTION_FIELD]: mockReference(MOCK_CONTENT_DOCUMENT_ID),
+    });
+
+    expect(place).toMatchObject({
+      type: NAVIGATION_TYPE,
+      section: CONTENT_SECTION.NAVIGATION,
+    });
+  });
+
   it('lists a document no section edits yet, with no section to open', () => {
-    const [place] = documentInUsePlaces(
-      [
+    const [place] = placesIn({
+      _id: MOCK_REFERRER_ID,
+      _type: FOOTER_TYPE,
+      finePrint: [
         {
-          _id: MOCK_REFERRER_ID,
-          _type: NAVIGATION_TYPE,
-          headerAction: mockReference(MOCK_CONTENT_DOCUMENT_ID),
+          _key: MOCK_MEMBER_KEY,
+          _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
+          [MENU_LINK_FIELD]: mockReference(MOCK_CONTENT_DOCUMENT_ID),
         },
       ],
-      MOCK_CONTENT_DOCUMENT_ID,
-      LOCALE_ISO_CODES.EN,
-    );
+    });
 
-    expect(place).toMatchObject({ type: NAVIGATION_TYPE, section: undefined });
+    expect(place).toMatchObject({ type: FOOTER_TYPE, section: undefined });
   });
 });

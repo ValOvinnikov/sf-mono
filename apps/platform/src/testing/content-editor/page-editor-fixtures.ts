@@ -10,10 +10,12 @@ import type {
   TLibraryModule,
   TListLibraryModules,
 } from '@platform/server/content/list-library-modules-action';
-import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
+import {
+  mockDocumentCreated,
+  mockSaveContentDraft,
+} from '@platform/testing/content-editor/action-fixtures';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
-import { ACTION_OUTCOME } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import type { TContentValue } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
@@ -100,10 +102,9 @@ export const mockLibraryModule = (
 export const mockModulePickerActions = (
   modules: TLibraryModule[] = [],
 ): Required<TModulePickerActions> => ({
-  createModule: vi.fn<TCreateModule>(async () => ({
-    outcome: ACTION_OUTCOME.SUCCESS,
-    id: MOCK_NEW_MODULE_ID,
-  })),
+  createModule: vi.fn<TCreateModule>(async () =>
+    mockDocumentCreated(MOCK_NEW_MODULE_ID),
+  ),
   listLibraryModules: vi.fn<TListLibraryModules>(async () => ({
     isLoaded: true,
     modules,

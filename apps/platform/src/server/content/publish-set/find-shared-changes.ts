@@ -14,6 +14,7 @@ import {
 import { contentDocumentTitle } from '@platform/utils/content-document-title/content-document-title';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import { contentTypes } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -31,10 +32,28 @@ type TSharedChangeLookup = {
   set: TPublishDocumentSet;
 };
 
-export const findSharedChanges = async ({
-  tenant,
-  set: { root, members },
-}: TSharedChangeLookup): Promise<TSharedChange[]> => {
+type TSharedChangeScope = {
+  holderTypes: readonly string[];
+  loadOwnIds: (
+    tenantId: string,
+    rootId: string,
+  ) => Promise<ReadonlySet<string>>;
+};
+
+const SECTION_SCOPE: TSharedChangeScope = {
+  holderTypes: SECTION_HOLDER_TYPES,
+  loadOwnIds,
+};
+
+const LINK_SCOPE: TSharedChangeScope = {
+  holderTypes: contentTypes.map(({ name }) => name),
+  loadOwnIds: async (_tenantId, rootId) => new Set([rootId]),
+};
+
+export const findSharedChanges = async (
+  { tenant, set: { root, members } }: TSharedChangeLookup,
+  { holderTypes, loadOwnIds: loadOwn }: TSharedChangeScope = SECTION_SCOPE,
+): Promise<TSharedChange[]> => {
   if (!hasArrayGotItems(members)) return [];
 
   const [uses, ownIds] = await Promise.all([
@@ -42,15 +61,15 @@ export const findSharedChanges = async ({
       tenant.id,
       members.map(({ id }) => id),
       CONTENT_COPY.PUBLISHED,
-      documentTitlePathsByType(SECTION_HOLDER_TYPES),
+      documentTitlePathsByType(holderTypes),
     ),
-    loadOwnIds(tenant.id, root.id),
+    loadOwn(tenant.id, root.id),
   ]);
 
   return members.flatMap(({ id, title, document: { _type: type } }) => {
     const use = uses[id];
     const pages = use
-      ? otherPageGroups(use, ownIds).flatMap((group) =>
+      ? otherPageGroups(use, ownIds, holderTypes).flatMap((group) =>
           toUsePage(group, tenant.locale),
         )
       : [];
@@ -98,6 +117,12 @@ const toSharedChangesCheck =
       : undefined;
   };
 
-export const sharedChangesCheck = toSharedChangesCheck(findSharedChanges);
+export const sharedChangesCheck = toSharedChangesCheck((lookup) =>
+  findSharedChanges(lookup, SECTION_SCOPE),
+);
+
+export const sharedLinkChangesCheck = toSharedChangesCheck((lookup) =>
+  findSharedChanges(lookup, LINK_SCOPE),
+);
 
 export const moduleUsesCheck = toSharedChangesCheck(findModuleChanges);

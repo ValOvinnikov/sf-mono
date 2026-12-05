@@ -20,13 +20,13 @@ type TPostEditorHeaderProps = Pick<TContentEditorViewProps, 'links'> &
   Pick<TEditorHeaderActionsProps, 'actions'>;
 
 export const PostEditorHeader = ({
-  links: { back, preview },
+  links: { list, preview },
   actions,
 }: TPostEditorHeaderProps) => {
   const t = useTranslations('postEditor');
   const tContentEditor = useTranslations('contentEditor');
   const { document } = useContentDocumentForm();
-  useDocumentCrumb(back.href);
+  useDocumentCrumb(list);
 
   return (
     <PageHeader
@@ -42,7 +42,7 @@ export const PostEditorHeader = ({
       actions={
         <EditorHeaderActions
           actions={actions}
-          listHref={back.href}
+          listHref={list}
           preview={
             preview && (
               <OpenPreviewButton href={preview}>
