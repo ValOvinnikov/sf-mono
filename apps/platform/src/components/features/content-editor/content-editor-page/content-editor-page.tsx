@@ -1,4 +1,4 @@
-import { NavigationEditorPage } from '@platform/components/features/content-editor/navigation-editor-page';
+import { LinkSetEditorPage } from '@platform/components/features/content-editor/link-set-editor-page';
 import { PostEditorPage } from '@platform/components/features/content-editor/post-editor-page';
 import {
   CONTENT_EDITOR_VIEW,
@@ -14,6 +14,7 @@ import { bindContentEditorActions } from '@platform/server/content-editor/bind-c
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadEditorDocument } from '@platform/server/content-editor/load-editor-document';
 import { loadSiteCurrency } from '@platform/server/content-editor/load-site-currency';
+import { isLinkSetSection } from '@platform/utils/content-editor-section/content-editor-section';
 import {
   contentLanguageTag,
   withContentLanguageParam,
@@ -125,9 +126,13 @@ export const ContentEditorPage = async ({
     );
   }
 
-  if (view === CONTENT_EDITOR_VIEW.NAVIGATION) {
+  if (isLinkSetSection(section)) {
     return inLanguage(
-      <NavigationEditorPage tenant={tenant} viewProps={viewProps} />,
+      <LinkSetEditorPage
+        tenant={tenant}
+        section={section}
+        viewProps={viewProps}
+      />,
     );
   }
 

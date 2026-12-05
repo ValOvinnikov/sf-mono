@@ -14,7 +14,7 @@ import { useId } from 'react';
 
 import { listAddVariants } from './list-add-variants';
 
-type TListAddOption = { type: string; name: string };
+export type TListAddOption = { type: string; name: string };
 
 type TListAddProps = {
   label: string;

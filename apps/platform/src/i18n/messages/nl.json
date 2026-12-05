@@ -46,7 +46,8 @@
     "contentTemplates": "Sjablonen",
     "contentMedia": "Media",
     "contentTrash": "Prullenbak",
-    "contentNavigation": "Navigatie"
+    "contentNavigation": "Navigatie",
+    "contentFooter": "Voettekst"
   },
   "signInPage": {
     "heading": "Inloggen",
@@ -3226,6 +3227,10 @@
         "noMatches": "Geen links komen overeen met ‘{search}’.",
         "noFilterMatches": "Geen links komen overeen met dit filter."
       },
+      "footer": {
+        "name": "Voettekst",
+        "description": "De links, sociale profielen en kleine lettertjes onderaan elke pagina."
+      },
       "redirects": {
         "name": "Doorverwijzingen",
         "description": "Oude adressen en waar ze lezers heen sturen.",
@@ -3311,7 +3316,8 @@
         "site-details": "deze websitegegevens",
         "other": "dit item",
         "section": "deze sectie",
-        "navigation": "het menu"
+        "navigation": "het menu",
+        "footer": "de voettekst"
       },
       "trashed": {
         "pages": "Deze pagina is naar de prullenbak verplaatst.",
@@ -3326,7 +3332,8 @@
         "site-details": "Deze websitegegevens zijn naar de prullenbak verplaatst.",
         "other": "Dit item is naar de prullenbak verplaatst.",
         "section": "Deze sectie is naar de prullenbak verplaatst.",
-        "navigation": "Het menu is naar de prullenbak verplaatst."
+        "navigation": "Het menu is naar de prullenbak verplaatst.",
+        "footer": "De voettekst is naar de prullenbak verplaatst."
       }
     },
     "media": {
@@ -4250,6 +4257,25 @@
             "THREADS": "Threads",
             "RSS": "RSS-feed"
           }
+        }
+      }
+    },
+    "footerLinkGroup": {
+      "title": "Linkgroep",
+      "fields": {
+        "heading": {
+          "label": "Kop"
+        },
+        "links": {
+          "label": "Links"
+        }
+      }
+    },
+    "cookieSettingsItem": {
+      "title": "Cookie-instellingen",
+      "fields": {
+        "marker": {
+          "label": "Markering"
         }
       }
     },
@@ -7192,6 +7218,42 @@
           "help": "Laat lezers vanuit de koptekst wisselen tussen de talen van je site."
         }
       }
+    },
+    "settings_footer": {
+      "title": "Voettekst",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "social": {
+          "label": "Sociale profielen"
+        },
+        "groups": {
+          "label": "Linkgroepen"
+        },
+        "about": {
+          "label": "Over",
+          "help": "Een regel over je site, naast je logo."
+        },
+        "address": {
+          "label": "Adres"
+        },
+        "copyrightName": {
+          "label": "Naam bij copyright",
+          "help": "Staat na © in de voettekst. Laat leeg om je merknaam te gebruiken."
+        },
+        "finePrint": {
+          "label": "Kleine lettertjes"
+        },
+        "showLanguageSwitcher": {
+          "label": "Taalkeuze tonen",
+          "help": "Laat lezers vanuit de voettekst van taal wisselen."
+        },
+        "showRssFeed": {
+          "label": "Link naar de RSS-feed tonen",
+          "help": "Linkt vanuit de voettekst naar de RSS-feed van je site."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -7466,5 +7528,18 @@
     "headerCard": "Koptekst",
     "headerAction": "Actie in de koptekst",
     "addHeaderAction": "Actie in de koptekst toevoegen"
+  },
+  "footerEditor": {
+    "linkGroups": "Linkgroepen",
+    "addLinkGroup": "Linkgroep toevoegen",
+    "linksIn": "Links in {heading}",
+    "addLinkTo": "Link toevoegen aan {heading}",
+    "linkCount": "{count, plural, one {# link} other {# links}}",
+    "socialProfiles": "Sociale profielen",
+    "addSocialProfile": "Sociaal profiel toevoegen",
+    "smallPrint": "Kleine lettertjes",
+    "addLink": "Link toevoegen",
+    "addCookieSettings": "Link naar cookie-instellingen toevoegen",
+    "about": "Over"
   }
 }

@@ -1,8 +1,12 @@
 import {
+  CONTENT_SECTION,
+  FOOTER_DOCUMENT_ID,
+  FOOTER_TYPE,
   NAVIGATION_DOCUMENT_ID,
   NAVIGATION_TYPE,
 } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import type { TLinkSetSection } from '@platform/constants/link-set-sections';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_REVISION,
@@ -10,6 +14,7 @@ import {
   mockLinkDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockFooterDocument } from '@platform/testing/content-editor/footer-fixtures';
 import { mockContentDocumentTranslation } from '@platform/testing/content-editor/guide-fixtures';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
@@ -26,6 +31,11 @@ import {
 } from '@platform/testing/tenants/fixtures';
 import { LINK_DOCUMENT_TYPE } from '@platform/utils/link-document-type/link-document-type';
 import {
+  FOOTER_FINE_PRINT_FIELD,
+  FOOTER_GROUPS_FIELD,
+  FOOTER_SOCIAL_FIELD,
+} from '@platform/utils/menu-items/footer-fields';
+import {
   HEADER_ACTION_FIELD,
   MENU_ITEMS_FIELD,
 } from '@platform/utils/menu-items/menu-items';
@@ -35,7 +45,7 @@ import { validateContentDocument } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 import { okResult } from '@shinefold/utils';
 
-import { publishNavigationAction } from './publish-navigation-action';
+import { publishLinkSetAction } from './publish-link-set-action';
 
 vi.mock('@platform/server/audit/record-audit-event');
 vi.mock('@platform/server/auth/require-content-editor');
@@ -65,8 +75,11 @@ const MOCK_PERSON_PAGE = mockPageListRow({ type: PERSON_TYPE });
 
 const contentDocuments = vi.mocked(queries.contentDocuments);
 
-const publish = (isEverywhere = false) =>
-  publishNavigationAction(MOCK_TENANT_ID, {
+const publish = (
+  isEverywhere = false,
+  section: TLinkSetSection = CONTENT_SECTION.NAVIGATION,
+) =>
+  publishLinkSetAction(MOCK_TENANT_ID, section, {
     revision: MOCK_CONTENT_REVISION,
     memberRevisions: { [MOCK_MENU_LINK_ID]: MOCK_SECTION_REVISION },
     isEverywhere,
@@ -77,7 +90,7 @@ const linkUsedBy = (...referrers: ReturnType<typeof mockPageListRow>[]) =>
     [MOCK_MENU_LINK_ID]: { referrers, templatePages: [] },
   });
 
-describe(publishNavigationAction, () => {
+describe(publishLinkSetAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(validateContentDocument).mockReturnValue([]);
@@ -119,6 +132,35 @@ describe(publishNavigationAction, () => {
       MOCK_TENANT_ID,
       [
         { id: NAVIGATION_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION },
+        { id: MOCK_MENU_LINK_ID, revision: MOCK_SECTION_REVISION },
+      ],
+      MOCK_CONTEXT.membership.userId,
+    );
+  });
+
+  it('publishes the footer and its changed small-print link together', async () => {
+    contentDocuments.getContentDocument.mockResolvedValue(
+      mockStoredContentDocument({
+        document: mockFooterDocument({
+          [FOOTER_GROUPS_FIELD]: [],
+          [FOOTER_SOCIAL_FIELD]: [],
+          [FOOTER_FINE_PRINT_FIELD]: [mockMenuEntry()],
+        }),
+      }),
+    );
+    contentDocuments.listContentDocumentRows.mockResolvedValue([
+      mockContentListRow({ id: FOOTER_DOCUMENT_ID, type: FOOTER_TYPE }),
+      mockContentListRow({ id: MOCK_MENU_LINK_ID, type: LINK_DOCUMENT_TYPE }),
+    ]);
+
+    await publish(false, CONTENT_SECTION.FOOTER);
+
+    expect(
+      contentDocuments.publishContentDocuments,
+    ).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      [
+        { id: FOOTER_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION },
         { id: MOCK_MENU_LINK_ID, revision: MOCK_SECTION_REVISION },
       ],
       MOCK_CONTEXT.membership.userId,

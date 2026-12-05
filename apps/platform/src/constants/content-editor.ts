@@ -12,6 +12,8 @@ export const SITE_DETAILS_TYPE = 'settings_site';
 
 export const NAVIGATION_TYPE = 'settings_navigation';
 
+export const FOOTER_TYPE = 'settings_footer';
+
 export const CONTENT_SECTION = {
   PAGES: 'pages',
   POSTS: 'posts',
@@ -27,6 +29,7 @@ export const CONTENT_SECTION = {
   REDIRECTS: 'redirects',
   SITE_DETAILS: 'site-details',
   NAVIGATION: 'navigation',
+  FOOTER: 'footer',
   TRASH: 'trash',
 } as const;
 
@@ -84,7 +87,9 @@ export const SITE_DETAILS_DOCUMENT_ID = STARTER_DOCUMENT_IDS.SITE;
 
 export const NAVIGATION_DOCUMENT_ID = STARTER_DOCUMENT_IDS.NAVIGATION;
 
-export const NAVIGATION_PREVIEW_DOCUMENT_ID = STARTER_DOCUMENT_IDS.HOME;
+export const FOOTER_DOCUMENT_ID = STARTER_DOCUMENT_IDS.FOOTER;
+
+export const HOME_PREVIEW_DOCUMENT_ID = STARTER_DOCUMENT_IDS.HOME;
 
 export const KEPT_DRAFT_FIELDS: Partial<Record<string, readonly string[]>> = {
   [POST_PAGE_TYPE]: [POST_FIELD.SUMMARY],

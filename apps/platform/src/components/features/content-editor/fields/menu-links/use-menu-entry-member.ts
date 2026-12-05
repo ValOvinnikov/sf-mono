@@ -1,22 +1,26 @@
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
-import { contentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import type { TListRowMember } from '@platform/components/features/content-editor/fields/sortable-list-field';
 import { MENU_LINK_DESTINATION } from '@platform/constants/menu-items';
-import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
-import { contentFieldCopyKey } from '@platform/utils/content-model-copy/content-model-copy';
-import { LINK_DOCUMENT_TYPE } from '@platform/utils/link-document-type/link-document-type';
-import type { TMenuItem } from '@platform/utils/menu-items/menu-items';
+import {
+  isLinkMemberType,
+  type TMenuItem,
+} from '@platform/utils/menu-items/menu-items';
 import {
   menuLinkRow,
   type TMenuLinkRow,
 } from '@platform/utils/menu-items/menu-link-row';
-import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { ICONS } from '@shinefold/config';
-import type { TContentPath } from '@shinefold/config/content-model';
-import { hasArrayGotItems, isString } from '@shinefold/utils/primitives';
+import type {
+  TContentPath,
+  TContentValue,
+} from '@shinefold/config/content-model';
+import type { TMaybeUndefined } from '@shinefold/config/types';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
 import { useMenuLinks } from './menu-links-context';
+import { useEntryProblem } from './use-entry-problem';
+import { useMenuEntryTitle } from './use-menu-entry-title';
 
 type TMenuEntryCopy = Pick<TListRowMember, 'detail' | 'detailIcon' | 'problem'>;
 
@@ -24,9 +28,7 @@ export const useMenuEntryMember = (
   memberPathOf: (key: string) => TContentPath,
 ) => {
   const t = useTranslations('navigationEditor');
-  const tEditor = useTranslations('contentEditor');
-  const tModel = useTranslations('contentModel');
-  const { language, problems } = useContentDocumentForm();
+  const { language } = useContentDocumentForm();
   const { links, pages } = useMenuLinks();
 
   const destinationCopy = ({
@@ -52,36 +54,33 @@ export const useMenuEntryMember = (
     }
   };
 
-  return ({ key, linkId, subItems = [] }: TMenuItem): TListRowMember => {
+  const titleOf = useMenuEntryTitle();
+  const problemOf = useEntryProblem();
+
+  return (
+    { key, type, linkId, subItems = [] }: TMenuItem,
+    member: TMaybeUndefined<TContentValue>,
+  ): TListRowMember => {
     const row = menuLinkRow(
       linkId ? links[linkId] : undefined,
       pages,
       language,
     );
-    const copy = destinationCopy(row);
-    const problem = findContentFieldProblem(problems, memberPathOf(key), false);
+    const copy =
+      type && !isLinkMemberType(type)
+        ? { detail: undefined, problem: undefined }
+        : destinationCopy(row);
 
     return {
       key,
-      title:
-        row.label ?? untitledContentTitle(tEditor, tModel, LINK_DOCUMENT_TYPE),
+      title: titleOf(type, member, row.label),
       badge: undefined,
       ...copy,
       ...(hasArrayGotItems(subItems) && {
         detail: t('itemsUnder', { count: subItems.length }),
         detailIcon: undefined,
       }),
-      problem:
-        copy.problem ??
-        (problem &&
-          contentProblemMessage(
-            tModel,
-            contentFieldCopyKey(
-              LINK_DOCUMENT_TYPE,
-              problem.path.findLast(isString) ?? '',
-            ),
-            problem,
-          )),
+      problem: copy.problem ?? problemOf(memberPathOf(key), type),
     };
   };
 };

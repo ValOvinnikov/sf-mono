@@ -1,8 +1,8 @@
 import {
   CONTENT_SECTION,
+  FOOTER_TYPE,
   NAVIGATION_TYPE,
 } from '@platform/constants/content-editor';
-import { FOOTER_TYPE } from '@platform/constants/content-permissions';
 import {
   MOCK_BIO_FIELD,
   MOCK_REFERRER_ID,
@@ -108,7 +108,7 @@ describe(documentInUsePlaces, () => {
     });
   });
 
-  it('lists a document no section edits yet, with no section to open', () => {
+  it('opens a small-print place in the footer section', () => {
     const [place] = placesIn({
       _id: MOCK_REFERRER_ID,
       _type: FOOTER_TYPE,
@@ -121,6 +121,9 @@ describe(documentInUsePlaces, () => {
       ],
     });
 
-    expect(place).toMatchObject({ type: FOOTER_TYPE, section: undefined });
+    expect(place).toMatchObject({
+      type: FOOTER_TYPE,
+      section: CONTENT_SECTION.FOOTER,
+    });
   });
 });

@@ -46,7 +46,8 @@
     "contentTemplates": "Modèles",
     "contentMedia": "Médias",
     "contentTrash": "Corbeille",
-    "contentNavigation": "Navigation"
+    "contentNavigation": "Navigation",
+    "contentFooter": "Pied de page"
   },
   "signInPage": {
     "heading": "Connexion",
@@ -3226,6 +3227,10 @@
         "noMatches": "Aucun lien ne correspond à « {search} ».",
         "noFilterMatches": "Aucun lien ne correspond à ce filtre."
       },
+      "footer": {
+        "name": "Pied de page",
+        "description": "Les liens, profils sociaux et mentions en bas de chaque page."
+      },
       "redirects": {
         "name": "Redirections",
         "description": "Les anciennes adresses et où elles envoient les lecteurs.",
@@ -3311,7 +3316,8 @@
         "site-details": "ces détails du site",
         "other": "cet élément",
         "section": "cette section",
-        "navigation": "le menu"
+        "navigation": "le menu",
+        "footer": "le pied de page"
       },
       "trashed": {
         "pages": "Cette page a été placée dans la corbeille.",
@@ -3326,7 +3332,8 @@
         "site-details": "Ces détails du site ont été placés dans la corbeille.",
         "other": "Cet élément a été placé dans la corbeille.",
         "section": "Cette section a été placée dans la corbeille.",
-        "navigation": "Le menu a été placé dans la corbeille."
+        "navigation": "Le menu a été placé dans la corbeille.",
+        "footer": "Le pied de page a été placé dans la corbeille."
       }
     },
     "media": {
@@ -4250,6 +4257,25 @@
             "THREADS": "Threads",
             "RSS": "Flux RSS"
           }
+        }
+      }
+    },
+    "footerLinkGroup": {
+      "title": "Groupe de liens",
+      "fields": {
+        "heading": {
+          "label": "Titre"
+        },
+        "links": {
+          "label": "Liens"
+        }
+      }
+    },
+    "cookieSettingsItem": {
+      "title": "Paramètres des cookies",
+      "fields": {
+        "marker": {
+          "label": "Repère"
         }
       }
     },
@@ -7192,6 +7218,42 @@
           "help": "Permet aux lecteurs de passer d’une langue à l’autre de votre site depuis l’en-tête."
         }
       }
+    },
+    "settings_footer": {
+      "title": "Pied de page",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "social": {
+          "label": "Profils sociaux"
+        },
+        "groups": {
+          "label": "Groupes de liens"
+        },
+        "about": {
+          "label": "À propos",
+          "help": "Une ligne sur votre site, à côté de votre logo."
+        },
+        "address": {
+          "label": "Adresse"
+        },
+        "copyrightName": {
+          "label": "Nom du copyright",
+          "help": "Affiché après © dans le pied de page. Laissez vide pour utiliser le nom de votre marque."
+        },
+        "finePrint": {
+          "label": "Mentions"
+        },
+        "showLanguageSwitcher": {
+          "label": "Afficher le sélecteur de langue",
+          "help": "Permet aux lecteurs de passer d’une langue à l’autre de votre site depuis le pied de page."
+        },
+        "showRssFeed": {
+          "label": "Afficher le lien du flux RSS",
+          "help": "Renvoie vers le flux RSS de votre site depuis le pied de page."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -7466,5 +7528,18 @@
     "headerCard": "En-tête",
     "headerAction": "Action de l’en-tête",
     "addHeaderAction": "Ajouter une action à l’en-tête"
+  },
+  "footerEditor": {
+    "linkGroups": "Groupes de liens",
+    "addLinkGroup": "Ajouter un groupe de liens",
+    "linksIn": "Liens dans {heading}",
+    "addLinkTo": "Ajouter un lien à {heading}",
+    "linkCount": "{count, plural, one {# lien} other {# liens}}",
+    "socialProfiles": "Profils sociaux",
+    "addSocialProfile": "Ajouter un profil social",
+    "smallPrint": "Mentions",
+    "addLink": "Ajouter un lien",
+    "addCookieSettings": "Ajouter le lien des paramètres des cookies",
+    "about": "À propos"
   }
 }
