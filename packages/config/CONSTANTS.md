@@ -665,6 +665,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **SANITY_EXPORT_ASSET_KIND**: `IMAGE`=`"image"`, `FILE`=`"file"`
 - **SANITY_EXPORT_FILE**: `DATA`=`"data.ndjson"`, `ASSET_MAP`=`"assets.json"`
 
+### `@platform/constants/content-glyph` — `apps/platform/src/constants/content-glyph.ts`
+
+- **CONTENT_GLYPH_SIZE**: `TILE`, `ROW`
+
 ### `@platform/constants/content-language` — `apps/platform/src/constants/content-language.ts`
 
 - **CONTENT_LANGUAGE_SEARCH_PARAM**: `LANGUAGE`=`"language"`
@@ -949,10 +953,6 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **MODULE_PICKER_REFUSAL**: `LOCKED`
 
-### `@platform/constants/module-type-glyph` — `apps/platform/src/constants/module-type-glyph.ts`
-
-- **MODULE_TYPE_GLYPH_SIZE**: `TILE`, `ROW`
-
 ### `@platform/constants/newsletter-pause` — `apps/platform/src/constants/newsletter-pause.ts`
 
 - **NEWSLETTER_PAUSE_REFUSAL**: `NOT_PAUSED`
@@ -980,17 +980,22 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **OWNER_ACCESS_LOG**: `REQUEST_FAILED`=`"owner_access.request_failed"`
 
+### `@platform/constants/page-kind` — `apps/platform/src/constants/page-kind.ts`
+
+- **PAGE_KIND**: `HOME`, `PAGE`, `GUIDE`, `PARENT_PAGE`, `BLOG`, `POST`, `TOPICS`, `TOPIC`, `TAGS`, `TAG`, `LEGAL`, `PRIVACY`, `COOKIES`
+
 ### `@platform/constants/page-tree` — `apps/platform/src/constants/page-tree.ts`
 
 - **PAGE_TREE_GROUP**: `SITE`, `ADDED`, `LEGAL`
 
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
-- **PARITY_BOARD**: `AI_MARK`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATE_EDITOR`, `TEMPLATE_FLOWS`, `TEMPLATES`
+- **PARITY_BOARD**: `AI_MARK`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_GLYPHS`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATE_EDITOR`, `TEMPLATE_FLOWS`, `TEMPLATES`
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
 - **AI_MARK_BOARD_PARITY_NAME**: `MARK_TEXT`=`"mark-text"`, `MARK_BRAND`=`"mark-brand"`, `MARK_ON_DARK`=`"mark-on-dark"`, `MARK_14`=`"mark-14"`, `MARK_16`=`"mark-16"`, `MARK_20`=`"mark-20"`, `MARK_24`=`"mark-24"`, `MARK_48`=`"mark-48"`, `SPINNER_14`=`"spinner-14"`, `SPINNER_18`=`"spinner-18"`, `SPINNER_24`=`"spinner-24"`
 - **AI_PUBLISH_BOARD_PARITY_NAME**: `MODE_AUTOMATIC`=`"mode-automatic"`, `MODE_ON_REQUEST`=`"mode-on-request"`, `MODE_OFF`=`"mode-off"`, `ASSIST_COUNT`=`"assist-count"`
 - **PAGE_EDITOR_BOARD_PARITY_NAME**: `MISSING_TRANSLATION_NOTE`=`"missing-translation-note"`
+- **PAGE_GLYPHS_BOARD_PARITY_NAME**: `PAGE_ICON`=`"page-icon"`, `SECTION_ROW_ICON`=`"section-row-icon"`, `PAGE_OPTION_ICON`=`"page-option-icon"`
 - **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
 
 ### `@platform/constants/plan-change` — `apps/platform/src/constants/plan-change.ts`

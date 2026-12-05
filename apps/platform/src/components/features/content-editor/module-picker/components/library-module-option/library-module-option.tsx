@@ -3,7 +3,7 @@
 import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
 import { ModuleTypeGlyph } from '@platform/components/features/content-editor/module-type-glyph/module-type-glyph';
 import { RadioRowOption } from '@platform/components/shared/radio-row-option';
-import { MODULE_TYPE_GLYPH_SIZE } from '@platform/constants/module-type-glyph';
+import { CONTENT_GLYPH_SIZE } from '@platform/constants/content-glyph';
 import type { TLibraryModule } from '@platform/server/content/list-library-modules-action';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
@@ -52,7 +52,7 @@ export const LibraryModuleOption = ({
           </>
         ),
       }}
-      glyph={<ModuleTypeGlyph type={type} size={MODULE_TYPE_GLYPH_SIZE.ROW} />}
+      glyph={<ModuleTypeGlyph type={type} size={CONTENT_GLYPH_SIZE.ROW} />}
       isSelected={isSelected}
     />
   );
