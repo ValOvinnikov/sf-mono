@@ -17778,25 +17778,9 @@
         "file": "apps/web/src/constants/ai-suggestion.ts"
       }
     ],
-    "ai_suggestion.assistance_off": [
-      {
-        "ref": "AI_SUGGESTION_LOG.ASSISTANCE_OFF",
-        "scope": "app:web",
-        "from": "@web/constants/ai-suggestion",
-        "file": "apps/web/src/constants/ai-suggestion.ts"
-      }
-    ],
     "ai_suggestion.source_read_failed": [
       {
         "ref": "AI_SUGGESTION_LOG.SOURCE_READ_FAILED",
-        "scope": "app:web",
-        "from": "@web/constants/ai-suggestion",
-        "file": "apps/web/src/constants/ai-suggestion.ts"
-      }
-    ],
-    "ai_suggestion.post_not_found": [
-      {
-        "ref": "AI_SUGGESTION_LOG.POST_NOT_FOUND",
         "scope": "app:web",
         "from": "@web/constants/ai-suggestion",
         "file": "apps/web/src/constants/ai-suggestion.ts"
