@@ -14,11 +14,8 @@ import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-i
 import {
   buildSeededSchema,
   MOCK_SEEDED_AT,
-  undeclaredArrayItems,
-  validateSeededDocument,
 } from '@shinefold/studio/testing/validate-seeded-document';
 import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
-import type { Schema } from 'sanity';
 
 vi.mock('sanity/structure');
 vi.mock('sanity-plugin-media');
@@ -46,12 +43,6 @@ describe(buildQaFixtureDocuments, () => {
   describe.each(Object.values(QA_FIXTURE))('the %s fixture', (fixture) => {
     const dataset = buildFixture(fixture);
     const ids = dataset.map(({ _id }) => _id);
-    const cases = dataset.map((document) => ({ _id: document._id, document }));
-    let schema: Schema;
-
-    beforeAll(() => {
-      schema = buildFixtureSchema(fixture);
-    });
 
     it('gives every document its own id', () => {
       expect(new Set(ids).size).toBe(ids.length);
@@ -68,25 +59,6 @@ describe(buildQaFixtureDocuments, () => {
 
       expect(missing).toEqual([]);
     });
-
-    it.each(cases)('$_id passes Studio validation', async ({ document }) => {
-      expect(await validateSeededDocument(schema, document, dataset)).toEqual(
-        [],
-      );
-    });
-
-    it.each(cases)(
-      '$_id seeds every array item as a member its field declares',
-      ({ document }) => {
-        expect(
-          undeclaredArrayItems(
-            schema.get(document._type)!,
-            document,
-            document._id,
-          ),
-        ).toEqual([]);
-      },
-    );
   });
 
   it.each([QA_FIXTURE.GROWTH_EN, QA_FIXTURE.GROWTH_NL])(

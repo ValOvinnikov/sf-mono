@@ -193,18 +193,45 @@ describe(planSampleContentRemoval, () => {
     const plan = planSampleContentRemoval({
       locale,
       starterDocuments: [
-        mockSampleDocument(ids.BLOG_ABOUT, {
-          template: mockReference(ids.BLOG_ABOUT_TEMPLATE),
+        mockSampleDocument(ids.BLOG_ABOUT_LINK, {
+          page: mockReference(ids.BLOG_ABOUT),
         }),
-        mockSampleDocument(ids.BLOG_ABOUT_TEMPLATE),
+        mockSampleDocument(ids.BLOG_ABOUT),
       ],
       editedIds: new Set(),
       referrers: [],
     });
 
     expect(plan).toEqual({
-      removals: [ids.BLOG_ABOUT, ids.BLOG_ABOUT_TEMPLATE].map(toRemoval),
+      removals: [ids.BLOG_ABOUT, ids.BLOG_ABOUT_LINK].map(toRemoval),
       unlinks: [],
+      keptEdited: [],
+      keptReferenced: [],
+    });
+  });
+
+  it("unlinks samples from the home page's own sections", () => {
+    const plan = planSampleContentRemoval({
+      locale,
+      starterDocuments: [mockSampleDocument(ids.BLOG_CTA)],
+      editedIds: new Set(),
+      referrers: [
+        mockSampleDocument(ids.HOME, {
+          modules: [mockKeyedReference(ids.BLOG_CTA)],
+        }),
+      ],
+    });
+
+    expect(plan).toEqual({
+      removals: [toRemoval(ids.BLOG_CTA)],
+      unlinks: [
+        {
+          documentId: ids.HOME,
+          revision: MOCK_REVISION,
+          field: 'modules',
+          keys: [ids.BLOG_CTA],
+        },
+      ],
       keptEdited: [],
       keptReferenced: [],
     });
