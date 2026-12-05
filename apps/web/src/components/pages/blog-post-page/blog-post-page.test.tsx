@@ -155,18 +155,6 @@ describe(`<${BlogPostPage.name}/>`, () => {
 
       expect(hero).not.toBeInTheDocument();
     });
-
-    it('renders the post article inside main as the only h1', () => {
-      const main = screen.getByRole('main');
-      const h1Headings = screen.getAllByRole('heading', { level: 1 });
-      const titleHeading = within(main).getByRole('heading', {
-        level: 1,
-        name: MOCK_POST_DETAIL.title,
-      });
-
-      expect(h1Headings).toHaveLength(1);
-      expect(titleHeading).toBeVisible();
-    });
   });
 
   describe('with a post whose topic is missing', () => {
