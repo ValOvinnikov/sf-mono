@@ -38,6 +38,14 @@ export const dataTableShellVariants = tv({
       '@max-3xl/data-table:group-data-stacked/table:block @max-3xl/data-table:group-data-stacked/table:min-w-0 @max-3xl/data-table:group-data-stacked/table:p-0 @max-3xl/data-table:group-data-stacked/table:empty:hidden',
       '@3xl/data-table:group-data-has-widths/table:px-2 @3xl/data-table:group-data-has-widths/table:first:pl-platform-cell-inset @3xl/data-table:group-data-has-widths/table:last:pr-platform-cell-inset',
     ],
+    groupRow: [
+      'border-b border-platform-line-2 bg-platform-surface-2',
+      '@max-3xl/data-table:group-data-stacked/table:block',
+    ],
+    groupCell: [
+      'px-platform-cell-inset py-2 text-left font-bold uppercase tracking-platform-caps',
+      '@max-3xl/data-table:group-data-stacked/table:block',
+    ],
     stackedCellLabel: ['sr-only @3xl/data-table:hidden'],
     rowLink: [],
     empty: ['p-[50px] text-center text-platform-13-5 text-platform-muted'],
@@ -54,7 +62,7 @@ export const dataTableShellVariants = tv({
   },
   variants: {
     isLoading: {
-      true: { rows: ['opacity-90'] },
+      true: { rows: ['opacity-50'] },
     },
     isAscending: {
       true: { sortIcon: ['rotate-180'] },

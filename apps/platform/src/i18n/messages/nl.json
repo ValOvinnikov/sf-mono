@@ -42,6 +42,8 @@
     "contentList": "Inhoud",
     "contentSiteDetails": "Sitegegevens",
     "contentPages": "Pagina’s",
+    "contentModules": "Modules",
+    "contentTemplates": "Sjablonen",
     "contentMedia": "Media",
     "contentTrash": "Prullenbak",
     "contentNavigation": "Navigatie"
@@ -284,6 +286,8 @@
     "contentSections": {
       "pages": "Pagina’s",
       "posts": "Berichten",
+      "modules": "Modules",
+      "templates": "Sjablonen",
       "media": "Media",
       "navigation": "Navigatie"
     },
@@ -2135,10 +2139,10 @@
       "SANITY_MIGRATION": "Sanity-migraties",
       "ENV": "Omgevingsvariabelen"
     },
-    "dbMigrations": "{count, plural, one {# migratie toe te passen} other {# migraties toe te passen}}",
-    "dbMigrationsMinimum": "Minstens {count, plural, one {# migratie toe te passen} other {# migraties toe te passen}}",
-    "sanityMigrations": "{count, plural, one {# migratie} other {# migraties}} voor {tenants, plural, one {# project} other {# projecten}}",
-    "sanityMigrationsMinimum": "Minstens {count, plural, one {# migratie} other {# migraties}} voor {tenants, plural, one {# project} other {# projecten}}"
+    "dbMigrations": "{count, plural, =0 {Geen databasemigraties toe te passen} one {# migratie toe te passen} other {# migraties toe te passen}}",
+    "dbMigrationsMinimum": "{count, plural, =0 {Geen databasemigraties toe te passen} one {Minstens # migratie toe te passen} other {Minstens # migraties toe te passen}}",
+    "sanityMigrations": "{count, plural, =0 {Geen contentmigraties toe te passen} one {# migratie voor {tenants, plural, one {# project} other {# projecten}}} other {# migraties voor {tenants, plural, one {# project} other {# projecten}}}}",
+    "sanityMigrationsMinimum": "{count, plural, =0 {Geen contentmigraties toe te passen} one {Minstens # migratie voor {tenants, plural, one {# project} other {# projecten}}} other {Minstens # migraties voor {tenants, plural, one {# project} other {# projecten}}}}"
   },
   "releaseContrastCard": {
     "title": "Contrastcontrole",
@@ -3156,10 +3160,22 @@
         "noFilterMatches": "Geen berichten komen overeen met dit filter.",
         "emptyInLanguage": "Nog geen berichten in het {language}."
       },
+      "templates": {
+        "name": "Sjablonen",
+        "description": "De secties die alle pagina’s van één soort delen."
+      },
       "pages": {
         "name": "Pagina’s",
         "description": "De vaste pagina’s van je site, en de pagina’s die je toevoegt.",
         "newAction": "Nieuwe pagina"
+      },
+      "modules": {
+        "name": "Modules",
+        "description": "Schrijf een sectie één keer, vertaal haar één keer en voeg haar aan elke pagina toe.",
+        "newAction": "Nieuwe module",
+        "empty": "Nog geen modules.",
+        "noMatches": "Geen module komt overeen met ‘{search}’.",
+        "noFilterMatches": "Geen modules komen overeen met dit filter."
       },
       "media": {
         "name": "Media",
@@ -3264,6 +3280,7 @@
       "checkFailed": "Kon deze {type} niet controleren voor het publiceren. Probeer het opnieuw.",
       "redirectFailed": "Niet gepubliceerd. De doorverwijzing vanaf het oude adres van deze pagina kon niet worden opgeslagen. Probeer opnieuw te publiceren.",
       "sharedTitle": "Dit wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}",
+      "sharedEverywhereTitle": "Dit wijzigt {count, plural, one {# pagina} other {# pagina’s}}",
       "sharedUsedOn": "“{title}” wordt op meer pagina’s dan deze gebruikt.",
       "updatesEverywhere": "Publiceren werkt het overal bij.",
       "view": "Bekijken",
@@ -3285,6 +3302,7 @@
       "things": {
         "pages": "deze pagina",
         "posts": "dit bericht",
+        "modules": "deze sectie",
         "topics": "dit onderwerp",
         "tags": "deze tag",
         "people": "deze persoon",
@@ -3299,6 +3317,7 @@
       "trashed": {
         "pages": "Deze pagina is naar de prullenbak verplaatst.",
         "posts": "Dit bericht is naar de prullenbak verplaatst.",
+        "modules": "Deze sectie is naar de prullenbak verplaatst.",
         "topics": "Dit onderwerp is naar de prullenbak verplaatst.",
         "tags": "Deze tag is naar de prullenbak verplaatst.",
         "people": "Deze persoon is naar de prullenbak verplaatst.",
@@ -3525,6 +3544,7 @@
       },
       "CANCEL_SCHEDULE": {
         "action": "Planning annuleren",
+        "keep": "Planning behouden",
         "pending": "Bezig met annuleren…",
         "title": "Planning van ‘{title}’ annuleren?",
         "description": "Het gaat niet live op {date}. Het blijft hier als concept.",
@@ -3720,7 +3740,7 @@
       "remove": "{title} verwijderen",
       "removeDeleted": "Verwijderd item weghalen",
       "clear": "Wissen",
-      "noMatch": "Geen {type} gevonden voor ‘{search}’.",
+      "noMatch": "Geen {typeInSentence} gevonden voor ‘{search}’.",
       "noCandidates": "Nog niets om te kiezen ({type}).",
       "loading": "Laden…",
       "loadFailed": "De lijst kon niet worden geladen. Sluit hem en probeer het opnieuw.",
@@ -3740,6 +3760,7 @@
   },
   "modulePicker": {
     "title": "Een sectie toevoegen",
+    "newModuleTitle": "Nieuwe module",
     "close": "Sluiten",
     "source": "Waar de sectie vandaan komt",
     "libraryTab": "Uit de bibliotheek · {count}",
@@ -3777,6 +3798,24 @@
       "OWNER_ONLY": "Alleen de eigenaar van de site kan dit doen."
     }
   },
+  "moduleList": {
+    "usage": {
+      "ALL": "Alle {count}",
+      "SEVERAL": "Op meerdere pagina’s {count}",
+      "ONE": "Op één pagina {count}",
+      "NONE": "Niet gebruikt {count}"
+    },
+    "columnName": "Naam",
+    "columnType": "Type",
+    "columnUsedOn": "Gebruikt op",
+    "usedOnTemplate": "Sjabloon: {title}",
+    "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
+    "notUsed": "Niet gebruikt"
+  },
+  "moduleEditor": {
+    "notUsedYet": "Nog op geen enkele pagina gebruikt.",
+    "previewOn": "Voorbeeld op"
+  },
   "pageEditor": {
     "templatePlacement": "Gedeeld door elke pagina die deze sjabloon gebruikt.",
     "pageCard": "Pagina",
@@ -3797,10 +3836,83 @@
   },
   "templateSectionsCard": {
     "title": "Uit de sjabloon",
+    "editTemplate": "Sjabloon bewerken",
     "hero": "Hero · {type}",
     "fixed": "Vast",
     "changed": "Gewijzigd in de sjabloon",
     "empty": "De sjabloon van deze pagina voegt nog niets toe."
+  },
+  "templateEditor": {
+    "title": "Sjablonen",
+    "description": "De secties die alle pagina’s van één soort delen. Wijzig ze hier en elke zo’n pagina volgt.",
+    "tabsLabel": "Soorten pagina’s",
+    "kinds": {
+      "template_home": {
+        "name": "Home",
+        "one": "homepagina",
+        "other": "homepagina’s"
+      },
+      "template_post": {
+        "name": "Blogbericht",
+        "one": "bericht",
+        "other": "berichten"
+      },
+      "template_postIndex": {
+        "name": "Blogoverzicht",
+        "one": "blogoverzicht",
+        "other": "blogoverzichten"
+      },
+      "template_topic": {
+        "name": "Onderwerp",
+        "one": "onderwerppagina",
+        "other": "onderwerppagina’s"
+      },
+      "template_topicIndex": {
+        "name": "Onderwerpenoverzicht",
+        "one": "onderwerpenoverzicht",
+        "other": "onderwerpenoverzichten"
+      },
+      "template_tag": {
+        "name": "Tag",
+        "one": "tagpagina",
+        "other": "tagpagina’s"
+      },
+      "template_tagIndex": {
+        "name": "Tagoverzicht",
+        "one": "tagoverzicht",
+        "other": "tagoverzichten"
+      },
+      "template_landing": {
+        "name": "Pagina",
+        "one": "pagina",
+        "other": "pagina’s"
+      },
+      "template_privacyIndex": {
+        "name": "Privacy",
+        "one": "privacypagina",
+        "other": "privacypagina’s"
+      },
+      "template_legalIndex": {
+        "name": "Juridisch",
+        "one": "juridische pagina",
+        "other": "juridische pagina’s"
+      }
+    },
+    "usedBy": "Gebruikt door {count, plural, one {# {kind}} other {# {kindPlural}}}",
+    "postPlacement": "De eigen titel en tekst van elk bericht komen altijd eerst. Deze secties volgen erop in elk bericht.",
+    "pagePlacement": "Deze secties staan vóór de eigen secties van elke pagina.",
+    "hero": "Hero",
+    "noHero": "Geen hero op {kindPlural}.",
+    "chooseHero": "Kies er een",
+    "removeHero": "Verwijderen",
+    "sections": "Secties op elke {kind}",
+    "sectionCount": "{count, plural, =0 {Geen secties} one {# sectie} other {# secties}}",
+    "template": "Sjabloon",
+    "templateOption": "{title} · {usedBy}",
+    "previewHeading": "Voorbeeld · een {kind}",
+    "samplePage": "Voorbeeldpagina",
+    "dimmedNote": "De eigen inhoud ({kind}) is gedimd. De sjabloon voegt toe wat erna komt.",
+    "noSamplePage": "Nog geen {kindPlural} gebruiken deze sjabloon, dus er is niets te tonen."
   },
   "contentModel": {
     "blog_topic": {
@@ -5271,7 +5383,18 @@
       }
     },
     "template_post": {
-      "title": "Berichtsjabloon"
+      "title": "Berichtsjabloon",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "module_cta": {
       "title": "Oproep tot actie",
@@ -5647,7 +5770,18 @@
       }
     },
     "template_home": {
-      "title": "Sjabloon voor de startpagina"
+      "title": "Sjabloon voor de startpagina",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "module_content": {
       "title": "Inhoud",
@@ -6248,7 +6382,18 @@
       }
     },
     "template_landing": {
-      "title": "Sjabloon voor landingspagina’s"
+      "title": "Sjabloon voor landingspagina’s",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "module_sectionPages": {
       "title": "Sectiepagina’s",
@@ -6319,7 +6464,18 @@
       }
     },
     "template_postIndex": {
-      "title": "Sjabloon voor het berichtenoverzicht"
+      "title": "Sjabloon voor het berichtenoverzicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "module_postList": {
       "title": "Berichtenlijst",
@@ -6396,22 +6552,88 @@
       }
     },
     "template_topic": {
-      "title": "Sjabloon voor onderwerpen"
+      "title": "Sjabloon voor onderwerpen",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "template_topicIndex": {
-      "title": "Sjabloon voor het onderwerpenoverzicht"
+      "title": "Sjabloon voor het onderwerpenoverzicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "template_tag": {
-      "title": "Sjabloon voor tags"
+      "title": "Sjabloon voor tags",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "template_tagIndex": {
-      "title": "Sjabloon voor het tagoverzicht"
+      "title": "Sjabloon voor het tagoverzicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "template_privacyIndex": {
-      "title": "Sjabloon voor het privacyoverzicht"
+      "title": "Sjabloon voor het privacyoverzicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "template_legalIndex": {
-      "title": "Sjabloon voor het juridische overzicht"
+      "title": "Sjabloon voor het juridische overzicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "module_heroBlog": {
       "title": "Bloghero",

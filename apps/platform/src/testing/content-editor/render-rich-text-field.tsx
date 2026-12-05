@@ -74,8 +74,11 @@ export const mockLinkRef = (linkId = faker.string.uuid()) => ({
   [linkReferenceField().name]: reference(linkId),
 });
 
-export const hoverLinkedText = async (name?: string) => {
-  const linkedText = await screen.findByText(MOCK_LINKED_TEXT);
+export const hoverLinkedText = async (
+  name?: string,
+  text = MOCK_LINKED_TEXT,
+) => {
+  const linkedText = await screen.findByText(text);
   await userEvent.hover(linkedText);
 
   return screen.findByRole('dialog', name ? { name } : undefined);

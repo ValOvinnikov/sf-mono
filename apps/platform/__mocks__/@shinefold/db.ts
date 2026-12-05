@@ -14,4 +14,7 @@ export const queries = {
   contentRules: {
     readLandingPlacement: vi.fn(),
   },
+  contentAssets: {
+    listContentAssetUses: vi.fn(),
+  },
 };

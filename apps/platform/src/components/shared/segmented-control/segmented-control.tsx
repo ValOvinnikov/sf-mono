@@ -72,6 +72,8 @@ export const SegmentedControl = <TValue extends string>({
     root,
     option,
     glyph: glyphSlot,
+    label: labelSlot,
+    labelSizer,
     fade,
     fadeStart,
     fadeEnd,
@@ -108,7 +110,14 @@ export const SegmentedControl = <TValue extends string>({
           className={option()}
         >
           <DecorativeGlyph glyph={glyph} className={glyphSlot()} />
-          {label}
+          <span className={labelSlot()}>
+            {label}
+            <span
+              aria-hidden={true}
+              data-label={label}
+              className={labelSizer()}
+            />
+          </span>
         </Toggle>
       ))}
     </ToggleGroup>

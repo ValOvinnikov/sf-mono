@@ -353,8 +353,11 @@ describe(`<${MoreActions.name}/>`, () => {
         setupScheduled(CONTENT_DOCUMENT_STATUS.SCHEDULED);
       });
 
-      it('asks before cancelling, naming it and the date it would go live', async () => {
+      it('asks before cancelling, naming the date it would go live, with Keep schedule', async () => {
         const dialog = await choose(CANCEL_SCHEDULE_NAME);
+        const keep = within(dialog).getByRole('button', {
+          name: CANCEL_SCHEDULE.keep,
+        });
 
         expect(dialog).toHaveAccessibleName(
           tRevert('CANCEL_SCHEDULE.title', { title: MOCK_LINK_TITLE }),
@@ -364,6 +367,7 @@ describe(`<${MoreActions.name}/>`, () => {
             date: formatMockPublishDate(MOCK_SCHEDULED_AT),
           }),
         );
+        expect(keep).toBeVisible();
       });
 
       it('cancels the schedule and shows the Draft badge', async () => {

@@ -1,7 +1,7 @@
 import { useRouter } from '@platform/i18n/navigation';
 import { useTransition, type TransitionStartFunction } from 'react';
 
-export const useListNavigation = <TQuery extends { page: number }>(
+export const useListNavigation = <TQuery extends { page?: number }>(
   query: TQuery,
   toHref: (query: TQuery) => string,
   startTransition?: TransitionStartFunction,

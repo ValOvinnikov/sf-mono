@@ -8,6 +8,7 @@ import type {
   TReferenceCandidate,
   TReferenceSource,
 } from '@platform/utils/reference-candidate/reference-candidate';
+import { typeInSentence } from '@platform/utils/type-in-sentence/type-in-sentence';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
 import { ICONS } from '@shinefold/config';
 import type { TMaybeNull } from '@shinefold/config/types';
@@ -55,7 +56,7 @@ export const ReferenceCombobox = ({
   const items = (candidates ?? (chosen ? [chosen] : [])).filter(
     ({ id }) => !hiddenIds?.has(id),
   );
-  const { group, input, kind, trigger } = referenceComboboxVariants({
+  const { group, entry, input, kind, trigger } = referenceComboboxVariants({
     isInert,
     hasChips: Boolean(chips),
   });
@@ -63,9 +64,14 @@ export const ReferenceCombobox = ({
   const emptyMessage = () => {
     if (isFailed) return t('loadFailed');
 
+    const type = {
+      type: targetName,
+      typeInSentence: typeInSentence(targetName),
+    };
+
     return hasLength(query)
-      ? t('noMatch', { type: targetName, search: query })
-      : t('noCandidates', { type: targetName });
+      ? t('noMatch', { ...type, search: query })
+      : t('noCandidates', type);
   };
 
   return (
@@ -93,13 +99,15 @@ export const ReferenceCombobox = ({
       readOnly={isInert}
     >
       <Combobox.InputGroup className={group()}>
-        {chips}
-        <Combobox.Input
-          placeholder={placeholder}
-          aria-describedby={describedBy}
-          aria-disabled={isLocked || undefined}
-          className={input()}
-        />
+        <span className={entry()}>
+          {chips}
+          <Combobox.Input
+            placeholder={placeholder}
+            aria-describedby={describedBy}
+            aria-disabled={isLocked || undefined}
+            className={input()}
+          />
+        </span>
         {chosen && !isOpen && (
           <span className={kind()} aria-hidden={true}>
             {kindOf(chosen.type)}
@@ -110,7 +118,7 @@ export const ReferenceCombobox = ({
         </Combobox.Trigger>
       </Combobox.InputGroup>
       <ReferenceCandidatePopup
-        isLoading={isLoading}
+        isLoading={isLoading && !candidates}
         emptyMessage={emptyMessage()}
       />
     </Combobox.Root>

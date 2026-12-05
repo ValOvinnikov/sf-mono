@@ -3,6 +3,8 @@ import { VIEW_TABS_VARIANT } from '@platform/constants/view-tabs';
 import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { tv } from '@platform/utils/tv/tv';
 
+import { underlineTabClasses } from './underline-tab-classes';
+
 export const viewTabsVariants = tv({
   slots: {
     root: [],
@@ -27,12 +29,7 @@ export const viewTabsVariants = tv({
           'border-b-(length:--platform-view-tab-border) border-platform-line bg-platform-surface px-4',
           'lg:rounded-platform lg:border-(length:--platform-view-tab-border) lg:shadow-platform-index',
         ],
-        tab: [
-          'h-platform-view-tab border-b-2 border-transparent text-center',
-          'text-platform-14 font-medium text-platform-muted not-data-[active]:hover:text-platform-text',
-          'data-[active]:border-platform-selected-line data-[active]:font-semibold data-[active]:text-platform-text',
-          focusRingClasses(FOCUS_RING_GROUND.SURFACE),
-        ],
+        tab: [...underlineTabClasses, 'text-center'],
       },
     },
     isLgHidden: {

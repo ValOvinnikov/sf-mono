@@ -46,6 +46,6 @@ export default async function DashboardContentDocumentPage({
     listPath,
     listHref: contentListHref(listPath, parseContentListQuery(search)),
     language: search.language,
-    previewHref: adminRoutes.dashboardDraftPreview(documentId),
+    previewHrefOf: adminRoutes.dashboardDraftPreview,
   });
 }

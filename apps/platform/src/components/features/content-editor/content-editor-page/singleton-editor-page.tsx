@@ -42,9 +42,10 @@ const SingletonEditorPage = ({
     documentId,
     listPath,
     listHref: listPath,
-    previewHref: tenantId
-      ? adminRoutes.tenantDraftPreview(tenantId, previewDocumentId)
-      : adminRoutes.dashboardDraftPreview(previewDocumentId),
+    previewHrefOf: () =>
+      tenantId
+        ? adminRoutes.tenantDraftPreview(tenantId, previewDocumentId)
+        : adminRoutes.dashboardDraftPreview(previewDocumentId),
   });
 };
 

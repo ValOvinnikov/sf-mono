@@ -4406,6 +4406,12 @@
         "file": "packages/config/src/constants/preset.ts"
       },
       {
+        "ref": "ICON_SOLO_LOOK.COMPACT",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
+      },
+      {
         "ref": "SELECT_APPEARANCE.COMPACT",
         "scope": "app:platform",
         "from": "@platform/constants/select-appearance",
@@ -4725,6 +4731,14 @@
     "text/plain": [
       {
         "ref": "MEDIA_TYPE.TEXT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/http-headers.ts"
+      }
+    ],
+    "text/html": [
+      {
+        "ref": "MEDIA_TYPE.HTML",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/http-headers.ts"
@@ -5860,6 +5874,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/preset.ts"
+      },
+      {
+        "ref": "MODULE_USAGE.NONE",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-list",
+        "file": "apps/platform/src/constants/module-list.ts"
       },
       {
         "ref": "CONTRAST_STATUS.NONE",
@@ -10036,6 +10056,20 @@
         "file": "apps/platform/src/constants/aria-attribute.ts"
       }
     ],
+    "page": [
+      {
+        "ref": "ARIA_CURRENT.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-current",
+        "file": "apps/platform/src/constants/aria-current.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
     "region": [
       {
         "ref": "ARIA_ROLE.REGION",
@@ -10060,10 +10094,24 @@
         "file": "apps/platform/src/constants/aria-role.ts"
       },
       {
+        "ref": "TABLE_HEADER_SCOPE.ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
+      },
+      {
         "ref": "RICH_TEXT_TABLE_MEMBER_TYPE.ROW",
         "scope": "app:platform",
         "from": "@platform/constants/rich-text-table",
         "file": "apps/platform/src/constants/rich-text-table.ts"
+      }
+    ],
+    "rowheader": [
+      {
+        "ref": "ARIA_ROLE.ROWHEADER",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-role",
+        "file": "apps/platform/src/constants/aria-role.ts"
       }
     ],
     "cell": [
@@ -11080,6 +11128,22 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "modules": [
+      {
+        "ref": "CONTENT_SECTION.MODULES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "templates": [
+      {
+        "ref": "CONTENT_SECTION.TEMPLATES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "media": [
       {
         "ref": "CONTENT_SECTION.MEDIA",
@@ -11708,14 +11772,6 @@
         "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
-    "page": [
-      {
-        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-list",
-        "file": "apps/platform/src/constants/content-list.ts"
-      }
-    ],
     "AT_CEILING": [
       {
         "ref": "CONTENT_DOCUMENT_REFUSAL.AT_CEILING",
@@ -11814,6 +11870,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/signup-block",
         "file": "apps/platform/src/constants/signup-block.ts"
+      }
+    ],
+    "USED_ON": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.USED_ON",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
     "LANGUAGES": [
@@ -12057,6 +12121,34 @@
       },
       {
         "ref": "SAMPLE_KIND.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-content",
+        "file": "apps/platform/src/constants/sample-content.ts"
+      }
+    ],
+    "MODULE": [
+      {
+        "ref": "CONTENT_EDITOR_VIEW.MODULE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-section-editors",
+        "file": "apps/platform/src/constants/content-section-editors.ts"
+      }
+    ],
+    "TEMPLATE": [
+      {
+        "ref": "CONTENT_EDITOR_VIEW.TEMPLATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-section-editors",
+        "file": "apps/platform/src/constants/content-section-editors.ts"
+      },
+      {
+        "ref": "EMAIL_LOGO_KIND.TEMPLATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/email-logo",
+        "file": "apps/platform/src/constants/email-logo.ts"
+      },
+      {
+        "ref": "SAMPLE_KIND.TEMPLATE",
         "scope": "app:platform",
         "from": "@platform/constants/sample-content",
         "file": "apps/platform/src/constants/sample-content.ts"
@@ -12900,20 +12992,6 @@
         "file": "apps/platform/src/constants/email-logo.ts"
       }
     ],
-    "TEMPLATE": [
-      {
-        "ref": "EMAIL_LOGO_KIND.TEMPLATE",
-        "scope": "app:platform",
-        "from": "@platform/constants/email-logo",
-        "file": "apps/platform/src/constants/email-logo.ts"
-      },
-      {
-        "ref": "SAMPLE_KIND.TEMPLATE",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-content",
-        "file": "apps/platform/src/constants/sample-content.ts"
-      }
-    ],
     "email_logo.clear_audit_failed": [
       {
         "ref": "EMAIL_LOGO_LOG.CLEAR_AUDIT_FAILED",
@@ -13287,6 +13365,14 @@
     "SELECTED_TINT": [
       {
         "ref": "FOCUS_RING_GROUND.SELECTED_TINT",
+        "scope": "app:platform",
+        "from": "@platform/constants/focus-ring",
+        "file": "apps/platform/src/constants/focus-ring.ts"
+      }
+    ],
+    "PILL_NEUTRAL": [
+      {
+        "ref": "FOCUS_RING_GROUND.PILL_NEUTRAL",
         "scope": "app:platform",
         "from": "@platform/constants/focus-ring",
         "file": "apps/platform/src/constants/focus-ring.ts"
@@ -13944,6 +14030,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
+      },
+      {
+        "ref": "MODULE_LIST_SEARCH_PARAM.USAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-list",
+        "file": "apps/platform/src/constants/module-list.ts"
       }
     ],
     "UPLOADING": [
@@ -14202,6 +14294,22 @@
         "scope": "app:platform",
         "from": "@platform/constants/meter",
         "file": "apps/platform/src/constants/meter.ts"
+      }
+    ],
+    "SEVERAL": [
+      {
+        "ref": "MODULE_USAGE.SEVERAL",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-list",
+        "file": "apps/platform/src/constants/module-list.ts"
+      }
+    ],
+    "ONE": [
+      {
+        "ref": "MODULE_USAGE.ONE",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-list",
+        "file": "apps/platform/src/constants/module-list.ts"
       }
     ],
     "LOCKED": [
@@ -14797,6 +14905,14 @@
     "array": [
       {
         "ref": "PORTABLE_TEXT_FIELD_TYPE.ARRAY",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
+      }
+    ],
+    "deserialization.success": [
+      {
+        "ref": "PORTABLE_TEXT_EVENT.DESERIALIZATION_SUCCESS",
         "scope": "app:platform",
         "from": "@platform/constants/portable-text",
         "file": "apps/platform/src/constants/portable-text.ts"

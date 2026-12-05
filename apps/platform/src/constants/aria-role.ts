@@ -5,6 +5,7 @@ export const ARIA_ROLE = {
   TABLE: 'table',
   ROWGROUP: 'rowgroup',
   ROW: 'row',
+  ROWHEADER: 'rowheader',
   CELL: 'cell',
   STATUS: 'status',
   LIST: 'list',

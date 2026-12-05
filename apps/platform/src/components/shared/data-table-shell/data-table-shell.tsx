@@ -10,6 +10,7 @@ import type { ElementType, ReactElement } from 'react';
 
 import { DataTableShellCell } from './components/cell/data-table-shell-cell';
 import { DataTableShellFooter } from './components/footer/data-table-shell-footer';
+import { DataTableShellGroupRow } from './components/group-row/data-table-shell-group-row';
 import { DataTableShellLoadingProvider } from './components/loading-provider/data-table-shell-loading-provider';
 import { DataTableShellNote } from './components/note/data-table-shell-note';
 import { DataTableShellRow } from './components/row/data-table-shell-row';
@@ -36,6 +37,7 @@ const DataTableShellSlots = {
 const DataTableShellParts = {
   ...DataTableShellSlots,
   Row: DataTableShellRow,
+  GroupRow: DataTableShellGroupRow,
   Cell: DataTableShellCell,
   RowLink: DataTableShellRowLink,
 } satisfies Record<string, ElementType>;
