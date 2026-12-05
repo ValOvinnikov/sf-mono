@@ -42,7 +42,7 @@ export const MODULE_TYPES = keys(MODULE_PACK_BY_TYPE);
 export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.PAGES]: {
     types: PAGE_TREE_TYPES,
-    inPlaceTypes: MODULE_TYPES,
+    inPlaceTypes: [...TEMPLATE_KIND_TYPES, ...MODULE_TYPES],
     view: CONTENT_EDITOR_VIEW.PAGE,
   },
   [CONTENT_SECTION.POSTS]: {

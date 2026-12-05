@@ -10,11 +10,11 @@ import {
 import type { TPublishContentRefusal } from '@platform/server/content/publish-content-result';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { inPlaceTypesOf } from '@platform/utils/content-editor-section/content-editor-section';
-import { publishSetMembers } from '@platform/utils/section-members/section-members';
 import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import { gatherPublishSet } from './gather-publish-set';
+import { pagePublishMembers } from './page-publish-members';
 import {
   publishSetInputSchema,
   type TPublishDocumentSet,
@@ -83,7 +83,7 @@ export const loadPagePublishSet = async (
       document: entry.document,
       stored: { revision: entry.revision, updatedAt: entry.updatedAt },
     },
-    members: publishSetMembers(entry.document),
+    members: await pagePublishMembers(tenant.id, section, entry.document),
     memberTypes: inPlaceTypesOf(section),
     memberRevisions,
   });

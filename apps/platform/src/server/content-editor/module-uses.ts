@@ -10,7 +10,8 @@ import { documentTitlePathsByType } from '@platform/server/content-editor/list-c
 import {
   listModuleUses,
   otherPageGroups,
-  SECTION_HOLDER_TYPES,
+  SECTION_PLACES,
+  placeTypesOf,
 } from '@platform/server/content-editor/load-module-section-uses';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
@@ -67,7 +68,7 @@ export const toModuleUses = (
 });
 
 export const MODULE_PLACE_TITLE_PATHS = documentTitlePathsByType([
-  ...SECTION_HOLDER_TYPES,
+  ...placeTypesOf(SECTION_PLACES),
   ...TEMPLATE_TYPES,
 ]);
 

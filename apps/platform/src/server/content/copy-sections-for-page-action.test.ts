@@ -32,7 +32,7 @@ import {
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
 import { ACTION_OUTCOME, AUDIT_ACTION } from '@shinefold/config';
-import { RULE_LEVEL } from '@shinefold/config/constants';
+import { POST_PAGE_TYPE, RULE_LEVEL } from '@shinefold/config/constants';
 import {
   MODULES_FIELD,
   TITLE_FIELD,
@@ -74,7 +74,10 @@ const copy = () =>
   );
 
 const MOCK_SECTION_USES = {
-  [MOCK_SECTION_ID]: { referrers: [mockPageListRow()], templatePages: [] },
+  [MOCK_SECTION_ID]: {
+    referrers: [mockPageListRow({ type: POST_PAGE_TYPE })],
+    templatePages: [],
+  },
 };
 
 const copiedModule = (): TMaybeUndefined<TContentDocument> =>

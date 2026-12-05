@@ -20,6 +20,7 @@ import {
   MOCK_MOVED_PLACEMENT,
   expectMovedLandingRedirectWrites,
 } from '@platform/testing/content-editor/landing-redirect-fixtures';
+import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_LANDING_TEMPLATE_TYPE,
   mockReference,
@@ -98,8 +99,16 @@ const publish = (
     mockPublishSetInput({ isEverywhere }),
   );
 
-const usedOn = (...referrers: ReturnType<typeof mockPageListRow>[]) => ({
-  [MOCK_SECTION_ID]: { referrers, templatePages: [] },
+const MOCK_OTHER_TEMPLATE_ID = mockPageId();
+
+const usedOn = (...pages: ReturnType<typeof mockPageListRow>[]) => ({
+  [MOCK_SECTION_ID]: {
+    referrers: [],
+    templatePages: pages.map((page) => ({
+      ...page,
+      templateId: MOCK_OTHER_TEMPLATE_ID,
+    })),
+  },
 });
 
 describe(publishWithSectionsAction, () => {
@@ -303,19 +312,91 @@ describe(publishWithSectionsAction, () => {
     });
   });
 
-  it('never gathers the page template’s sections', async () => {
-    vi.mocked(
-      queries.contentDocuments.getContentDocument,
-    ).mockResolvedValueOnce(
-      mockStoredContentDocument({
-        document: {
-          ...MOCK_SECTION_PAGE,
-          [TEMPLATE_FIELD]: mockReference(MOCK_TEMPLATE_ID),
-        },
-      }),
-    );
+  it('gathers the page’s template and the template’s sections', async () => {
+    vi.mocked(queries.contentDocuments.getContentDocument)
+      .mockResolvedValueOnce(
+        mockStoredContentDocument({
+          document: {
+            ...MOCK_SECTION_PAGE,
+            [MODULES_FIELD]: [],
+            [TEMPLATE_FIELD]: mockReference(MOCK_TEMPLATE_ID),
+          },
+        }),
+      )
+      .mockResolvedValueOnce(
+        mockStoredContentDocument({
+          document: { ...MOCK_SECTION_TEMPLATE, _id: MOCK_TEMPLATE_ID },
+        }),
+      );
 
     await publish();
+
+    expect(queries.contentDocuments.getContentDocuments).toHaveBeenCalledWith(
+      MOCK_TENANT_ID,
+      [MOCK_TEMPLATE_ID, MOCK_SECTION_ID],
+      expect.anything(),
+    );
+  });
+
+  it('lists the other pages using the page’s template before publishing it', async () => {
+    const template = {
+      _id: MOCK_TEMPLATE_ID,
+      _type: MOCK_LANDING_TEMPLATE_TYPE,
+    };
+    const contentDocuments = vi.mocked(queries.contentDocuments);
+    contentDocuments.getContentDocument
+      .mockResolvedValueOnce(
+        mockStoredContentDocument({
+          document: {
+            ...MOCK_SECTION_PAGE,
+            [MODULES_FIELD]: [],
+            [TEMPLATE_FIELD]: mockReference(MOCK_TEMPLATE_ID),
+          },
+        }),
+      )
+      .mockResolvedValueOnce(mockStoredContentDocument({ document: template }));
+    contentDocuments.getContentDocuments.mockResolvedValue([
+      mockStoredContentDocument({ document: template }),
+    ]);
+    contentDocuments.listContentDocumentRows.mockResolvedValue([
+      mockContentListRow({ type: MOCK_SECTION_PAGE._type }),
+      mockContentListRow({
+        id: MOCK_TEMPLATE_ID,
+        type: MOCK_LANDING_TEMPLATE_TYPE,
+      }),
+    ]);
+    contentDocuments.listContentDocumentUses.mockResolvedValue({
+      [MOCK_TEMPLATE_ID]: { referrers: [MOCK_OTHER_PAGE], templatePages: [] },
+    });
+
+    await expect(publish()).resolves.toMatchObject({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES,
+      sharedChanges: [
+        {
+          id: MOCK_TEMPLATE_ID,
+          pages: [
+            {
+              id: MOCK_OTHER_PAGE.id,
+              type: MOCK_OTHER_PAGE.type,
+              title: MOCK_OTHER_PAGE.title,
+            },
+          ],
+        },
+      ],
+    });
+    expect(publishContentDocuments).not.toHaveBeenCalled();
+  });
+
+  it('gathers a post’s own sections and never a template’s', async () => {
+    arrangePublishSetQueries({
+      root: {
+        ...MOCK_SECTION_POST,
+        [TEMPLATE_FIELD]: mockReference(MOCK_TEMPLATE_ID),
+      },
+    });
+
+    await publish(false, CONTENT_SECTION.POSTS);
 
     expect(queries.contentDocuments.getContentDocuments).toHaveBeenCalledWith(
       MOCK_TENANT_ID,

@@ -5,7 +5,8 @@ import type { TSharedChangePage } from '@platform/server/content/publish-set/pub
 import { documentTitlePathsByType } from '@platform/server/content-editor/list-content-rows';
 import {
   otherPageGroups,
-  SECTION_HOLDER_TYPES,
+  TEMPLATE_PLACES,
+  placeTypesOf,
 } from '@platform/server/content-editor/load-module-section-uses';
 import { representativePage } from '@platform/server/content-editor/module-uses';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
@@ -20,13 +21,13 @@ export const loadTemplatePageGroups = async (
     tenantId,
     templateIds,
     CONTENT_COPY.DRAFT,
-    documentTitlePathsByType(SECTION_HOLDER_TYPES),
+    documentTitlePathsByType(placeTypesOf(TEMPLATE_PLACES)),
   );
 
   return (templateId: string) => {
     const use = uses[templateId];
 
-    return use ? otherPageGroups(use, NO_IDS) : [];
+    return use ? otherPageGroups(use, NO_IDS, TEMPLATE_PLACES) : [];
   };
 };
 

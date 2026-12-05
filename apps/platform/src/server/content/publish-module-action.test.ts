@@ -18,6 +18,7 @@ import {
 } from '@platform/testing/tenants/fixtures';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import { validateContentDocument } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 
@@ -35,7 +36,7 @@ vi.mock('@shinefold/db');
 const MOCK_CONTEXT = mockMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),
 );
-const MOCK_OTHER_PAGE = mockPageListRow();
+const MOCK_OTHER_PAGE = mockPageListRow({ type: POST_PAGE_TYPE });
 
 const { publishContentDocuments } = vi.mocked(queries.contentDocuments);
 
@@ -87,7 +88,7 @@ describe(publishModuleAction, () => {
     });
   });
 
-  describe('when the module is live on a page', () => {
+  describe('when the module is live on a post', () => {
     beforeEach(() => {
       arrangeModuleUsedOn(MOCK_OTHER_PAGE);
     });

@@ -152,7 +152,7 @@ describe(publishGuideAction, () => {
     );
   });
 
-  it('publishes every changed page and its changed sections in one write', async () => {
+  it('publishes every changed page in one write, and none of a page’s own sections', async () => {
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
       publishedCount: 2,
@@ -165,7 +165,6 @@ describe(publishGuideAction, () => {
       [
         { id: MOCK_TOP._id, revision: MOCK_CONTENT_REVISION },
         { id: MOCK_PAGE._id, revision: MOCK_CONTENT_REVISION },
-        { id: MOCK_SECTION_ID, revision: MOCK_SECTION_REVISION },
       ],
       MOCK_CONTEXT.membership.userId,
       undefined,
@@ -175,8 +174,8 @@ describe(publishGuideAction, () => {
   it('tells the site and records a published event once for each document', async () => {
     await publish();
 
-    expect(revalidateContent).toHaveBeenCalledTimes(3);
-    expect(recordAuditEvent).toHaveBeenCalledTimes(3);
+    expect(revalidateContent).toHaveBeenCalledTimes(2);
+    expect(recordAuditEvent).toHaveBeenCalledTimes(2);
     expect(recordAuditEvent).toHaveBeenCalledWith(
       expect.objectContaining({ action: AUDIT_ACTION.CONTENT_PUBLISHED }),
     );
@@ -200,7 +199,7 @@ describe(publishGuideAction, () => {
     );
   });
 
-  it('holds back a page whose section other pages use, publishing the rest', async () => {
+  it('publishes a page whose own stored section other pages use', async () => {
     contentDocuments.listContentDocumentUses.mockResolvedValue({
       [MOCK_SECTION_ID]: {
         referrers: [mockPageListRow(), mockPageListRow()],
@@ -210,21 +209,9 @@ describe(publishGuideAction, () => {
 
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
-      publishedCount: 1,
-      unpublished: [
-        {
-          id: MOCK_PAGE._id,
-          hold: GUIDE_PUBLISH_HOLD.SHARED_CHANGES,
-          count: 2,
-        },
-      ],
+      publishedCount: 2,
+      unpublished: [],
     });
-    expect(contentDocuments.publishContentDocuments).toHaveBeenCalledWith(
-      MOCK_TENANT_ID,
-      [{ id: MOCK_TOP._id, revision: MOCK_CONTENT_REVISION }],
-      MOCK_CONTEXT.membership.userId,
-      undefined,
-    );
   });
 
   it('publishes only the pages the editor counted', async () => {
@@ -253,13 +240,12 @@ describe(publishGuideAction, () => {
     expect(recordAuditEvent).not.toHaveBeenCalled();
   });
 
-  it('counts a problem in a section against its page', async () => {
+  it('never holds a page back for a problem in its own stored section', async () => {
     failValidationOf(MOCK_SECTION);
 
     await expect(publish()).resolves.toMatchObject({
-      unpublished: [
-        { id: MOCK_PAGE._id, hold: GUIDE_PUBLISH_HOLD.PROBLEMS, count: 2 },
-      ],
+      publishedCount: 2,
+      unpublished: [],
     });
   });
 
@@ -304,10 +290,8 @@ describe(publishGuideAction, () => {
     });
   });
 
-  it('refuses a viewer who may not publish one of the documents', async () => {
-    vi.mocked(canTakeContentAction).mockImplementation(
-      (_viewer, type) => type !== MOCK_CTA_MODULE_TYPE,
-    );
+  it('refuses a viewer who may not publish the pages', async () => {
+    vi.mocked(canTakeContentAction).mockReturnValue(false);
 
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
@@ -359,7 +343,7 @@ describe(publishGuideAction, () => {
 
       expect(planLandingRedirectWrites).toHaveBeenCalledExactlyOnceWith(
         MOCK_TENANT_ID,
-        [MOCK_TOP, MOCK_PAGE, MOCK_SECTION],
+        [MOCK_TOP, MOCK_PAGE],
       );
       expect(contentDocuments.publishContentDocuments).toHaveBeenCalledWith(
         MOCK_TENANT_ID,

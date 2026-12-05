@@ -13,9 +13,26 @@ import type {
 import { hasArrayGotItems, isOneOf } from '@shinefold/utils/primitives';
 import { groupBy, mapValues, values } from 'remeda';
 
-export const SECTION_HOLDER_TYPES = [
-  ...CONTENT_SECTION_EDITORS[CONTENT_SECTION.PAGES].types,
-  ...CONTENT_SECTION_EDITORS[CONTENT_SECTION.POSTS].types,
+export type TUsePlaces = {
+  direct: readonly string[];
+  viaTemplate: readonly string[];
+};
+
+const PAGE_TYPES = CONTENT_SECTION_EDITORS[CONTENT_SECTION.PAGES].types;
+
+export const SECTION_PLACES: TUsePlaces = {
+  direct: CONTENT_SECTION_EDITORS[CONTENT_SECTION.POSTS].types,
+  viaTemplate: PAGE_TYPES,
+};
+
+export const TEMPLATE_PLACES: TUsePlaces = {
+  direct: PAGE_TYPES,
+  viaTemplate: [],
+};
+
+export const placeTypesOf = ({ direct, viaTemplate }: TUsePlaces) => [
+  ...direct,
+  ...viaTemplate,
 ];
 
 export const loadOwnIds = async (
@@ -34,14 +51,17 @@ export const loadOwnIds = async (
 export const otherPageGroups = (
   { referrers, templatePages }: TContentDocumentUses,
   ownIds: ReadonlySet<string>,
-  holderTypes: readonly string[] = SECTION_HOLDER_TYPES,
+  { direct, viaTemplate }: TUsePlaces = SECTION_PLACES,
 ): TContentDocumentListRow[][] =>
   values(
     groupBy(
       [
-        ...referrers,
-        ...templatePages.filter(({ templateId }) => !ownIds.has(templateId)),
-      ].filter(({ id, type }) => isOneOf(holderTypes, type) && !ownIds.has(id)),
+        ...referrers.filter(({ type }) => isOneOf(direct, type)),
+        ...templatePages.filter(
+          ({ templateId, type }) =>
+            !ownIds.has(templateId) && isOneOf(viaTemplate, type),
+        ),
+      ].filter(({ id }) => !ownIds.has(id)),
       ({ id, translationGroupId }) => translationGroupId ?? id,
     ),
   );
