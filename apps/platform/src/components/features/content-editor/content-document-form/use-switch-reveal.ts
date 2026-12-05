@@ -12,7 +12,7 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength, isString } from '@shinefold/utils/primitives';
 import { values } from 'remeda';
 
-import { useContentDocumentForm } from './content-document-form-provider';
+import { useContentDocumentForm } from './content-document-form-context';
 
 export type TSwitchReveal = {
   dependents: readonly string[];

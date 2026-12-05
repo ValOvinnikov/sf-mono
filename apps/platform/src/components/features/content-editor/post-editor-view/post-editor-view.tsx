@@ -1,6 +1,7 @@
 'use client';
 
 import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view';
+import { DocumentProblemAlert } from '@platform/components/features/content-editor/document-problem-alert';
 import { EditorDocumentProvider } from '@platform/components/features/content-editor/editor-document-provider';
 import {
   ModuleSectionsProvider,
@@ -72,7 +73,9 @@ export const PostEditorView = ({
     publishContent: publishContent && reloadingSummary(publishContent),
     publishSet: publishSet && {
       publish: reloadingSummary(publishSet.publish),
-      copyForThisPage: reloadingSummary(publishSet.copyForThisPage),
+      copyForThisPage:
+        publishSet.copyForThisPage &&
+        reloadingSummary(publishSet.copyForThisPage),
     },
     loadDraft: async () => {
       const result = await actions.loadDraft();
@@ -87,14 +90,17 @@ export const PostEditorView = ({
       actions={postActions}
       setup={setup}
       readOnlyNoticeId={archivedAt && archivedNoticeId}
-      listHref={links.back.href}
+      listHref={links.list}
     >
       <PublishSetContext value={postActions.publishSet}>
         <ModuleSectionsProvider {...sectionsSetup}>
           <PageStack className={postEditorViewVariants()}>
-            <BackLink href={links.back.href}>{links.back.label}</BackLink>
+            {links.back && (
+              <BackLink href={links.back.href}>{links.back.label}</BackLink>
+            )}
             <PostEditorHeader links={links} actions={postActions} />
             <KeptLanguageNotice />
+            <DocumentProblemAlert />
             {archivedAt && (
               <ArchivedTenantNotice
                 id={archivedNoticeId}

@@ -28,7 +28,7 @@ export const usePublish = (
   publish: TMaybeUndefined<TPublishContent>,
   publishSet: TMaybeUndefined<TPublishSetActions>,
 ) => {
-  const { draftSave } = useContentDocumentForm();
+  const { draftSave, showReturnedProblems } = useContentDocumentForm();
   const { stamp, unstamp } = usePublishDateStamp();
   const [isPending, setIsPending] = useState(false);
   const [problems, setProblems] = useState(NO_PROBLEMS);
@@ -52,9 +52,8 @@ export const usePublish = (
     const memberRevisions = await flushSections();
     if (!memberRevisions) return undefined;
     const action =
-      choice === PUBLISH_SET_CHOICE.COPY
-        ? publishSet.copyForThisPage
-        : publishSet.publish;
+      (choice === PUBLISH_SET_CHOICE.COPY && publishSet.copyForThisPage) ||
+      publishSet.publish;
 
     return action({
       revision,
@@ -71,6 +70,7 @@ export const usePublish = (
     closeSharedChanges: () => setSharedChanges(NO_SHARED_CHANGES),
     start: async (choice: TPublishSetChoice = PUBLISH_SET_CHOICE.ASK) => {
       setSharedChanges(NO_SHARED_CHANGES);
+      showReturnedProblems(NO_PROBLEMS);
       setIsPending(true);
       const { publishedAt, stamped } = stamp();
       const result = await draftSave.publishHeld(

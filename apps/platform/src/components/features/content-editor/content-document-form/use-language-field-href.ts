@@ -5,7 +5,7 @@ import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TContentPath } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
-import { useContentDocumentForm } from './content-document-form-provider';
+import { useContentDocumentForm } from './content-document-form-context';
 
 export const useLanguageFieldHref = () => {
   const hrefIn = useHrefInContentLanguage();

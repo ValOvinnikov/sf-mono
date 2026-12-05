@@ -38,7 +38,11 @@ import { renderInContentDocumentForm } from '@platform/testing/content-editor/re
 import { act, screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
-import { MODULE_PACK } from '@shinefold/config/constants';
+import {
+  CONTENT_RULE,
+  MODULE_PACK,
+  RULE_LEVEL,
+} from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
@@ -64,6 +68,7 @@ const pageEditorCopy = makeEnTranslator('pageEditor');
 const sectionCountCopy = makeEnTranslator('moduleSectionsCard');
 const sectionsCopy = makeEnTranslator('moduleSectionsField');
 const listCopy = makeEnTranslator('sortableListField');
+const rulesCopy = makeEnTranslator('contentModel.rules');
 const landingFields = messages.contentModel.page_landing.fields;
 const headingCopy = messages.contentModel.pageHeadingBlock.fields;
 const MODULE_TITLE_NAME = {
@@ -258,7 +263,7 @@ describe(`<${PageEditorCards.name}/>`, () => {
 
     it('marks a section outside the plan with the plan’s reason', () => {
       const reason = screen.getByText(
-        messages.contentModel.rules.MODULES_ENTITLED,
+        rulesCopy(CONTENT_RULE.MODULES_ENTITLED, { level: RULE_LEVEL.WARNING }),
       );
 
       expect(reason).toBeInTheDocument();

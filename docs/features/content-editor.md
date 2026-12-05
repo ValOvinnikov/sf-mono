@@ -65,6 +65,7 @@ rest of epic #8390.
 | ------------------------------------------- | ------------------------------------------------------- |
 | `/dashboard/content/media`                  | Media: the site's images, uploaded and opened           |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
+| `/dashboard/content/navigation`             | The site's `settings_navigation` document in its editor |
 | `/dashboard/content/pages`                  | The site's pages as a tree                              |
 | `/dashboard/content/pages/guides/<id>`      | A guide: its sidebar, with the chosen page previewed    |
 | `/dashboard/content/<section>`              | That section's list                                     |
@@ -74,9 +75,9 @@ rest of epic #8390.
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
 - The sidebar's Content section on a Postgres site holds Pages (`BOOK`), Posts
-  (`PEN`), Media (`CAMERA`) and then More, in the expanded sidebar, the
-  collapsed rail and the phone drawer alike; Media keeps its place after
-  Templates and before Navigation as those arrive. The sections with their own
+  (`PEN`), Media (`CAMERA`), Navigation (`MENU`) and then More, in the
+  expanded sidebar, the collapsed rail and the phone drawer alike; Media keeps
+  its place after Templates as those arrive. The sections with their own
   sidebar row are `CONTENT_NAV_SECTIONS` (`constants/content-nav.ts`), in
   sidebar order. A Sanity site keeps its Studio item there instead, and has
   none of them.
@@ -389,8 +390,9 @@ document still links to the one being removed.
   whenever the parameter appears, the same document included, then drops it
   from the address so a reload does not reveal it again. Following a link
   closes the dialog and leaves focus to the reveal; Close or Escape returns
-  focus to the More actions button that opened it. A place whose document has
-  no editor yet (the menu, until Navigation exists) is plain text. Copy is
+  focus to the More actions button that opened it. A menu place opens
+  Navigation with the item in view. A place whose document has no editor yet
+  (the footer) is plain text. Copy is
   `contentEditor.inUse`.
 
 ## Pages
@@ -556,8 +558,46 @@ page's own language).
   check the move against the pages in the language of the page they act on
   (`loadAddedPageForest`), so a guide shown in another language builds and
   moves the same way.
-- Not built yet: Publish for the whole
-  guide, and the "no version yet" state for a language the guide has no
+- The header's actions end with "Publish {count} changes", a primary `LG`
+  button counting the guide's pages in the shown language that have a draft:
+  Draft or Changed in the Sidebar card, or saved or edited on this screen
+  (the top page and the chosen page alike, through `GuidePublishProvider`,
+  which `useGuidePageDraft` tells of each edit and save). At none it is
+  `isAriaDisabled` and described by `PublishReason`, "Nothing to publish",
+  before the language switcher. An archived site shows no button.
+- Pressing it flushes every open page draft's save, then calls
+  `publishGuideAction` (`server/content/publish-guide-action.ts`,
+  `requireContentEditor`, refusing an archived site with `ARCHIVED`) with the
+  revision of each counted page as the editor last saw or saved it. Of the
+  guide's changed pages (`changedGuidePages`, sidebar order) it takes those
+  sent; with none it refuses `NOTHING_TO_PUBLISH`. It gathers each page's
+  publish set as the page editor's Publish does (the page and each of its own
+  sections with a draft, `gatherPublishSets`), refuses `OWNER_ONLY` unless the
+  viewer may publish every document in them (`isPublishSetPermitted`), and
+  refuses `CHANGED_ELSEWHERE`, writing nothing, when a page moved past the
+  revision sent. Each set is then checked (`holdGuideSets`): one failing the
+  page publish's checks (`checkDocumentSet`: validation, the plan gate and
+  lookup rules), or with a changed section other pages use
+  (`findSharedChanges`), is held back. A check that cannot run answers the
+  check-failure server error and publishes nothing. The rest are published
+  together in one statement (`publishListedDocuments`), and the site is told
+  once per published document. The refusal log and failure catch are the page
+  publish's (`publish-set/publish-set-shell.ts`).
+- Success shows `toast.success` "{count} pages published." (none when every
+  page was held back) and refreshes the screen. Each held-back page stays a
+  draft and is listed under the header in a warning `Alert`, "{count} pages
+  were not published", as a link to its editor, keeping `?language=`:
+  "{title}: fix {count} things" for problems, "{title}: also changes {count}
+  other pages" for a shared section, which its own editor publishes through
+  the shared-change dialog. Two pages of the same guide sharing a changed
+  section hold each other back too: the dialog is where a shared change is
+  confirmed, never the guide's button. The list lives in
+  `GuidePublishProvider`, outside the view's key, so it survives the refresh,
+  and clears on the next publish. A publish also reloads the chosen page, so
+  its next save starts from the published revision.
+  A refusal of `NOTHING_TO_PUBLISH` shows `toast.info` "Nothing to publish";
+  anything else "Couldn't publish. Try again."
+- Not built yet: the "no version yet" state for a language the guide has no
   version in.
 
 ## The editor
@@ -945,10 +985,20 @@ publishes a document together with others can pass its own.
 - The action re-checks the editor (`requireContentEditor`), refuses an
   archived site, refuses (`READ_ONLY`) an automatic redirect as the save
   does, reads the stored draft alone (`getContentDocumentDraft`, never the
-  published copy) and runs `validateContentDocument` with the tenant's
-  context; a document with no draft is refused `NOTHING_TO_PUBLISH` before
-  anything is validated. Errors return `INVALID` with the problems;
-  warnings never block. Otherwise it publishes at the revision the editor
+  published copy) and runs the publish checks
+  (`server/content/publish-checks/`); a document with no draft is refused
+  `NOTHING_TO_PUBLISH` before anything is checked. The checks are
+  `validateContentDocument` with the tenant's context, then every rule that
+  looks at other documents (`listContentLookupRules`, each through
+  `@shinefold/db`'s `contentRules`), at its own level. The plan gate raises
+  `MODULES_ENTITLED` to an error for a module whose `_key` is not in the
+  published copy, so a module already live stays a warning; the error
+  names the plan the module belongs to (`planNames`). Any error
+  returns `INVALID` with every problem; warnings never block and come back
+  with the success. A check that throws is logged as
+  `content_editor.publish_check_failed` and returns `SERVER_ERROR` with
+  `hasCheckFailed`, shown as "Couldn’t check this {type} before publishing.
+  Try again." Otherwise it publishes at the revision the editor
   read and calls `revalidateContent` with `operation` `create` when there was
   no published copy before, else `update`. A failed revalidation is logged
   and never changes the result.
@@ -986,6 +1036,53 @@ publishes a document together with others can pass its own.
   lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
+- Problems only publish finds — a lookup rule's, and the plan gate's
+  error — are kept by the form (`use-returned-problems.ts`) and shown at
+  their field alongside the form's own, as warnings after a success too;
+  each clears when its field, or a field under or above it, changes, and
+  all clear on the next publish. A section edited in place sees its own,
+  scoped by its place on the page. A problem with no field shows in an
+  alert under the header (`content-editor/document-problem-alert/`), an
+  error as an error and a warning as a warning, and choosing it in the
+  dialog focuses that alert. The form reveals returned problems only when
+  there are some, so a clean publish opens nothing.
+
+### Navigation
+
+The Navigation section (`CONTENT_SECTION.NAVIGATION`) opens the site's one
+`settings_navigation` document directly, like Site details
+(`SINGLETON_EDITORS`); it has no list and no back link. Its editor is
+`NavigationEditorPage` → `NavigationEditorView`, titled "Menu", with the home
+page in the preview pane, and three cards:
+
+- **Menu:** the menu items as a sortable list (`MenuItemsField`,
+  `MenuEntryList`). A `linkRef` and a `linkRefWithSubItems` are both one menu
+  item. Each row shows the link's label and where it goes — "Page · {title}",
+  "Web address" with the external-link icon, or "{count} items under it" — and
+  a link whose page was deleted or trashed shows "The page it pointed to was
+  deleted" with "Fix". Opening an item shows its `link` document's own form in
+  place (`InPlaceDocument`), then "Under it" with its sub-items as a nested
+  list named "Under {title}" and "+ Add an item under {label}". "+ Add a menu
+  item" creates a new `link` draft (`createLinkAction`) and adds a plain
+  `linkRef` to it, or shows the create-failure toast; an item
+  that gains a sub-item becomes a `linkRefWithSubItems` with the same `_key`,
+  and turns back into a `linkRef` when its last sub-item goes, since
+  `subItems` holds at least one. Removing an item saves the open link forms
+  first (`useOpenListRows`, shared with module sections).
+- **Brand line:** the tagline's lines as a sortable list ("+ Add a line"),
+  noted "Shown beside your logo, one at a time.", and its separator.
+- **Header:** the header action, edited in place like a menu item, and "Show
+  the language switcher".
+
+Rows read each link's draft and its page from `loadMenuLinks`, and an open
+link form reports its edits back (`MenuLinksContext`) so the row follows the
+form. Publish publishes the navigation and every changed link in it
+(`publishNavigationAction`, through `publishSetCheckedBy`; the members come
+from `menuLinkMembers`). Before it writes, a changed link used by any other
+published document asks first: the shared-change dialog says "This link is
+also used in {count} other places" and lists each document with its kind
+(`sharedLinkChangesCheck`); it offers no copy. A problem in a link is named
+"{link label} · {field}" and opens that item in place at the field.
 
 ### Publishing a page with its sections
 
@@ -1011,8 +1108,8 @@ sections publish with it.
   `publishDocumentSet` validates it and writes it, taking the checks to run
   before the write; both actions call them through `runPagePublishSet`, which
   logs each refusal it makes before the write as `PUBLISH_REFUSED`.
-- Each document still at the revision the editor sent is validated with
-  `validateContentDocument` (a stale one is left to the write to refuse); a
+- Each document still at the revision the editor sent runs the publish
+  checks (`checkDocumentSet`; a stale one is left to the write to refuse); a
   section's
   problem path is prefixed with the section's place on the page, so
   `PublishProblemsDialog` names it "{section title} · {field}", and choosing

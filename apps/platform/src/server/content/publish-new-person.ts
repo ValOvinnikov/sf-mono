@@ -11,7 +11,7 @@ import {
 } from '@shinefold/config/constants';
 import {
   findContentType,
-  type TContentProblem,
+  type TRuleProblem,
   validateContentDocument,
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -26,7 +26,7 @@ export const publishNewPerson = async (
   tenant: TPlatformTenant,
   userId: string,
   name: string,
-): Promise<TResult<string, TMaybeUndefined<TContentProblem>>> => {
+): Promise<TResult<string, TMaybeUndefined<TRuleProblem>>> => {
   const type = findContentType(PERSON_TYPE);
   if (type?.kind !== CONTENT_TYPE_KIND.DOCUMENT) return errorResult(undefined);
 

@@ -5,6 +5,8 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useEffect, useState, useTransition } from 'react';
 import { omit } from 'remeda';
 
+import { useGuidePublishContext } from './guide-publish-context';
+
 type TGuidePageLoad = { page: TMaybeUndefined<TGuidePage> };
 
 const fetchGuidePage = async (
@@ -30,6 +32,7 @@ export const useGuidePageLoad = (
 ) => {
   const [load, setLoad] = useState<TGuidePageLoad>();
   const [isReloading, startReloading] = useTransition();
+  const { publishRound } = useGuidePublishContext();
 
   useEffect(() => {
     let isCurrent = true;
@@ -39,7 +42,7 @@ export const useGuidePageLoad = (
     return () => {
       isCurrent = false;
     };
-  }, [tenantId, pageId]);
+  }, [tenantId, pageId, publishRound]);
 
   return {
     page: load?.page,

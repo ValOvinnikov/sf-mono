@@ -105,8 +105,8 @@ platform-wide Findings page. Tenant owners see neither.
     tenant id, actor the session user, an operator included) after a
     successful write. Publishing records one `CONTENT_PUBLISHED` per document
     it puts live — a page with its changed sections records one each, as do
-    Make a copy, a link created from the link dialog and a person added with
-    "Add me as" — with
+    Make a copy, publishing a guide's changed pages or the navigation, a link
+    created from the link dialog and a person added with "Add me as" — with
     `documentId`, `documentType`, `isFirstPublish`, and `redirectsCreated` on
     the page's event when the publish added redirects. Unpublishing records
     `CONTENT_UNPUBLISHED`, moving to the trash `CONTENT_TRASHED` (with

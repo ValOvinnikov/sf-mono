@@ -2,6 +2,7 @@ import type { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publis
 import type { TPublishContentResult } from '@platform/server/content/publish-content-result';
 import type { TSectionMember } from '@platform/utils/section-members/section-members';
 import type { ACTION_OUTCOME } from '@shinefold/config';
+import type { TContentProblem } from '@shinefold/config/content-model';
 import type {
   TContentDocument,
   TMaybeUndefined,
@@ -9,9 +10,14 @@ import type {
 import type { TContentDocumentEntry } from '@shinefold/db/queries/content-documents';
 import { z } from 'zod';
 
+export const revisionsRecordSchema = z.record(
+  z.string(),
+  z.number().int().nonnegative(),
+);
+
 export const publishSetInputSchema = z.object({
   revision: z.number().int().nonnegative(),
-  memberRevisions: z.record(z.string(), z.number().int().nonnegative()),
+  memberRevisions: revisionsRecordSchema,
   isEverywhere: z.boolean(),
 });
 
@@ -61,13 +67,16 @@ export type TPublishSetResult =
       outcome: typeof ACTION_OUTCOME.SUCCESS;
       revision: number;
       published: TPublishedSetDocument[];
+      problems: TContentProblem[];
     }
   | TSharedChangesRefusal
   | Exclude<TPublishContentResult, { outcome: typeof ACTION_OUTCOME.SUCCESS }>;
 
-type TPublishSet = (input: TPublishSetInput) => Promise<TPublishSetResult>;
+export type TPublishSet = (
+  input: TPublishSetInput,
+) => Promise<TPublishSetResult>;
 
 export type TPublishSetActions = {
   publish: TPublishSet;
-  copyForThisPage: TPublishSet;
+  copyForThisPage?: TPublishSet;
 };

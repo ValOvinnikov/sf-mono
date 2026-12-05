@@ -9,6 +9,7 @@ import {
   contentSectionPathOf,
 } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { contentSectionOfType } from '@platform/utils/content-editor-section/content-editor-section';
+import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { useTranslations } from 'next-intl';
 import { useId } from 'react';
@@ -17,10 +18,12 @@ import { sharedChangePageRowVariants } from './shared-change-page-row-variants';
 
 type TSharedChangePageRowProps = {
   page: TSharedChangePage;
+  hasKind: boolean;
 };
 
 export const SharedChangePageRow = ({
   page: { id, type, title },
+  hasKind,
 }: TSharedChangePageRowProps) => {
   const t = useTranslations('contentEditor.publish');
   const tEditor = useTranslations('contentEditor');
@@ -28,13 +31,18 @@ export const SharedChangePageRow = ({
   const sectionPath = contentSectionPathOf(usePathname());
   const titleId = useId();
   const section = contentSectionOfType(type);
-  const { row, title: titleSlot } = sharedChangePageRowVariants();
+  const { row, title: titleSlot, kind } = sharedChangePageRowVariants();
 
   return (
     <li className={row()}>
       <span id={titleId} className={titleSlot()}>
         {title ?? untitledContentTitle(tEditor, tModel, type)}
       </span>
+      {hasKind && (
+        <span className={kind()}>
+          {tModel(contentModelCopy.typeTitle(type))}
+        </span>
+      )}
       {section && (
         <ExternalLink
           href={contentEditorHref(sectionPath, section, id)}

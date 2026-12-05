@@ -22,7 +22,10 @@ import {
   mockPageId,
   mockPageListRow,
 } from '@platform/testing/content-editor/page-tree-fixtures';
-import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
+import {
+  mockContentProblem,
+  mockLookupProblem,
+} from '@platform/testing/content-editor/problem-fixtures';
 import {
   arrangePublishSetQueries,
   MOCK_SECTION_DOCUMENT,
@@ -55,6 +58,7 @@ import { queries } from '@shinefold/db';
 import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
 import { errorResult } from '@shinefold/utils';
 
+import { lookupProblems } from './publish-checks/lookup-problems';
 import { publishWithSectionsAction } from './publish-with-sections-action';
 import { revalidateContent } from './revalidate-content';
 
@@ -63,13 +67,8 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
-vi.mock(
-  '@platform/utils/content-permissions/content-permissions',
-  async (importOriginal) => ({
-    ...(await importOriginal()),
-    canTakeContentAction: vi.fn(),
-  }),
-);
+vi.mock('./publish-checks/lookup-problems');
+vi.mock('@platform/utils/content-permissions/content-permissions');
 vi.mock('@shinefold/config/content-model');
 vi.mock('@shinefold/db');
 
@@ -100,6 +99,7 @@ describe(publishWithSectionsAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(validateContentDocument).mockReturnValue([]);
+    vi.mocked(lookupProblems).mockResolvedValue([]);
     vi.mocked(canTakeContentAction).mockReturnValue(true);
     arrangePublishSetQueries();
   });
@@ -112,6 +112,7 @@ describe(publishWithSectionsAction, () => {
         { id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION + 1 },
         { id: MOCK_SECTION_ID, revision: MOCK_SECTION_REVISION + 1 },
       ],
+      problems: [],
     });
     expect(publishContentDocuments).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
@@ -173,6 +174,28 @@ describe(publishWithSectionsAction, () => {
       [{ id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION }],
       MOCK_CONTEXT.membership.userId,
     );
+  });
+
+  it('refuses a section failing a lookup rule, at its field', async () => {
+    const takenAddress = mockLookupProblem([TITLE_FIELD]);
+    vi.mocked(lookupProblems).mockImplementation(async (_, __, document) =>
+      document === MOCK_SECTION_DOCUMENT ? [takenAddress] : [],
+    );
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.INVALID,
+      problems: [
+        {
+          ...takenAddress,
+          path: [
+            MODULES_FIELD,
+            { _key: MOCK_SECTION_MEMBER._key },
+            TITLE_FIELD,
+          ],
+        },
+      ],
+    });
+    expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 
   it('names the section in the path of each of its problems', async () => {

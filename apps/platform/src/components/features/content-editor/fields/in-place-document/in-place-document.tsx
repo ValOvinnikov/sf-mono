@@ -8,6 +8,7 @@ import { EditorDocumentProvider } from '@platform/components/features/content-ed
 import { FOCUSABLE_SELECTOR } from '@platform/constants/focusable';
 import { isOutcomeSuccess, type TMaybeNull } from '@shinefold/config';
 import type { TContentPath } from '@shinefold/config/content-model';
+import type { IWithChildren } from '@shinefold/config/react';
 import { useEffect, useRef } from 'react';
 
 import { InPlaceDocumentStatus } from './components/in-place-document-status/in-place-document-status';
@@ -15,7 +16,7 @@ import { RevealInPlace } from './components/reveal-in-place/reveal-in-place';
 import { useInPlaceDocuments } from './in-place-documents-context';
 import { useInPlaceDocument } from './use-in-place-document';
 
-type TInPlaceDocumentProps = {
+type TInPlaceDocumentProps = Partial<IWithChildren> & {
   documentId: string;
   revealPath?: TContentPath;
 };
@@ -23,6 +24,7 @@ type TInPlaceDocumentProps = {
 export const InPlaceDocument = ({
   documentId,
   revealPath,
+  children,
 }: TInPlaceDocumentProps) => {
   const { saveDraft, loadDocument } = useInPlaceDocuments();
   const {
@@ -66,6 +68,7 @@ export const InPlaceDocument = ({
       >
         <ContentDocumentForm />
         <RevealInPlace path={revealPath} />
+        {children}
       </EditorDocumentProvider>
     </div>
   );

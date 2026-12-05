@@ -10,7 +10,7 @@ import {
 import type { TPublishContentRefusal } from '@platform/server/content/publish-content-result';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { inPlaceTypesOf } from '@platform/utils/content-editor-section/content-editor-section';
-import { sectionMembers } from '@platform/utils/section-members/section-members';
+import { publishSetMembers } from '@platform/utils/section-members/section-members';
 import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
@@ -33,6 +33,12 @@ type TPagePublishAccess =
 export type TPagePublishSet = {
   context: TContentModelContext;
   set: TPublishDocumentSet;
+};
+
+export type TPublishSetTarget = {
+  tenantId: string;
+  section: string;
+  documentId: string;
 };
 
 export const admitPagePublish = async (
@@ -77,7 +83,7 @@ export const loadPagePublishSet = async (
       document: entry.document,
       stored: { revision: entry.revision, updatedAt: entry.updatedAt },
     },
-    members: sectionMembers(entry.document),
+    members: publishSetMembers(entry.document),
     memberTypes: inPlaceTypesOf(section),
     memberRevisions,
   });

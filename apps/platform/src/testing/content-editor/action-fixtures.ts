@@ -1,3 +1,4 @@
+import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TRevertContent } from '@platform/server/content/revert-content-result';
 import type {
@@ -12,6 +13,12 @@ const savedAtNextRevision = async ({ revision }: { revision: number }) => ({
   revision: revision + 1,
 });
 
+export const mockDocumentCreated = (id: string) =>
+  ({
+    outcome: ACTION_OUTCOME.SUCCESS,
+    id,
+  }) as const satisfies TNewContentDocumentResult;
+
 export const MOCK_DRAFT_SAVED = {
   outcome: ACTION_OUTCOME.SUCCESS,
   revision: MOCK_NEXT_CONTENT_REVISION,
@@ -25,7 +32,10 @@ export const mockSaveContentDraft = () =>
   }));
 
 export const mockPublishContent = () =>
-  vi.fn<TPublishContent>(savedAtNextRevision);
+  vi.fn<TPublishContent>(async (attempt) => ({
+    ...(await savedAtNextRevision(attempt)),
+    problems: [],
+  }));
 
 export const mockRevertContent = () =>
   vi.fn<TRevertContent>(savedAtNextRevision);
