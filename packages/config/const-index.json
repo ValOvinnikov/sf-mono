@@ -17530,6 +17530,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/upload",
         "file": "apps/platform/src/constants/upload.ts"
+      },
+      {
+        "ref": "CLAUDE_IMAGE_MEDIA_TYPE.PNG",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
       }
     ],
     "image/jpeg": [
@@ -17538,6 +17544,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/upload",
         "file": "apps/platform/src/constants/upload.ts"
+      },
+      {
+        "ref": "CLAUDE_IMAGE_MEDIA_TYPE.JPEG",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
       }
     ],
     "image/webp": [
@@ -17546,6 +17558,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/upload",
         "file": "apps/platform/src/constants/upload.ts"
+      },
+      {
+        "ref": "CLAUDE_IMAGE_MEDIA_TYPE.WEBP",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
       }
     ],
     "image/avif": [
@@ -17562,6 +17580,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/upload",
         "file": "apps/platform/src/constants/upload.ts"
+      },
+      {
+        "ref": "CLAUDE_IMAGE_MEDIA_TYPE.GIF",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
       }
     ],
     "png": [

@@ -1257,6 +1257,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@web/constants/ai-suggestion` — `apps/web/src/constants/ai-suggestion.ts`
 
 - **AI_SUGGESTION_LOG**: `MODE_LOOKUP_FAILED`=`"ai_suggestion.mode_lookup_failed"`, `ASSISTANCE_OFF`=`"ai_suggestion.assistance_off"`, `SOURCE_READ_FAILED`=`"ai_suggestion.source_read_failed"`, `POST_NOT_FOUND`=`"ai_suggestion.post_not_found"`, `GENERATION_FAILED`=`"ai_suggestion.generation_failed"`
+- **CLAUDE_IMAGE_MEDIA_TYPE**: `JPEG`=`"image/jpeg"`, `PNG`=`"image/png"`, `GIF`=`"image/gif"`, `WEBP`=`"image/webp"`
 
 ### `@web/constants/bar-backgrounds` — `apps/web/src/constants/bar-backgrounds.ts`
 
