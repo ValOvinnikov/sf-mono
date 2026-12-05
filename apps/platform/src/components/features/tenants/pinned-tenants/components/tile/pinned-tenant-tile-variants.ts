@@ -7,7 +7,7 @@ export const pinnedTenantTileVariants = tv({
   slots: {
     root: [
       'grid min-w-0 grid-cols-[minmax(0,1fr)_auto]',
-      'max-md:w-64 max-md:shrink-0 max-md:snap-start',
+      'max-md:w-4/5 max-md:shrink-0 max-md:snap-start sm:max-md:w-2/5',
     ],
     link: [
       'col-span-2 col-start-1 row-start-1 grid grid-cols-subgrid content-start gap-y-2.5 p-3',

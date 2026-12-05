@@ -60,57 +60,65 @@ URLs carry no locale prefix (next-intl `localePrefix: 'never'`).
 - **Operator Platform section**, the `(operator)` group: `/tenants`,
   `/tenants/new`, `/findings`. `/` redirects an admin to `/tenants`. The
   tenants table opens newest first; each column header sorts it and a second
-  click reverses, and a search field narrows it by name or any of the
-  tenant's domains, so a site on a custom domain is still found by its slug.
-  A tenant found only through an extra domain shows that domain under its main
-  one, labelled as the match; a name or main-domain match shows nothing extra.
-  The search applies 300ms after typing pauses, or at once on Enter, ignores
+  click reverses, and a search field narrows it by name or any of the tenant's
+  domains, so a site on a custom domain is still found by its slug. A tenant
+  found only through an extra domain shows that domain under its main one,
+  labelled as the match; a name or main-domain match shows nothing extra. The
+  search applies 300ms after typing pauses, or at once on Enter, ignores
   surrounding spaces, keeps focus in the field while results update, and has
   its own clear button in place of the browser's native one. Each applied
   search is a fresh server query that replaces the history entry rather than
   adding one, and a late response for an older search never overwrites newer
   typing. Visibility, sort, search and page live in the URL
-  (`?archived=1&sort=<column>&direction=<ascending|descending>&q=&page=`), so a
-  reload or shared link keeps them; `listTenants`' own default order stays by
-  name, which the dashboard tenant picker relies on. The table shows 10
+  (`?archived=1&sort=<column>&direction=<ascending|descending>&q=&page=`), so
+  a reload or shared link keeps them; `listTenants`' own default order stays
+  by name, which the dashboard tenant picker relies on. The table shows 10
   tenants a page, read through `listTenantsPage`: `page` is left out of the
   URL on page 1, changing the sort, search or visibility returns to page 1, a
   page past the end redirects to the last page, and a page that is not a
   positive whole number shows page 1. A footer under the rows gives the range
   and total ("1–10 of 168 tenants") with Previous, "Page 1 of 17" and Next; a
   list that fits one page shows only the count, and an empty list has no
-  footer; on a phone the footer stacks, the count above the controls. The search field
-  and the archived toggle sit above the table's card. When the card is
-  narrower than 768px (a phone, or a tablet with the sidebar rail) the table
-  uses `DataTableShell`'s stacked layout (`isStacked`): no column headers and
-  no sideways scroll, each tenant a compact row — avatar with the name over
-  its domain (and the matched domain, when there is one), then plan, status
-  and created date on one line, then Pin and a 44px-tall Manage on a line of
-  their own (Manage alone sits beside the name for an archived tenant). A
-  long name or domain is cut with an ellipsis. Sorting is offered only while
-  the table keeps its columns; a stacked table keeps the chosen order.
+  footer; on a phone the footer stacks, the count above the controls. The
+  search field and the archived toggle sit above the table's card. When the
+  card is narrower than 768px (a phone, or a tablet with the sidebar rail) the
+  table uses `DataTableShell`'s stacked layout (`stacking`): no column headers
+  and no sideways scroll, each tenant a compact two-line row — avatar with the
+  name over its domain (and the matched domain, when there is one) with the
+  pin at the right end, then plan, status and created date. The stacked table
+  uses `DATA_TABLE_STACKING.LINKED_ROWS`, so the whole row is one link. The
+  row has no title link, so Manage (`DataTableShell.RowLink`) is that link:
+  not shown, but covering the row, and a tap anywhere but the pin opens the
+  tenant (middle-click or ⌘-click opens a new tab); a screen reader still
+  hears one link and the pin. An archived tenant's row has no pin. A long name
+  or domain is cut with an ellipsis. At 768px and wider rows are not links, so
+  a domain can still be selected and copied. Sorting is offered only while the
+  table keeps its columns; a stacked table keeps the chosen order.
 - **Pinned tenants**, on `/tenants`: each operator keeps their own pins, and
   nobody else sees them. Every row of a tenant that is not archived has a pin
   toggle left of Manage ("Pin <name>" / "Unpin <name>", exposing its pressed
-  state); an archived tenant's row has none. The operator's
-  pins show as tiles in a "Pinned" section between the page header and the
-  table, absent when there are none: avatar, name, primary domain, plan and
-  status, in name order, whatever the table's page, sort or search. A tile
-  opens the same destination as that tenant's Manage button and carries its
-  own unpin button. Collapsed, the section is exactly one row of tiles; when
-  the pins do not fit, "Show all N" expands it to a wrapping grid and becomes
-  "Show less", and it opens collapsed on every load. On a phone the tiles are
-  one row that swipes sideways, with no "Show all". Pinning and unpinning
-  update the toggle and the tiles at once and keep the page, sort and search;
-  a save that fails is undone on screen with a toast. A saved change is
-  announced to assistive technology ("Pinned <name>" / "Unpinned <name>"), and
-  the section heading reads as "N pinned tenants". When a tile's own unpin
-  button removes it, keyboard focus moves to the next tile's unpin button,
-  else the previous one's, else the table's search field; collapsing never
-  leaves focus on a hidden tile. One Server Action, `setTenantPinAction`,
-  saves both directions. A pinned tenant keeps
-  its normal place in the table. An archived one has no tile; its pin is
-  kept, so the tile returns if the tenant is restored.
+  state); an archived tenant's row has none. The operator's pins show as tiles
+  in a "Pinned" section between the page header and the table, absent when
+  there are none: avatar, name, primary domain, plan and status, in name
+  order, whatever the table's page, sort or search. A tile opens the same
+  destination as that tenant's Manage button and carries its own unpin button.
+  The pin on a tile, and on a phone row, is a plain icon with no border or
+  fill: filled when pinned, outline when not, with a 44px touch target.
+  Collapsed, the section is exactly one row of tiles; when the pins do not
+  fit, "Show all N" expands it to a wrapping grid and becomes "Show less", and
+  it opens collapsed on every load. On a phone the tiles are one row that
+  swipes sideways with no visible scrollbar and no "Show all", each tile
+  four-fifths of the row (two-fifths from 640px) so the next one peeks in.
+  Pinning and unpinning update the toggle and the tiles at once and keep the
+  page, sort and search; a save that fails is undone on screen with a toast. A
+  saved change is announced to assistive technology ("Pinned <name>" /
+  "Unpinned <name>"), and the section heading reads as "N pinned tenants".
+  When a tile's own unpin button removes it, keyboard focus moves to the next
+  tile's unpin button, else the previous one's, else the table's search field;
+  collapsing never leaves focus on a hidden tile. One Server Action,
+  `setTenantPinAction`, saves both directions. A pinned tenant keeps its
+  normal place in the table. An archived one has no tile; its pin is kept, so
+  the tile returns if the tenant is restored.
 - **Operator tenant view**: `/tenants/{id}` and its Look, Voice, Features,
   Languages, Domain, Email, Studio, Subscribers, Provisioning, Danger zone and
   Help pages.

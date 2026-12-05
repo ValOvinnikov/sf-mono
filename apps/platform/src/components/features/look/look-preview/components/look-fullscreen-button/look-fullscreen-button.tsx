@@ -20,10 +20,10 @@ export const LookFullscreenButton = ({
   return (
     <IconSoloControl
       control={<Dialog.Trigger ref={triggerRef} handle={handle} />}
+      // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not STRIPE_INVOICE_STATUS.OPEN
       ariaLabel={t('open')}
-      tooltip={t('open')}
       icon={ICONS.MAXIMIZE}
-      isTooltipEndAligned={true}
+      tooltip={{ isEndAligned: true }}
     />
   );
 };

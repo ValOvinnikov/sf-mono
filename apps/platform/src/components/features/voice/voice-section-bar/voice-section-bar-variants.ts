@@ -1,3 +1,4 @@
+import { HIDDEN_SCROLLBAR_CLASSES } from '@platform/utils/scrollbar-classes/scrollbar-classes';
 import { tv } from '@platform/utils/tv/tv';
 
 // The widest fade (the phone's right one, w-9), so a revealed chip clears the fade on either side.
@@ -16,7 +17,8 @@ export const voiceSectionBarVariants = tv({
     // The 4px block inset keeps the chips' focus ring inside the scroll clip.
     list: [
       '-my-1 -me-1 flex min-w-0 flex-1 list-none items-center gap-2 overflow-x-auto py-1 pe-1 md:-m-1 md:p-1',
-      'scroll-px-9 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+      'scroll-px-9',
+      HIDDEN_SCROLLBAR_CLASSES,
     ],
     fade: [
       'pointer-events-none absolute inset-y-0 from-platform-surface to-platform-fade-end-surface',

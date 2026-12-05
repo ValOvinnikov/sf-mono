@@ -8,6 +8,7 @@ import { Pagination } from '@platform/components/shared/pagination';
 import {
   DATA_TABLE_COLUMN,
   DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
 } from '@platform/constants/data-table';
 import { TENANTS_PAGE_SIZE } from '@platform/constants/tenant';
 import { toPageRange } from '@platform/utils/pagination/pagination';
@@ -71,7 +72,7 @@ export const TenantsTable = ({
           : t('empty')
       }
       ariaLabel={tView('title')}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.LINKED_ROWS}
       columns={[
         ...Object.values(TENANT_SORT_COLUMN).map((column) => ({
           key: column,

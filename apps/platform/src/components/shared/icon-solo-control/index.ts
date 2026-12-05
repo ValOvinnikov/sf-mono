@@ -1,1 +1,4 @@
-export { IconSoloControl } from './icon-solo-control';
+export {
+  IconSoloControl,
+  type TIconSoloControlProps,
+} from './icon-solo-control';

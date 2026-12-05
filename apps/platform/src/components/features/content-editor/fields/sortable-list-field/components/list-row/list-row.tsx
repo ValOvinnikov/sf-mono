@@ -109,8 +109,7 @@ export const ListRow = ({
             {isOpen && (
               <IconSoloButton
                 ariaLabel={t('closeItem', { title })}
-                isExpanded={isOpen}
-                ariaControls={panelId}
+                disclosure={{ isExpanded: isOpen, controls: panelId }}
                 icon={ICONS.X}
                 onClick={() => onOpenChange(false)}
                 className={classes.closeButton()}
