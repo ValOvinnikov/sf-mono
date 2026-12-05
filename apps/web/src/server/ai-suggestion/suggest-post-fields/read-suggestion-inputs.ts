@@ -4,6 +4,7 @@ import {
   type TMaybeUndefined,
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
+import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { AI_SUGGESTION_LOG } from '@web/constants/ai-suggestion';
 import {
   readSuggestionSource,
@@ -29,36 +30,26 @@ export const readAssistanceMode = async (
   }
 };
 
-type TSourceRead =
-  | { isRead: true; source: TSuggestionSource }
-  | { isRead: false; refusal: TSkimRefusal };
-
 export const readSourceOrRefusal = async (
   request: TSuggestionRequest,
-): Promise<TSourceRead> => {
+): Promise<TResult<TSuggestionSource, TSkimRefusal>> => {
   const { tenantId, postId } = request;
   try {
     const source = await readSuggestionSource(request);
-    if (source) return { isRead: true, source };
-    return {
-      isRead: false,
-      refusal: {
-        message: 'The post was not found.',
-        status: HTTP_STATUS.NOT_FOUND,
-      },
-    };
+    if (source) return okResult(source);
+    return errorResult({
+      message: 'The post was not found.',
+      status: HTTP_STATUS.NOT_FOUND,
+    });
   } catch (error) {
     logger.error(AI_SUGGESTION_LOG.SOURCE_READ_FAILED, {
       tenantId,
       postId,
       error,
     });
-    return {
-      isRead: false,
-      refusal: {
-        message: 'Failed to read the post.',
-        status: HTTP_STATUS.INTERNAL_SERVER_ERROR,
-      },
-    };
+    return errorResult({
+      message: 'Failed to read the post.',
+      status: HTTP_STATUS.INTERNAL_SERVER_ERROR,
+    });
   }
 };

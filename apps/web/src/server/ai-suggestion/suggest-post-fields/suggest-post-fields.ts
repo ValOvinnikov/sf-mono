@@ -79,11 +79,11 @@ export const suggestPostFields = async (
   const { claim } = gate;
 
   const read = await readSourceOrRefusal(request);
-  if (!read.isRead) {
+  if (!read.ok) {
     await releaseSkimGeneration(claim, postId);
-    return { isSuggested: false, ...read.refusal };
+    return { isSuggested: false, ...read.error };
   }
-  const { source } = read;
+  const { data: source } = read;
 
   const written = await writeSuggestions(request, source, apiKey);
   if (!written) {
