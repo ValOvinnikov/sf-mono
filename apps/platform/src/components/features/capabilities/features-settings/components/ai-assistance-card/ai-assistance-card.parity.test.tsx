@@ -10,6 +10,7 @@ import { SettingsFormProvider } from '@platform/context/settings-form-provider';
 import messages from '@platform/i18n/messages/en.json';
 import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen-matches-board';
 import { renderScreen } from '@platform/testing/parity/render-screen';
+import { ARCHIVED_NOTICE_ID } from '@platform/testing/render-in-settings-form';
 import { mockAiAssistance } from '@platform/testing/settings-features/fixtures';
 import { AI_ASSISTANCE_MODE } from '@shinefold/config/constants';
 import { page } from 'vitest/browser';
@@ -26,7 +27,11 @@ const modeOption = (mode: keyof typeof modeLabel) =>
 describe(`<${AiAssistanceCard.name}/> against the AiPublish board`, () => {
   it('matches the board’s AI assistance setting card', async () => {
     await renderScreen(
-      <SettingsFormProvider isArchived={false} isPending={false}>
+      <SettingsFormProvider
+        isArchived={false}
+        isPending={false}
+        archivedNoticeId={ARCHIVED_NOTICE_ID}
+      >
         <div style={{ width: BOARD_CARD_WIDTH_PX }}>
           <AiAssistanceCard
             mode={AI_ASSISTANCE_MODE.ON_REQUEST}

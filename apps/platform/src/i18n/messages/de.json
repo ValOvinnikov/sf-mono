@@ -1910,7 +1910,7 @@
     "invalidInput": "Prüfe die Angaben und versuche es erneut."
   },
   "featuresSettings": {
-    "title": "Funktionen",
+    "heading": "Funktionen",
     "description": "Schalte Funktionen deiner Website ein oder aus. Ein gesperrter Schalter nennt den Tarif, der ihn enthält.",
     "alertSuccess": "Funktionen gespeichert.",
     "alertError": "Speichern fehlgeschlagen — bitte erneut versuchen.",

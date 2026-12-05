@@ -1910,7 +1910,7 @@
     "invalidInput": "Vérifiez les informations et réessayez."
   },
   "featuresSettings": {
-    "title": "Fonctionnalités",
+    "heading": "Fonctionnalités",
     "description": "Activez ou désactivez les fonctionnalités de votre site. Une option verrouillée indique la formule qui l'inclut.",
     "alertSuccess": "Fonctionnalités enregistrées.",
     "alertError": "Impossible d'enregistrer — veuillez réessayer.",

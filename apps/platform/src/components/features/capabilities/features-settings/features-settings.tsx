@@ -89,7 +89,8 @@ export const FeaturesSettings = ({
 
   return (
     <SettingsFormShell
-      title={t('title')}
+      // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not POST_FIELD.HEADING
+      title={t('heading')}
       description={t('description')}
       form={form}
       errorTitle={status === FORM_STATUS.ERROR ? t('alertError') : undefined}

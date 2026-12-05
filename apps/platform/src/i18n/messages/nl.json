@@ -1910,7 +1910,7 @@
     "invalidInput": "Controleer de gegevens en probeer het opnieuw."
   },
   "featuresSettings": {
-    "title": "Functies",
+    "heading": "Functies",
     "description": "Zet de functies van je site aan of uit. Bij een vergrendelde schakelaar staat het abonnement dat hem bevat.",
     "alertSuccess": "Functies opgeslagen.",
     "alertError": "Opslaan mislukt. Probeer het opnieuw.",

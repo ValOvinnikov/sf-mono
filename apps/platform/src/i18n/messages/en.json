@@ -1910,7 +1910,7 @@
     "invalidInput": "Check the details and try again."
   },
   "featuresSettings": {
-    "title": "Features",
+    "heading": "Features",
     "description": "Turn your site's features on or off. A locked toggle names the plan that includes it.",
     "alertSuccess": "Features saved.",
     "alertError": "Couldn't save — try again.",

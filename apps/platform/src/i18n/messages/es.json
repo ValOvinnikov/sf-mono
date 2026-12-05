@@ -1910,7 +1910,7 @@
     "invalidInput": "Revisa los datos e inténtalo de nuevo."
   },
   "featuresSettings": {
-    "title": "Funciones",
+    "heading": "Funciones",
     "description": "Activa o desactiva las funciones de tu sitio. Una opción bloqueada indica el plan que la incluye.",
     "alertSuccess": "Funciones guardadas.",
     "alertError": "No se pudo guardar. Vuelve a intentarlo.",
