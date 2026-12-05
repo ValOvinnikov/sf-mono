@@ -143,9 +143,11 @@ rest of epic #8390.
   as a status: "{language} isn't live on your plan", with See plans for the
   Owner.
 - A content list follows the chosen language ("The list"); so does the Pages
-  tree, which shows that language's pages and, for a page that exists once per
-  language and has no version in it, the default language's, opening in the
-  chosen language; on a site with one language it shows no Languages column.
+  tree, which shows that language's pages and, for each page with no version
+  in it, the default language's in its place (under its parent's version in
+  the chosen language), reading "{language} missing" in its Languages and
+  opening in the chosen language, where the editor offers to create that
+  version; on a site with one language it shows no Languages column.
   New, a new guide and a new sub-page start in the chosen language, and every
   new document, a duplicate included, opens with `?language=`.
 - An editor of a page that exists once per language (`TRANSLATED_PAGES`)
@@ -441,6 +443,16 @@ edge. When a deep title leaves too little room, the actions drop to their own
 line under it rather than overlap it. The row menu offers Duplicate, and on
 an added page with no sub-pages, below the depth limit, "Add a sub-page".
 
+With a language other than the default chosen, on a site with more than one
+language, a status filter above the card offers All {count} and "Not
+translated {count}" (`?status=UNTRANSLATED`, the content lists' parameter and
+copy). Not translated narrows the tree to the pages with no version in the
+chosen language, a once-per-language page included, keeping each one's parent
+pages for context and leaving out a group with none; its count is those pages,
+a guide's own pages excluded (they are listed in the guide). An empty result
+says "Everything is translated into {language}." In the default language the
+filter is absent and the parameter reads as All.
+
 Sub-pages reorder within their sibling group with the shared
 `SortableRows`: drag the grip, Space or Enter then Up and Down, or the Move up
 and Move down buttons (no grip below `md`). A top-level row, a guide included,
@@ -452,7 +464,10 @@ arrow or a drag to the left; moved out to the top level, it lands at its place
 by title. Dragging never moves a page under a different top-level page, and a
 top-level row is not a drop target: any other placement is set with the page's
 "Parent page" field. The tree updates at once and the change is announced; a refused
-save puts it back and shows a toast.
+save puts it back and shows a toast. A page shown in the default language
+because the chosen one has no version of it has no grip, no moves and no "Add
+a sub-page", is never a drop target, and is left out of its siblings' saved
+order; nothing reorders while the tree is narrowed to Not translated.
 
 - `reorderSectionPagesAction` ranks the sub-pages of one parent through
   `@shinefold/db`'s `reorderSectionPages`, which refuses a list that is not

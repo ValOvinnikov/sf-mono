@@ -5,6 +5,7 @@ import { contentDocumentHref } from '@platform/utils/content-editor-routes/conte
 import {
   buildPageTree,
   type TPageTree,
+  type TPageTreeOptions,
 } from '@platform/utils/page-tree/page-tree';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
@@ -16,12 +17,14 @@ export const buildTenantPageTree = (
   pageRows: readonly TPageListRow[],
   listPath: string,
   shownLanguage?: TLocaleIsoCode,
+  options?: TPageTreeOptions,
 ): TPageTree =>
   buildPageTree(
     pageRows,
     tenantContentLanguages(tenant),
     (id) => contentDocumentHref(listPath, id),
     shownLanguage,
+    options,
   );
 
 export const loadPageTree = async (
@@ -34,4 +37,5 @@ export const loadPageTree = async (
     await queries.contentDocuments.listPageRows(tenant.id),
     listPath,
     shownLanguage,
+    { listsUntranslated: true },
   );

@@ -182,5 +182,22 @@ describe(buildPageTree, () => {
 
       expect(added.map(({ id }) => id)).toEqual([MOCK_DUTCH_LANDING.id]);
     });
+
+    it('lists a page with no version in it, marked missing, when asked to', () => {
+      const { added } = buildPageTree(
+        [MOCK_ENGLISH_LANDING, MOCK_DUTCH_LANDING],
+        MOCK_CONTENT_LANGUAGES,
+        mockPageHref,
+        NL,
+        { listsUntranslated: true },
+      );
+      const english = added.find(({ id }) => id === MOCK_ENGLISH_LANDING.id);
+
+      expect(english).toMatchObject({
+        language: LOCALE_ISO_CODES.EN,
+        languages: [LOCALE_ISO_CODES.EN, NL],
+        missingLanguages: [NL],
+      });
+    });
   });
 });
