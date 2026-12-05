@@ -64,8 +64,6 @@ export const compareScreenWithBoard = async ({
     boardHtml,
     PREVIEW_DEVICE_WIDTH[device],
   );
-  // Text shown after the first render can bring a font face that is still loading.
-  await document.fonts.ready;
   const boardRoot = board.querySelector(ROOT_SELECTOR);
   if (!boardRoot) {
     throw new Error(`The board has no ${PARITY_ROOT_ATTRIBUTE} element.`);

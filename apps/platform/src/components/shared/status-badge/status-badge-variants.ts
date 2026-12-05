@@ -6,7 +6,7 @@ export const statusBadgeVariants = tv({
     root: [
       'inline-flex items-center gap-1.5',
       'rounded-full px-2.5 py-0.5',
-      'text-platform-11-5 leading-4 font-semibold tracking-normal whitespace-nowrap',
+      'font-platform text-platform-11-5 leading-4 font-semibold tracking-normal whitespace-nowrap',
     ],
     dot: ['size-1.5 shrink-0 rounded-full bg-current'],
   },
