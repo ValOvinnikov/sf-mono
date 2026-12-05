@@ -25,17 +25,20 @@ const MOCK_TREE = {
 };
 
 describe(untranslatedPageTree, () => {
-  it('keeps the untranslated pages and the parents above them', () => {
+  it('keeps the untranslated pages, the parents above them and a guide holding any', () => {
     expect(untranslatedPageTree(MOCK_TREE)).toEqual({
       site: [MOCK_UNTRANSLATED_HOME],
-      added: [{ ...MOCK_PARENT, children: [MOCK_UNTRANSLATED_CHILD] }],
+      added: [
+        { ...MOCK_PARENT, children: [MOCK_UNTRANSLATED_CHILD] },
+        MOCK_GUIDE,
+      ],
       legal: [],
     });
   });
 });
 
 describe(countUntranslatedPages, () => {
-  it('counts the untranslated pages outside guides', () => {
-    expect(countUntranslatedPages(MOCK_TREE)).toBe(2);
+  it('counts every untranslated page, a guide’s included', () => {
+    expect(countUntranslatedPages(MOCK_TREE)).toBe(3);
   });
 });

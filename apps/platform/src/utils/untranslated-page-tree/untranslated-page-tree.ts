@@ -10,11 +10,14 @@ import { mapValues, sumBy } from 'remeda';
 export const isUntranslatedPage = ({ missingLanguages }: TPageTreeRow) =>
   hasArrayGotItems(missingLanguages);
 
-const shownChildren = (row: TPageTreeRow) => (row.isGuide ? [] : row.children);
+const holdsUntranslated = (row: TPageTreeRow): boolean =>
+  isUntranslatedPage(row) || row.children.some(holdsUntranslated);
 
 const keepUntranslated = (rows: readonly TPageTreeRow[]): TPageTreeRow[] =>
   rows.flatMap((row) => {
-    const children = keepUntranslated(shownChildren(row));
+    if (row.isGuide) return holdsUntranslated(row) ? [row] : [];
+
+    const children = keepUntranslated(row.children);
 
     return isUntranslatedPage(row) || hasArrayGotItems(children)
       ? [{ ...row, children }]
@@ -24,8 +27,7 @@ const keepUntranslated = (rows: readonly TPageTreeRow[]): TPageTreeRow[] =>
 const countUntranslated = (rows: readonly TPageTreeRow[]): number =>
   sumBy(
     rows,
-    (row) =>
-      Number(isUntranslatedPage(row)) + countUntranslated(shownChildren(row)),
+    (row) => Number(isUntranslatedPage(row)) + countUntranslated(row.children),
   );
 
 export const untranslatedPageTree = (tree: TPageTree): TPageTree =>

@@ -8,6 +8,7 @@ import { loadContentTrashCount } from '@platform/server/content-editor/load-cont
 import { loadPageTree } from '@platform/server/content-editor/load-page-tree';
 import { parseContentListQuery } from '@platform/utils/content-list-query/content-list-query';
 import { countPageTreeRows } from '@platform/utils/count-page-tree-rows/count-page-tree-rows';
+import { resolveTranslationFilter } from '@platform/utils/translation-filter/translation-filter';
 import {
   countUntranslatedPages,
   untranslatedPageTree,
@@ -39,14 +40,13 @@ export const PageTreePage = async ({
     loadPageTree(tenant, listPath, languageState.current),
     loadContentTrashCount(tenant.id),
   ]);
-  const hasLanguages = hasArrayGotMultipleItems(languageState.offered);
-  const { current, defaultLanguage } = languageState;
-  const translationLanguage =
-    hasLanguages && current !== defaultLanguage ? current : undefined;
-  const isFiltered =
-    Boolean(translationLanguage) &&
-    parseContentListQuery({ status }).status ===
-      CONTENT_LIST_STATUS.UNTRANSLATED;
+  const { current, defaultLanguage, offered } = languageState;
+  const hasLanguages = hasArrayGotMultipleItems(offered);
+  const { translationLanguage, status: shownStatus } = resolveTranslationFilter(
+    parseContentListQuery({ status }).status,
+    { isMultilingual: hasLanguages, defaultLanguage, shownLanguage: current },
+  );
+  const isFiltered = shownStatus === CONTENT_LIST_STATUS.UNTRANSLATED;
 
   return (
     <ContentLanguageProvider value={languageState}>
@@ -70,7 +70,6 @@ export const PageTreePage = async ({
                 [CONTENT_LIST_STATUS.UNTRANSLATED]:
                   countUntranslatedPages(tree),
               },
-              language: translationLanguage,
             }
           }
           trash={{ count: trashCount, href: trashPath }}

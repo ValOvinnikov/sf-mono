@@ -448,10 +448,15 @@ language, a status filter above the card offers All {count} and "Not
 translated {count}" (`?status=UNTRANSLATED`, the content lists' parameter and
 copy). Not translated narrows the tree to the pages with no version in the
 chosen language, a once-per-language page included, keeping each one's parent
-pages for context and leaving out a group with none; its count is those pages,
-a guide's own pages excluded (they are listed in the guide). An empty result
-says "Everything is translated into {language}." In the default language the
-filter is absent and the parameter reads as All.
+pages for context, keeping a guide that holds any as its one row, and leaving
+out a group with none; its count, and the footer's while narrowed, is those
+pages, a guide's included. An empty result says "Everything is translated
+into {language}." In the default language the filter is absent and the
+parameter reads as All: `resolveTranslationFilter`
+(`utils/translation-filter/`) decides this for Pages and the content lists
+alike, and both render the shared `ContentListFilter`
+(`components/features/content-editor/content-list-filter/`), the lists beside
+their search.
 
 Sub-pages reorder within their sibling group with the shared
 `SortableRows`: drag the grip, Space or Enter then Up and Down, or the Move up
@@ -517,7 +522,10 @@ page's own language).
   not-live warning under it. With no `?language=` the screen shows the
   opened guide in its own language; one naming another language shows the
   guide's version in it, found through its translation group, and its sidebar lists
-  that language's pages; a guide with no version in that language shows the
+  that language's pages, plus each page with no version in it, in the default
+  language, marked "{language} missing" and opening its editor in the chosen
+  language instead of the preview; such a page has no grip, moves, menu or add
+  row, and is never counted, shown as changed or published with the guide; a guide with no version in that language shows the
   no-version state, whose "Create {language} version" creates the guide's
   version. "Edit page" and the editor's "Open guide" keep `?language=`.
 - The Sidebar card starts with "Sidebar title" (`sectionNavigationTitle` on

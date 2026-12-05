@@ -51,6 +51,7 @@ const tList = makeEnTranslator('contentList');
 const tRows = makeEnTranslator('sortableRows');
 const tEditor = makeEnTranslator('contentEditor');
 const tLanguage = makeEnTranslator('languageNames');
+const tGuide = makeEnTranslator('guide');
 const DUTCH_MISSING = tList('languageMissing', { language: tLanguage(NL) });
 const MOCK_ALL_COUNT = 4;
 const MOCK_UNTRANSLATED_COUNT = 1;
@@ -106,7 +107,6 @@ const renderTree = (props: Partial<ComponentProps<typeof PageTreeView>> = {}) =>
           [CONTENT_LIST_STATUS.ALL]: MOCK_ALL_COUNT,
           [CONTENT_LIST_STATUS.UNTRANSLATED]: MOCK_UNTRANSLATED_COUNT,
         },
-        language: NL,
       }}
       {...props}
     />,
@@ -183,23 +183,43 @@ describe(`<${PageTreeView.name}/> with a language other than the default chosen`
     });
   });
 
-  it('offers no reordering while narrowed to the untranslated pages', async () => {
-    renderTree({ target: mockPageTreeViewTarget({ isFiltered: true }) });
-    await user.click(
-      button(t('showChildren', { title: MOCK_ADDED_PAGE_TITLE })),
-    );
-
-    const grip = screen.queryByRole('button', {
-      name: tRows('reorder', { title: MOCK_SUB_PAGE_TITLE }),
+  describe('narrowed to the untranslated pages', () => {
+    beforeEach(() => {
+      renderTree({ target: mockPageTreeViewTarget({ isFiltered: true }) });
     });
 
-    expect(grip).not.toBeInTheDocument();
+    it('offers no reordering', async () => {
+      await user.click(
+        button(t('showChildren', { title: MOCK_ADDED_PAGE_TITLE })),
+      );
+
+      const grip = screen.queryByRole('button', {
+        name: tRows('reorder', { title: MOCK_SUB_PAGE_TITLE }),
+      });
+
+      expect(grip).not.toBeInTheDocument();
+    });
+
+    it('counts the untranslated pages under the tree', () => {
+      const count = screen.getByText(
+        tGuide('pageCount', { count: MOCK_UNTRANSLATED_COUNT }),
+      );
+
+      expect(count).toBeVisible();
+    });
   });
 
   it('says everything is translated when nothing is left to narrow to', () => {
     renderTree({
       target: mockPageTreeViewTarget({ isFiltered: true }),
       tree: { site: [], added: [], legal: [] },
+      filter: {
+        status: CONTENT_LIST_STATUS.UNTRANSLATED,
+        counts: {
+          [CONTENT_LIST_STATUS.ALL]: MOCK_ALL_COUNT,
+          [CONTENT_LIST_STATUS.UNTRANSLATED]: 0,
+        },
+      },
     });
 
     const message = screen.getByText(

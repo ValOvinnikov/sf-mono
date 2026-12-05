@@ -10,6 +10,7 @@ import {
   type TPageSlice,
 } from '@platform/utils/pagination/pagination';
 import { matchesTitleSearch } from '@platform/utils/title-search/title-search';
+import { resolveTranslationFilter } from '@platform/utils/translation-filter/translation-filter';
 import type { TLocaleIsoCode } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { mapToObj, values } from 'remeda';
@@ -54,15 +55,11 @@ export const toContentListPage = (
     ...languages
   }: TContentListSearchScope,
 ): TContentListPage => {
-  const { defaultLanguage, shownLanguage } = languages;
-  const translationLanguage =
-    isMultilingual && shownLanguage !== defaultLanguage
-      ? shownLanguage
-      : undefined;
-  const status =
-    !translationLanguage && query.status === CONTENT_LIST_STATUS.UNTRANSLATED
-      ? CONTENT_LIST_STATUS.ALL
-      : query.status;
+  const { shownLanguage } = languages;
+  const { translationLanguage, status } = resolveTranslationFilter(
+    query.status,
+    { isMultilingual, ...languages },
+  );
   const searched = rows.filter(({ title, type }) =>
     matchesTitleSearch(title ?? untitledTitle(type), query.search, locale),
   );
