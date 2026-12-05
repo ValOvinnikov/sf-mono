@@ -1102,7 +1102,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   the one the guide builder's sidebar also renders: its `view` sets the
   chosen row, where adding happens (`GUIDE_TREE_ADD_PLACE`: under each
   chapter here, at the list's end in the sidebar), the compact look (rows
-  without the Published badge), read-only rows and folding. Choosing one is a client navigation: the editor below the
+  without the Published badge, the page menu laid over the row's end and shown
+  on hover, focus or touch), read-only rows and folding. Choosing one is a client navigation: the editor below the
   `content/pages/layout.tsx` remounts, but `PagesPanelMemoryProvider` in that
   layout keeps each tree's folds, scroll and search, so only the open page's
   chapter starts unfolded the first time. "Find a page" shows from 10 pages

@@ -57,7 +57,9 @@ export const GuideTreeItem = ({
   const isFolding = isChapter && !!folding;
   const isOpen = !folding || folding.isChapterOpen(id) || isAdding;
   const { item, movingHere } = classes;
-  const { line, foldSpace, count } = guideTreeItemVariants();
+  const { line, foldSpace, count, menu } = guideTreeItemVariants({
+    isCompact,
+  });
 
   return (
     <li ref={rowRef} style={rowStyle} className={item()}>
@@ -104,7 +106,9 @@ export const GuideTreeItem = ({
           <SortableRowMoves id={id} title={title} position={position} />
         )}
         {canMove && kind === GUIDE_ROW_KIND.PAGE && (
-          <GuidePageMenu id={id} title={title} />
+          <span className={menu()}>
+            <GuidePageMenu id={id} title={title} />
+          </span>
         )}
       </div>
       {renderPages && isOpen && (

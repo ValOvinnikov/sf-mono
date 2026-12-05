@@ -14,13 +14,13 @@ import {
 } from '@platform/constants/section-builder-parity';
 import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
-  MOCK_ADDED_PAGE_TITLE,
   MOCK_GUIDE_PAGE_TITLE,
-  MOCK_SECOND_ADDED_PAGE_TITLE,
   mockPageTreeTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import {
+  MOCK_BOARD_NEXT_PAGE_TITLE,
   MOCK_BOARD_OPEN_PAGE,
+  MOCK_BOARD_OPEN_PAGE_TITLE,
   MOCK_PAGES_PANEL_BOARD_GUIDE,
 } from '@platform/testing/content-editor/pages-panel-board-fixtures';
 import { inContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
@@ -102,13 +102,13 @@ describe(`<${PagesPanel.name}/> against the SectionBuilder board`, () => {
         },
         {
           name: NAME.GUIDE_ROW_CURRENT,
-          locator: pageLink(MOCK_ADDED_PAGE_TITLE),
+          locator: pageLink(MOCK_BOARD_OPEN_PAGE_TITLE),
           anchor: anchor(),
           skipped: PARITY_WIDTH_PROPERTIES,
         },
         {
           name: NAME.GUIDE_ROW,
-          locator: pageLink(MOCK_SECOND_ADDED_PAGE_TITLE),
+          locator: pageLink(MOCK_BOARD_NEXT_PAGE_TITLE),
           anchor: anchor(),
           skipped: PARITY_WIDTH_PROPERTIES,
         },
