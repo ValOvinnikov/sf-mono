@@ -11,6 +11,7 @@ import {
 } from '@web/server/ai-suggestion/suggest-post-fields/read-suggestion-inputs';
 import type { TSuggestionRequest } from '@web/server/ai-suggestion/suggestion-request/suggestion-request';
 import {
+  countUnspentAssists,
   type TFieldSuggestions,
   toFieldSuggestions,
 } from '@web/server/ai-suggestion/to-field-suggestions/to-field-suggestions';
@@ -93,9 +94,9 @@ export const suggestPostFields = async (
     );
   }
 
-  const { unfilled } = written;
-  if (claim && unfilled.length) {
-    await releaseSkimGeneration({ ...claim, assists: unfilled.length }, postId);
+  const unspent = countUnspentAssists(written);
+  if (claim && unspent) {
+    await releaseSkimGeneration({ ...claim, assists: unspent }, postId);
   }
 
   return { isSuggested: true, ...written };

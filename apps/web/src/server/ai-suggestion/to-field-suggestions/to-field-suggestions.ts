@@ -20,7 +20,7 @@ import {
   SUGGESTION_TEXT_MAX_LENGTH,
 } from '@web/server/ai-suggestion/suggestion-fields/suggestion-fields';
 import type { TFieldSuggestionOutput } from '@web/server/ai-suggestion/write-field-suggestions/write-field-suggestions';
-import { fromEntries, unique } from 'remeda';
+import { fromEntries, unique, values } from 'remeda';
 
 type TFieldSuggestion = string | string[] | null;
 
@@ -102,3 +102,12 @@ export const toFieldSuggestions = (
     ),
   };
 };
+
+const isEmptySuggestion = (suggestion: TFieldSuggestion): boolean =>
+  isNull(suggestion) || (Array.isArray(suggestion) && !hasLength(suggestion));
+
+export const countUnspentAssists = ({
+  suggestions,
+  unfilled,
+}: TFieldSuggestions): number =>
+  unfilled.length + values(suggestions).filter(isEmptySuggestion).length;

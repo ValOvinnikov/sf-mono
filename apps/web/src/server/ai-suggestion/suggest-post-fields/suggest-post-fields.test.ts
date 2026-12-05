@@ -132,6 +132,32 @@ describe(suggestPostFields, () => {
     });
   });
 
+  it('gives back the assist of a field the model answers without filling', async () => {
+    vi.mocked(writeFieldSuggestions).mockResolvedValue({
+      [AI_ASSIST_FIELD.TOPIC]: null,
+      [AI_ASSIST_FIELD.TAGS]: [],
+    });
+
+    const result = await suggest(
+      mockSuggestionRequest({
+        fields: [AI_ASSIST_FIELD.TOPIC, AI_ASSIST_FIELD.TAGS],
+      }),
+    );
+
+    expect(result).toEqual({
+      isSuggested: true,
+      suggestions: {
+        [AI_ASSIST_FIELD.TOPIC]: null,
+        [AI_ASSIST_FIELD.TAGS]: [],
+      },
+      unfilled: [],
+    });
+    expect(releaseAiAssistsMock).toHaveBeenCalledWith({
+      ...MOCK_CLAIM,
+      assists: 2,
+    });
+  });
+
   it('makes no model call and reads no post when the site has AI assistance off', async () => {
     getAiAssistanceModeMock.mockResolvedValue(AI_ASSISTANCE_MODE.OFF);
 
