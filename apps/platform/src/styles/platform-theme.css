@@ -112,6 +112,8 @@
   --platform-look-index: 65px;
   --platform-spinner-loop: 3s;
   --platform-spinner-ease: cubic-bezier(0.6, 0, 0.3, 1);
+  /* The AI mark's 0.7-unit gap along the fold, as a share of its 5.5-unit half disc. */
+  --platform-ai-crease: 12.7%;
 }
 
 @media (width >= 48rem) {

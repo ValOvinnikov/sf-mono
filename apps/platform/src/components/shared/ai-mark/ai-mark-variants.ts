@@ -12,16 +12,20 @@ export const aiMarkVariants = tv({
   },
   variants: {
     size: {
-      [SIZE.XS]: { root: ['size-3.5'] },
-      [SIZE.SM]: { root: ['size-4'] },
-      [SIZE.LG]: { root: ['size-5'] },
-      [SIZE.XL]: { root: ['size-6'] },
+      [SIZE.SM]: { root: ['size-3.5'] },
+      [SIZE.XS]: { root: ['size-4'] },
+      [SIZE.XL]: { root: ['size-5'] },
+      [SIZE.LG]: { root: ['size-6'] },
       [SIZE.XXL]: { root: ['size-12'] },
     },
     tone: {
       [SPINNER_TONE.TEXT]: {
-        unlit: ['translate-y-[0.7px] fill-current'],
-        lit: ['-translate-y-[0.7px] fill-current'],
+        unlit: [
+          'translate-y-(--platform-ai-crease) fill-current [transform-box:fill-box]',
+        ],
+        lit: [
+          '-translate-y-(--platform-ai-crease) fill-current [transform-box:fill-box]',
+        ],
         spark: ['fill-current'],
       },
       [SPINNER_TONE.BRAND]: {
@@ -37,7 +41,7 @@ export const aiMarkVariants = tv({
     },
   },
   defaultVariants: {
-    size: SIZE.XS,
+    size: SIZE.SM,
     tone: SPINNER_TONE.TEXT,
   },
 });
