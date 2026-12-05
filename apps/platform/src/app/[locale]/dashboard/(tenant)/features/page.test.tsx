@@ -3,6 +3,10 @@ import { auth } from '@platform/server/auth/auth';
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import { mockMembershipWithTenant } from '@platform/testing/memberships/membership-with-tenant';
 import { mockDbConstants } from '@platform/testing/mock-db-constants';
+import {
+  mockGetAiAssistanceMode,
+  noAiAssistsQueries,
+} from '@platform/testing/settings-features/ai-assistance-queries';
 import { mockUnsavedSettingsFeaturesAndPreset } from '@platform/testing/settings-features/fixtures';
 import { MOCK_TENANT_ID, mockTenant } from '@platform/testing/tenants/fixtures';
 import { noEntitlementGrantQueries } from '@platform/testing/tenants/no-entitlement-grant-queries';
@@ -27,10 +31,13 @@ const {
 
 vi.mock('@platform/server/auth/auth');
 
+vi.mock('@platform/utils/env/env');
+
 vi.mock('@shinefold/db', async () => ({
   ...(await mockDbConstants()),
   queries: {
     ...noEntitlementGrantQueries(),
+    ...noAiAssistsQueries(),
     ...withinPlanPageAccessQueries(),
     memberships: {
       listMembershipsWithTenantsForUser: listMembershipsWithTenantsForUserMock,
@@ -38,6 +45,7 @@ vi.mock('@shinefold/db', async () => ({
     admins: { getAdminByUserId: vi.fn() },
     settingsFeatures: {
       getSettingsFeaturesAndPreset: getSettingsFeaturesAndPresetMock,
+      getAiAssistanceMode: mockGetAiAssistanceMode(),
     },
     tenantAnalytics: { getStoredTenantAnalytics: vi.fn() },
   },

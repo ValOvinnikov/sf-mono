@@ -33,17 +33,13 @@ import type { UserEvent } from '@testing-library/user-event';
 
 import { FeaturesSettings } from './features-settings';
 
-vi.mock('@platform/server/settings-features/update-features-action', () => ({
-  updateFeaturesAction: vi.fn(),
-}));
+vi.mock('@platform/server/settings-features/update-features-action');
 
 vi.mock('@platform/server/entitlement-grants/grant-entitlement-action');
 
 vi.mock('@platform/server/settings-features/update-ai-assistance-mode-action');
 
-vi.mock('@platform/server/settings-features/update-analytics-action', () => ({
-  updateAnalyticsAction: vi.fn(),
-}));
+vi.mock('@platform/server/settings-features/update-analytics-action');
 
 const {
   alertSuccess,
