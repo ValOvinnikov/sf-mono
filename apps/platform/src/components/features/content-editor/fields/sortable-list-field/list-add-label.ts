@@ -8,6 +8,7 @@ const MEMBER_ADD_LABEL_KEYS: Partial<Record<string, string>> = {
   timelineItem: 'addItem',
   stat: 'addStat',
   logoItem: 'addLogo',
+  brandTaglineItem: 'addLine',
 };
 
 type TListAddLabelScope = {

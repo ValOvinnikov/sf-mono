@@ -10,7 +10,7 @@ import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { getTranslations } from 'next-intl/server';
 import { indexBy, mapToObj } from 'remeda';
 
-import { writeRefusal } from './publish-document-set';
+import { writeRefusal } from './publish-listed-documents';
 import type {
   TPublishDocumentSet,
   TPublishSetMember,

@@ -7,6 +7,7 @@ import {
   type TDocumentRevertActions,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
+import { DocumentProblemAlert } from '@platform/components/features/content-editor/document-problem-alert';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
 import {
   EditorDocumentProvider,
@@ -37,7 +38,8 @@ import { useId } from 'react';
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
 type TContentEditorLinks = {
-  back: { href: string; label: string };
+  list: string;
+  back?: { href: string; label: string };
   preview: string;
 };
 
@@ -59,10 +61,7 @@ export const ContentEditorView = ({
   actions,
   setup,
   archivedAt,
-  links: {
-    back: { href: listHref, label: backLabel },
-    preview,
-  },
+  links: { list: listHref, back, preview },
   hasPreviewPane = false,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
@@ -90,7 +89,7 @@ export const ContentEditorView = ({
     >
       <PublishSetContext value={actions.publishSet}>
         <PageStack className={root()}>
-          <BackLink href={listHref}>{backLabel}</BackLink>
+          {back && <BackLink href={back.href}>{back.label}</BackLink>}
           <PageHeader
             title={<DocumentTitle listHref={listHref} />}
             badges={<DocumentStatusBadge />}
@@ -112,6 +111,7 @@ export const ContentEditorView = ({
             }
           />
           <KeptLanguageNotice />
+          <DocumentProblemAlert />
           <OwnerOnlyNotice id={ownerOnlyNoticeId} type={document._type} />
           {archivedAt && (
             <ArchivedTenantNotice

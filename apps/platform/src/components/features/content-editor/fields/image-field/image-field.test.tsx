@@ -26,7 +26,7 @@ import {
   mockMediaTileWithAltText,
   mockPickerListing,
 } from '@platform/testing/media/picker-fixtures';
-import { toAssetReference } from '@platform/utils/reference-value/reference-value';
+import { toReference } from '@platform/utils/reference-value/reference-value';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { PERSON_TYPE } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -72,7 +72,7 @@ const personWithImage = () =>
   mockPersonDocument({
     [PERSON_IMAGE.name]: {
       _type: 'localizedImageWithAlt',
-      asset: toAssetReference(MOCK_TILE.id),
+      asset: toReference(MOCK_TILE.id),
     },
   });
 
