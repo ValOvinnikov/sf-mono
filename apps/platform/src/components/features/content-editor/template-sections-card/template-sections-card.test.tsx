@@ -14,6 +14,7 @@ const cardFaker = createMockFaker(8483);
 
 const MOCK_FAQ_TITLE = cardFaker.lorem.words(2);
 const MOCK_PLACEMENT = cardFaker.lorem.sentence();
+const MOCK_EDIT_HREF = `/${mockPageId()}`;
 const MOCK_EMPTY_NOTE = cardFaker.lorem.sentence();
 const t = makeEnTranslator('templateSectionsCard');
 const HERO_NAME = messages.contentModel.module_heroStatement.title;
@@ -63,6 +64,16 @@ describe(`<${TemplateSectionsCard.name}/>`, () => {
 
     expect(empty).toBeInTheDocument();
     expect(placement).not.toBeInTheDocument();
+  });
+
+  it('links to the template’s editor', async () => {
+    await setup({
+      sections: { hero: undefined, modules: [] },
+      editHref: MOCK_EDIT_HREF,
+    });
+    const edit = screen.getByRole('link', { name: t('editTemplate') });
+
+    expect(edit).toHaveAttribute('href', MOCK_EDIT_HREF);
   });
 
   it('shows the note it is given when there is no template', async () => {

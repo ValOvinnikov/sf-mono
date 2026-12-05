@@ -583,6 +583,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ARIA_ATTRIBUTE**: `ACTIVEDESCENDANT`=`"aria-activedescendant"`, `BUSY`=`"aria-busy"`, `CHECKED`=`"aria-checked"`, `CONTROLS`=`"aria-controls"`, `CURRENT`=`"aria-current"`, `DESCRIBEDBY`=`"aria-describedby"`, `DISABLED`=`"aria-disabled"`, `EXPANDED`=`"aria-expanded"`, `HASPOPUP`=`"aria-haspopup"`, `HIDDEN`=`"aria-hidden"`, `INVALID`=`"aria-invalid"`, `KEYSHORTCUTS`=`"aria-keyshortcuts"`, `LABEL`=`"aria-label"`, `LABELLEDBY`=`"aria-labelledby"`, `LIVE`=`"aria-live"`, `MODAL`=`"aria-modal"`, `MULTILINE`=`"aria-multiline"`, `POSINSET`=`"aria-posinset"`, `PRESSED`=`"aria-pressed"`, `READONLY`=`"aria-readonly"`, `SELECTED`=`"aria-selected"`, `SETSIZE`=`"aria-setsize"`, `SORT`=`"aria-sort"`, `VALUEMAX`=`"aria-valuemax"`, `VALUENOW`=`"aria-valuenow"`, `VALUETEXT`=`"aria-valuetext"`
 
+### `@platform/constants/aria-current` — `apps/platform/src/constants/aria-current.ts`
+
+- **ARIA_CURRENT**: `PAGE`=`"page"`
+
 ### `@platform/constants/aria-role` — `apps/platform/src/constants/aria-role.ts`
 
 - **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `LIST`=`"list"`, `RADIO`=`"radio"`
@@ -647,7 +651,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
 
-- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `NAVIGATION`=`"navigation"`, `TRASH`=`"trash"`
+- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `TEMPLATES`=`"templates"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `NAVIGATION`=`"navigation"`, `TRASH`=`"trash"`
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `TABLE`, `CODE_LANGUAGE`, `HIGHLIGHTED_LINES`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
@@ -694,7 +698,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
-- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`, `NAVIGATION`
+- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`, `TEMPLATE`, `NAVIGATION`
 
 ### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
 

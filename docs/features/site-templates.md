@@ -28,7 +28,7 @@ A new tenant starts on a site that matches what it is building rather than an em
 
 ## Surfaces and routes
 
-No route of its own. The seeded documents are what the public site renders and what the owner edits in the Studio.
+No route of its own. The seeded documents are what the public site renders and what the owner edits in the Studio. On a Postgres site, the seeded page templates (`template_*`) are edited in the content editor's Templates section ([The template editor](content-editor.md#the-template-editor)), which shows each kind's templates with the number of pages using them.
 
 - **Blank** — Site Settings, the primary navigation (empty), the footer, a home page with a heading and no modules, and the `/blog` index.
 - **Portfolio** — everything Blank seeds, plus: a home that opens with a profile hero for an author named after the site (initials until the owner adds a photo), then an introduction and a call to action linking to Work; a Work page whose section-pages module lists its child pages; two sample projects under it at `/work/<slug>`, each with its own template and body; and a navigation link to Work.

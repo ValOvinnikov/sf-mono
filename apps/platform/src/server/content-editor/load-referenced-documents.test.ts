@@ -11,9 +11,7 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { loadReferencedDocuments } from './load-referenced-documents';
 
-vi.mock('@platform/server/content-editor/list-content-rows', () => ({
-  listContentRows: vi.fn(),
-}));
+vi.mock('@platform/server/content-editor/list-content-rows');
 
 const referencedFaker = createMockFaker(8424);
 

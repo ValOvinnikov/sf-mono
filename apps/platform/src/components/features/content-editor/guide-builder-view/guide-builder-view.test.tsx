@@ -82,9 +82,7 @@ vi.mock('@platform/server/content/publish-guide-action', () => ({
   publishGuideAction: vi.fn(),
 }));
 vi.mock('@platform/server/content/reorder-section-pages-action');
-vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
-  resolveContentPreviewAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/resolve-content-preview-action');
 vi.mock('@platform/server/content/save-content-draft-action', () => ({
   saveContentDraftAction: vi.fn(),
 }));

@@ -42,6 +42,7 @@
     "contentList": "Inhoud",
     "contentSiteDetails": "Sitegegevens",
     "contentPages": "Pagina’s",
+    "contentTemplates": "Sjablonen",
     "contentMedia": "Media",
     "contentTrash": "Prullenbak",
     "contentNavigation": "Navigatie"
@@ -284,6 +285,7 @@
     "contentSections": {
       "pages": "Pagina’s",
       "posts": "Berichten",
+      "templates": "Sjablonen",
       "media": "Media",
       "navigation": "Navigatie"
     },
@@ -3156,6 +3158,10 @@
         "noFilterMatches": "Geen berichten komen overeen met dit filter.",
         "emptyInLanguage": "Nog geen berichten in het {language}."
       },
+      "templates": {
+        "name": "Sjablonen",
+        "description": "De secties die alle pagina’s van één soort delen."
+      },
       "pages": {
         "name": "Pagina’s",
         "description": "De vaste pagina’s van je site, en de pagina’s die je toevoegt.",
@@ -3796,10 +3802,83 @@
   },
   "templateSectionsCard": {
     "title": "Uit de sjabloon",
+    "editTemplate": "Sjabloon bewerken",
     "hero": "Hero · {type}",
     "fixed": "Vast",
     "changed": "Gewijzigd in de sjabloon",
     "empty": "De sjabloon van deze pagina voegt nog niets toe."
+  },
+  "templateEditor": {
+    "title": "Sjablonen",
+    "description": "De secties die alle pagina’s van één soort delen. Wijzig ze hier en elke zo’n pagina volgt.",
+    "tabsLabel": "Soorten pagina’s",
+    "kinds": {
+      "template_home": {
+        "name": "Home",
+        "one": "homepagina",
+        "other": "homepagina’s"
+      },
+      "template_post": {
+        "name": "Blogbericht",
+        "one": "bericht",
+        "other": "berichten"
+      },
+      "template_postIndex": {
+        "name": "Blogoverzicht",
+        "one": "blogoverzicht",
+        "other": "blogoverzichten"
+      },
+      "template_topic": {
+        "name": "Onderwerp",
+        "one": "onderwerppagina",
+        "other": "onderwerppagina’s"
+      },
+      "template_topicIndex": {
+        "name": "Onderwerpenoverzicht",
+        "one": "onderwerpenoverzicht",
+        "other": "onderwerpenoverzichten"
+      },
+      "template_tag": {
+        "name": "Tag",
+        "one": "tagpagina",
+        "other": "tagpagina’s"
+      },
+      "template_tagIndex": {
+        "name": "Tagoverzicht",
+        "one": "tagoverzicht",
+        "other": "tagoverzichten"
+      },
+      "template_landing": {
+        "name": "Pagina",
+        "one": "pagina",
+        "other": "pagina’s"
+      },
+      "template_privacyIndex": {
+        "name": "Privacy",
+        "one": "privacypagina",
+        "other": "privacypagina’s"
+      },
+      "template_legalIndex": {
+        "name": "Juridisch",
+        "one": "juridische pagina",
+        "other": "juridische pagina’s"
+      }
+    },
+    "usedBy": "Gebruikt door {count, plural, one {# {kind}} other {# {kindPlural}}}",
+    "postPlacement": "De eigen titel en tekst van elk bericht komen altijd eerst. Deze secties volgen erop in elk bericht.",
+    "pagePlacement": "Deze secties staan vóór de eigen secties van elke pagina.",
+    "hero": "Hero",
+    "noHero": "Geen hero op {kindPlural}.",
+    "chooseHero": "Kies er een",
+    "removeHero": "Verwijderen",
+    "sections": "Secties op elke {kind}",
+    "sectionCount": "{count, plural, =0 {Geen secties} one {# sectie} other {# secties}}",
+    "template": "Sjabloon",
+    "templateOption": "{title} · {usedBy}",
+    "previewHeading": "Voorbeeld · een {kind}",
+    "samplePage": "Voorbeeldpagina",
+    "dimmedNote": "De eigen inhoud ({kind}) is gedimd. De sjabloon voegt toe wat erna komt.",
+    "noSamplePage": "Nog geen {kindPlural} gebruiken deze sjabloon, dus er is niets te tonen."
   },
   "contentModel": {
     "blog_topic": {
@@ -5270,7 +5349,18 @@
       }
     },
     "template_post": {
-      "title": "Berichtsjabloon"
+      "title": "Berichtsjabloon",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "module_cta": {
       "title": "Oproep tot actie",
@@ -5646,7 +5736,18 @@
       }
     },
     "template_home": {
-      "title": "Sjabloon voor de startpagina"
+      "title": "Sjabloon voor de startpagina",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "module_content": {
       "title": "Inhoud",
@@ -6247,7 +6348,18 @@
       }
     },
     "template_landing": {
-      "title": "Sjabloon voor landingspagina’s"
+      "title": "Sjabloon voor landingspagina’s",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "module_sectionPages": {
       "title": "Sectiepagina’s",
@@ -6318,7 +6430,18 @@
       }
     },
     "template_postIndex": {
-      "title": "Sjabloon voor het berichtenoverzicht"
+      "title": "Sjabloon voor het berichtenoverzicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "module_postList": {
       "title": "Berichtenlijst",
@@ -6395,22 +6518,88 @@
       }
     },
     "template_topic": {
-      "title": "Sjabloon voor onderwerpen"
+      "title": "Sjabloon voor onderwerpen",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "template_topicIndex": {
-      "title": "Sjabloon voor het onderwerpenoverzicht"
+      "title": "Sjabloon voor het onderwerpenoverzicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "template_tag": {
-      "title": "Sjabloon voor tags"
+      "title": "Sjabloon voor tags",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "template_tagIndex": {
-      "title": "Sjabloon voor het tagoverzicht"
+      "title": "Sjabloon voor het tagoverzicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "template_privacyIndex": {
-      "title": "Sjabloon voor het privacyoverzicht"
+      "title": "Sjabloon voor het privacyoverzicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "template_legalIndex": {
-      "title": "Sjabloon voor het juridische overzicht"
+      "title": "Sjabloon voor het juridische overzicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Secties"
+        }
+      }
     },
     "module_heroBlog": {
       "title": "Bloghero",

@@ -1,7 +1,11 @@
 export const DRAFT_PREVIEW_SEGMENT = 'preview';
 
 // next.config.ts loads this file and cannot follow an alias out of it, so the editor routes are spelled out.
-const CONTENT_EDITOR_PREVIEW_ROUTES = ['content/pages', 'content/pages/guides'];
+const CONTENT_EDITOR_PREVIEW_ROUTES = [
+  'content/pages',
+  'content/pages/guides',
+  'content/templates',
+];
 
 export const DRAFT_PREVIEW_ROUTE_SOURCES = [
   `/dashboard/${DRAFT_PREVIEW_SEGMENT}/:documentId`,

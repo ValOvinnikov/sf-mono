@@ -99,8 +99,7 @@ export const MenuEntryList = ({
                       label: t('remove'),
                       onRemove: () => void remove(key),
                     }}
-                    isReadOnly={isReadOnly}
-                    isPanelKeptMounted={true}
+                    mode={{ isReadOnly, isPanelKeptMounted: true }}
                   >
                     {hasOpened(key) && (
                       <MenuEntryPanel

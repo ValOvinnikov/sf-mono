@@ -2,11 +2,7 @@ import 'server-only';
 
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
-import {
-  readReferenceId,
-  readReferenceMembers,
-} from '@platform/utils/reference-value/reference-value';
-import { MODULES_FIELD } from '@shinefold/config/content-model';
+import { sectionMembers } from '@platform/utils/section-members/section-members';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -15,7 +11,7 @@ import type {
   TContentDocumentUses,
 } from '@shinefold/db/queries/content-documents';
 import { hasArrayGotItems, isOneOf } from '@shinefold/utils/primitives';
-import { groupBy, isDefined, mapValues, unique, values } from 'remeda';
+import { groupBy, mapValues, values } from 'remeda';
 
 export const SECTION_HOLDER_TYPES = [
   ...CONTENT_SECTION_EDITORS[CONTENT_SECTION.PAGES].types,
@@ -42,9 +38,10 @@ export const otherPageGroups = (
 ): TContentDocumentListRow[][] =>
   values(
     groupBy(
-      [...referrers, ...templatePages].filter(
-        ({ id, type }) => isOneOf(holderTypes, type) && !ownIds.has(id),
-      ),
+      [
+        ...referrers,
+        ...templatePages.filter(({ templateId }) => !ownIds.has(templateId)),
+      ].filter(({ id, type }) => isOneOf(holderTypes, type) && !ownIds.has(id)),
       ({ id, translationGroupId }) => translationGroupId ?? id,
     ),
   );
@@ -67,11 +64,7 @@ export const loadModuleSectionUses = async (
   tenantId: string,
   document: TContentDocument,
 ): Promise<Record<string, number>> => {
-  const moduleIds = unique(
-    readReferenceMembers(document[MODULES_FIELD])
-      .map(readReferenceId)
-      .filter(isDefined),
-  );
+  const moduleIds = sectionMembers(document).map(({ id }) => id);
 
   if (!hasArrayGotItems(moduleIds)) {
     return {};

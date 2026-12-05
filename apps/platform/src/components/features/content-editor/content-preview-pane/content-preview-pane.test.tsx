@@ -20,9 +20,7 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ContentPreviewPane } from './content-preview-pane';
 
-vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
-  resolveContentPreviewAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/resolve-content-preview-action');
 
 const paneFaker = createMockFaker(84842);
 
