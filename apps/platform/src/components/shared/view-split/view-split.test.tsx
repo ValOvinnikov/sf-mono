@@ -54,7 +54,7 @@ describe(`<${ViewSplit.name}/>`, () => {
   beforeEach(async () => {
     window.history.pushState(null, '', MOCK_CURRENT_HREF);
     const user = userEvent.setup();
-    const held = holdNavigation(vi.mocked(useRouter)().push);
+    const held = holdNavigation(vi.mocked(vi.mocked(useRouter)().push));
     arrive = held.arrive;
     customRender(Editor, { gate: held.NavigationGate })();
     const link = screen.getByRole('link', { name: MOCK_LINK_LABEL });
