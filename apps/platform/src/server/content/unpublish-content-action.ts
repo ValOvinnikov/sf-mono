@@ -39,10 +39,11 @@ export const unpublishContentAction = async (
           target.userId,
         );
       if (unpublished.ok) {
+        const { published } = unpublished.data;
         await revalidateContent({
           tenantId: target.tenantId,
           operation: SANITY_WEBHOOK_OPERATION.DELETE,
-          before: unpublished.data.published,
+          before: published,
           after: null,
         });
         await recordContentAuditEvent(
@@ -50,7 +51,7 @@ export const unpublishContentAction = async (
           AUDIT_ACTION.CONTENT_UNPUBLISHED,
           {
             documentId: target.documentId,
-            documentType: unpublished.data.published._type,
+            documentType: published._type,
           },
         );
       }

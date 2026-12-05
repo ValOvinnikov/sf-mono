@@ -5,7 +5,7 @@ import {
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
-  mockLinkDocument,
+  MOCK_LINK_TYPE_NAME,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_TRASH_NOT_FOUND,
@@ -43,7 +43,6 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
-const MOCK_LINK = mockLinkDocument();
 const { deleteContentDocumentForever } = vi.mocked(queries.contentDocuments);
 const { deleteContentAssetForever } = vi.mocked(queries.contentAssets);
 
@@ -67,7 +66,7 @@ describe(deleteContentTrashItemForeverAction, () => {
       mockMembershipContext(MOCK_TENANT),
     );
     deleteContentDocumentForever.mockResolvedValue({
-      type: MOCK_LINK._type,
+      type: MOCK_LINK_TYPE_NAME,
     });
     deleteContentAssetForever.mockResolvedValue({
       fileUrl: MOCK_MEDIA_BLOB_URL,
@@ -91,7 +90,10 @@ describe(deleteContentTrashItemForeverAction, () => {
     expect(recordContentAuditEvent).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
       AUDIT_ACTION.CONTENT_DELETED_FOREVER,
-      { documentId: MOCK_CONTENT_DOCUMENT_ID, documentType: MOCK_LINK._type },
+      {
+        documentId: MOCK_CONTENT_DOCUMENT_ID,
+        documentType: MOCK_LINK_TYPE_NAME,
+      },
     );
   });
 
@@ -129,6 +131,7 @@ describe(deleteContentTrashItemForeverAction, () => {
     expect(deleteTrashedFiles).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, [
       MOCK_MEDIA_BLOB_URL,
     ]);
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
   });
 

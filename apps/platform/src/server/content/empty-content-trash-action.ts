@@ -32,11 +32,14 @@ export const emptyContentTrashAction = async (
       );
       const { count: imageCount, fileUrls } =
         await queries.contentAssets.emptyContentAssetTrash(tenant.id);
-      await recordContentAuditEvent(
-        tenant.id,
-        AUDIT_ACTION.CONTENT_TRASH_EMPTIED,
-        { count: documentCount + imageCount },
-      );
+      const count = documentCount + imageCount;
+      if (count > 0) {
+        await recordContentAuditEvent(
+          tenant.id,
+          AUDIT_ACTION.CONTENT_TRASH_EMPTIED,
+          { count },
+        );
+      }
       await deleteTrashedFiles(tenant.id, fileUrls);
       return contentTrashSuccess();
     },

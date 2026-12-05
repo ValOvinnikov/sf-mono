@@ -1,6 +1,8 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import { recordAuditEvent } from '@platform/server/audit/record-audit-event';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { recordedAuditEvents } from '@platform/testing/audit-events/recorded-audit-event';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
@@ -26,7 +28,7 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
-import { ACTION_OUTCOME } from '@shinefold/config';
+import { ACTION_OUTCOME, AUDIT_ACTION } from '@shinefold/config';
 import {
   MODULES_FIELD,
   TITLE_FIELD,
@@ -147,6 +149,14 @@ describe(copySectionsForPageAction, () => {
       ],
       MOCK_CONTEXT.membership.userId,
     );
+    expect(
+      recordedAuditEvents(vi.mocked(recordAuditEvent)).map(
+        ({ action, details }) => [action, details?.['documentId']],
+      ),
+    ).toEqual([
+      [AUDIT_ACTION.CONTENT_PUBLISHED, MOCK_CONTENT_DOCUMENT_ID],
+      [AUDIT_ACTION.CONTENT_PUBLISHED, copiedModule()?._id],
+    ]);
   });
 
   it('copies nothing while a document has a problem', async () => {

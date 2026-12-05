@@ -104,14 +104,18 @@ platform-wide Findings page. Tenant owners see neither.
   - The Postgres content actions write target `CONTENT` (`targetId` the
     tenant id, actor the session user, an operator included) after a
     successful write. Publishing records one `CONTENT_PUBLISHED` per document
-    it puts live — a page with its changed sections records one each — with
+    it puts live — a page with its changed sections records one each, as do
+    Make a copy, a link created from the link dialog and a person added with
+    "Add me as" — with
     `documentId`, `documentType`, `isFirstPublish`, and `redirectsCreated` on
     the page's event when the publish added redirects. Unpublishing records
     `CONTENT_UNPUBLISHED`, moving to the trash `CONTENT_TRASHED` (with
     `wasPublished`), restoring `CONTENT_RESTORED` and deleting for good
     `CONTENT_DELETED_FOREVER`, each with `documentId` and `documentType`;
     restoring or deleting an image records nothing. Emptying the trash records
-    `CONTENT_TRASH_EMPTIED` with the `count` of documents and images removed.
+    `CONTENT_TRASH_EMPTIED` with the `count` of documents and images removed,
+    and nothing when the trash was already empty. No publish passes redirects
+    yet, so `redirectsCreated` is not written until one does.
     A refusal, a stale revision, a failure, a draft save or discarding
     changes records nothing, and `details` never holds a title. A lost audit
     write is logged as `content_editor.audit_failed` and leaves the action's

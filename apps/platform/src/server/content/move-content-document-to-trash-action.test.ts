@@ -12,6 +12,7 @@ import {
 } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_LINK_TYPE_NAME,
   mockLinkDocument,
   mockPersonDocument,
   mockStoredContentDocument,
@@ -85,7 +86,7 @@ describe(moveContentDocumentToTrashAction, () => {
       mockStoredContentDocument({ document: MOCK_LINK }),
     );
     moveContentDocumentToTrash.mockResolvedValue(
-      okResult({ type: MOCK_LINK._type, published: undefined }),
+      okResult({ type: MOCK_LINK_TYPE_NAME, published: undefined }),
     );
     vi.mocked(findDocumentInUse).mockResolvedValue([]);
   });
@@ -114,7 +115,7 @@ describe(moveContentDocumentToTrashAction, () => {
     'records moving $case to the trash in the audit log',
     async ({ published, wasPublished }) => {
       moveContentDocumentToTrash.mockResolvedValueOnce(
-        okResult({ type: MOCK_LINK._type, published }),
+        okResult({ type: MOCK_LINK_TYPE_NAME, published }),
       );
 
       await moveToTrash();
@@ -124,7 +125,7 @@ describe(moveContentDocumentToTrashAction, () => {
         AUDIT_ACTION.CONTENT_TRASHED,
         {
           documentId: MOCK_CONTENT_DOCUMENT_ID,
-          documentType: MOCK_LINK._type,
+          documentType: MOCK_LINK_TYPE_NAME,
           wasPublished,
         },
       );
@@ -133,7 +134,7 @@ describe(moveContentDocumentToTrashAction, () => {
 
   it('takes a published document off the site at once', async () => {
     moveContentDocumentToTrash.mockResolvedValueOnce(
-      okResult({ type: MOCK_LINK._type, published: MOCK_LINK }),
+      okResult({ type: MOCK_LINK_TYPE_NAME, published: MOCK_LINK }),
     );
 
     await moveToTrash();

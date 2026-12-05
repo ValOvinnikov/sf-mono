@@ -6,6 +6,7 @@ import {
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_LINK_TYPE_NAME,
   mockLinkDocument,
 } from '@platform/testing/content-editor/fixtures';
 import {
@@ -76,7 +77,7 @@ describe(restoreContentTrashItemAction, () => {
       mockEditorMembershipContext(mockReadyTenant({ id: MOCK_TENANT_ID })),
     );
     restoreContentDocument.mockResolvedValue(
-      okResult({ type: MOCK_LINK._type, published: undefined }),
+      okResult({ type: MOCK_LINK_TYPE_NAME, published: undefined }),
     );
     restoreContentAsset.mockResolvedValue(true);
   });
@@ -94,7 +95,7 @@ describe(restoreContentTrashItemAction, () => {
 
   it('puts a published document back on the site', async () => {
     restoreContentDocument.mockResolvedValueOnce(
-      okResult({ type: MOCK_LINK._type, published: MOCK_LINK }),
+      okResult({ type: MOCK_LINK_TYPE_NAME, published: MOCK_LINK }),
     );
 
     await restoreDocument();
@@ -113,7 +114,10 @@ describe(restoreContentTrashItemAction, () => {
     expect(recordContentAuditEvent).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
       AUDIT_ACTION.CONTENT_RESTORED,
-      { documentId: MOCK_CONTENT_DOCUMENT_ID, documentType: MOCK_LINK._type },
+      {
+        documentId: MOCK_CONTENT_DOCUMENT_ID,
+        documentType: MOCK_LINK_TYPE_NAME,
+      },
     );
   });
 
@@ -134,6 +138,7 @@ describe(restoreContentTrashItemAction, () => {
       MOCK_CONTENT_ASSET_ID,
     );
     expect(restoreContentDocument).not.toHaveBeenCalled();
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
   });
 

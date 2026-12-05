@@ -74,6 +74,15 @@ describe(emptyContentTrashAction, () => {
     );
   });
 
+  it('records nothing when the trash was already empty', async () => {
+    emptyContentTrash.mockResolvedValueOnce(0);
+    emptyContentAssetTrash.mockResolvedValueOnce({ count: 0, fileUrls: [] });
+
+    await emptyContentTrashAction(MOCK_TENANT_ID);
+
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
+  });
+
   it('keeps images and their files when emptying documents fails', async () => {
     emptyContentTrash.mockRejectedValueOnce(new Error());
 

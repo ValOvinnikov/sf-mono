@@ -19,6 +19,7 @@ import { queries } from '@shinefold/db';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 
 import { buildNewKindDocument } from './build-new-kind-document';
+import { recordContentPublished } from './record-content-audit-event';
 import { revalidateContent } from './revalidate-content';
 
 export const publishNewPerson = async (
@@ -62,6 +63,11 @@ export const publishNewPerson = async (
     operation: SANITY_WEBHOOK_OPERATION.CREATE,
     before: null,
     after: published.data.after,
+  });
+  await recordContentPublished(tenant.id, {
+    rootId: id,
+    documents: [published.data],
+    redirects: [],
   });
 
   return okResult(id);
