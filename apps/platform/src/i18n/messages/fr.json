@@ -43,7 +43,8 @@
     "contentSiteDetails": "Détails du site",
     "contentPages": "Pages",
     "contentMedia": "Médias",
-    "contentTrash": "Corbeille"
+    "contentTrash": "Corbeille",
+    "contentNavigation": "Navigation"
   },
   "signInPage": {
     "heading": "Connexion",
@@ -283,7 +284,8 @@
     "contentSections": {
       "pages": "Pages",
       "posts": "Articles",
-      "media": "Médias"
+      "media": "Médias",
+      "navigation": "Navigation"
     },
     "contentMore": "Plus"
   },
@@ -3225,6 +3227,10 @@
         "name": "Corbeille",
         "description": "Éléments supprimés, conservés 30 jours.",
         "count": "{count, plural, one {# élément} other {# éléments}}"
+      },
+      "navigation": {
+        "name": "Navigation",
+        "description": "Le menu et la ligne de marque affichés sur chaque page."
       }
     },
     "untitled": "{typeName, select, page_post {Article sans titre} other {{type} sans titre}}",
@@ -3263,7 +3269,8 @@
       "copyForThisPage": "Créer une copie pour cette page",
       "copyTitle": "{title} (copie)",
       "copiedToast": "Copie créée pour cette page et publiée.",
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "linkSharedTitle": "Ce lien est aussi utilisé à {count, plural, one {# autre endroit} other {# autres endroits}}"
     },
     "changedElsewhere": {
       "savedBy": "{name} a enregistré {thing} {time}",
@@ -3284,7 +3291,8 @@
         "redirects": "cette redirection",
         "site-details": "ces détails du site",
         "other": "cet élément",
-        "section": "cette section"
+        "section": "cette section",
+        "navigation": "le menu"
       },
       "trashed": {
         "pages": "Cette page a été placée dans la corbeille.",
@@ -3297,7 +3305,8 @@
         "redirects": "Cette redirection a été placée dans la corbeille.",
         "site-details": "Ces détails du site ont été placés dans la corbeille.",
         "other": "Cet élément a été placé dans la corbeille.",
-        "section": "Cette section a été placée dans la corbeille."
+        "section": "Cette section a été placée dans la corbeille.",
+        "navigation": "Le menu a été placé dans la corbeille."
       }
     },
     "media": {
@@ -3566,7 +3575,10 @@
       "retry": "Réessayer",
       "uploadNotChosen": "Image importée, mais impossible de la choisir. Choisissez-la dans la liste."
     },
-    "everythingTranslated": "Tout est traduit en {language}."
+    "everythingTranslated": "Tout est traduit en {language}.",
+    "navigation": {
+      "title": "Menu"
+    }
   },
   "contentList": {
     "searchLabel": "Rechercher",
@@ -6857,6 +6869,78 @@
           "label": "Texte alternatif suggéré"
         }
       }
+    },
+    "linkRef": {
+      "title": "Élément de menu",
+      "fields": {
+        "link": {
+          "label": "Lien",
+          "help": "Le lien enregistré vers lequel pointe cet élément."
+        }
+      }
+    },
+    "linkRefWithSubItems": {
+      "title": "Élément de menu",
+      "fields": {
+        "link": {
+          "label": "Lien",
+          "help": "Le lien enregistré vers lequel pointe cet élément."
+        },
+        "subItems": {
+          "label": "En dessous",
+          "help": "Éléments affichés sous celui-ci dans le menu."
+        }
+      }
+    },
+    "brandTaglineItem": {
+      "title": "Ligne",
+      "fields": {
+        "text": {
+          "label": "Texte",
+          "help": "Quelques mots affichés à côté de votre logo."
+        }
+      }
+    },
+    "brandTagline": {
+      "title": "Ligne de marque",
+      "fields": {
+        "items": {
+          "label": "Lignes",
+          "help": "Affichée à côté de votre logo, une à la fois."
+        },
+        "separator": {
+          "label": "Séparateur",
+          "help": "Le signe entre les lignes quand plusieurs s’affichent.",
+          "options": {
+            "DOT": "·",
+            "PIPE": "|",
+            "BULLET": "•",
+            "SLASH": "/"
+          }
+        }
+      }
+    },
+    "settings_navigation": {
+      "title": "Navigation",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "items": {
+          "label": "Éléments de menu"
+        },
+        "headerAction": {
+          "label": "Action de l’en-tête",
+          "help": "Un lien affiché comme bouton à la fin de l’en-tête."
+        },
+        "tagline": {
+          "label": "Ligne de marque"
+        },
+        "showLanguageSwitcher": {
+          "label": "Afficher le sélecteur de langue",
+          "help": "Permet aux lecteurs de passer d’une langue à l’autre de votre site depuis l’en-tête."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -6891,7 +6975,8 @@
         "MONTH": "mois",
         "YEAR": "an"
       }
-    }
+    },
+    "addLine": "Ajouter une ligne"
   },
   "sortableRows": {
     "pickedUp": "{title} saisi, position {position} sur {total}.",
@@ -7114,5 +7199,21 @@
     "loading": "Ouverture…",
     "loadFailed": "Impossible de l’ouvrir.",
     "retry": "Réessayer"
+  },
+  "navigationEditor": {
+    "menu": "Menu",
+    "empty": "Aucun élément de menu pour l’instant.",
+    "addMenuItem": "Ajouter un élément de menu",
+    "underIt": "En dessous",
+    "underItem": "Sous {title}",
+    "itemsUnder": "{count, plural, one {# élément en dessous} other {# éléments en dessous}}",
+    "goesToPage": "Page · {title}",
+    "webAddress": "Adresse web",
+    "pageDeleted": "La page vers laquelle il pointait a été supprimée",
+    "brandLine": "Ligne de marque",
+    "brandLineNote": "Affichée à côté de votre logo, une à la fois.",
+    "headerCard": "En-tête",
+    "headerAction": "Action de l’en-tête",
+    "addHeaderAction": "Ajouter une action à l’en-tête"
   }
 }

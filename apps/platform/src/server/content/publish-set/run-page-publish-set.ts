@@ -7,7 +7,12 @@ import {
   admitPagePublish,
   loadPagePublishSet,
   type TPagePublishSet,
+  type TPublishSetTarget,
 } from './load-page-publish-set';
+import {
+  publishDocumentSet,
+  type TPublishSetCheck,
+} from './publish-document-set';
 import {
   catchPublishFailure,
   isPublishSetPermitted,
@@ -22,11 +27,7 @@ type TPagePublishRun = TPagePublishSet & {
 };
 
 export const runPagePublishSet = async (
-  {
-    tenantId,
-    section,
-    documentId,
-  }: { tenantId: string; section: string; documentId: string },
+  { tenantId, section, documentId }: TPublishSetTarget,
   input: TPublishSetInput,
   run: (loaded: TPagePublishRun) => Promise<TPublishSetResult>,
 ): Promise<TPublishSetResult> => {
@@ -60,3 +61,21 @@ export const runPagePublishSet = async (
     });
   });
 };
+
+export const publishSetCheckedBy = (
+  target: TPublishSetTarget,
+  input: TPublishSetInput,
+  sharedCheck: (tenant: TPagePublishRun['tenant']) => TPublishSetCheck,
+): Promise<TPublishSetResult> =>
+  runPagePublishSet(
+    target,
+    input,
+    async ({ tenant, userId, input: admitted, context, set }) =>
+      publishDocumentSet({
+        tenantId: tenant.id,
+        userId,
+        set,
+        context,
+        checks: admitted.isEverywhere ? [] : [sharedCheck(tenant)],
+      }),
+  );

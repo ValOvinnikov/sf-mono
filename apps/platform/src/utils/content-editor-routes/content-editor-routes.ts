@@ -6,6 +6,7 @@ import {
 } from '@platform/constants/content-editor';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { GUIDE_SEARCH_PARAM, GUIDE_SEGMENT } from '@platform/constants/guide';
+import { isSingletonContentSection } from '@platform/utils/content-editor-section/content-editor-section';
 import { withHrefSearchParam } from '@platform/utils/href-search-param/href-search-param';
 import { hasLength } from '@shinefold/utils/primitives';
 
@@ -37,7 +38,7 @@ export const contentEditorHref = (
   section: TEditableContentSection,
   documentId: string,
 ) =>
-  section === CONTENT_SECTION.SITE_DETAILS
+  isSingletonContentSection(section)
     ? sectionPath(section)
     : contentDocumentHref(sectionPath(section), documentId);
 
