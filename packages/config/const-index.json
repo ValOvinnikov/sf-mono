@@ -10098,6 +10098,20 @@
         "file": "apps/platform/src/constants/aria-attribute.ts"
       }
     ],
+    "page": [
+      {
+        "ref": "ARIA_CURRENT.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-current",
+        "file": "apps/platform/src/constants/aria-current.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
     "region": [
       {
         "ref": "ARIA_ROLE.REGION",
@@ -11829,14 +11843,6 @@
     "UNTRANSLATED": [
       {
         "ref": "CONTENT_LIST_STATUS.UNTRANSLATED",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-list",
-        "file": "apps/platform/src/constants/content-list.ts"
-      }
-    ],
-    "page": [
-      {
-        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
