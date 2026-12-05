@@ -36,6 +36,7 @@ function buildQaModulePages(locale: TLocaleIsoCode): TQaDocumentUnion[] {
       name: `QA ${MODULES_SECTION_TITLE}`,
       ids: {
         page: QA_DOCUMENT_IDS.MODULES_PAGE,
+        template: QA_DOCUMENT_IDS.MODULES_TEMPLATE,
         list: QA_DOCUMENT_IDS.MODULES_LIST,
         childPrefix: QA_DOCUMENT_IDS.MODULE_PAGE_PREFIX,
       },

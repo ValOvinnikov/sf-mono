@@ -1,13 +1,16 @@
 import { sectionPageOrderRank } from '@shinefold/config/content-model/fields';
 
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
-import type { Page_landing } from '@shinefold/config/content-model/generated/content-types';
+import type {
+  Page_landing,
+  Template_landing,
+} from '@shinefold/config/content-model/generated/content-types';
 
 import type { TStarterDocumentUnion, TStarterPage } from './starter-document';
-import { STARTER_DOCUMENT_IDS } from './starter-document-ids';
+import type { TStarterTemplate } from './starter-document-shape';
 import { moduleSlot, reference, slug } from './starter-fields';
 import { buildContentModule } from './starter-modules';
-import { pageFields } from './starter-pages';
+import { pageFields, starterTemplate } from './starter-pages';
 import { paragraphs } from './starter-portable-text';
 
 export type TPageCopy = {
@@ -35,6 +38,7 @@ export function buildContentPage({
   position: number;
   page: TContentPageCopy;
 }): TStarterDocumentUnion[] {
+  const templateId = `${pageId}Template`;
   const bodyId = `${pageId}Body`;
 
   return [
@@ -45,17 +49,24 @@ export function buildContentPage({
       body: paragraphs(page.body),
     }),
     {
+      ...starterTemplate(
+        templateId,
+        'template_landing',
+        `${page.title} Template`,
+      ),
+      modules: [moduleSlot(bodyId, 'module_content')],
+    } satisfies TStarterTemplate<Template_landing>,
+    {
       _id: pageId,
       _type: 'page_landing',
       orderRank: sectionPageOrderRank(position),
-      ...pageFields(locale, STARTER_DOCUMENT_IDS.LANDING_TEMPLATE, {
+      ...pageFields(locale, templateId, {
         ...page,
         heading: page.title,
         supportingText: page.summary,
       }),
       ...(parentId && { parent: reference(parentId) }),
       slug: slug(page.slug),
-      modules: [moduleSlot(bodyId, 'module_content')],
     } satisfies TStarterPage<Page_landing>,
   ];
 }

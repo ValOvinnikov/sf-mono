@@ -29,7 +29,6 @@ import type {
   Template_home,
   Template_landing,
   Template_legalIndex,
-  Template_post,
   Template_postIndex,
   Template_privacyIndex,
   Template_tagIndex,
@@ -54,7 +53,10 @@ export type TStarterPage<
     | Page_topic
     | Page_privacyIndex
     | Page_legalIndex,
-> = TStarterModuleList<TPage, 'title' | 'headingBlock' | 'template' | 'seo'>;
+> = Omit<
+  TStarterDocument<TPage, 'title' | 'headingBlock' | 'template' | 'seo'>,
+  'modules'
+>;
 
 export type TStarterModule<
   TModule extends {
@@ -65,16 +67,18 @@ export type TStarterModule<
   },
 > = TStarterDocument<TModule, 'title' | 'brandVariant'>;
 
-export type TStarterPost = TStarterModuleList<
-  Page_post,
-  | 'title'
-  | 'slug'
-  | 'headingBlock'
-  | 'template'
-  | 'author'
-  | 'publishedAt'
-  | 'sendToSubscribers'
-  | 'seo'
+export type TStarterPost = Omit<
+  TStarterModuleList<
+    Page_post,
+    | 'title'
+    | 'slug'
+    | 'headingBlock'
+    | 'author'
+    | 'publishedAt'
+    | 'sendToSubscribers'
+    | 'seo'
+  >,
+  'template'
 >;
 
 export type TStarterDocumentUnion =
@@ -83,7 +87,6 @@ export type TStarterDocumentUnion =
   | TStarterDocument<Settings_site, 'title'>
   | TStarterTemplate<Template_home>
   | TStarterPage<Page_home>
-  | TStarterTemplate<Template_post>
   | TStarterTemplate<Template_postIndex>
   | TStarterPage<Page_postIndex>
   | TStarterDocument<
