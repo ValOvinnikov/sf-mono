@@ -34,6 +34,10 @@ const MOCK_FRAMING_HREF = adminRoutes.dashboardContentDocument(
   CONTENT_SECTION.PAGES,
   MOCK_CONTENT_DOCUMENT_ID,
 );
+const MOCK_NEXT_FRAMING_HREF = adminRoutes.dashboardContentDocument(
+  CONTENT_SECTION.TEMPLATES,
+  faker.string.uuid(),
+);
 const MOCK_CHANGE_COUNT = faker.number.int({ min: 2, max: 5 });
 const MOCK_ENGLISH = faker.lorem.word();
 const MOCK_GERMAN = faker.lorem.word();
@@ -238,6 +242,42 @@ describe(`<${UnsavedChangesProvider.name}/>`, () => {
       );
       expect(saveBeforeLeaving).toHaveBeenCalledOnce();
       expect(push).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('from a screen that frames the site', () => {
+    beforeEach(() => {
+      window.history.pushState(null, '', MOCK_FRAMING_HREF);
+    });
+
+    afterEach(() => {
+      window.history.pushState(null, '', '/');
+    });
+
+    it('moves to another such screen in place when nothing is unsaved', async () => {
+      setup({ href: MOCK_NEXT_FRAMING_HREF });
+      const link = screen.getByRole('link', { name: MOCK_LINK_LABEL });
+
+      await user.click(link);
+
+      expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEXT_FRAMING_HREF);
+      expect(loadDocument).not.toHaveBeenCalled();
+    });
+
+    it('saves first, then moves to another such screen in place', async () => {
+      const saveBeforeLeaving = vi.fn().mockResolvedValue(true);
+      setup({
+        guard: mockGuard({ saveBeforeLeaving }),
+        href: MOCK_NEXT_FRAMING_HREF,
+      });
+      const link = screen.getByRole('link', { name: MOCK_LINK_LABEL });
+
+      await user.click(link);
+
+      await waitFor(() =>
+        expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEXT_FRAMING_HREF),
+      );
+      expect(loadDocument).not.toHaveBeenCalled();
     });
   });
 });

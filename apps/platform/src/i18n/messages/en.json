@@ -1978,7 +1978,8 @@
     "postTab": "Post",
     "detailsTab": "Details",
     "moduleTab": "New module",
-    "libraryTab": "From the library"
+    "libraryTab": "From the library",
+    "editLoading": "Loading the page…"
   },
   "languageNames": {
     "EN": "English",

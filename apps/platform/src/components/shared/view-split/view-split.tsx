@@ -1,8 +1,16 @@
+'use client';
+
+import { LoadingStatus } from '@platform/components/shared/loading-status';
 import {
   type TViewTabs,
   ViewTabs,
 } from '@platform/components/shared/view-tabs';
-import type { TEditPreviewView } from '@platform/constants/view-tabs';
+import {
+  type TEditPreviewView,
+  VIEW_SPLIT_EDIT_PANE_TEST_ID,
+} from '@platform/constants/view-tabs';
+import { useIsNavigatingInPlace } from '@platform/context/unsaved-changes-provider';
+import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import { viewSplitVariants } from './view-split-variants';
@@ -20,17 +28,26 @@ export const ViewSplit = ({
   preview,
   isPreviewSticky,
 }: TViewSplitProps) => {
+  const t = useTranslations('viewTabs');
+  const isEditLoading = useIsNavigatingInPlace();
   const { root, editPane, previewPane } = viewSplitVariants({
     view,
     isPreviewSticky,
+    isEditLoading,
   });
 
   return (
     <div className={root()}>
       <ViewTabs {...tabsProps} />
-      <div {...panelProps('edit')} className={editPane()}>
+      <div
+        {...panelProps('edit')}
+        className={editPane()}
+        aria-busy={isEditLoading || undefined}
+        data-testid={VIEW_SPLIT_EDIT_PANE_TEST_ID}
+      >
         {edit}
       </div>
+      <LoadingStatus isLoading={isEditLoading} label={t('editLoading')} />
       <div {...panelProps('preview')} className={previewPane()}>
         {preview}
       </div>

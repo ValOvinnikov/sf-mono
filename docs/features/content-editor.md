@@ -526,8 +526,9 @@ page's own language).
   each switch also writes its value to every translation's draft
   (`matchGuideSettingAction`), so `SETTING_MATCHES_DEFAULT_LANGUAGE` holds; a
   failure there shows a toast to switch it again.
-- The guide routes are framing routes like the page editor, so every link
-  loads one as a whole document.
+- The guide routes are framing routes like the page editor, so a link from a
+  screen without that policy loads one as a whole document, and a link from
+  another editor moves in place.
 - A landing page that is a guide's top page or sits inside one shows a Guide
   card first in its editor: "This page is the top of {title}." or "This page
   is part of {title}.", with "Open guide".
@@ -959,15 +960,24 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   where it and Publish are equal halves (`ContentEditorView`'s
   `hasPreviewPane`). Its button, `content-editor/open-preview-button/`, and
   its label are the post editor's too.
-- The page editor and guide routes, dashboard and operator, are in
+- The page, guide and template editor routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the
   site-wide one. That policy comes from a response header, so it applies only
-  to a full page load: every way into a page editor loads the whole
-  document — the app's `Link` (`GuardedLink`) and every navigation the
-  unsaved-changes guard or a new or duplicated page makes go through
-  `navigateTo`, which loads a route `isFramingRoute` matches with
-  `loadDocument`, never `router.push`, after the guard has saved. Each refresh signs a token and makes one uncached draft
+  to a full page load, and a client-side navigation keeps the policy of the
+  page it starts on. The app's `Link` (`GuardedLink`) and every navigation
+  the unsaved-changes guard or a new or duplicated page makes go through
+  `navigateTo`, after the guard has saved: `needsNewDocument(from, to)` loads
+  the whole document (`loadDocument`) only when the target frames the site
+  and the current page does not, as from the Pages or Templates list.
+  Between two editors it is a `router.push` inside the unsaved-changes
+  provider's transition: the sidebar, header and preview stay on screen, and
+  `ViewSplit` dims its edit column, marks it `aria-busy` and announces
+  "Loading the page…" until the next editor arrives. No route between the
+  editors has a `loading.tsx` of its own, so nothing swaps them for
+  `PageSkeleton`: the page editor has its own `content/pages/<documentId>`
+  route beside the section editors' `[section]/[documentId]`, whose skeleton
+  stays for posts and the other sections. Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
 
