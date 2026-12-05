@@ -1,3 +1,14 @@
+import {
+  CONTENT_TYPE_KIND,
+  DOCUMENT_KIND,
+  POST_PAGE_TYPE,
+} from '@shinefold/config/constants';
+import {
+  contentType,
+  field,
+  findContentType,
+  POST_SEND_TO_SUBSCRIBERS_FIELD,
+} from '@shinefold/config/content-model';
 import { getContentAsset } from '@shinefold/db/queries/content-assets';
 import {
   MOCK_CONTENT_ASSET_ID,
@@ -17,6 +28,7 @@ import { readStorePost } from '@worker/utils/tenant-content/read-store-post';
 
 import { readStoreNewsletterPost } from './read-newsletter-post';
 
+vi.mock('@shinefold/config/content-model', { spy: true });
 vi.mock('@shinefold/db/queries/content-assets');
 vi.mock('@worker/utils/tenant-content/read-store-post');
 
@@ -27,6 +39,19 @@ const storePost = mockStorePost();
 function arrangeCoverUrl(url: string) {
   vi.mocked(getContentAsset).mockResolvedValue(
     mockContentAssetRow(MOCK_TENANT_ID, { url }),
+  );
+}
+
+function arrangeContextDependentSendDefault() {
+  vi.mocked(findContentType).mockReturnValueOnce(
+    contentType({
+      name: POST_PAGE_TYPE,
+      kind: CONTENT_TYPE_KIND.DOCUMENT,
+      documentKind: DOCUMENT_KIND.SHARED,
+      fields: [
+        field.boolean(POST_SEND_TO_SUBSCRIBERS_FIELD, { default: () => true }),
+      ],
+    }),
   );
 }
 
@@ -88,6 +113,28 @@ describe(readStoreNewsletterPost, () => {
 
     await expect(runRead()).resolves.toMatchObject({
       isSendToSubscribersOn: false,
+    });
+  });
+
+  describe('with no saved send-to-subscribers switch', () => {
+    beforeEach(() => {
+      vi.mocked(readStorePost).mockResolvedValue(
+        mockStorePost({ sendToSubscribers: undefined }),
+      );
+    });
+
+    it('sends the post as the field’s default says', async () => {
+      await expect(runRead()).resolves.toMatchObject({
+        isSendToSubscribersOn: true,
+      });
+    });
+
+    it('keeps it off when the default needs a content-model context', async () => {
+      arrangeContextDependentSendDefault();
+
+      await expect(runRead()).resolves.toMatchObject({
+        isSendToSubscribersOn: false,
+      });
     });
   });
 
