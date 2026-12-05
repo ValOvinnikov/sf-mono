@@ -3893,6 +3893,8 @@
     "templatePlacement": "Shared by every page that uses this template.",
     "pageCard": "Page",
     "titleHint": "The name of this page in your Pages list. Readers never see it.",
+    "templateHint": "Its hero and sections come before this page’s own.",
+    "editThisTemplate": "Edit this template",
     "headingCoveredByHero": "This page’s template has a hero, so readers see that instead of this heading.",
     "sections": "Sections on this page",
     "sectionsOptional": "Optional. Only this page shows these, after the template’s.",

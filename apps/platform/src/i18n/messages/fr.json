@@ -3893,6 +3893,8 @@
     "templatePlacement": "Partagé par toutes les pages qui utilisent ce modèle.",
     "pageCard": "Page",
     "titleHint": "Le nom de cette page dans votre liste de pages. Les lecteurs ne le voient jamais.",
+    "templateHint": "Son bandeau et ses sections précèdent ceux propres à cette page.",
+    "editThisTemplate": "Modifier ce modèle",
     "headingCoveredByHero": "Le modèle de cette page a un bandeau, les lecteurs voient donc celui-ci à la place de ce titre.",
     "sections": "Sections de cette page",
     "sectionsOptional": "Facultatif. Seule cette page les affiche, après celles du modèle.",

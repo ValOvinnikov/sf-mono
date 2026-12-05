@@ -6,7 +6,9 @@ import {
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
 import { ModuleSectionsCard } from '@platform/components/features/content-editor/module-sections-card';
+import type { TPageTemplates } from '@platform/components/features/content-editor/page-editor-view/page-editor-types';
 import { contentTypeFields } from '@platform/utils/content-type-fields/content-type-fields';
+import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import {
   HEADING_BLOCK_HEADING_FIELD,
   LANDING_SECTION_SETTINGS,
@@ -16,9 +18,11 @@ import {
   TEMPLATE_FIELD,
   TITLE_FIELD,
 } from '@shinefold/config/content-model';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
+import { PageTemplateField } from './components/page-template-field/page-template-field';
 import { pageEditorCardsVariants } from './page-editor-cards-variants';
 
 const FIELDS_OUTSIDE_PAGE_CARD: readonly string[] = [
@@ -31,18 +35,18 @@ const FIELDS_OUTSIDE_PAGE_CARD: readonly string[] = [
 
 type TPageEditorCardsProps = {
   guideCard?: ReactNode;
-  templateSections: ReactNode;
-  hasTemplateHero: boolean;
+  templates: TMaybeUndefined<TPageTemplates>;
 };
 
 export const PageEditorCards = ({
   guideCard,
-  templateSections,
-  hasTemplateHero,
+  templates,
 }: TPageEditorCardsProps) => {
   const t = useTranslations('pageEditor');
   const { document } = useContentDocumentForm();
   const fieldNames = contentTypeFields(document._type).map(({ name }) => name);
+  const templateId = readReferenceId(document[TEMPLATE_FIELD]);
+  const template = templates?.options.find(({ id }) => id === templateId);
 
   if (!fieldNames.includes(MODULES_FIELD)) {
     return <ContentDocumentForm />;
@@ -57,13 +61,15 @@ export const PageEditorCards = ({
         )}
         notes={{
           [TITLE_FIELD]: t('titleHint'),
-          ...(hasTemplateHero && {
+          ...(template?.hasHero && {
             [HEADING_BLOCK_HEADING_FIELD]: t('headingCoveredByHero'),
           }),
         }}
-      />
+      >
+        {templates && <PageTemplateField templates={templates} />}
+      </ContentDocumentCard>
       {guideCard}
-      {templateSections}
+      {template?.sectionsCard}
       <ModuleSectionsCard
         title={t('sections')}
         supportingText={t('sectionsOptional')}

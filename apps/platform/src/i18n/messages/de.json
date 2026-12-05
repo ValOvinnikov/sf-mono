@@ -3893,6 +3893,8 @@
     "templatePlacement": "Gilt für jede Seite, die diese Vorlage nutzt.",
     "pageCard": "Seite",
     "titleHint": "Der Name dieser Seite in deiner Seitenliste. Leser sehen ihn nie.",
+    "templateHint": "Ihr Hero und ihre Abschnitte stehen vor den eigenen Abschnitten dieser Seite.",
+    "editThisTemplate": "Diese Vorlage bearbeiten",
     "headingCoveredByHero": "Die Vorlage dieser Seite hat einen Hero, daher sehen Leser diesen statt dieser Überschrift.",
     "sections": "Abschnitte auf dieser Seite",
     "sectionsOptional": "Optional. Nur diese Seite zeigt sie, nach denen der Vorlage.",

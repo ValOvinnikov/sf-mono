@@ -27,6 +27,30 @@ vi.mock('@platform/server/platform-admins/invite-admin-action');
 vi.mock('@platform/server/platform-admins/remove-admin-action');
 vi.mock('@platform/server/platform-admins/resend-admin-invite-action');
 vi.mock('@platform/server/platform-admins/cancel-admin-invite-action');
+vi.mock('@platform/server/content/media/get-field-images-action', () => ({
+  getFieldImagesAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/media/list-media-action', () => ({
+  listMediaAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/list-reference-candidates-action', () => ({
+  listReferenceCandidatesAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/list-saved-links-action', () => ({
+  listSavedLinksAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/media/record-media-upload-action', () => ({
+  recordMediaUploadAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/resolve-rich-text-links-action', () => ({
+  resolveRichTextLinksAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/save-pasted-rich-text-links-action', () => ({
+  savePastedRichTextLinksAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/save-rich-text-link-action', () => ({
+  saveRichTextLinkAction: vi.fn(),
+}));
 vi.mock('next/navigation', async () =>
   (await import('@platform/testing/next-navigation-mock')).nextNavigationMock(),
 );

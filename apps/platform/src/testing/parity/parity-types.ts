@@ -1,7 +1,7 @@
 import type {
   PARITY_GEOMETRY_PROPERTIES,
   PARITY_STYLE_PROPERTIES,
-} from '@platform/constants/parity';
+} from '@platform/constants/parity-properties';
 import type { TPreviewDevice } from '@platform/constants/preview';
 
 export type TParityProperty =
