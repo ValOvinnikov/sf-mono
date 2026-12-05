@@ -96,6 +96,7 @@ describe(generatePostSkim, () => {
     expect(result).toMatchObject({
       isGenerated: false,
       status: HTTP_STATUS.FORBIDDEN,
+      isAssistanceOff: true,
     });
     expectNothingSentOrWritten();
   });
@@ -108,6 +109,7 @@ describe(generatePostSkim, () => {
     expect(result).toMatchObject({
       isGenerated: false,
       status: HTTP_STATUS.SERVICE_UNAVAILABLE,
+      isAssistanceOff: false,
     });
     expect(logger.error).toHaveBeenCalledWith(
       AI_ASSISTANCE_LOG.MODE_LOOKUP_FAILED,

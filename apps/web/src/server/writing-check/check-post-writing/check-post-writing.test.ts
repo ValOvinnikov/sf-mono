@@ -72,7 +72,6 @@ const expectNoModelCall = () => {
 
 describe(checkPostWriting, () => {
   beforeEach(() => {
-    getAiAssistanceModeMock.mockResolvedValue(AI_ASSISTANCE_MODE.ON_REQUEST);
     claimAiAssistsMock.mockResolvedValue(MOCK_CLAIM);
     vi.mocked(readWritingParagraphs).mockResolvedValue(MOCK_SOURCE);
     vi.mocked(writeWritingFixes).mockResolvedValue([MOCK_FIX]);
