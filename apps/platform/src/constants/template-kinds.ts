@@ -14,3 +14,9 @@ export const TEMPLATE_KIND_TYPES = [
   'template_privacyIndex',
   'template_legalIndex',
 ] as const satisfies readonly TTemplateType[];
+
+export const TEMPLATE_CHOICE_ACTION = {
+  NEW_TEMPLATE: 'NEW_TEMPLATE',
+} as const;
+
+export const TEMPLATE_OPTIONS_TEST_ID = 'template-options';

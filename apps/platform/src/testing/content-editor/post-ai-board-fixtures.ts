@@ -1,8 +1,9 @@
 import { POST_FIELD, SEO_FIELD_NAME } from '@platform/constants/post-editor';
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
+import { clickThenUnhover } from '@platform/testing/parity/click-then-unhover';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
 import { AI_SUGGESTED_FIELDS_FIELD } from '@shinefold/config/content-model/fields';
-import { type Locator, userEvent } from 'vitest/browser';
+import type { Locator } from 'vitest/browser';
 
 export const MOCK_BOARD_ALLOWANCE = { left: 183, total: 200 };
 
@@ -19,11 +20,6 @@ export const mockSuggestedSeoDocument = () =>
     },
     [AI_SUGGESTED_FIELDS_FIELD]: [AI_ASSIST_FIELD.META_DESCRIPTION],
   });
-
-export const clickThenUnhover = async (target: Locator) => {
-  await userEvent.click(target);
-  await userEvent.unhover(target);
-};
 
 export const openFold = async (trigger: Locator) => {
   await clickThenUnhover(trigger);

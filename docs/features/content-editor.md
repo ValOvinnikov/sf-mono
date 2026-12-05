@@ -933,11 +933,25 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   type's order — title, parent, address, heading, supporting text, heading
   alignment, as the type has them. Title's hint reads "The name of this page
   in your Pages list. Readers never see it." When the page's template has a
-  hero (`templateSections.hero`, the data "From the template" shows), Heading
+  hero (the chosen template's `hasHero`, from the data "From the template" shows), Heading
   adds "This page's template has a hero, so readers see that instead of this
   heading.", since the site shows the page heading only on a template with
   no hero. The lines reach the fields through `ContentDocumentCard`'s and
   `ContentField`'s `notes`, keyed by field name and passed down into a group.
+- "Page" ends with the Template field (`page-template-field/`) on every type
+  with a `template`: a select showing the chosen template's name and "Used by
+  {count} pages" ("Not used yet" at none), its list holding every template
+  made for this kind of page and none other, with no empty choice. Its hint
+  reads "Its hero and sections come before this page's own." with "Edit this
+  template" opening the chosen template's editor. An owner's list ends with
+  "New template", which opens the Templates list's New template dialog with
+  the kind already set; an editor can choose but not make one. Choosing is a
+  draft change like any other and goes live on Publish; the page's own
+  sections are untouched. The server loads the kind's templates with their
+  use counts and sections (`load-page-templates.ts`) and renders a "From the
+  template" card for each, so that card, the hero note under Heading and the
+  preview follow the choice at once. A new page still starts on the template
+  most pages of its kind use (`server/content/kind-template.ts`).
 - "From the template" (`template-sections-card/`, a server component taking
   the template's sections, a placement line, an optional empty note and an
   optional edit link, so the post editor shows the same card), with "Edit
@@ -950,9 +964,7 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   uses this template."). A template with neither reads "This page's template
   adds nothing yet." It is read on the server with `getContentDocument` and
   the section rows (`server/content-editor/load-template-sections.ts`),
-  alongside the page's other loads (`load-page-editor.ts`). The
-  page's `template` is never a field here; a new page gets its template when
-  it is created.
+  alongside the page's other loads (`load-page-editor.ts`).
 - "Sections on this page" with "{count} sections" in its header ("No
   sections" at none) and "Optional. Only this page shows these, after the
   template's." under its title. With none of its own it reads "This page has

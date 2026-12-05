@@ -1221,6 +1221,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **TEAM_ROW_ACCESS**: `LOCKED`, `NO_ACCESS`
 - **TEAM_COLUMN**: `PERSON`, `ROLE`, `ACCESS`, `ACTIONS`
 
+### `@platform/constants/template-kinds` — `apps/platform/src/constants/template-kinds.ts`
+
+- **TEMPLATE_CHOICE_ACTION**: `NEW_TEMPLATE`
+
 ### `@platform/constants/template-list` — `apps/platform/src/constants/template-list.ts`
 
 - **TEMPLATE_LIST_SEARCH_PARAM**: `KIND`=`"kind"`
@@ -1228,8 +1232,8 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/template-parity` — `apps/platform/src/constants/template-parity.ts`
 
 - **TEMPLATES_BOARD_PARITY_NAME**: `NEW_TEMPLATE_BUTTON`=`"new-template-button"`, `KIND_FILTER`=`"kind-filter"`, `SEARCH`=`"search"`, `TEMPLATE_ROW`=`"template-row"`, `TEMPLATE_NAME`=`"template-name"`, `TEMPLATE_KIND`=`"template-kind"`, `TEMPLATE_USED_BY`=`"template-used-by"`, `ROW_MENU_BUTTON`=`"row-menu-button"`, `ROW_MENU`=`"row-menu"`, `LIST_COUNT`=`"list-count"`
-- **TEMPLATE_FLOWS_BOARD_PARITY_NAME**: `NEW_TEMPLATE_NAME`=`"new-template-name"`, `NEW_TEMPLATE_KIND`=`"new-template-kind"`, `NEW_TEMPLATE_START`=`"new-template-start"`, `DELETE_REFUSED_PAGES`=`"delete-refused-pages"`
-- **TEMPLATE_FLOWS_BOARD_ANCHOR**: `NEW_TEMPLATE`=`"new-template"`, `DELETE_REFUSED`=`"delete-refused"`
+- **TEMPLATE_FLOWS_BOARD_PARITY_NAME**: `NEW_TEMPLATE_NAME`=`"new-template-name"`, `NEW_TEMPLATE_KIND`=`"new-template-kind"`, `NEW_TEMPLATE_START`=`"new-template-start"`, `DELETE_REFUSED_PAGES`=`"delete-refused-pages"`, `TEMPLATE_SELECT`=`"template-select"`, `TEMPLATE_OPTIONS`=`"template-options"`, `EDIT_TEMPLATE_LINK`=`"edit-template-link"`
+- **TEMPLATE_FLOWS_BOARD_ANCHOR**: `NEW_TEMPLATE`=`"new-template"`, `DELETE_REFUSED`=`"delete-refused"`, `PAGE_TEMPLATE`=`"page-template"`
 - **TEMPLATE_EDITOR_BOARD_PARITY_NAME**: `NAME_FIELD`=`"name-field"`, `USED_BY`=`"used-by"`, `HERO_ROW`=`"hero-row"`, `PREVIEW_WITH`=`"preview-with"`, `PREVIEW_NOTE`=`"preview-note"`
 
 ### `@platform/constants/tenant` — `apps/platform/src/constants/tenant.ts`

@@ -1,7 +1,7 @@
 import {
   PARITY_GEOMETRY_PROPERTIES,
   PARITY_STYLE_PROPERTIES,
-} from '@platform/constants/parity';
+} from '@platform/constants/parity-properties';
 import { fromKeys } from 'remeda';
 
 import { diffParityMeasures } from './diff-parity-measures';

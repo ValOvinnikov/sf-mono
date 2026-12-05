@@ -17512,6 +17512,14 @@
         "file": "apps/platform/src/constants/team-access.ts"
       }
     ],
+    "NEW_TEMPLATE": [
+      {
+        "ref": "TEMPLATE_CHOICE_ACTION.NEW_TEMPLATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-kinds",
+        "file": "apps/platform/src/constants/template-kinds.ts"
+      }
+    ],
     "kind": [
       {
         "ref": "TEMPLATE_LIST_SEARCH_PARAM.KIND",
@@ -17638,6 +17646,30 @@
         "file": "apps/platform/src/constants/template-parity.ts"
       }
     ],
+    "template-select": [
+      {
+        "ref": "TEMPLATE_FLOWS_BOARD_PARITY_NAME.TEMPLATE_SELECT",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "template-options": [
+      {
+        "ref": "TEMPLATE_FLOWS_BOARD_PARITY_NAME.TEMPLATE_OPTIONS",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "edit-template-link": [
+      {
+        "ref": "TEMPLATE_FLOWS_BOARD_PARITY_NAME.EDIT_TEMPLATE_LINK",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
     "new-template": [
       {
         "ref": "TEMPLATE_FLOWS_BOARD_ANCHOR.NEW_TEMPLATE",
@@ -17649,6 +17681,14 @@
     "delete-refused": [
       {
         "ref": "TEMPLATE_FLOWS_BOARD_ANCHOR.DELETE_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "page-template": [
+      {
+        "ref": "TEMPLATE_FLOWS_BOARD_ANCHOR.PAGE_TEMPLATE",
         "scope": "app:platform",
         "from": "@platform/constants/template-parity",
         "file": "apps/platform/src/constants/template-parity.ts"

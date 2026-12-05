@@ -5,7 +5,6 @@ import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import {
-  clickThenUnhover,
   MOCK_BOARD_ALLOWANCE,
   mockSuggestedSeoDocument,
   openFold,
@@ -16,6 +15,7 @@ import {
 } from '@platform/testing/content-editor/post-summary-fixtures';
 import { inContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { clickThenUnhover } from '@platform/testing/parity/click-then-unhover';
 import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen-matches-board';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';

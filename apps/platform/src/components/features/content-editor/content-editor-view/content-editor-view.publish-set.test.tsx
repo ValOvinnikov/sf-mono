@@ -104,10 +104,7 @@ const setup = (publishActions: TPublishSetActions = publishSet) =>
       <InPlaceDocumentsContext value={inPlace}>
         <ModuleSectionFocusContext value={vi.fn()}>
           <ModuleSectionUsesContext value={{}}>
-            <PageEditorCards
-              templateSections={undefined}
-              hasTemplateHero={false}
-            />
+            <PageEditorCards templates={undefined} />
           </ModuleSectionUsesContext>
         </ModuleSectionFocusContext>
       </InPlaceDocumentsContext>
