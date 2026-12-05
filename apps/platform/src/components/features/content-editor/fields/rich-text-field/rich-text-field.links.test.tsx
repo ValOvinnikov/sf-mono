@@ -56,6 +56,7 @@ await vi.hoisted(async () => {
 vi.mock('@platform/server/content/list-reference-candidates-action');
 vi.mock('@platform/server/content/list-saved-links-action');
 vi.mock('@platform/server/content/resolve-rich-text-links-action');
+vi.mock('@platform/server/content/save-pasted-rich-text-links-action');
 vi.mock('@platform/server/content/save-rich-text-link-action');
 
 describe(`<${RichTextField.name}/> links`, () => {

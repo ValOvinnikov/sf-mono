@@ -2137,10 +2137,10 @@
       "SANITY_MIGRATION": "Migrations Sanity",
       "ENV": "Variables d'environnement"
     },
-    "dbMigrations": "{count, plural, one {# migration à appliquer} other {# migrations à appliquer}}",
-    "dbMigrationsMinimum": "Au moins {count, plural, one {# migration à appliquer} other {# migrations à appliquer}}",
-    "sanityMigrations": "{count, plural, one {# migration} other {# migrations}} sur {tenants, plural, one {# projet} other {# projets}}",
-    "sanityMigrationsMinimum": "Au moins {count, plural, one {# migration} other {# migrations}} sur {tenants, plural, one {# projet} other {# projets}}"
+    "dbMigrations": "{count, plural, =0 {Aucune migration de base de données à appliquer} one {# migration à appliquer} other {# migrations à appliquer}}",
+    "dbMigrationsMinimum": "{count, plural, =0 {Aucune migration de base de données à appliquer} one {Au moins # migration à appliquer} other {Au moins # migrations à appliquer}}",
+    "sanityMigrations": "{count, plural, =0 {Aucune migration de contenu à appliquer} one {# migration sur {tenants, plural, one {# projet} other {# projets}}} other {# migrations sur {tenants, plural, one {# projet} other {# projets}}}}",
+    "sanityMigrationsMinimum": "{count, plural, =0 {Aucune migration de contenu à appliquer} one {Au moins # migration sur {tenants, plural, one {# projet} other {# projets}}} other {Au moins # migrations sur {tenants, plural, one {# projet} other {# projets}}}}"
   },
   "releaseContrastCard": {
     "title": "Vérification du contraste",
@@ -3530,6 +3530,7 @@
       },
       "CANCEL_SCHEDULE": {
         "action": "Annuler la planification",
+        "keep": "Garder la planification",
         "pending": "Annulation…",
         "title": "Annuler la planification de « {title} » ?",
         "description": "Il ne sera pas publié le {date}. Il reste ici en brouillon.",

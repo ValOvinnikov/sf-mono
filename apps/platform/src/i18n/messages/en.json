@@ -2137,10 +2137,10 @@
       "SANITY_MIGRATION": "Sanity migrations",
       "ENV": "Environment variables"
     },
-    "dbMigrations": "{count, plural, one {# migration to apply} other {# migrations to apply}}",
-    "dbMigrationsMinimum": "At least {count, plural, one {# migration to apply} other {# migrations to apply}}",
-    "sanityMigrations": "{count, plural, one {# migration} other {# migrations}} across {tenants, plural, one {# project} other {# projects}}",
-    "sanityMigrationsMinimum": "At least {count, plural, one {# migration} other {# migrations}} across {tenants, plural, one {# project} other {# projects}}"
+    "dbMigrations": "{count, plural, =0 {No database migrations to apply} one {# migration to apply} other {# migrations to apply}}",
+    "dbMigrationsMinimum": "{count, plural, =0 {No database migrations to apply} one {At least # migration to apply} other {At least # migrations to apply}}",
+    "sanityMigrations": "{count, plural, =0 {No content migrations to apply} one {# migration across {tenants, plural, one {# project} other {# projects}}} other {# migrations across {tenants, plural, one {# project} other {# projects}}}}",
+    "sanityMigrationsMinimum": "{count, plural, =0 {No content migrations to apply} one {At least # migration across {tenants, plural, one {# project} other {# projects}}} other {At least # migrations across {tenants, plural, one {# project} other {# projects}}}}"
   },
   "releaseContrastCard": {
     "title": "Contrast check",
@@ -3530,6 +3530,7 @@
       },
       "CANCEL_SCHEDULE": {
         "action": "Cancel schedule",
+        "keep": "Keep schedule",
         "pending": "Cancelling…",
         "title": "Cancel the schedule for “{title}”?",
         "description": "It won’t go live on {date}. It stays here as a draft.",
@@ -3725,8 +3726,8 @@
       "remove": "Remove {title}",
       "removeDeleted": "Remove the deleted item",
       "clear": "Clear",
-      "noMatch": "No {type} matches “{search}”.",
-      "noCandidates": "There’s no {type} to choose yet.",
+      "noMatch": "No {typeInSentence} matches “{search}”.",
+      "noCandidates": "There’s no {typeInSentence} to choose yet.",
       "loading": "Loading…",
       "loadFailed": "Couldn’t load the list. Close it and try again.",
       "deleted": "The {type} it pointed to was deleted",

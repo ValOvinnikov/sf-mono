@@ -29,6 +29,11 @@ export const HOUR_MINUTE = {
   minute: '2-digit',
 } as const satisfies Intl.DateTimeFormatOptions;
 
+export const HOUR_MINUTE_UTC = {
+  ...HOUR_MINUTE,
+  timeZone: 'UTC',
+} as const satisfies Intl.DateTimeFormatOptions;
+
 export const PUBLISH_DATE_FORMAT = {
   ...DAY_MONTH_SHORT_UTC,
   ...HOUR_MINUTE,

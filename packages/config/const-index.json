@@ -4406,6 +4406,12 @@
         "file": "packages/config/src/constants/preset.ts"
       },
       {
+        "ref": "ICON_SOLO_LOOK.COMPACT",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
+      },
+      {
         "ref": "SELECT_APPEARANCE.COMPACT",
         "scope": "app:platform",
         "from": "@platform/constants/select-appearance",
@@ -4725,6 +4731,14 @@
     "text/plain": [
       {
         "ref": "MEDIA_TYPE.TEXT",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/http-headers.ts"
+      }
+    ],
+    "text/html": [
+      {
+        "ref": "MEDIA_TYPE.HTML",
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/http-headers.ts"
@@ -13304,6 +13318,14 @@
         "file": "apps/platform/src/constants/focus-ring.ts"
       }
     ],
+    "PILL_NEUTRAL": [
+      {
+        "ref": "FOCUS_RING_GROUND.PILL_NEUTRAL",
+        "scope": "app:platform",
+        "from": "@platform/constants/focus-ring",
+        "file": "apps/platform/src/constants/focus-ring.ts"
+      }
+    ],
     "FOCUS_VISIBLE": [
       {
         "ref": "FOCUS_RING_TRIGGER.FOCUS_VISIBLE",
@@ -14817,6 +14839,14 @@
     "array": [
       {
         "ref": "PORTABLE_TEXT_FIELD_TYPE.ARRAY",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
+      }
+    ],
+    "deserialization.success": [
+      {
+        "ref": "PORTABLE_TEXT_EVENT.DESERIALIZATION_SUCCESS",
         "scope": "app:platform",
         "from": "@platform/constants/portable-text",
         "file": "apps/platform/src/constants/portable-text.ts"

@@ -2137,10 +2137,10 @@
       "SANITY_MIGRATION": "Sanity-migraties",
       "ENV": "Omgevingsvariabelen"
     },
-    "dbMigrations": "{count, plural, one {# migratie toe te passen} other {# migraties toe te passen}}",
-    "dbMigrationsMinimum": "Minstens {count, plural, one {# migratie toe te passen} other {# migraties toe te passen}}",
-    "sanityMigrations": "{count, plural, one {# migratie} other {# migraties}} voor {tenants, plural, one {# project} other {# projecten}}",
-    "sanityMigrationsMinimum": "Minstens {count, plural, one {# migratie} other {# migraties}} voor {tenants, plural, one {# project} other {# projecten}}"
+    "dbMigrations": "{count, plural, =0 {Geen databasemigraties toe te passen} one {# migratie toe te passen} other {# migraties toe te passen}}",
+    "dbMigrationsMinimum": "{count, plural, =0 {Geen databasemigraties toe te passen} one {Minstens # migratie toe te passen} other {Minstens # migraties toe te passen}}",
+    "sanityMigrations": "{count, plural, =0 {Geen contentmigraties toe te passen} one {# migratie voor {tenants, plural, one {# project} other {# projecten}}} other {# migraties voor {tenants, plural, one {# project} other {# projecten}}}}",
+    "sanityMigrationsMinimum": "{count, plural, =0 {Geen contentmigraties toe te passen} one {Minstens # migratie voor {tenants, plural, one {# project} other {# projecten}}} other {Minstens # migraties voor {tenants, plural, one {# project} other {# projecten}}}}"
   },
   "releaseContrastCard": {
     "title": "Contrastcontrole",
@@ -3530,6 +3530,7 @@
       },
       "CANCEL_SCHEDULE": {
         "action": "Planning annuleren",
+        "keep": "Planning behouden",
         "pending": "Bezig met annuleren…",
         "title": "Planning van ‘{title}’ annuleren?",
         "description": "Het gaat niet live op {date}. Het blijft hier als concept.",
@@ -3725,7 +3726,7 @@
       "remove": "{title} verwijderen",
       "removeDeleted": "Verwijderd item weghalen",
       "clear": "Wissen",
-      "noMatch": "Geen {type} gevonden voor ‘{search}’.",
+      "noMatch": "Geen {typeInSentence} gevonden voor ‘{search}’.",
       "noCandidates": "Nog niets om te kiezen ({type}).",
       "loading": "Laden…",
       "loadFailed": "De lijst kon niet worden geladen. Sluit hem en probeer het opnieuw.",

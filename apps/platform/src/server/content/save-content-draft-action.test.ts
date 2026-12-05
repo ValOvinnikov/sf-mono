@@ -10,6 +10,7 @@ import { MOCK_DRAFT_SAVED } from '@platform/testing/content-editor/action-fixtur
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
+  MOCK_DISCARDED_REVISION,
   MOCK_NEXT_CONTENT_REVISION,
   MOCK_PERSON_NAME,
   mockLinkDocument,
@@ -60,7 +61,6 @@ const saveDraftFaker = createMockFaker(8415);
 const MOCK_OTHER_DOCUMENT_ID = saveDraftFaker.string.uuid();
 const MOCK_OTHER_TYPE = saveDraftFaker.lorem.word();
 const MOCK_SAVED_AT = saveDraftFaker.date.past();
-const MOCK_DISCARDED_REVISION = MOCK_NEXT_CONTENT_REVISION + 1;
 
 const { getContentDocument, saveContentDocumentDraft } = vi.mocked(
   queries.contentDocuments,
@@ -82,10 +82,6 @@ const saveRedirect = () =>
 describe(saveContentDraftAction, () => {
   beforeEach(() => {
     vi.mocked(findContentEditor).mockResolvedValue(MOCK_CONTEXT);
-    vi.mocked(settleSavedDraft).mockImplementation(async ({ revision }) => ({
-      revision,
-      matchesPublished: false,
-    }));
     getContentDocument.mockResolvedValue(
       mockStoredContentDocument({ document: MOCK_DOCUMENT }),
     );

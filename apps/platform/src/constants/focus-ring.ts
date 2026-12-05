@@ -11,6 +11,7 @@ export const FOCUS_RING_GROUND = {
   HOVER_TINT: 'HOVER_TINT',
   THEME_TRACK: 'THEME_TRACK',
   SELECTED_TINT: 'SELECTED_TINT',
+  PILL_NEUTRAL: 'PILL_NEUTRAL',
 } as const;
 
 export type TFocusRingGround = TValueOf<typeof FOCUS_RING_GROUND>;

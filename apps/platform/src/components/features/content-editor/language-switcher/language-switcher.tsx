@@ -56,7 +56,7 @@ export const LanguageSwitcher = ({
   const { current, defaultLanguage, offered, live, versionStates } = state;
   const currentName = tLanguage(current);
   const label = t('switcherLabel', { language: currentName });
-  const { root, trigger } = languageSwitcherVariants();
+  const { root, spinner, trigger } = languageSwitcherVariants();
   const { positioner, popup } = menuSurfaceVariants();
   const descriptionsOf = (language: TLocaleIsoCode) => {
     const versionState = versionStates?.[language];
@@ -71,7 +71,11 @@ export const LanguageSwitcher = ({
 
   return (
     <div className={root({ class: className })}>
-      <SpinnerSlot isPending={isPending} label={tSkeleton('label')} />
+      <SpinnerSlot
+        isPending={isPending}
+        label={tSkeleton('label')}
+        className={spinner()}
+      />
       <Menu.Root>
         <Menu.Trigger
           aria-label={label}
