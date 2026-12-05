@@ -1,5 +1,6 @@
 import {
   AI_ASSIST_FIELD,
+  POST_TAGS_MAX,
   type TAiAssistField,
   type TMaybeUndefined,
 } from '@shinefold/config';
@@ -11,10 +12,11 @@ import {
   isUndefined,
 } from '@shinefold/utils/primitives';
 import { AI_SUGGESTION_IMAGE_ALT_MAX_LENGTH } from '@web/constants/ai-suggestion';
-import type {
-  TSuggestionSource,
-  TSuggestionTerm,
-} from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
+import type { TSuggestionSource } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
+import {
+  type TSuggestionTerm,
+  toTermIds,
+} from '@web/server/ai-suggestion/read-suggestion-source/suggestion-term';
 import {
   isSuggestionTextField,
   SUGGESTION_TEXT_MAX_LENGTH,
@@ -34,9 +36,6 @@ const toText = (value: unknown, maxLength: number): TMaybeUndefined<string> => {
   return hasLength(text) && text.length <= maxLength ? text : undefined;
 };
 
-const toTermIds = (terms: readonly TSuggestionTerm[]): string[] =>
-  terms.map(({ id }) => id);
-
 const toTopic = (
   value: unknown,
   topics: readonly TSuggestionTerm[],
@@ -52,7 +51,7 @@ const toTags = (
   if (!hasLength(tags)) return [];
   if (!Array.isArray(value)) return undefined;
   const ids = toTermIds(tags);
-  return unique(value.filter((id) => isOneOf(ids, id)));
+  return unique(value.filter((id) => isOneOf(ids, id))).slice(0, POST_TAGS_MAX);
 };
 
 const toImageAlt = (

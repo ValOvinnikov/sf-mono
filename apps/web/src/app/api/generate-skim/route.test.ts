@@ -11,10 +11,12 @@ import { errorResult, okResult } from '@shinefold/utils';
 import { isNull } from '@shinefold/utils/primitives';
 import {
   GENERATE_SKIM_LOG,
+  SKIM_GENERATION_MODEL,
   SUMMARY_BLOCK_STYLE,
 } from '@web/constants/generate-skim';
 import { toSummaryPortableText } from '@web/server/skim/to-summary-portable-text/to-summary-portable-text';
 import { mockAiAssistsClaim } from '@web/testing/server/ai-assists/fixtures';
+import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
   MOCK_TENANT_ID,
   MOCK_TENANT_SANITY_CONTEXT,
@@ -33,7 +35,6 @@ const {
   claimAiAssistsMock,
   releaseAiAssistsMock,
   envMock,
-  MOCK_SKIM_MODEL,
 } = vi.hoisted(() => ({
   getPublishedPostBodyMock: vi.fn(),
   saveSkimDraftMock: vi.fn(),
@@ -47,7 +48,6 @@ const {
     SANITY_GENERATE_SECRET?: string;
     ANTHROPIC_API_KEY?: string;
   },
-  MOCK_SKIM_MODEL: 'claude-haiku-5-5',
 }));
 
 vi.mock('@shinefold/db', () => ({
@@ -77,7 +77,6 @@ vi.mock('@shinefold/service', async (importActual) => ({
 
 vi.mock('@web/server/skim/generate-takeaways/generate-takeaways', () => ({
   generateTakeaways: generateTakeawaysMock,
-  SKIM_GENERATION_MODEL: MOCK_SKIM_MODEL,
 }));
 
 vi.mock(
@@ -115,7 +114,6 @@ const MOCK_OVERLONG_SUMMARY_BLOCKS = [
     text: faker.lorem.words(POST_SUMMARY_MAX_WORDS + 1),
   },
 ];
-const MOCK_ERROR = new Error(faker.lorem.sentence());
 const BODY_READ_FAILS = 'the post body cannot be read';
 const GENERATION_FAILS = 'generation fails';
 
@@ -133,7 +131,7 @@ const MOCK_WRITE_CREDENTIALS = buildCredentials();
 const MOCK_SAVED_DRAFT = {
   postId: MOCK_POST_ID,
   summary: toSummaryPortableText(MOCK_SUMMARY_BLOCKS),
-  model: MOCK_SKIM_MODEL,
+  model: SKIM_GENERATION_MODEL,
 };
 
 const buildRequest = (
@@ -154,29 +152,21 @@ describe(POST, () => {
   beforeEach(() => {
     envMock.SANITY_GENERATE_SECRET = MOCK_SECRET;
     envMock.ANTHROPIC_API_KEY = MOCK_ANTHROPIC_KEY;
-    getPublishedPostBodyMock.mockReset();
     getPublishedPostBodyMock.mockResolvedValue(okResult(MOCK_POST_BODY));
-    generateTakeawaysMock.mockReset();
     generateTakeawaysMock.mockResolvedValue(MOCK_SUMMARY_BLOCKS);
-    saveSkimDraftMock.mockReset();
     saveSkimDraftMock.mockResolvedValue(okResult());
-    getHostTenantSanityContextMock.mockReset();
     getHostTenantSanityContextMock.mockResolvedValue({
       isResolvable: true,
       tenant: MOCK_PLATFORM_CREDENTIALS,
     });
-    getHostTenantWriteContextMock.mockReset();
     getHostTenantWriteContextMock.mockResolvedValue({
       isResolvable: true,
       tenant: undefined,
       tenantId: undefined,
       isActive: true,
     });
-    claimAiAssistsMock.mockReset();
     claimAiAssistsMock.mockResolvedValue(MOCK_CLAIM);
-    releaseAiAssistsMock.mockReset();
     releaseAiAssistsMock.mockResolvedValue(undefined);
-    getPlatformSanityWriteContextMock.mockReset();
     getPlatformSanityWriteContextMock.mockReturnValue(
       MOCK_PLATFORM_CREDENTIALS,
     );

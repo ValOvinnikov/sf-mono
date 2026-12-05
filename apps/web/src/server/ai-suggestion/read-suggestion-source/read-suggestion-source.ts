@@ -11,10 +11,9 @@ import {
   type TSuggestionImage,
 } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-image';
 import { isStorePost } from '@web/server/ai-suggestion/read-suggestion-source/store-post';
+import type { TSuggestionTerm } from '@web/server/ai-suggestion/read-suggestion-source/suggestion-term';
 import type { TSuggestionRequest } from '@web/server/ai-suggestion/suggestion-request/suggestion-request';
 import { bodyToPlainText } from '@web/server/skim/body-to-plain-text/body-to-plain-text';
-
-export type TSuggestionTerm = { id: string; title: string };
 
 export type TSuggestionSource = {
   title: string;

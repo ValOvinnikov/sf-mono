@@ -1,5 +1,5 @@
 import { AI_ASSIST_FIELD, LOCALE_ISO_CODES } from '@shinefold/config/constants';
-import { SKIM_GENERATION_MODEL } from '@web/server/skim/generate-takeaways/generate-takeaways';
+import { SKIM_GENERATION_MODEL } from '@web/constants/generate-skim';
 import {
   MOCK_SUGGESTION_API_KEY,
   MOCK_SUGGESTION_TEXT_FIELDS,

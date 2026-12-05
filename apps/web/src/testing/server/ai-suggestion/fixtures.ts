@@ -3,10 +3,8 @@ import {
   LOCALE_ISO_CODES,
   type TAiAssistField,
 } from '@shinefold/config/constants';
-import type {
-  TSuggestionSource,
-  TSuggestionTerm,
-} from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
+import type { TSuggestionSource } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
+import type { TSuggestionTerm } from '@web/server/ai-suggestion/read-suggestion-source/suggestion-term';
 import type { TSuggestionRequest } from '@web/server/ai-suggestion/suggestion-request/suggestion-request';
 import { createMockFaker } from '@web/testing/mock-faker';
 import { MOCK_TENANT_ID } from '@web/testing/shared/tenant/fixtures';

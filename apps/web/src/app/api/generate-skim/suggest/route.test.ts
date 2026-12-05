@@ -11,9 +11,9 @@ import {
   mockSuggestionRequest,
 } from '@web/testing/server/ai-suggestion/fixtures';
 import {
-  MOCK_TENANT_ID,
   MOCK_TENANT_STORE_CONTEXT,
   mockTenant,
+  mockTenantWriteContext,
 } from '@web/testing/shared/tenant/fixtures';
 import { NextResponse } from 'next/server';
 
@@ -29,11 +29,7 @@ faker.seed(8905);
 const MOCK_REQUEST = new Request(faker.internet.url());
 const MOCK_BODY = mockSuggestionRequest();
 const MOCK_TENANT = mockTenant(MOCK_POSTGRES_CONTENT_STORE);
-const MOCK_WRITE_CONTEXT = {
-  tenant: MOCK_TENANT_STORE_CONTEXT,
-  tenantId: MOCK_TENANT_ID,
-  isActive: true,
-};
+const MOCK_WRITE_CONTEXT = mockTenantWriteContext();
 const MOCK_SUGGESTIONS = { [AI_ASSIST_FIELD.META_TITLE]: mockShortText() };
 const MOCK_UNFILLED = [AI_ASSIST_FIELD.META_DESCRIPTION];
 const MOCK_REFUSAL_MESSAGE = faker.lorem.sentence();

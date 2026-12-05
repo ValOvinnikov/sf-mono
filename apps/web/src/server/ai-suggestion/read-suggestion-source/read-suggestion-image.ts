@@ -1,13 +1,16 @@
 import {
   type BodyImage,
   type ImageWithAlt,
-  MEDIA_TYPE,
   PORTABLE_TEXT_BLOCK_TYPE,
   type TMaybeUndefined,
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
+import { isStoredAssetFileUrl } from '@shinefold/db/queries/content-assets/stored-asset-file';
+import { isOneOf } from '@shinefold/utils/primitives';
+import { CLAUDE_IMAGE_MEDIA_TYPE } from '@web/constants/ai-suggestion';
 import type { TStorePost } from '@web/server/ai-suggestion/read-suggestion-source/store-post';
 import { bodyToPlainText } from '@web/server/skim/body-to-plain-text/body-to-plain-text';
+import { values } from 'remeda';
 
 export type TSuggestionImage = { url: string; surroundingText: string };
 
@@ -16,7 +19,7 @@ type TFoundImage = {
   surroundingText: string;
 };
 
-const ABSOLUTE_URL = /^https?:\/\//;
+const CLAUDE_IMAGE_MEDIA_TYPES = values(CLAUDE_IMAGE_MEDIA_TYPE);
 
 const findImage = (
   { title, headingBlock, heroImage, content = [] }: TStorePost,
@@ -54,11 +57,13 @@ export const readSuggestionImage = async (
   const assetId = found?.image.asset?._ref;
   if (!found || !assetId) return undefined;
 
-  const asset = await queries.contentAssets.getContentAsset(tenantId, assetId);
+  const [asset] = await queries.contentAssets.listContentAssetsByIds(tenantId, [
+    assetId,
+  ]);
   if (
     !asset ||
-    asset.mediaType === MEDIA_TYPE.SVG ||
-    !ABSOLUTE_URL.test(asset.url)
+    !isOneOf(CLAUDE_IMAGE_MEDIA_TYPES, asset.mediaType) ||
+    !isStoredAssetFileUrl(asset.url)
   ) {
     return undefined;
   }

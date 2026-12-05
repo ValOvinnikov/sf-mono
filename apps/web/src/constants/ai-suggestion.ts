@@ -11,3 +11,10 @@ export const AI_SUGGESTION_INTRODUCTION_MAX_LENGTH = 280;
 
 // Screen readers commonly cut alt text off near 125 characters.
 export const AI_SUGGESTION_IMAGE_ALT_MAX_LENGTH = 125;
+
+export const CLAUDE_IMAGE_MEDIA_TYPE = {
+  JPEG: 'image/jpeg',
+  PNG: 'image/png',
+  GIF: 'image/gif',
+  WEBP: 'image/webp',
+} as const;

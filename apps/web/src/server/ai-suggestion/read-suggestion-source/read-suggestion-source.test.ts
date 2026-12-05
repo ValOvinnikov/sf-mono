@@ -4,10 +4,12 @@ import {
   LOCALE_ISO_CODES,
   MEDIA_TYPE,
   PORTABLE_TEXT_BLOCK_TYPE,
-  POST_PAGE_TYPE,
 } from '@shinefold/config/constants';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { buildTestContentAsset } from '@shinefold/db/testing/content-assets/fixtures';
+import { buildTestContentDocument } from '@shinefold/db/testing/content-documents/fixtures';
+import { buildTestPost } from '@shinefold/db/testing/content-documents/post-fixtures';
+import { CLAUDE_IMAGE_MEDIA_TYPE } from '@web/constants/ai-suggestion';
 import { mockSuggestionRequest } from '@web/testing/server/ai-suggestion/fixtures';
 import { mockPortableTextBlock } from '@web/testing/shared/portable-text/fixtures';
 import { MOCK_TENANT_ID } from '@web/testing/shared/tenant/fixtures';
@@ -17,11 +19,11 @@ import { readSuggestionSource } from './read-suggestion-source';
 const {
   getContentDocumentMock,
   listContentDocumentsMock,
-  getContentAssetMock,
+  listContentAssetsByIdsMock,
 } = vi.hoisted(() => ({
   getContentDocumentMock: vi.fn(),
   listContentDocumentsMock: vi.fn(),
-  getContentAssetMock: vi.fn(),
+  listContentAssetsByIdsMock: vi.fn(),
 }));
 
 vi.mock('@shinefold/db', () => ({
@@ -30,13 +32,14 @@ vi.mock('@shinefold/db', () => ({
       getContentDocument: getContentDocumentMock,
       listContentDocuments: listContentDocumentsMock,
     },
-    contentAssets: { getContentAsset: getContentAssetMock },
+    contentAssets: { listContentAssetsByIds: listContentAssetsByIdsMock },
   },
 }));
 
 faker.seed(89053);
 
 const MOCK_ASSET_ID = faker.string.uuid();
+const MOCK_AVIF_MEDIA_TYPE = 'image/avif';
 const MOCK_IMAGE_KEY = faker.string.alphanumeric(8);
 const MOCK_TITLE = faker.lorem.sentence();
 const MOCK_INTRODUCTION = faker.lorem.sentence();
@@ -45,15 +48,16 @@ const [MOCK_BEFORE, MOCK_AFTER, MOCK_FAR] = [
   faker.lorem.sentence(),
   faker.lorem.sentence(),
 ];
-const MOCK_ASSET = buildTestContentAsset({ id: MOCK_ASSET_ID });
+const MOCK_ASSET = buildTestContentAsset({
+  id: MOCK_ASSET_ID,
+  mediaType: CLAUDE_IMAGE_MEDIA_TYPE.WEBP,
+});
 const MOCK_IMAGE = {
   _type: PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE,
   _key: MOCK_IMAGE_KEY,
   asset: { _type: 'reference', _ref: MOCK_ASSET_ID },
 };
-const MOCK_POST = {
-  _id: faker.string.uuid(),
-  _type: POST_PAGE_TYPE,
+const MOCK_POST = buildTestPost({
   title: MOCK_TITLE,
   headingBlock: {
     _type: 'pageHeadingBlock',
@@ -66,7 +70,7 @@ const MOCK_POST = {
     MOCK_IMAGE,
     mockPortableTextBlock(MOCK_AFTER),
   ],
-};
+});
 const MOCK_TERM_ID = faker.string.uuid();
 const MOCK_TERM_TITLE = faker.lorem.word();
 const MOCK_TERMS = [
@@ -88,7 +92,7 @@ describe(readSuggestionSource, () => {
   beforeEach(() => {
     getContentDocumentMock.mockResolvedValue({ document: MOCK_POST });
     listContentDocumentsMock.mockResolvedValue(MOCK_TERMS);
-    getContentAssetMock.mockResolvedValue(MOCK_ASSET);
+    listContentAssetsByIdsMock.mockResolvedValue([MOCK_ASSET]);
   });
 
   it("reads the post's latest copy and reads no terms or image it was not asked for", async () => {
@@ -102,7 +106,7 @@ describe(readSuggestionSource, () => {
       CONTENT_COPY.DRAFT,
     );
     expect(listContentDocumentsMock).not.toHaveBeenCalled();
-    expect(getContentAssetMock).not.toHaveBeenCalled();
+    expect(listContentAssetsByIdsMock).not.toHaveBeenCalled();
   });
 
   it("lists the site's published tags by their title in the post's language", async () => {
@@ -146,11 +150,15 @@ describe(readSuggestionSource, () => {
   it.each([
     { case: 'an SVG', asset: { ...MOCK_ASSET, mediaType: MEDIA_TYPE.SVG } },
     {
+      case: 'in a format Claude cannot read',
+      asset: { ...MOCK_ASSET, mediaType: MOCK_AVIF_MEDIA_TYPE },
+    },
+    {
       case: 'served from a relative path',
       asset: { ...MOCK_ASSET, url: `/${faker.system.fileName()}` },
     },
   ])('leaves out an image that is $case', async ({ asset }) => {
-    getContentAssetMock.mockResolvedValue(asset);
+    listContentAssetsByIdsMock.mockResolvedValue([asset]);
 
     const source = await readSuggestionSource(
       mockSuggestionRequest({ fields: [AI_ASSIST_FIELD.IMAGE_ALT] }),
@@ -161,7 +169,7 @@ describe(readSuggestionSource, () => {
 
   it('reads nothing for a document that is not a post', async () => {
     getContentDocumentMock.mockResolvedValue({
-      document: { ...MOCK_POST, _type: faker.lorem.word() },
+      document: buildTestContentDocument(),
     });
 
     await expect(

@@ -1,5 +1,6 @@
 import {
   AI_ASSIST_FIELD,
+  POST_TAGS_MAX,
   SEO_META_DESCRIPTION_MAX_LENGTH,
 } from '@shinefold/config/constants';
 import { AI_SUGGESTION_IMAGE_ALT_MAX_LENGTH } from '@web/constants/ai-suggestion';
@@ -60,6 +61,21 @@ describe(toFieldSuggestions, () => {
         ],
       }).suggestions,
     ).toEqual({ [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG?.id, MOCK_OTHER_TAG?.id] });
+  });
+
+  it('keeps no more tags than a post can carry', () => {
+    const tags = Array.from({ length: POST_TAGS_MAX + 1 }, mockSuggestionTerm);
+    const ids = tags.map(({ id }) => id);
+
+    expect(
+      toFieldSuggestions(
+        [AI_ASSIST_FIELD.TAGS],
+        mockSuggestionSource({ tags }),
+        {
+          [AI_ASSIST_FIELD.TAGS]: ids,
+        },
+      ).suggestions,
+    ).toEqual({ [AI_ASSIST_FIELD.TAGS]: ids.slice(0, POST_TAGS_MAX) });
   });
 
   it('says no tag fits when the site has none', () => {

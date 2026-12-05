@@ -7,10 +7,8 @@ import {
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
 import { AI_SUGGESTION_IMAGE_ALT_MAX_LENGTH } from '@web/constants/ai-suggestion';
-import type {
-  TSuggestionSource,
-  TSuggestionTerm,
-} from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
+import type { TSuggestionSource } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
+import type { TSuggestionTerm } from '@web/server/ai-suggestion/read-suggestion-source/suggestion-term';
 import {
   isSuggestionTextField,
   SUGGESTION_TEXT_MAX_LENGTH,

@@ -19,7 +19,7 @@ import {
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
   MOCK_TENANT_ID,
-  MOCK_TENANT_STORE_CONTEXT,
+  mockTenantWriteContext,
 } from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
 import { fromEntries } from 'remeda';
@@ -56,11 +56,7 @@ vi.mock(
 
 const MOCK_REQUEST = mockSuggestionRequest();
 const MOCK_SOURCE = mockSuggestionSource();
-const MOCK_WRITE_CONTEXT = {
-  tenant: MOCK_TENANT_STORE_CONTEXT,
-  tenantId: MOCK_TENANT_ID,
-  isActive: true,
-};
+const MOCK_WRITE_CONTEXT = mockTenantWriteContext();
 const MOCK_CLAIM = mockAiAssistsClaim(MOCK_SUGGESTION_TEXT_FIELDS.length);
 const MOCK_TEXTS = fromEntries(
   MOCK_SUGGESTION_TEXT_FIELDS.map((field) => [field, mockShortText()] as const),

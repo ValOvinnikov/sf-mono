@@ -1,24 +1,18 @@
-import Anthropic from '@anthropic-ai/sdk';
-import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import {
   AI_ASSIST_FIELD,
-  POST_TAGS_MAX,
   type TAiAssistField,
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
-import { SKIM_GENERATION_DEADLINE_MS } from '@web/constants/generate-skim';
 import type { TSuggestionSource } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
+import { toTermIds } from '@web/server/ai-suggestion/read-suggestion-source/suggestion-term';
 import { isSuggestionTextField } from '@web/server/ai-suggestion/suggestion-fields/suggestion-fields';
 import { buildSuggestionPrompt } from '@web/server/ai-suggestion/write-field-suggestions/build-suggestion-prompt';
-import { SKIM_GENERATION_MODEL } from '@web/server/skim/generate-takeaways/generate-takeaways';
+import { parseClaudeOutput } from '@web/server/skim/parse-claude-output/parse-claude-output';
 import { fromEntries } from 'remeda';
 import { z } from 'zod';
 
 export type TFieldSuggestionOutput = Partial<Record<TAiAssistField, unknown>>;
-
-const toTermIds = (terms: TSuggestionSource['topics']): string[] =>
-  terms.map(({ id }) => id);
 
 const toFieldSchema = (
   field: TAiAssistField,
@@ -31,7 +25,7 @@ const toFieldSchema = (
     return z.enum(topicIds).nullable();
   }
   if (field === AI_ASSIST_FIELD.TAGS && hasArrayGotItems(tagIds)) {
-    return z.array(z.enum(tagIds)).max(POST_TAGS_MAX);
+    return z.array(z.enum(tagIds));
   }
   return z.string().nullable();
 };
@@ -58,42 +52,24 @@ export const writeFieldSuggestions = async (
   source: TSuggestionSource,
   apiKey: string,
 ): Promise<TFieldSuggestionOutput> => {
+  const { image } = source;
   const schema = z.object(
     fromEntries(fields.map((field) => [field, toFieldSchema(field, source)])),
   );
-  const prompt = buildSuggestionPrompt(fields, language, source);
-  const { image } = source;
 
-  const message = await new Anthropic({ apiKey }).messages.parse(
-    {
-      model: SKIM_GENERATION_MODEL,
-      max_tokens: 1024,
-      messages: [
-        {
-          role: 'user',
-          content: [
-            ...(image
-              ? [
-                  {
-                    type: 'image' as const,
-                    source: { type: 'url' as const, url: image.url },
-                  },
-                ]
-              : []),
-            { type: 'text', text: prompt },
-          ],
-        },
-      ],
-      output_config: { format: zodOutputFormat(schema) },
-    },
-    { signal: AbortSignal.timeout(SKIM_GENERATION_DEADLINE_MS) },
+  return parseClaudeOutput(
+    apiKey,
+    [
+      ...(image
+        ? [
+            {
+              type: 'image' as const,
+              source: { type: 'url' as const, url: image.url },
+            },
+          ]
+        : []),
+      { type: 'text', text: buildSuggestionPrompt(fields, language, source) },
+    ],
+    schema,
   );
-
-  if (!message.parsed_output) {
-    throw new Error(
-      'writeFieldSuggestions: Claude returned no parseable output.',
-    );
-  }
-
-  return message.parsed_output;
 };
