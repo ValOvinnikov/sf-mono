@@ -1,4 +1,8 @@
-import { AI_ASSIST_FIELD, LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import {
+  AI_ASSIST_FIELD,
+  LOCALE_ISO_CODES,
+  type TAiAssistField,
+} from '@shinefold/config/constants';
 import type {
   TSuggestionSource,
   TSuggestionTerm,
@@ -11,7 +15,7 @@ const mockFaker = createMockFaker(89051);
 
 export const MOCK_SUGGESTION_API_KEY = mockFaker.string.alphanumeric(32);
 
-export const MOCK_SUGGESTION_TEXT_FIELDS = [
+export const MOCK_SUGGESTION_TEXT_FIELDS: TAiAssistField[] = [
   AI_ASSIST_FIELD.META_TITLE,
   AI_ASSIST_FIELD.META_DESCRIPTION,
   AI_ASSIST_FIELD.SOCIAL_TITLE,
