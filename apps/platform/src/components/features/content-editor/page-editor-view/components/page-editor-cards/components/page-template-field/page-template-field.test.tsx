@@ -129,24 +129,6 @@ describe(`<${PageTemplateField.name}/>`, () => {
         ]);
       });
 
-      it('saves another template as the page’s draft change', async () => {
-        const unused = within(listbox).getByRole('option', {
-          name: new RegExp(MOCK_UNUSED.title!),
-        });
-
-        await user.click(unused);
-
-        await waitFor(() =>
-          expect(savePage).toHaveBeenCalledWith(
-            expect.objectContaining({
-              document: expect.objectContaining({
-                [TEMPLATE_FIELD]: mockReference(MOCK_UNUSED.id),
-              }),
-            }),
-          ),
-        );
-      });
-
       it('opens New template for this kind of page only', async () => {
         const newTemplate = within(listbox).getByRole('option', {
           name: listCopy('new.title'),
@@ -183,8 +165,16 @@ describe(`<${PageTemplateField.name}/>`, () => {
       expect(options).toHaveLength(MOCK_TEMPLATES.options.length);
       expect(newTemplate).not.toBeInTheDocument();
     });
+  });
 
-    it('saves the template the editor chooses', async () => {
+  it.each([
+    ['an owner', undefined],
+    ['an editor', EDITOR_CONTENT_VIEWER],
+  ])(
+    'saves the template %s chooses as the page’s draft change',
+    async (_, viewer) => {
+      renderField(viewer);
+      const listbox = await openTemplates();
       const unused = within(listbox).getByRole('option', {
         name: new RegExp(MOCK_UNUSED.title!),
       });
@@ -200,6 +190,6 @@ describe(`<${PageTemplateField.name}/>`, () => {
           }),
         ),
       );
-    });
-  });
+    },
+  );
 });
