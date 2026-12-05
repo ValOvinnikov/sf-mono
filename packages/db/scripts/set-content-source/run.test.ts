@@ -2,6 +2,7 @@ import { faker } from '@faker-js/faker';
 import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import { archiveTenant } from '@shinefold/db/queries/tenants/archive-tenant';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
+import { MOCK_SANITY_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import {
   MOCK_MISSING_TENANT_ID,
   unwrapOk,
@@ -23,8 +24,8 @@ const MOCK_UNKNOWN_SOURCE = faker.lorem.word().toUpperCase();
 const MOCK_UNMOVED_SOURCES = [CONTENT_SOURCE.SANITY, CONTENT_SOURCE.SANITY];
 
 const db = useQueryTestDb();
-const tenant = useTestTenant(db);
-const otherTenant = useTestTenant(db);
+const tenant = useTestTenant(db, MOCK_SANITY_CONTENT_STORE);
+const otherTenant = useTestTenant(db, MOCK_SANITY_CONTENT_STORE);
 
 function useDatabaseHost(host: string): void {
   vi.stubEnv('DATABASE_URL', `postgresql://${host}/${faker.lorem.word()}`);

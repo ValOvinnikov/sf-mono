@@ -1,0 +1,1 @@
+ALTER TABLE "tenants" ALTER COLUMN "content_source" SET DEFAULT 'POSTGRES';

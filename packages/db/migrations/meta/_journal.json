@@ -64,6 +64,13 @@
       "when": 1796427787198,
       "tag": "0008_ai_assists",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796439067782,
+      "tag": "0009_tenant_content_source_default_postgres",
+      "breakpoints": true
     }
   ]
 }

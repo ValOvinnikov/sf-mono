@@ -4,7 +4,7 @@ import {
   type TTenantPlan,
 } from '@shinefold/config/constants';
 import { getDb } from '@shinefold/db/client';
-import { type TTenantStatus } from '@shinefold/db/constants';
+import { CONTENT_SOURCE, type TTenantStatus } from '@shinefold/db/constants';
 import { tenants, type TTenant } from '@shinefold/db/schema/tenants';
 import { isValidDomain } from '@shinefold/db/utils/is-valid-domain/is-valid-domain';
 import { normalizeLocaleCode } from '@shinefold/db/utils/normalize-locale-code/normalize-locale-code';
@@ -31,7 +31,11 @@ export async function createTenant(
 
   const [inserted] = await db
     .insert(tenants)
-    .values({ ...input, locale: normalizeLocaleCode(input.locale) })
+    .values({
+      ...input,
+      locale: normalizeLocaleCode(input.locale),
+      contentSource: CONTENT_SOURCE.SANITY,
+    })
     .returning();
 
   if (!inserted) {

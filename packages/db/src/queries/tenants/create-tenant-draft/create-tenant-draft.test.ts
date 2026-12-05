@@ -111,7 +111,7 @@ describe(createTenantDraft, () => {
         sanityProjectId: null,
         sanityDataset: null,
         createdFromPlatform: true,
-        contentSource: CONTENT_SOURCE.SANITY,
+        contentSource: CONTENT_SOURCE.POSTGRES,
       });
     });
 
@@ -119,11 +119,11 @@ describe(createTenantDraft, () => {
       const { contentSource } = unwrapOk(
         await createTenantDraft({
           ...MOCK_DRAFT_INPUT,
-          contentSource: CONTENT_SOURCE.POSTGRES,
+          contentSource: CONTENT_SOURCE.SANITY,
         }),
       );
 
-      expect(contentSource).toBe(CONTENT_SOURCE.POSTGRES);
+      expect(contentSource).toBe(CONTENT_SOURCE.SANITY);
     });
 
     it('starts the tenant active as of its creation, with no inactivity stamps', async () => {
