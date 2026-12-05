@@ -77,7 +77,6 @@ describe(suggestPostFields, () => {
   beforeEach(() => {
     getAiAssistanceModeMock.mockResolvedValue(AI_ASSISTANCE_MODE.ON_REQUEST);
     claimAiAssistsMock.mockResolvedValue(MOCK_CLAIM);
-    releaseAiAssistsMock.mockResolvedValue(undefined);
     vi.mocked(readSuggestionSource).mockResolvedValue(MOCK_SOURCE);
     vi.mocked(writeFieldSuggestions).mockResolvedValue(MOCK_TEXTS);
   });

@@ -6,7 +6,10 @@ import {
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import type { TSuggestionSource } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
 import { toTermIds } from '@web/server/ai-suggestion/read-suggestion-source/suggestion-term';
-import { isSuggestionTextField } from '@web/server/ai-suggestion/suggestion-fields/suggestion-fields';
+import {
+  isSuggestionTextField,
+  type TSuggestionChoiceField,
+} from '@web/server/ai-suggestion/suggestion-fields/suggestion-fields';
 import { buildSuggestionPrompt } from '@web/server/ai-suggestion/write-field-suggestions/build-suggestion-prompt';
 import { parseClaudeOutput } from '@web/server/skim/parse-claude-output/parse-claude-output';
 import { fromEntries } from 'remeda';
@@ -30,21 +33,19 @@ const toFieldSchema = (
   return z.string().nullable();
 };
 
+const IS_CHOICE_ASKABLE: Record<
+  TSuggestionChoiceField,
+  (source: TSuggestionSource) => boolean
+> = {
+  [AI_ASSIST_FIELD.TOPIC]: ({ topics }) => hasArrayGotItems(topics),
+  [AI_ASSIST_FIELD.TAGS]: ({ tags }) => hasArrayGotItems(tags),
+  [AI_ASSIST_FIELD.IMAGE_ALT]: ({ image }) => Boolean(image),
+};
+
 export const isFieldAskable = (
   field: TAiAssistField,
-  { topics, tags, image }: TSuggestionSource,
-): boolean => {
-  switch (field) {
-    case AI_ASSIST_FIELD.TOPIC:
-      return hasArrayGotItems(topics);
-    case AI_ASSIST_FIELD.TAGS:
-      return hasArrayGotItems(tags);
-    case AI_ASSIST_FIELD.IMAGE_ALT:
-      return Boolean(image);
-    default:
-      return true;
-  }
-};
+  source: TSuggestionSource,
+): boolean => isSuggestionTextField(field) || IS_CHOICE_ASKABLE[field](source);
 
 export const writeFieldSuggestions = async (
   fields: readonly TAiAssistField[],

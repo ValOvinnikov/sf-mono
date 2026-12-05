@@ -20,6 +20,11 @@ export const SUGGESTION_TEXT_MAX_LENGTH = {
 
 export type TSuggestionTextField = keyof typeof SUGGESTION_TEXT_MAX_LENGTH;
 
+export type TSuggestionChoiceField = Exclude<
+  TAiAssistField,
+  TSuggestionTextField
+>;
+
 const SUGGESTION_TEXT_FIELDS = keys(SUGGESTION_TEXT_MAX_LENGTH);
 
 export const isSuggestionTextField = (

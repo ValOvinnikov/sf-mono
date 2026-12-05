@@ -29,17 +29,23 @@ export const readAssistanceMode = async (
   }
 };
 
+type TSourceRead =
+  | { isRead: true; source: TSuggestionSource }
+  | { isRead: false; refusal: TSkimRefusal };
+
 export const readSourceOrRefusal = async (
   request: TSuggestionRequest,
-): Promise<TSuggestionSource | TSkimRefusal> => {
+): Promise<TSourceRead> => {
   const { tenantId, postId } = request;
   try {
     const source = await readSuggestionSource(request);
-    if (source) return source;
-    logger.warn(AI_SUGGESTION_LOG.POST_NOT_FOUND, { tenantId, postId });
+    if (source) return { isRead: true, source };
     return {
-      message: 'The post was not found.',
-      status: HTTP_STATUS.NOT_FOUND,
+      isRead: false,
+      refusal: {
+        message: 'The post was not found.',
+        status: HTTP_STATUS.NOT_FOUND,
+      },
     };
   } catch (error) {
     logger.error(AI_SUGGESTION_LOG.SOURCE_READ_FAILED, {
@@ -48,8 +54,11 @@ export const readSourceOrRefusal = async (
       error,
     });
     return {
-      message: 'Failed to read the post.',
-      status: HTTP_STATUS.INTERNAL_SERVER_ERROR,
+      isRead: false,
+      refusal: {
+        message: 'Failed to read the post.',
+        status: HTTP_STATUS.INTERNAL_SERVER_ERROR,
+      },
     };
   }
 };

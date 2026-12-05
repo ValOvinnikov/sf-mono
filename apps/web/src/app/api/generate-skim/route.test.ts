@@ -166,7 +166,6 @@ describe(POST, () => {
       isActive: true,
     });
     claimAiAssistsMock.mockResolvedValue(MOCK_CLAIM);
-    releaseAiAssistsMock.mockResolvedValue(undefined);
     getPlatformSanityWriteContextMock.mockReturnValue(
       MOCK_PLATFORM_CREDENTIALS,
     );

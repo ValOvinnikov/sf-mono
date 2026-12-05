@@ -20,6 +20,7 @@ import {
 import {
   isSuggestionTextField,
   SUGGESTION_TEXT_MAX_LENGTH,
+  type TSuggestionChoiceField,
 } from '@web/server/ai-suggestion/suggestion-fields/suggestion-fields';
 import type { TFieldSuggestionOutput } from '@web/server/ai-suggestion/write-field-suggestions/write-field-suggestions';
 import { fromEntries, unique, values } from 'remeda';
@@ -63,6 +64,18 @@ const toImageAlt = (
   return toText(value, AI_SUGGESTION_IMAGE_ALT_MAX_LENGTH);
 };
 
+const CHOICE_SUGGESTION: Record<
+  TSuggestionChoiceField,
+  (
+    value: unknown,
+    source: TSuggestionSource,
+  ) => TMaybeUndefined<TFieldSuggestion>
+> = {
+  [AI_ASSIST_FIELD.TOPIC]: (value, { topics }) => toTopic(value, topics),
+  [AI_ASSIST_FIELD.TAGS]: (value, { tags }) => toTags(value, tags),
+  [AI_ASSIST_FIELD.IMAGE_ALT]: toImageAlt,
+};
+
 const toSuggestion = (
   field: TAiAssistField,
   value: unknown,
@@ -71,14 +84,7 @@ const toSuggestion = (
   if (isSuggestionTextField(field)) {
     return toText(value, SUGGESTION_TEXT_MAX_LENGTH[field]);
   }
-  switch (field) {
-    case AI_ASSIST_FIELD.TOPIC:
-      return toTopic(value, source.topics);
-    case AI_ASSIST_FIELD.TAGS:
-      return toTags(value, source.tags);
-    default:
-      return toImageAlt(value, source);
-  }
+  return CHOICE_SUGGESTION[field](value, source);
 };
 
 export const toFieldSuggestions = (

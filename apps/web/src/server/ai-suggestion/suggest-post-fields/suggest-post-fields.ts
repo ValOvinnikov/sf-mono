@@ -71,7 +71,6 @@ export const suggestPostFields = async (
     );
   }
   if (mode === AI_ASSISTANCE_MODE.OFF) {
-    logger.info(AI_SUGGESTION_LOG.ASSISTANCE_OFF, { tenantId, postId });
     return refuse('AI assistance is off for this site.', HTTP_STATUS.FORBIDDEN);
   }
 
@@ -79,11 +78,12 @@ export const suggestPostFields = async (
   if (!gate.isAllowed) return { isSuggested: false, ...gate.refusal };
   const { claim } = gate;
 
-  const source = await readSourceOrRefusal(request);
-  if ('status' in source) {
+  const read = await readSourceOrRefusal(request);
+  if (!read.isRead) {
     await releaseSkimGeneration(claim, postId);
-    return { isSuggested: false, ...source };
+    return { isSuggested: false, ...read.refusal };
   }
+  const { source } = read;
 
   const written = await writeSuggestions(request, source, apiKey);
   if (!written) {
