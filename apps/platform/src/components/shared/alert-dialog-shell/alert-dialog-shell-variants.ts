@@ -22,8 +22,8 @@ export const alertDialogShellVariants = tv({
     body: ['col-span-full contents *:col-span-full'],
     actions: [
       'col-span-full',
-      'flex flex-col-reverse gap-2 *:w-full',
-      'md:flex-row md:flex-wrap md:justify-end md:*:w-auto',
+      'flex flex-col-reverse gap-2 *:not-[.sr-only]:w-full',
+      'md:flex-row md:flex-wrap md:justify-end md:*:not-[.sr-only]:w-auto',
     ],
   },
   variants: {
@@ -34,7 +34,9 @@ export const alertDialogShellVariants = tv({
           ...PHONE_SHEET_POPUP,
           'grid-rows-[auto_minmax(0,1fr)] overflow-y-hidden md:max-h-[80dvh] md:max-w-3xl',
         ],
-        body: ['block min-h-0 overflow-y-auto'],
+        body: [
+          '-m-(--platform-focus-ring-width) block min-h-0 overflow-y-auto p-(--platform-focus-ring-width)',
+        ],
       },
     },
     hasClose: {

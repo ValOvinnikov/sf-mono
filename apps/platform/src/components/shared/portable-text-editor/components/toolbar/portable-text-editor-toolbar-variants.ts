@@ -1,3 +1,4 @@
+import { SPLIT_FOCUS_RING_TOP_CLASSES } from '@platform/components/shared/portable-text-editor/editor-focus-ring-classes';
 import { tv } from '@platform/utils/tv/tv';
 import { SIZE } from '@shinefold/config';
 
@@ -27,14 +28,19 @@ export const portableTextEditorToolbarVariants = tv({
     isLongForm: {
       true: {
         root: [
-          'sticky top-[calc(var(--spacing-platform-topbar)+var(--platform-sticky-view-tabs,0px))] z-3',
+          'sticky z-3 top-(--platform-sticky-editor-top) in-viewport-pinned:-top-(--platform-scroll-column-inset)',
         ],
       },
+      false: {},
+    },
+    hasSplitRing: {
+      true: { root: [SPLIT_FOCUS_RING_TOP_CLASSES] },
       false: {},
     },
   },
   defaultVariants: {
     size: SIZE.MD,
     isLongForm: false,
+    hasSplitRing: false,
   },
 });

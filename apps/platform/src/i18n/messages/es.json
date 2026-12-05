@@ -3702,7 +3702,7 @@
     "deletedBy": "Por {name}",
     "keptFor": "{days, plural, one {# día más} other {# días más}}",
     "phoneDeleted": "Eliminado el {time}",
-    "phoneDeletedBy": "Eliminado por {name}, {time}",
+    "phoneDeletedBy": "Eliminado por <deleter>{name}</deleter>, {time}",
     "phoneKeptFor": "Se conserva {days, plural, one {# día más} other {# días más}}",
     "restore": "Restaurar",
     "restoreItem": "Restaurar {title}",

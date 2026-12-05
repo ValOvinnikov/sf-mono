@@ -10,7 +10,7 @@ export const postEditorColumnsVariants = tv({
     ],
     writingColumn: [
       'flex min-w-0 flex-col gap-6 *:shrink-0',
-      'lg:-m-1 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:p-1',
+      'lg:-m-(--platform-scroll-column-inset) lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain lg:p-(--platform-scroll-column-inset)',
     ],
     sidePanel: [
       'flex min-w-0 flex-col gap-4 *:shrink-0',

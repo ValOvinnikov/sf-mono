@@ -3702,7 +3702,7 @@
     "deletedBy": "Door {name}",
     "keptFor": "{days, plural, one {nog # dag} other {nog # dagen}}",
     "phoneDeleted": "Verwijderd op {time}",
-    "phoneDeletedBy": "Verwijderd door {name}, {time}",
+    "phoneDeletedBy": "Verwijderd door <deleter>{name}</deleter>, {time}",
     "phoneKeptFor": "Bewaard {days, plural, one {nog # dag} other {nog # dagen}}",
     "restore": "Terugzetten",
     "restoreItem": "{title} terugzetten",
