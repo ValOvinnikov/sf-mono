@@ -22,7 +22,7 @@ import {
 import type { TFieldSuggestionOutput } from '@web/server/ai-suggestion/write-field-suggestions/write-field-suggestions';
 import { fromEntries, unique } from 'remeda';
 
-export type TFieldSuggestion = string | string[] | null;
+type TFieldSuggestion = string | string[] | null;
 
 export type TFieldSuggestions = {
   suggestions: Partial<Record<TAiAssistField, TFieldSuggestion>>;
