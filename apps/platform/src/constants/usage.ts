@@ -1,7 +1,7 @@
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const USAGE_METER = {
-  TAKEAWAYS: 'TAKEAWAYS',
+  AI_ASSISTS: 'AI_ASSISTS',
   EMAILS: 'EMAILS',
   SEATS: 'SEATS',
   LANGUAGES: 'LANGUAGES',

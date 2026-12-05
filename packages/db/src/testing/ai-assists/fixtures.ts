@@ -8,19 +8,17 @@ export const MOCK_LAST_MONTH = utcMonthStartDay(
   new Date(utcDayDaysBefore(MOCK_NOW, 31)),
 );
 
-export async function readTakeawayGenerationCounts(
+export async function readAiAssistCounts(
   db: TTestDb,
-): Promise<schema.TTakeawayGenerationCount[]> {
-  return db.select().from(schema.takeawayGenerationCounts);
+): Promise<schema.TAiAssistCount[]> {
+  return db.select().from(schema.aiAssistCounts);
 }
 
-export async function insertTestTakeawayGenerationCount(
+export async function insertTestAiAssistCount(
   db: TTestDb,
   tenantId: string,
   count: number,
   month: string = MOCK_THIS_MONTH,
 ): Promise<void> {
-  await db
-    .insert(schema.takeawayGenerationCounts)
-    .values({ tenantId, month, count });
+  await db.insert(schema.aiAssistCounts).values({ tenantId, month, count });
 }

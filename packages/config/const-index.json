@@ -17496,9 +17496,9 @@
         "file": "apps/platform/src/constants/upload.ts"
       }
     ],
-    "TAKEAWAYS": [
+    "AI_ASSISTS": [
       {
-        "ref": "USAGE_METER.TAKEAWAYS",
+        "ref": "USAGE_METER.AI_ASSISTS",
         "scope": "app:platform",
         "from": "@platform/constants/usage",
         "file": "apps/platform/src/constants/usage.ts"
@@ -19206,9 +19206,9 @@
         "file": "apps/web/src/constants/pricing.ts"
       }
     ],
-    "TAKEAWAYS_PER_MONTH": [
+    "AI_ASSISTS_PER_MONTH": [
       {
-        "ref": "PLAN_COMPARISON_ROW.TAKEAWAYS_PER_MONTH",
+        "ref": "PLAN_COMPARISON_ROW.AI_ASSISTS_PER_MONTH",
         "scope": "app:web",
         "from": "@web/constants/pricing",
         "file": "apps/web/src/constants/pricing.ts"

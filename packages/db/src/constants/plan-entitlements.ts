@@ -19,7 +19,7 @@ export type TPlanEntitlements = {
   hasOwnOAuthApps: boolean;
   hasOwnAnalytics: boolean;
   seats: number;
-  takeawaysPerMonth: number;
+  aiAssistsPerMonth: number;
   mediaStorageBytes: number;
   mediaUploadBytes: number;
 };
@@ -46,7 +46,7 @@ export const PLAN_ENTITLEMENTS: Record<TTenantPlan, TPlanEntitlements> = {
     hasOwnOAuthApps: false,
     hasOwnAnalytics: false,
     seats: 1,
-    takeawaysPerMonth: 5,
+    aiAssistsPerMonth: 40,
     mediaStorageBytes: 500 * BYTES_PER_MB,
     mediaUploadBytes: MEDIA_UPLOAD_BYTES,
   },
@@ -59,7 +59,7 @@ export const PLAN_ENTITLEMENTS: Record<TTenantPlan, TPlanEntitlements> = {
     hasOwnOAuthApps: false,
     hasOwnAnalytics: true,
     seats: 1,
-    takeawaysPerMonth: 20,
+    aiAssistsPerMonth: 200,
     mediaStorageBytes: 5 * BYTES_PER_GB,
     mediaUploadBytes: MEDIA_UPLOAD_BYTES,
   },
@@ -72,7 +72,7 @@ export const PLAN_ENTITLEMENTS: Record<TTenantPlan, TPlanEntitlements> = {
     hasOwnOAuthApps: true,
     hasOwnAnalytics: true,
     seats: 3,
-    takeawaysPerMonth: 100,
+    aiAssistsPerMonth: 800,
     mediaStorageBytes: 20 * BYTES_PER_GB,
     mediaUploadBytes: MEDIA_UPLOAD_BYTES,
   },
