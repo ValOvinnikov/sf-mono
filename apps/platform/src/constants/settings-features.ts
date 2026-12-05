@@ -7,6 +7,9 @@ export const SETTINGS_FEATURES_LOG = {
   ANALYTICS_UPDATE_AUDIT_FAILED:
     'settings_features.analytics_update_audit_failed',
   ANALYTICS_UPDATE_FAILED: 'settings_features.analytics_update_failed',
+  AI_ASSISTANCE_UPDATE_AUDIT_FAILED:
+    'settings_features.ai_assistance_update_audit_failed',
+  AI_ASSISTANCE_UPDATE_FAILED: 'settings_features.ai_assistance_update_failed',
 } as const;
 
 export const ANALYTICS_FIELD_ERROR = {

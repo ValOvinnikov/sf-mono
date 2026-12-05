@@ -18,6 +18,7 @@ import {
   ONE_UNSAVED_CHANGE,
 } from '@platform/testing/render-in-settings-form';
 import {
+  mockFeaturesEntitlements,
   ALL_ENTITLED,
   CONSENT_BANNER_LABEL,
   CONTACT_FORM_LABEL,
@@ -51,6 +52,8 @@ vi.mock('@platform/server/settings-features/update-features-action', () => ({
 }));
 
 vi.mock('@platform/server/entitlement-grants/grant-entitlement-action');
+
+vi.mock('@platform/server/settings-features/update-ai-assistance-mode-action');
 
 vi.mock('@platform/server/settings-features/update-analytics-action', () => ({
   updateAnalyticsAction: vi.fn(),
@@ -254,7 +257,11 @@ describe(`<${FeaturesSettings.name}/>`, () => {
   ])(
     'shows no Comments or Ratings row with %s capabilities entitled',
     (_, entitledCapabilities) => {
-      setup({ entitledCapabilities });
+      setup({
+        entitlements: mockFeaturesEntitlements({
+          capabilities: entitledCapabilities,
+        }),
+      });
 
       const comments = screen.queryByText(toggleLabel[CAPABILITY.COMMENTS]);
       const ratings = screen.queryByText(toggleLabel[CAPABILITY.RATINGS]);
@@ -270,7 +277,11 @@ describe(`<${FeaturesSettings.name}/>`, () => {
     let contactFormSwitch: HTMLElement;
 
     beforeEach(() => {
-      setup({ entitledCapabilities: MOCK_PARTIAL_ENTITLEMENT });
+      setup({
+        entitlements: mockFeaturesEntitlements({
+          capabilities: MOCK_PARTIAL_ENTITLEMENT,
+        }),
+      });
       bookmarksSwitch = screen.getByRole('switch', { name: BOOKMARKS_LABEL });
       consentSwitch = screen.getByRole('switch', {
         name: CONSENT_BANNER_LABEL,
@@ -281,10 +292,13 @@ describe(`<${FeaturesSettings.name}/>`, () => {
     });
 
     it('shows an out-of-plan toggle locked, never hidden', () => {
-      expect(consentSwitch).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(consentSwitch).toHaveAttribute(
+        ARIA_ATTRIBUTE.DISABLED,
+        String(true),
+      );
       expect(contactFormSwitch).toHaveAttribute(
         ARIA_ATTRIBUTE.DISABLED,
-        'true',
+        String(true),
       );
       expect(bookmarksSwitch).not.toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
     });
@@ -329,7 +343,7 @@ describe(`<${FeaturesSettings.name}/>`, () => {
       name: saveBar.saving,
     });
 
-    expect(savingButton).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+    expect(savingButton).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
 
     resolveAction({ outcome: ACTION_OUTCOME.SUCCESS });
 
@@ -418,7 +432,10 @@ describe(`<${FeaturesSettings.name}/>`, () => {
       await user.click(bookmarksSwitch);
 
       expect(bookmarksSwitch).toHaveFocus();
-      expect(bookmarksSwitch).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(bookmarksSwitch).toHaveAttribute(
+        ARIA_ATTRIBUTE.DISABLED,
+        String(true),
+      );
       expect(bookmarksSwitch).toHaveAccessibleDescription(
         `${toggleDescription[CAPABILITY.BOOKMARKS]} ${PARENT_OFF_REASON}`,
       );
@@ -459,7 +476,11 @@ describe(`<${FeaturesSettings.name}/>`, () => {
   });
 
   it('locks Reader accounts and Bookmarks on a plan without them', () => {
-    setup({ entitledCapabilities: [CAPABILITY.CONSENT_BANNER] });
+    setup({
+      entitlements: mockFeaturesEntitlements({
+        capabilities: [CAPABILITY.CONSENT_BANNER],
+      }),
+    });
 
     const readerAccountsSwitch = screen.getByRole('switch', {
       name: READER_ACCOUNTS_LABEL,
@@ -470,9 +491,12 @@ describe(`<${FeaturesSettings.name}/>`, () => {
 
     expect(readerAccountsSwitch).toHaveAttribute(
       ARIA_ATTRIBUTE.DISABLED,
-      'true',
+      String(true),
     );
-    expect(bookmarksSwitch).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+    expect(bookmarksSwitch).toHaveAttribute(
+      ARIA_ATTRIBUTE.DISABLED,
+      String(true),
+    );
   });
 
   describe('grants', () => {
@@ -484,7 +508,7 @@ describe(`<${FeaturesSettings.name}/>`, () => {
     describe('for a super admin on a plan without Reader accounts', () => {
       beforeEach(() => {
         setup({
-          entitledCapabilities: OUT_OF_PLAN,
+          entitlements: mockFeaturesEntitlements({ capabilities: OUT_OF_PLAN }),
           grants: mockGrantAccess({ target: mockGrantTarget() }),
         });
       });
@@ -541,7 +565,9 @@ describe(`<${FeaturesSettings.name}/>`, () => {
     });
 
     it('offers no grant action to anyone who cannot grant', () => {
-      setup({ entitledCapabilities: OUT_OF_PLAN });
+      setup({
+        entitlements: mockFeaturesEntitlements({ capabilities: OUT_OF_PLAN }),
+      });
 
       const grantActions = screen.queryAllByRole('button', {
         name: new RegExp(tGrant('trigger')),
@@ -553,7 +579,9 @@ describe(`<${FeaturesSettings.name}/>`, () => {
     describe('a capability granted beyond the plan', () => {
       beforeEach(() => {
         setup({
-          entitledCapabilities: [...OUT_OF_PLAN, CAPABILITY.READER_ACCOUNTS],
+          entitlements: mockFeaturesEntitlements({
+            capabilities: [...OUT_OF_PLAN, CAPABILITY.READER_ACCOUNTS],
+          }),
           grants: mockGrantAccess({
             granted: {
               [CAPABILITY.READER_ACCOUNTS]: { expiresAt: null },
@@ -588,7 +616,9 @@ describe(`<${FeaturesSettings.name}/>`, () => {
 
     it('says until when a granted capability lasts', () => {
       setup({
-        entitledCapabilities: [CAPABILITY.READER_ACCOUNTS],
+        entitlements: mockFeaturesEntitlements({
+          capabilities: [CAPABILITY.READER_ACCOUNTS],
+        }),
         grants: mockGrantAccess({
           granted: {
             [CAPABILITY.READER_ACCOUNTS]: { expiresAt: MOCK_TENANT_CREATED_AT },
@@ -621,7 +651,10 @@ describe(`<${FeaturesSettings.name}/>`, () => {
       });
 
       expect(bookmarksSwitch).toBeEnabled();
-      expect(bookmarksSwitch).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(bookmarksSwitch).toHaveAttribute(
+        ARIA_ATTRIBUTE.DISABLED,
+        String(true),
+      );
       expect(bookmarksSwitch).toHaveAccessibleDescription(
         `${ARCHIVED_NOTICE_DESCRIPTION} ${toggleDescription[CAPABILITY.BOOKMARKS]}`,
       );

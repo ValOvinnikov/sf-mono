@@ -1910,7 +1910,7 @@
     "invalidInput": "Check the details and try again."
   },
   "featuresSettings": {
-    "heading": "Features",
+    "title": "Features",
     "description": "Turn your site's features on or off. A locked toggle names the plan that includes it.",
     "alertSuccess": "Features saved.",
     "alertError": "Couldn't save — try again.",
@@ -1965,6 +1965,31 @@
     "analyticsIdInvalid": {
       "GOOGLE_ANALYTICS": "Enter a measurement ID: G- followed by capital letters and numbers, like G-A1B2C3D4E5.",
       "PLAUSIBLE": "Enter a domain on its own, without https:// or a path, like example.com."
+    },
+    "aiAssistance": {
+      "title": "AI assistance",
+      "description": "AI can suggest the routine text of a post. Everything it writes is a suggestion you can change, and every field can be filled in by hand.",
+      "modeLabel": {
+        "AUTOMATIC": "Automatic",
+        "ON_REQUEST": "On request",
+        "OFF": "Off"
+      },
+      "modeDescription": {
+        "AUTOMATIC": "Fills the fields you left empty when a post publishes. You see the list first, and can review the result afterwards.",
+        "ON_REQUEST": "A Suggest button sits beside each field AI can fill. Nothing is written until you press it.",
+        "OFF": "No AI buttons anywhere, and none of your content is sent to AI."
+      },
+      "rulesLabel": "What AI assistance does and does not do",
+      "rules": {
+        "fillsEmpty": "Fills empty fields only. It never changes what a person wrote.",
+        "marksSuggested": "Marks what it filled as Suggested until someone keeps or edits it.",
+        "covers": "Covers the introduction, meta and social text, image alt text, topic, tags and the post summary."
+      },
+      "countLabel": "AI assists this month",
+      "countLeft": "{left} of {total} left · more on {date}",
+      "meterLabel": "{used} of {total} AI assists used",
+      "countHint": "One assist is one field filled or one summary written.",
+      "plansLink": "See what each plan includes"
     }
   },
   "languagePicker": {

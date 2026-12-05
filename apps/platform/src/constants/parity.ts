@@ -9,6 +9,7 @@ export const PARITY_ANCHOR_ATTRIBUTE = 'data-parity-anchor';
 export const PARITY_LENGTH_TOLERANCE_PX = 1;
 
 export const PARITY_BOARD = {
+  AI_PUBLISH: 'AI_PUBLISH',
   MAIN: 'MAIN',
   MEDIA: 'MEDIA',
   MODULES: 'MODULES',
@@ -40,6 +41,15 @@ export const MEDIA_BOARD_PARITY_NAME = {
 
 export const MEDIA_BOARD_GRID_ANCHOR = 'image-grid';
 
+export const AI_PUBLISH_BOARD_PARITY_NAME = {
+  MODE_AUTOMATIC: 'mode-automatic',
+  MODE_ON_REQUEST: 'mode-on-request',
+  MODE_OFF: 'mode-off',
+  ASSIST_COUNT: 'assist-count',
+} as const;
+
+export const AI_PUBLISH_BOARD_SETTING_ANCHOR = 'setting-card';
+
 export const PAGE_EDITOR_BOARD_PARITY_NAME = {
   MISSING_TRANSLATION_NOTE: 'missing-translation-note',
 } as const;
@@ -49,6 +59,7 @@ export const PAGE_EDITOR_BOARD_FIELD_ANCHOR = 'button-label';
 const PARITY_BOARD_DIRECTORY = 'docs/design-reference/content-editor';
 
 export const PARITY_BOARD_PATH = {
+  [PARITY_BOARD.AI_PUBLISH]: `${PARITY_BOARD_DIRECTORY}/AiPublish.html`,
   [PARITY_BOARD.MAIN]: `${PARITY_BOARD_DIRECTORY}/Main.html`,
   [PARITY_BOARD.MEDIA]: `${PARITY_BOARD_DIRECTORY}/Media.html`,
   [PARITY_BOARD.MODULES]: `${PARITY_BOARD_DIRECTORY}/Modules.html`,

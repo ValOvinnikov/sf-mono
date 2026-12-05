@@ -5,6 +5,7 @@ import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockDbConstants } from '@platform/testing/mock-db-constants';
 import {
+  MOCK_AI_ASSISTS_USED,
   mockSettingsFeaturesValues,
   mockUnsavedSettingsFeaturesAndPreset,
 } from '@platform/testing/settings-features/fixtures';
@@ -15,36 +16,60 @@ import {
   mockTenant,
 } from '@platform/testing/tenants/fixtures';
 import { CAPABILITY } from '@shinefold/config';
-import { ANALYTICS_PROVIDER, TENANT_PLAN } from '@shinefold/config/constants';
-import type { getSettingsFeaturesAndPreset } from '@shinefold/db/queries/settings-features';
+import {
+  AI_ASSISTANCE_MODE,
+  ANALYTICS_PROVIDER,
+  TENANT_PLAN,
+} from '@shinefold/config/constants';
+import {
+  DEFAULT_AI_ASSISTANCE_MODE,
+  PLAN_ENTITLEMENTS,
+} from '@shinefold/db/constants';
+import type { countAiAssistsThisMonth } from '@shinefold/db/queries/ai-assists';
+import type {
+  getAiAssistanceMode,
+  getSettingsFeaturesAndPreset,
+} from '@shinefold/db/queries/settings-features';
 import type { getStoredTenantAnalytics } from '@shinefold/db/queries/tenant-analytics';
 import { MOCK_GOOGLE_ANALYTICS } from '@shinefold/db/testing/tenant-analytics/fixtures';
 import { mockEntitlementGrant } from '@shinefold/db/testing/tenant-entitlement-grants/mock-entitlement-grant';
 
 import { FeaturesPageContent } from './features-page-content';
 
-const { getSettingsFeaturesAndPresetMock, getStoredTenantAnalyticsMock } =
-  vi.hoisted(() => ({
-    getSettingsFeaturesAndPresetMock:
-      vi.fn<typeof getSettingsFeaturesAndPreset>(),
-    getStoredTenantAnalyticsMock: vi.fn<typeof getStoredTenantAnalytics>(),
-  }));
+const {
+  getSettingsFeaturesAndPresetMock,
+  getStoredTenantAnalyticsMock,
+  getAiAssistanceModeMock,
+  countAiAssistsThisMonthMock,
+} = vi.hoisted(() => ({
+  getSettingsFeaturesAndPresetMock:
+    vi.fn<typeof getSettingsFeaturesAndPreset>(),
+  getStoredTenantAnalyticsMock: vi.fn<typeof getStoredTenantAnalytics>(),
+  getAiAssistanceModeMock: vi.fn<typeof getAiAssistanceMode>(),
+  countAiAssistsThisMonthMock: vi.fn<typeof countAiAssistsThisMonth>(),
+}));
 
 vi.mock('@shinefold/db', async () => ({
   ...(await mockDbConstants()),
   queries: {
     settingsFeatures: {
       getSettingsFeaturesAndPreset: getSettingsFeaturesAndPresetMock,
+      getAiAssistanceMode: getAiAssistanceModeMock,
     },
     tenantAnalytics: {
       getStoredTenantAnalytics: getStoredTenantAnalyticsMock,
     },
+    aiAssists: { countAiAssistsThisMonth: countAiAssistsThisMonthMock },
   },
 }));
 
 vi.mock('@platform/server/auth/auth');
 
-const { toggleLabel, analyticsIdLabel } = messages.featuresSettings;
+vi.mock('@platform/utils/env/env');
+
+const { toggleLabel, analyticsIdLabel, aiAssistance } =
+  messages.featuresSettings;
+const tAiAssistance = makeEnTranslator('featuresSettings.aiAssistance');
 const MEASUREMENT_ID_LABEL =
   analyticsIdLabel[ANALYTICS_PROVIDER.GOOGLE_ANALYTICS];
 
@@ -58,6 +83,8 @@ describe(`<${FeaturesPageContent.name}/>`, () => {
       mockUnsavedSettingsFeaturesAndPreset(),
     );
     getStoredTenantAnalyticsMock.mockResolvedValue(undefined);
+    getAiAssistanceModeMock.mockResolvedValue(DEFAULT_AI_ASSISTANCE_MODE);
+    countAiAssistsThisMonthMock.mockResolvedValue(MOCK_AI_ASSISTS_USED);
   });
 
   it("shows the tenant's saved feature toggles", async () => {
@@ -108,9 +135,12 @@ describe(`<${FeaturesPageContent.name}/>`, () => {
 
       expect(readerAccountsSwitch).toHaveAttribute(
         ARIA_ATTRIBUTE.DISABLED,
-        'true',
+        String(true),
       );
-      expect(bookmarksSwitch).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(bookmarksSwitch).toHaveAttribute(
+        ARIA_ATTRIBUTE.DISABLED,
+        String(true),
+      );
       expect(consentSwitch).toBeEnabled();
     });
 
@@ -127,7 +157,10 @@ describe(`<${FeaturesPageContent.name}/>`, () => {
       });
 
       expect(bookmarksSwitch).not.toBeChecked();
-      expect(bookmarksSwitch).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(bookmarksSwitch).toHaveAttribute(
+        ARIA_ATTRIBUTE.DISABLED,
+        String(true),
+      );
     });
 
     describe('with a Google Analytics id kept from a paid plan', () => {
@@ -171,7 +204,10 @@ describe(`<${FeaturesPageContent.name}/>`, () => {
     });
 
     expect(consentSwitch).toBeChecked();
-    expect(consentSwitch).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+    expect(consentSwitch).toHaveAttribute(
+      ARIA_ATTRIBUTE.DISABLED,
+      String(true),
+    );
   });
 
   it('lets a Starter owner edit the analytics id', async () => {
@@ -242,6 +278,38 @@ describe(`<${FeaturesPageContent.name}/>`, () => {
       const grant = screen.queryByRole('button', grantTrigger);
 
       expect(grant).not.toBeInTheDocument();
+    });
+  });
+  describe('AI assistance', () => {
+    it.each([AI_ASSISTANCE_MODE.ON_REQUEST, AI_ASSISTANCE_MODE.OFF])(
+      'selects the stored %s mode',
+      async (mode) => {
+        getAiAssistanceModeMock.mockResolvedValueOnce(mode);
+
+        await setup();
+        const option = screen.getByRole('radio', {
+          name: aiAssistance.modeLabel[mode],
+        });
+
+        expect(option).toBeChecked();
+        expect(getAiAssistanceModeMock).toHaveBeenCalledWith(MOCK_TENANT_ID);
+      },
+    );
+
+    it("counts this month's assists against the plan's allowance", async () => {
+      const allowance =
+        PLAN_ENTITLEMENTS[TENANT_PLAN.STARTER].aiAssistsPerMonth;
+
+      await setup({ tenant: mockReadyTenant({ plan: TENANT_PLAN.STARTER }) });
+      const meter = screen.getByRole('meter', {
+        name: tAiAssistance('meterLabel', {
+          used: MOCK_AI_ASSISTS_USED,
+          total: allowance,
+        }),
+      });
+
+      expect(meter).toBeInTheDocument();
+      expect(countAiAssistsThisMonthMock).toHaveBeenCalledWith(MOCK_TENANT_ID);
     });
   });
 });

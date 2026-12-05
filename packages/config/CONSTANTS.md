@@ -984,8 +984,9 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
-- **PARITY_BOARD**: `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
+- **PARITY_BOARD**: `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
+- **AI_PUBLISH_BOARD_PARITY_NAME**: `MODE_AUTOMATIC`=`"mode-automatic"`, `MODE_ON_REQUEST`=`"mode-on-request"`, `MODE_OFF`=`"mode-off"`, `ASSIST_COUNT`=`"assist-count"`
 - **PAGE_EDITOR_BOARD_PARITY_NAME**: `MISSING_TRANSLATION_NOTE`=`"missing-translation-note"`
 - **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
 
@@ -1016,7 +1017,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **POST_SUMMARY_STATE**: `BEFORE_FIRST_PUBLISH`, `WAITING_TO_GO_LIVE`, `WRITING`, `TO_REVIEW`, `HAS_SUMMARY`, `NO_SUMMARY`
 - **POST_SUMMARY_POLL**: `intervalMs`=`10000`, `maxTicks`=`6`
 - **POST_SUMMARY_LOG**: `READ_FAILED`=`"post_summary.read_failed"`, `SAVE_FAILED`=`"post_summary.save_failed"`, `SAVE_REFUSED`=`"post_summary.save_refused"`
-- **POST_SUMMARY_REFUSAL**: `NOT_LIVE`, `ALLOWANCE_USED`
+- **POST_SUMMARY_REFUSAL**: `NOT_LIVE`, `ALLOWANCE_USED`, `AI_OFF`
 
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 
@@ -1093,7 +1094,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/settings-features` — `apps/platform/src/constants/settings-features.ts`
 
-- **SETTINGS_FEATURES_LOG**: `PLAN_ENTITLEMENT_REJECTED`=`"settings_features.plan_entitlement_rejected"`, `UPDATE_AUDIT_FAILED`=`"settings_features.update_audit_failed"`, `UPDATE_FAILED`=`"settings_features.update_failed"`, `ANALYTICS_UPDATE_AUDIT_FAILED`=`"settings_features.analytics_update_audit_failed"`, `ANALYTICS_UPDATE_FAILED`=`"settings_features.analytics_update_failed"`
+- **SETTINGS_FEATURES_LOG**: `PLAN_ENTITLEMENT_REJECTED`=`"settings_features.plan_entitlement_rejected"`, `UPDATE_AUDIT_FAILED`=`"settings_features.update_audit_failed"`, `UPDATE_FAILED`=`"settings_features.update_failed"`, `ANALYTICS_UPDATE_AUDIT_FAILED`=`"settings_features.analytics_update_audit_failed"`, `ANALYTICS_UPDATE_FAILED`=`"settings_features.analytics_update_failed"`, `AI_ASSISTANCE_UPDATE_AUDIT_FAILED`=`"settings_features.ai_assistance_update_audit_failed"`, `AI_ASSISTANCE_UPDATE_FAILED`=`"settings_features.ai_assistance_update_failed"`
 - **ANALYTICS_FIELD_ERROR**: `ID_INVALID`
 - **FEATURES_FIELD_ERROR**: `CONSENT_BANNER_REQUIRED`
 

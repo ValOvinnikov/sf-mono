@@ -1910,7 +1910,7 @@
     "invalidInput": "Vérifiez les informations et réessayez."
   },
   "featuresSettings": {
-    "heading": "Fonctionnalités",
+    "title": "Fonctionnalités",
     "description": "Activez ou désactivez les fonctionnalités de votre site. Une option verrouillée indique la formule qui l'inclut.",
     "alertSuccess": "Fonctionnalités enregistrées.",
     "alertError": "Impossible d'enregistrer — veuillez réessayer.",
@@ -1965,6 +1965,31 @@
     "analyticsIdInvalid": {
       "GOOGLE_ANALYTICS": "Saisissez un ID de mesure : G- suivi de majuscules et de chiffres, par exemple G-A1B2C3D4E5.",
       "PLAUSIBLE": "Saisissez un domaine seul, sans https:// ni chemin, par exemple example.com."
+    },
+    "aiAssistance": {
+      "title": "Assistance IA",
+      "description": "L’IA peut suggérer le texte courant d’un article. Tout ce qu’elle écrit est une suggestion que vous pouvez modifier, et chaque champ peut être rempli à la main.",
+      "modeLabel": {
+        "AUTOMATIC": "Automatique",
+        "ON_REQUEST": "Sur demande",
+        "OFF": "Désactivée"
+      },
+      "modeDescription": {
+        "AUTOMATIC": "Remplit les champs laissés vides lors de la publication d’un article. Vous voyez la liste avant, et pouvez vérifier le résultat ensuite.",
+        "ON_REQUEST": "Un bouton Suggérer se trouve à côté de chaque champ que l’IA peut remplir. Rien n’est écrit tant que vous ne l’avez pas actionné.",
+        "OFF": "Aucun bouton IA nulle part, et aucun de vos contenus n’est envoyé à l’IA."
+      },
+      "rulesLabel": "Ce que fait et ne fait pas l’assistance IA",
+      "rules": {
+        "fillsEmpty": "Ne remplit que les champs vides. Elle ne modifie jamais ce qu’une personne a écrit.",
+        "marksSuggested": "Marque ce qu’elle a rempli comme Suggéré jusqu’à ce que quelqu’un le conserve ou le modifie.",
+        "covers": "Couvre l’introduction, les textes méta et réseaux sociaux, le texte alternatif des images, le sujet, les étiquettes et le résumé de l’article."
+      },
+      "countLabel": "Assistances IA ce mois-ci",
+      "countLeft": "{left} sur {total} restantes · d’autres le {date}",
+      "meterLabel": "{used} sur {total} assistances IA utilisées",
+      "countHint": "Une assistance correspond à un champ rempli ou à un résumé rédigé.",
+      "plansLink": "Voir ce que comprend chaque formule"
     }
   },
   "languagePicker": {

@@ -14526,6 +14526,14 @@
         "file": "apps/platform/src/constants/page-tree.ts"
       }
     ],
+    "AI_PUBLISH": [
+      {
+        "ref": "PARITY_BOARD.AI_PUBLISH",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
     "MAIN": [
       {
         "ref": "PARITY_BOARD.MAIN",
@@ -14681,6 +14689,38 @@
     "alt-text": [
       {
         "ref": "MEDIA_BOARD_PARITY_NAME.ALT_TEXT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mode-automatic": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.MODE_AUTOMATIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mode-on-request": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.MODE_ON_REQUEST",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mode-off": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.MODE_OFF",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "assist-count": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.ASSIST_COUNT",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"
@@ -15103,6 +15143,14 @@
     "ALLOWANCE_USED": [
       {
         "ref": "POST_SUMMARY_REFUSAL.ALLOWANCE_USED",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
+    "AI_OFF": [
+      {
+        "ref": "POST_SUMMARY_REFUSAL.AI_OFF",
         "scope": "app:platform",
         "from": "@platform/constants/post-summary",
         "file": "apps/platform/src/constants/post-summary.ts"
@@ -15867,6 +15915,22 @@
     "settings_features.analytics_update_failed": [
       {
         "ref": "SETTINGS_FEATURES_LOG.ANALYTICS_UPDATE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/settings-features",
+        "file": "apps/platform/src/constants/settings-features.ts"
+      }
+    ],
+    "settings_features.ai_assistance_update_audit_failed": [
+      {
+        "ref": "SETTINGS_FEATURES_LOG.AI_ASSISTANCE_UPDATE_AUDIT_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/settings-features",
+        "file": "apps/platform/src/constants/settings-features.ts"
+      }
+    ],
+    "settings_features.ai_assistance_update_failed": [
+      {
+        "ref": "SETTINGS_FEATURES_LOG.AI_ASSISTANCE_UPDATE_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/settings-features",
         "file": "apps/platform/src/constants/settings-features.ts"

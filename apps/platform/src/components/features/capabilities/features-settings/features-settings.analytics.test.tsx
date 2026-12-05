@@ -9,6 +9,7 @@ import { updateFeaturesAction } from '@platform/server/settings-features/update-
 import { screen, waitFor } from '@platform/testing/custom-render';
 import { ARCHIVED_NOTICE_DESCRIPTION } from '@platform/testing/render-in-settings-form';
 import {
+  mockFeaturesEntitlements,
   CONSENT_BANNER_LABEL,
   CONTACT_FORM_LABEL,
   MOCK_INITIAL_FEATURES,
@@ -37,6 +38,8 @@ vi.mock('@platform/server/settings-features/update-features-action', () => ({
 }));
 
 vi.mock('@platform/server/entitlement-grants/grant-entitlement-action');
+
+vi.mock('@platform/server/settings-features/update-ai-assistance-mode-action');
 
 vi.mock('@platform/server/settings-features/update-analytics-action', () => ({
   updateAnalyticsAction: vi.fn(),
@@ -222,7 +225,10 @@ describe(`<${FeaturesSettings.name}/> Analytics row`, () => {
       const note = screen.getByText(consentBannerRequiredNote);
 
       expect(consentSwitch).toBeChecked();
-      expect(consentSwitch).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(consentSwitch).toHaveAttribute(
+        ARIA_ATTRIBUTE.DISABLED,
+        String(true),
+      );
       expect(note).toBeVisible();
     });
 
@@ -312,9 +318,12 @@ describe(`<${FeaturesSettings.name}/> Analytics row`, () => {
 
     it('keeps the provider choice and the id field focusable but locked', () => {
       expect(plausibleOption).toBeEnabled();
-      expect(plausibleOption).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(plausibleOption).toHaveAttribute(
+        ARIA_ATTRIBUTE.DISABLED,
+        String(true),
+      );
       expect(idField).toBeEnabled();
-      expect(idField).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(idField).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
     });
 
     it('describes both by the archived notice', () => {
@@ -343,7 +352,7 @@ describe(`<${FeaturesSettings.name}/> Analytics row`, () => {
 
     beforeEach(() => {
       setup({
-        hasOwnAnalytics: false,
+        entitlements: mockFeaturesEntitlements({ hasOwnAnalytics: false }),
         initialValues: MOCK_SAVED_ANALYTICS_VALUES,
       });
       plausibleOption = screen.getByRole('button', {
@@ -373,7 +382,10 @@ describe(`<${FeaturesSettings.name}/> Analytics row`, () => {
     it('locks the provider choice and badges the cheapest plan with it', () => {
       const badge = screen.getByText(planLockedBadge(TENANT_PLAN.STARTER));
 
-      expect(plausibleOption).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(plausibleOption).toHaveAttribute(
+        ARIA_ATTRIBUTE.DISABLED,
+        String(true),
+      );
       expect(badge).toBeVisible();
     });
 
@@ -384,7 +396,10 @@ describe(`<${FeaturesSettings.name}/> Analytics row`, () => {
         name: GOOGLE_ANALYTICS_OPTION,
       });
 
-      expect(googleOption).toHaveAttribute(ARIA_ATTRIBUTE.PRESSED, 'true');
+      expect(googleOption).toHaveAttribute(
+        ARIA_ATTRIBUTE.PRESSED,
+        String(true),
+      );
     });
   });
 });

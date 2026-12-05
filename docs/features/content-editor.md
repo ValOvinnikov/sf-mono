@@ -760,6 +760,14 @@ and Publish as the standard view, laid out in two columns.
   Edit, and every state without one offers "Write it yourself". A summary
   arriving is announced in the form's polite live region. On an archived site
   it shows the word count and no buttons.
+- With the site's AI assistance mode Off (`isAiOff` on the read, from
+  `getAiAssistanceMode`), the card mentions no AI: no Review, Write again,
+  Write one or "{left} of {total} left this month", no "written for you"
+  note and no "Writing a summary…" after a first publish. A summary already
+  in the draft stays as text with Edit and its word count; a post without one
+  says "No summary yet." and offers "Write it yourself".
+  `write-post-summary-again-action.ts` refuses it as `AI_OFF` before
+  anything is sent.
 - Review, Edit and Write it yourself open `summary-dialog/` on the shared
   `Dialog` (a bottom sheet below `md`): the stored summary, read again as it
   opens, in `RichTextField` with the summary's shape (paragraphs, both lists,
@@ -792,8 +800,8 @@ and Publish as the standard view, laid out in two columns.
   is live." on an unpublished or scheduled post, and with "You've used this
   month's {total} summaries. More on {date}." (`utcNextMonthStart`) once the
   allowance is used. `write-post-summary-again-action.ts` refuses an archived
-  site (`ARCHIVED`), a post that is not live (`NOT_LIVE`) or a used allowance
-  (`ALLOWANCE_USED`) from `loadPostSummary`, then `POST`s `{ tenantId,
+  site (`ARCHIVED`), AI assistance Off (`AI_OFF`), a post that is not live
+  (`NOT_LIVE`) or a used allowance (`ALLOWANCE_USED`) from `loadPostSummary`, then `POST`s `{ tenantId,
 postId }` to the web app's `/api/generate-skim/regenerate`
   (./skim-pipeline.md) through `postToWebApp`, waiting up to 90 seconds: 200
   is `SUCCESS`; a 403 is `ALLOWANCE_USED` only when a fresh count shows the

@@ -61,7 +61,7 @@ describe(`<${FeaturesPage.name}/>`, () => {
     await setup();
 
     const heading = screen.getByRole('heading', {
-      name: en.featuresSettings.heading,
+      name: en.featuresSettings.title,
     });
 
     expect(heading).toBeVisible();

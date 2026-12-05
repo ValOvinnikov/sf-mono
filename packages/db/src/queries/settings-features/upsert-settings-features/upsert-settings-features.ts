@@ -1,13 +1,12 @@
+import type { TAiAssistanceMode } from '@shinefold/config/constants';
 import { getDb } from '@shinefold/db/client';
 import { settingsFeatures } from '@shinefold/db/schema/settings-features';
 import { isUndefined } from '@shinefold/utils/primitives';
+import { pickBy } from 'remeda';
 
 import type { TSettingsFeaturesResult } from '../get-settings-features';
 
-// A field absent from the input is left untouched on `UPDATE` (and falls
-// back to the column's own Postgres default on the first `INSERT` for a
-// tenant) — each capability toggle saves independently, so one save must
-// never flip a toggle the caller didn't touch.
+// A field absent from the input is left untouched on update, so one save never changes a setting the caller didn't send.
 export type TUpdateSettingsFeaturesInput = {
   readerAccountsEnabled?: boolean;
   commentsEnabled?: boolean;
@@ -17,49 +16,15 @@ export type TUpdateSettingsFeaturesInput = {
   analyticsEnabled?: boolean;
   consentBannerEnabled?: boolean;
   contactFormEnabled?: boolean;
+  aiAssistanceMode?: TAiAssistanceMode;
 };
-
-type TSettingsFeaturesWritable = Partial<typeof settingsFeatures.$inferInsert>;
-
-function presentFields(
-  input: TUpdateSettingsFeaturesInput,
-): TSettingsFeaturesWritable {
-  const fields: TSettingsFeaturesWritable = {};
-
-  if (!isUndefined(input.readerAccountsEnabled)) {
-    fields.readerAccountsEnabled = input.readerAccountsEnabled;
-  }
-  if (!isUndefined(input.commentsEnabled)) {
-    fields.commentsEnabled = input.commentsEnabled;
-  }
-  if (!isUndefined(input.ratingsEnabled)) {
-    fields.ratingsEnabled = input.ratingsEnabled;
-  }
-  if (!isUndefined(input.bookmarksEnabled)) {
-    fields.bookmarksEnabled = input.bookmarksEnabled;
-  }
-  if (!isUndefined(input.newsletterEnabled)) {
-    fields.newsletterEnabled = input.newsletterEnabled;
-  }
-  if (!isUndefined(input.analyticsEnabled)) {
-    fields.analyticsEnabled = input.analyticsEnabled;
-  }
-  if (!isUndefined(input.consentBannerEnabled)) {
-    fields.consentBannerEnabled = input.consentBannerEnabled;
-  }
-  if (!isUndefined(input.contactFormEnabled)) {
-    fields.contactFormEnabled = input.contactFormEnabled;
-  }
-
-  return fields;
-}
 
 export async function upsertSettingsFeatures(
   tenantId: string,
   input: TUpdateSettingsFeaturesInput,
 ): Promise<TSettingsFeaturesResult> {
   const db = getDb();
-  const fields = presentFields(input);
+  const fields = pickBy(input, (value) => !isUndefined(value));
 
   const [row] = await db
     .insert(settingsFeatures)
