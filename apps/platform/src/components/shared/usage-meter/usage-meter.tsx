@@ -2,24 +2,39 @@
 
 import { Meter } from '@base-ui/react/meter';
 import type { TMeterTone } from '@platform/constants/meter';
-import { LOCALE_BCP47_TAGS, type TNamedControlAria } from '@shinefold/config';
+import {
+  LOCALE_BCP47_TAGS,
+  SIZE,
+  type TNamedControlAria,
+} from '@shinefold/config';
 import { useLocale } from 'next-intl';
 
-import { usageMeterVariants } from './usage-meter-variants';
+import {
+  type TUsageMeterVariants,
+  usageMeterVariants,
+} from './usage-meter-variants';
 
 export type TUsageMeterProps = {
   value: number;
   max: number;
   aria: TNamedControlAria;
   tone: TMeterTone;
+  size?: TUsageMeterVariants['size'];
 };
 
-export const UsageMeter = ({ value, max, aria, tone }: TUsageMeterProps) => {
+export const UsageMeter = ({
+  value,
+  max,
+  aria,
+  tone,
+  size = SIZE.MD,
+}: TUsageMeterProps) => {
   const locale = useLocale();
   const { label, labelledBy, describedBy } = aria;
   const { root, track, indicator } = usageMeterVariants({
     tone,
     isFull: value >= max,
+    size,
   });
 
   return (

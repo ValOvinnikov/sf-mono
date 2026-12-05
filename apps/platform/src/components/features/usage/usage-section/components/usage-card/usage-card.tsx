@@ -3,12 +3,11 @@ import { CardFooterNote } from '@platform/components/shared/card-footer-note';
 import { TextLink } from '@platform/components/shared/text-link';
 import { loadUsageMeters } from '@platform/server/usage/load-usage-meters';
 import type { TUsageLinks } from '@platform/server/usage/usage-meter-sources';
-import { DAY_MONTH_LONG_UTC } from '@platform/utils/date-format-options/date-format-options';
+import { allowanceResetsOn } from '@platform/utils/allowance-resets-on/allowance-resets-on';
 import { env } from '@platform/utils/env/env';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { toPricingPageUrl } from '@platform/utils/pricing-page-url/pricing-page-url';
 import { TENANT_PLAN } from '@shinefold/config';
-import { utcNextMonthStart } from '@shinefold/utils/date';
 import { getFormatter, getTranslations } from 'next-intl/server';
 
 import { UsageRow } from './components/usage-row/usage-row';
@@ -30,10 +29,7 @@ export const UsageCard = async ({
     getTranslations('usageCard'),
     getFormatter(),
   ]);
-  const resetsOn = format.dateTime(
-    utcNextMonthStart(new Date()),
-    DAY_MONTH_LONG_UTC,
-  );
+  const resetsOn = allowanceResetsOn(format);
   const plansUrl =
     hasPlansFooter && tenant.plan !== TENANT_PLAN.GROWTH
       ? toPricingPageUrl({

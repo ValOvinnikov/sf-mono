@@ -2,7 +2,7 @@
 
 import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
 import { ModuleTypeGlyph } from '@platform/components/features/content-editor/module-type-glyph/module-type-glyph';
-import { RadioRowOption } from '@platform/components/features/content-editor/radio-row-option';
+import { RadioRowOption } from '@platform/components/shared/radio-row-option';
 import { CONTENT_GLYPH_SIZE } from '@platform/constants/content-glyph';
 import type { TLibraryModule } from '@platform/server/content/list-library-modules-action';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
@@ -32,25 +32,27 @@ export const LibraryModuleOption = ({
     <RadioRowOption
       ref={ref}
       value={id}
-      lockReason={lockReason}
       label={titleOf(libraryModule)}
+      description={{
+        lockReason,
+        detail: (
+          <>
+            <span>{kindOf(type)}</span>
+            <span>
+              <ContentLanguages
+                languages={languages}
+                missingLanguages={missingLanguages}
+              />
+            </span>
+            <span>
+              {useCount > 0
+                ? tSections('usedOn', { count: useCount })
+                : t('notUsed')}
+            </span>
+          </>
+        ),
+      }}
       glyph={<ModuleTypeGlyph type={type} size={CONTENT_GLYPH_SIZE.ROW} />}
-      detail={
-        <>
-          <span>{kindOf(type)}</span>
-          <span>
-            <ContentLanguages
-              languages={languages}
-              missingLanguages={missingLanguages}
-            />
-          </span>
-          <span>
-            {useCount > 0
-              ? tSections('usedOn', { count: useCount })
-              : t('notUsed')}
-          </span>
-        </>
-      }
       isSelected={isSelected}
     />
   );

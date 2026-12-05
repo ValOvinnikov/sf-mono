@@ -545,8 +545,9 @@ page's own language).
   each switch also writes its value to every translation's draft
   (`matchGuideSettingAction`), so `SETTING_MATCHES_DEFAULT_LANGUAGE` holds; a
   failure there shows a toast to switch it again.
-- The guide routes are framing routes like the page editor, so every link
-  loads one as a whole document.
+- The guide routes are framing routes like the page editor, so a link from a
+  screen without that policy loads one as a whole document, and a link from
+  another editor moves in place.
 - A landing page that is a guide's top page or sits inside one shows a Guide
   card first in its editor: "This page is the top of {title}." or "This page
   is part of {title}.", with "Open guide".
@@ -784,6 +785,14 @@ and Publish as the standard view, laid out in two columns.
   Edit, and every state without one offers "Write it yourself". A summary
   arriving is announced in the form's polite live region. On an archived site
   it shows the word count and no buttons.
+- With the site's AI assistance mode Off (`isAiOff` on the read, from
+  `getAiAssistanceMode`), the card mentions no AI: no Review, Write again,
+  Write one or "{left} of {total} left this month", no "written for you"
+  note and no "Writing a summary…" after a first publish. A summary already
+  in the draft stays as text with Edit and its word count; a post without one
+  says "No summary yet." and offers "Write it yourself".
+  `write-post-summary-again-action.ts` refuses it as `AI_OFF` before
+  anything is sent.
 - Review, Edit and Write it yourself open `summary-dialog/` on the shared
   `Dialog` (a bottom sheet below `md`): the stored summary, read again as it
   opens, in `RichTextField` with the summary's shape (paragraphs, both lists,
@@ -816,8 +825,8 @@ and Publish as the standard view, laid out in two columns.
   is live." on an unpublished or scheduled post, and with "You've used this
   month's {total} summaries. More on {date}." (`utcNextMonthStart`) once the
   allowance is used. `write-post-summary-again-action.ts` refuses an archived
-  site (`ARCHIVED`), a post that is not live (`NOT_LIVE`) or a used allowance
-  (`ALLOWANCE_USED`) from `loadPostSummary`, then `POST`s `{ tenantId,
+  site (`ARCHIVED`), AI assistance Off (`AI_OFF`), a post that is not live
+  (`NOT_LIVE`) or a used allowance (`ALLOWANCE_USED`) from `loadPostSummary`, then `POST`s `{ tenantId,
 postId }` to the web app's `/api/generate-skim/regenerate`
   (./skim-pipeline.md) through `postToWebApp`, waiting up to 90 seconds: 200
   is `SUCCESS`; a 403 is `ALLOWANCE_USED` only when a fresh count shows the
@@ -980,15 +989,29 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   where it and Publish are equal halves (`ContentEditorView`'s
   `hasPreviewPane`). Its button, `content-editor/open-preview-button/`, and
   its label are the post editor's too.
-- The page editor and guide routes, dashboard and operator, are in
+- The page, guide and template editor routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the
   site-wide one. That policy comes from a response header, so it applies only
-  to a full page load: every way into a page editor loads the whole
-  document — the app's `Link` (`GuardedLink`) and every navigation the
-  unsaved-changes guard or a new or duplicated page makes go through
-  `navigateTo`, which loads a route `isFramingRoute` matches with
-  `loadDocument`, never `router.push`, after the guard has saved. Each refresh signs a token and makes one uncached draft
+  to a full page load, and a client-side navigation keeps the policy of the
+  page it starts on. The app's `Link` (`GuardedLink`) and every navigation
+  the unsaved-changes guard or a new or duplicated page makes go through
+  `navigateTo`, after the guard has saved: `needsNewDocument(from, to)` loads
+  the whole document (`loadDocument`) only when the target frames the site
+  and the current page does not, as from the Pages or Templates list.
+  Between two editors it is a `router.push` inside the unsaved-changes
+  provider's transition: the sidebar, header and preview stay on screen, and
+  `ViewSplit` dims its edit column, makes it `inert` and `aria-busy`, and announces
+  "Loading the page…" until the next editor arrives. The editors sit under no `loading.tsx`
+  of their own section: the Pages and Templates lists keep their
+  `PageSkeleton` inside a `(list)` route group, and the page editor has its
+  own `content/pages/<documentId>` route beside the section editors'
+  `[section]/[documentId]`, whose skeleton stays for posts and the other
+  sections. So page → page, guide → page and template → template keep the
+  header and cards on screen; a move across sections (page ↔ template)
+  crosses `content/loading.tsx` and still shows `PageSkeleton` while the next
+  editor loads. The preview reloads in the new editor when it arrives.
+  Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
 

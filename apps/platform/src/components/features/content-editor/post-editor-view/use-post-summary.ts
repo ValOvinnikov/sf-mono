@@ -22,15 +22,16 @@ export type TPostSummarySetup = {
 };
 
 const toSummaryState = (
-  { summary, isToReview, publication }: TPostSummaryRead,
+  { summary, isToReview, publication, isAiOff }: TPostSummaryRead,
   isWriting: boolean,
 ): TPostSummaryState => {
   if (isWriting) return POST_SUMMARY_STATE.WRITING;
   if (hasBlockText(summary)) {
-    return isToReview
+    return isToReview && !isAiOff
       ? POST_SUMMARY_STATE.TO_REVIEW
       : POST_SUMMARY_STATE.HAS_SUMMARY;
   }
+  if (isAiOff) return POST_SUMMARY_STATE.NO_SUMMARY;
   if (publication === POST_PUBLICATION.UNPUBLISHED) {
     return POST_SUMMARY_STATE.BEFORE_FIRST_PUBLISH;
   }
@@ -75,6 +76,7 @@ export const usePostSummary = (
       if (
         wasUnpublished &&
         next?.publication === POST_PUBLICATION.LIVE &&
+        !next.isAiOff &&
         !hasBlockText(next.summary)
       ) {
         setIsWriting(true);

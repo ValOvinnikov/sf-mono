@@ -541,4 +541,54 @@ describe(`<${PostEditorView.name}/> summary`, () => {
       expect(summary.writeAgain).not.toHaveBeenCalled();
     });
   });
+  describe('with AI assistance off', () => {
+    it('offers Edit, and neither Write again nor the count, for a written summary', () => {
+      setup(mockPostSummarySetup({ ...MOCK_TO_REVIEW, isAiOff: true }));
+      const card = summaryCard();
+      const edit = cardButton(EDIT);
+      const writeAgain = within(card).queryByRole('button', {
+        name: WRITE_AGAIN,
+      });
+
+      expect(edit).toBeVisible();
+      expect(writeAgain).not.toBeInTheDocument();
+      expect(card).not.toHaveTextContent(NOT_PUBLISHED_BADGE);
+      expect(card).not.toHaveTextContent(
+        t('allowance', MOCK_SUMMARY_ALLOWANCE),
+      );
+    });
+
+    it('promises no summary before the first publish', () => {
+      setup(
+        mockPostSummarySetup(
+          mockPostSummaryRead({
+            publication: POST_PUBLICATION.UNPUBLISHED,
+            isAiOff: true,
+          }),
+        ),
+      );
+      const card = summaryCard();
+
+      expect(card).toHaveTextContent(NO_SUMMARY_NOTE);
+      expect(card).not.toHaveTextContent(FIRST_PUBLISH_NOTE);
+    });
+
+    it('waits for no summary after the first publish', async () => {
+      const summary = mockPostSummarySetup(
+        mockPostSummaryRead({ isAiOff: true }),
+      );
+      summary.read.mockResolvedValue({ ...MOCK_LIVE_EMPTY, isAiOff: true });
+      setup(summary, CONTENT_DOCUMENT_STATUS.DRAFT);
+      const [publish] = screen.getAllByRole('button', { name: PUBLISH_ACTION });
+
+      await user.click(publish!);
+
+      await waitFor(() => {
+        expect(summary.read).toHaveBeenCalled();
+      });
+      const writing = screen.queryByRole('status', { name: WRITING });
+
+      expect(writing).not.toBeInTheDocument();
+    });
+  });
 });

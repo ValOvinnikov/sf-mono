@@ -1965,6 +1965,31 @@
     "analyticsIdInvalid": {
       "GOOGLE_ANALYTICS": "Voer een metings-ID in: G- gevolgd door hoofdletters en cijfers, zoals G-A1B2C3D4E5.",
       "PLAUSIBLE": "Voer alleen een domein in, zonder https:// of pad, zoals example.com."
+    },
+    "aiAssistance": {
+      "title": "AI-hulp",
+      "description": "AI kan de routinetekst van een bericht voorstellen. Alles wat het schrijft is een voorstel dat je kunt aanpassen, en elk veld kun je zelf invullen.",
+      "modeLabel": {
+        "AUTOMATIC": "Automatisch",
+        "ON_REQUEST": "Op verzoek",
+        "OFF": "Uit"
+      },
+      "modeDescription": {
+        "AUTOMATIC": "Vult de velden die je leeg liet wanneer een bericht wordt gepubliceerd. Je ziet de lijst vooraf en kunt het resultaat achteraf nakijken.",
+        "ON_REQUEST": "Naast elk veld dat AI kan invullen staat een knop Voorstellen. Er wordt niets geschreven tot je erop drukt.",
+        "OFF": "Nergens AI-knoppen, en niets van je inhoud wordt naar AI gestuurd."
+      },
+      "rulesLabel": "Wat AI-hulp wel en niet doet",
+      "rules": {
+        "fillsEmpty": "Vult alleen lege velden. Wat iemand heeft geschreven, verandert het nooit.",
+        "marksSuggested": "Markeert wat het heeft ingevuld als Voorgesteld tot iemand het houdt of bewerkt.",
+        "covers": "Omvat de inleiding, meta- en socialeteksten, alt-tekst van afbeeldingen, onderwerp, tags en de samenvatting van het bericht."
+      },
+      "countLabel": "AI-hulp deze maand",
+      "countLeft": "{left} van {total} over · meer op {date}",
+      "meterLabel": "{used} van {total} keer AI-hulp gebruikt",
+      "countHint": "Eén keer hulp is één ingevuld veld of één geschreven samenvatting.",
+      "plansLink": "Bekijk wat elk abonnement bevat"
     }
   },
   "languagePicker": {
@@ -1978,7 +2003,8 @@
     "postTab": "Bericht",
     "detailsTab": "Details",
     "moduleTab": "Nieuwe module",
-    "libraryTab": "Uit de bibliotheek"
+    "libraryTab": "Uit de bibliotheek",
+    "editLoading": "Pagina laden…"
   },
   "languageNames": {
     "EN": "Engels",
