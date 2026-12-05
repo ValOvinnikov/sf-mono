@@ -14,9 +14,9 @@ export const aiMarkVariants = tv({
     size: {
       [SIZE.XS]: { root: ['size-3.5'] },
       [SIZE.SM]: { root: ['size-4'] },
-      [SIZE.MD]: { root: ['size-5'] },
-      [SIZE.LG]: { root: ['size-6'] },
-      [SIZE.XL]: { root: ['size-12'] },
+      [SIZE.LG]: { root: ['size-5'] },
+      [SIZE.XL]: { root: ['size-6'] },
+      [SIZE.XXL]: { root: ['size-12'] },
     },
     tone: {
       [SPINNER_TONE.TEXT]: {
@@ -37,7 +37,7 @@ export const aiMarkVariants = tv({
     },
   },
   defaultVariants: {
-    size: SIZE.SM,
+    size: SIZE.XS,
     tone: SPINNER_TONE.TEXT,
   },
 });

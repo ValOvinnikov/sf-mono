@@ -32,21 +32,18 @@ const MARK_TONES = [
 const MARK_SIZES = [
   { name: NAME.MARK_14, size: SIZE.XS },
   { name: NAME.MARK_16, size: SIZE.SM },
-  { name: NAME.MARK_20, size: SIZE.MD },
-  { name: NAME.MARK_24, size: SIZE.LG },
-  { name: NAME.MARK_48, size: SIZE.XL },
+  { name: NAME.MARK_20, size: SIZE.LG },
+  { name: NAME.MARK_24, size: SIZE.XL },
+  { name: NAME.MARK_48, size: SIZE.XXL },
 ] as const;
 
 const SPINNER_SIZES = [
-  { name: NAME.SPINNER_14, size: SIZE.SM },
+  { name: NAME.SPINNER_14, size: SIZE.XS },
   { name: NAME.SPINNER_18, size: SIZE.MD },
-  { name: NAME.SPINNER_24, size: SIZE.LG },
+  { name: NAME.SPINNER_24, size: SIZE.XL },
 ] as const;
 
-const SWAPS = [
-  { markSize: SIZE.XS, spinnerSize: SIZE.SM },
-  { markSize: SIZE.LG, spinnerSize: SIZE.LG },
-] as const;
+const SWAP_SIZES = [undefined, SIZE.XS, SIZE.XL] as const;
 
 type TSpecimenProps = IWithChildren &
   IWithClassName & {
@@ -92,7 +89,7 @@ describe(`<${AiMark.name}/> against the AiMark board`, () => {
                 : undefined
             }
           >
-            <AiMark size={SIZE.XL} tone={tone} />
+            <AiMark size={SIZE.XXL} tone={tone} />
           </Specimen>
         ))}
       </div>,
@@ -144,9 +141,9 @@ describe(`<${AiMark.name}/> against the AiMark board`, () => {
     });
   });
 
-  it.each(SWAPS)(
-    'keeps the word beside it in place when a $markSize mark becomes a $spinnerSize spinner',
-    async ({ markSize, spinnerSize }) => {
+  it.each(SWAP_SIZES)(
+    'keeps the word beside it in place when the mark becomes the spinner at size %s',
+    async (size) => {
       const row = (glyph: React.ReactNode) => (
         <span className="inline-flex items-center gap-1.5">
           {glyph}
@@ -154,14 +151,12 @@ describe(`<${AiMark.name}/> against the AiMark board`, () => {
         </span>
       );
       const { rerender } = await renderScreen(
-        row(<AiMark size={markSize} />),
+        row(<AiMark size={size} />),
         DEVICE,
       );
       const before = boxOfText(MOCK_WORD);
 
-      rerender(
-        row(<AiSpinner label={MOCK_SPINNER_LABEL} size={spinnerSize} />),
-      );
+      rerender(row(<AiSpinner label={MOCK_SPINNER_LABEL} size={size} />));
 
       expect(boxOfText(MOCK_WORD)).toStrictEqual(before);
     },

@@ -23,9 +23,9 @@ export const aiSpinnerVariants = tv({
   },
   variants: {
     size: {
-      [SIZE.SM]: { root: ['size-3.5'] },
+      [SIZE.XS]: { root: ['size-3.5'] },
       [SIZE.MD]: { root: ['size-4.5'] },
-      [SIZE.LG]: { root: ['size-6'] },
+      [SIZE.XL]: { root: ['size-6'] },
     },
     tone: {
       [SPINNER_TONE.TEXT]: {
@@ -46,7 +46,7 @@ export const aiSpinnerVariants = tv({
     },
   },
   defaultVariants: {
-    size: SIZE.MD,
+    size: SIZE.XS,
     tone: SPINNER_TONE.TEXT,
   },
 });
