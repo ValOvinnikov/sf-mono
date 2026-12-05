@@ -2,27 +2,18 @@ import en from '@platform/i18n/messages/en.json';
 import { mockAdmin } from '@platform/testing/admins/fixtures';
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import { mockDbConstants } from '@platform/testing/mock-db-constants';
-import {
-  mockGetAiAssistanceMode,
-  noAiAssistsQueries,
-} from '@platform/testing/settings-features/ai-assistance-queries';
+import { featuresPageQueries } from '@platform/testing/settings-features/features-page-queries';
 import { mockUnsavedSettingsFeaturesAndPreset } from '@platform/testing/settings-features/fixtures';
 import { mockTenant, MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { noEntitlementGrantQueries } from '@platform/testing/tenants/no-entitlement-grant-queries';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
-import type { getSettingsFeaturesAndPreset } from '@shinefold/db/queries/settings-features';
+import { queries } from '@shinefold/db';
 
 import FeaturesPage from './page';
 
-const {
-  getAdminByUserIdMock,
-  getTenantByIdMock,
-  getSettingsFeaturesAndPresetMock,
-} = vi.hoisted(() => ({
+const { getAdminByUserIdMock, getTenantByIdMock } = vi.hoisted(() => ({
   getAdminByUserIdMock: vi.fn(),
   getTenantByIdMock: vi.fn(),
-  getSettingsFeaturesAndPresetMock:
-    vi.fn<typeof getSettingsFeaturesAndPreset>(),
 }));
 
 vi.mock('@platform/server/auth/auth');
@@ -33,16 +24,14 @@ vi.mock('@shinefold/db', async () => ({
   ...(await mockDbConstants()),
   queries: {
     ...noEntitlementGrantQueries(),
-    ...noAiAssistsQueries(),
+    ...featuresPageQueries(),
     admins: { getAdminByUserId: getAdminByUserIdMock },
     tenants: { getTenantById: getTenantByIdMock },
-    settingsFeatures: {
-      getSettingsFeaturesAndPreset: getSettingsFeaturesAndPresetMock,
-      getAiAssistanceMode: mockGetAiAssistanceMode(),
-    },
-    tenantAnalytics: { getStoredTenantAnalytics: vi.fn() },
   },
 }));
+
+const { getSettingsFeaturesAndPreset: getSettingsFeaturesAndPresetMock } =
+  vi.mocked(queries.settingsFeatures);
 
 const setup = customRenderAsync(FeaturesPage, {
   params: Promise.resolve({ tenantId: MOCK_TENANT_ID }),

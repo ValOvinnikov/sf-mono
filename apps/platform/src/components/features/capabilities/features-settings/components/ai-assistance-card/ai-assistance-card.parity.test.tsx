@@ -36,7 +36,7 @@ describe(`<${AiAssistanceCard.name}/> against the AiPublish board`, () => {
           <AiAssistanceCard
             mode={AI_ASSISTANCE_MODE.ON_REQUEST}
             onModeChange={vi.fn()}
-            {...mockAiAssistance()}
+            aiAssistance={mockAiAssistance()}
           />
         </div>
       </SettingsFormProvider>,

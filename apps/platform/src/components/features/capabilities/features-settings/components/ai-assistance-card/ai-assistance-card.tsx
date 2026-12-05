@@ -3,8 +3,8 @@
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { Card } from '@platform/components/shared/card';
 import { Icon } from '@platform/components/shared/icon';
+import { RadioRowOption } from '@platform/components/shared/radio-row-option';
 import { useSettingsFormState } from '@platform/context/settings-form-provider';
-import type { TUsageReading } from '@platform/utils/usage-summary/usage-summary';
 import { ICONS } from '@shinefold/config';
 import {
   AI_ASSISTANCE_MODE,
@@ -14,23 +14,23 @@ import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
 import { aiAssistanceCardVariants } from './ai-assistance-card-variants';
-import { AiAssistCount } from './components/ai-assist-count/ai-assist-count';
-import { AiAssistanceModeOption } from './components/ai-assistance-mode-option/ai-assistance-mode-option';
+import {
+  AiAssistCount,
+  type TAiAssistance,
+} from './components/ai-assist-count/ai-assist-count';
 
 const AI_ASSISTANCE_RULES = ['fillsEmpty', 'marksSuggested', 'covers'] as const;
 
 export type TAiAssistanceCardProps = {
   mode: TAiAssistanceMode;
   onModeChange: (mode: TAiAssistanceMode) => void;
-  assists: TUsageReading;
-  plansHref?: string;
+  aiAssistance: TAiAssistance;
 };
 
 export const AiAssistanceCard = ({
   mode,
   onModeChange,
-  assists,
-  plansHref,
+  aiAssistance,
 }: TAiAssistanceCardProps) => {
   const t = useTranslations('featuresSettings.aiAssistance');
   const { isArchived, isPending } = useSettingsFormState();
@@ -48,15 +48,18 @@ export const AiAssistanceCard = ({
         <RadioGroup
           aria-labelledby={titleId}
           value={mode}
-          onValueChange={(value) => onModeChange(value as TAiAssistanceMode)}
+          onValueChange={(next: TAiAssistanceMode) => onModeChange(next)}
           disabled={isArchived || isPending}
           className={options()}
         >
           {Object.values(AI_ASSISTANCE_MODE).map((option) => (
-            <AiAssistanceModeOption
+            <RadioRowOption
               key={option}
-              mode={option}
+              value={option}
+              label={t(`modeLabel.${option}`)}
+              detail={t(`modeDescription.${option}`)}
               isSelected={mode === option}
+              isCompact={true}
             />
           ))}
         </RadioGroup>
@@ -68,7 +71,7 @@ export const AiAssistanceCard = ({
             </li>
           ))}
         </ul>
-        <AiAssistCount reading={assists} plansHref={plansHref} />
+        <AiAssistCount aiAssistance={aiAssistance} />
       </Card.Body>
     </Card>
   );

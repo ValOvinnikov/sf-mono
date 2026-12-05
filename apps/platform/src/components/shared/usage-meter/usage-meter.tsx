@@ -9,14 +9,17 @@ import {
 } from '@shinefold/config';
 import { useLocale } from 'next-intl';
 
-import { usageMeterVariants } from './usage-meter-variants';
+import {
+  type TUsageMeterVariants,
+  usageMeterVariants,
+} from './usage-meter-variants';
 
 export type TUsageMeterProps = {
   value: number;
   max: number;
   aria: TNamedControlAria;
   tone: TMeterTone;
-  size?: typeof SIZE.SM | typeof SIZE.MD;
+  size?: TUsageMeterVariants['size'];
 };
 
 export const UsageMeter = ({

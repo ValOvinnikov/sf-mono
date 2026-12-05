@@ -3,7 +3,9 @@ import messages from '@platform/i18n/messages/en.json';
 import { updateAiAssistanceModeAction } from '@platform/server/settings-features/update-ai-assistance-mode-action';
 import { updateFeaturesAction } from '@platform/server/settings-features/update-features-action';
 import { screen } from '@platform/testing/custom-render';
+import { SAVING } from '@platform/testing/render-in-settings-form';
 import {
+  CONTACT_FORM_LABEL,
   prepareFeaturesSettings,
   saveFeaturesSettings,
   setupFeaturesSettings as setup,
@@ -13,7 +15,10 @@ import {
   MOCK_AI_ASSISTS_USED,
   MOCK_PLANS_HREF,
 } from '@platform/testing/settings-features/fixtures';
-import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import {
+  MOCK_ARCHIVED_AT,
+  MOCK_TENANT_ID,
+} from '@platform/testing/tenants/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
   AI_ASSISTANCE_MODE,
@@ -42,59 +47,121 @@ describe(`<${FeaturesSettings.name}/> AI assistance card`, () => {
 
   beforeEach(() => {
     ({ user } = prepareFeaturesSettings());
-    setup();
   });
 
-  it('selects the saved mode', () => {
-    const onRequest = modeOption(AI_ASSISTANCE_MODE.ON_REQUEST);
-
-    expect(onRequest).toBeChecked();
-  });
-
-  it('saves a newly chosen mode alone', async () => {
-    const off = modeOption(AI_ASSISTANCE_MODE.OFF);
-
-    await user.click(off);
-    await saveFeaturesSettings(user);
-    const saved = await screen.findByText(alertSuccess);
-
-    expect(saved).toBeInTheDocument();
-    expect(updateAiAssistanceModeAction).toHaveBeenCalledWith(
-      MOCK_TENANT_ID,
-      AI_ASSISTANCE_MODE.OFF,
-    );
-    expect(updateFeaturesAction).not.toHaveBeenCalled();
-  });
-
-  it('says the save failed when the mode cannot be stored', async () => {
-    vi.mocked(updateAiAssistanceModeAction).mockResolvedValueOnce({
-      outcome: ACTION_OUTCOME.SERVER_ERROR,
+  describe('on a live site', () => {
+    beforeEach(() => {
+      setup();
     });
-    const automatic = modeOption(AI_ASSISTANCE_MODE.AUTOMATIC);
 
-    await user.click(automatic);
-    await saveFeaturesSettings(user);
-    const failed = await screen.findByText(alertError);
+    it('selects the saved mode', () => {
+      const onRequest = modeOption(AI_ASSISTANCE_MODE.ON_REQUEST);
 
-    expect(failed).toBeInTheDocument();
+      expect(onRequest).toBeChecked();
+    });
+
+    it('saves a newly chosen mode alone', async () => {
+      const off = modeOption(AI_ASSISTANCE_MODE.OFF);
+
+      await user.click(off);
+      await saveFeaturesSettings(user);
+      const saved = await screen.findByText(alertSuccess);
+
+      expect(saved).toBeInTheDocument();
+      expect(updateAiAssistanceModeAction).toHaveBeenCalledWith(
+        MOCK_TENANT_ID,
+        AI_ASSISTANCE_MODE.OFF,
+      );
+      expect(updateFeaturesAction).not.toHaveBeenCalled();
+    });
+
+    describe('when the mode cannot be stored', () => {
+      beforeEach(() => {
+        vi.mocked(updateAiAssistanceModeAction).mockResolvedValueOnce({
+          outcome: ACTION_OUTCOME.SERVER_ERROR,
+        });
+      });
+
+      it('says the save failed', async () => {
+        const automatic = modeOption(AI_ASSISTANCE_MODE.AUTOMATIC);
+
+        await user.click(automatic);
+        await saveFeaturesSettings(user);
+        const failed = await screen.findByText(alertError);
+
+        expect(failed).toBeInTheDocument();
+      });
+
+      it('saves only the mode on the next save once the toggles saved', async () => {
+        const contactForm = screen.getByRole('switch', {
+          name: CONTACT_FORM_LABEL,
+        });
+        const automatic = modeOption(AI_ASSISTANCE_MODE.AUTOMATIC);
+
+        await user.click(contactForm);
+        await user.click(automatic);
+        await saveFeaturesSettings(user);
+        await screen.findByText(alertError);
+        await saveFeaturesSettings(user);
+        const saved = await screen.findByText(alertSuccess);
+
+        expect(saved).toBeInTheDocument();
+        expect(updateFeaturesAction).toHaveBeenCalledOnce();
+        expect(updateAiAssistanceModeAction).toHaveBeenLastCalledWith(
+          MOCK_TENANT_ID,
+          AI_ASSISTANCE_MODE.AUTOMATIC,
+        );
+      });
+    });
+
+    it("shows this month's assists on a meter", () => {
+      const meter = screen.getByRole('meter');
+
+      expect(meter).toHaveAttribute(
+        ARIA_ATTRIBUTE.VALUENOW,
+        String(MOCK_AI_ASSISTS_USED),
+      );
+      expect(meter).toHaveAttribute(
+        ARIA_ATTRIBUTE.VALUEMAX,
+        String(MOCK_AI_ASSISTS_ALLOWANCE),
+      );
+    });
+
+    it('links to the plans', () => {
+      const plans = screen.getByRole('link', { name: plansLink });
+
+      expect(plans).toHaveAttribute('href', MOCK_PLANS_HREF);
+    });
+
+    it('locks the modes while the save is in flight', async () => {
+      vi.mocked(updateAiAssistanceModeAction).mockImplementationOnce(
+        () => new Promise(() => {}),
+      );
+      const off = modeOption(AI_ASSISTANCE_MODE.OFF);
+
+      await user.click(off);
+      await saveFeaturesSettings(user);
+      await screen.findByRole('button', { name: SAVING });
+
+      const automatic = modeOption(AI_ASSISTANCE_MODE.AUTOMATIC);
+      await user.click(automatic);
+
+      expect(automatic).not.toBeChecked();
+      expect(off).toBeChecked();
+    });
   });
 
-  it("shows this month's assists on a meter", () => {
-    const meter = screen.getByRole('meter');
+  describe('on an archived site', () => {
+    beforeEach(() => {
+      setup({ archivedAt: MOCK_ARCHIVED_AT });
+    });
 
-    expect(meter).toHaveAttribute(
-      ARIA_ATTRIBUTE.VALUENOW,
-      String(MOCK_AI_ASSISTS_USED),
-    );
-    expect(meter).toHaveAttribute(
-      ARIA_ATTRIBUTE.VALUEMAX,
-      String(MOCK_AI_ASSISTS_ALLOWANCE),
-    );
-  });
+    it('keeps the saved mode when another is clicked', async () => {
+      const off = modeOption(AI_ASSISTANCE_MODE.OFF);
+      await user.click(off);
 
-  it('links to the plans', () => {
-    const plans = screen.getByRole('link', { name: plansLink });
-
-    expect(plans).toHaveAttribute('href', MOCK_PLANS_HREF);
+      expect(off).not.toBeChecked();
+      expect(modeOption(AI_ASSISTANCE_MODE.ON_REQUEST)).toBeChecked();
+    });
   });
 });

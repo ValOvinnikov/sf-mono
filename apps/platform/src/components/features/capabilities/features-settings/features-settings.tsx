@@ -13,7 +13,6 @@ import {
   SHOWN_CAPABILITY_TOGGLES,
   type TSettingsFeaturesValues,
 } from '@platform/utils/settings-features-fields/settings-features-fields';
-import type { TUsageReading } from '@platform/utils/usage-summary/usage-summary';
 import {
   ALERT_TYPE,
   CAPABILITY,
@@ -26,6 +25,7 @@ import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
 import { AiAssistanceCard } from './components/ai-assistance-card';
+import type { TAiAssistance } from './components/ai-assistance-card/components/ai-assist-count/ai-assist-count';
 import { AnalyticsSettingRow } from './components/analytics-setting-row';
 import { CapabilityToggleRow } from './components/capability-toggle-row';
 import { useFeaturesForm } from './use-features-form';
@@ -34,7 +34,7 @@ export type TFeaturesSettingsProps = {
   tenantId: string;
   entitlements: Pick<TTenantEntitlements, 'capabilities' | 'hasOwnAnalytics'>;
   grants: TGrantAccess<TCapability>;
-  aiAssistance: { assists: TUsageReading; plansHref?: string };
+  aiAssistance: TAiAssistance;
   initialValues: TFeaturesFormValues;
   savedAt?: Date;
   archivedAt?: Date;
@@ -150,7 +150,7 @@ export const FeaturesSettings = ({
         onModeChange={(aiAssistanceMode) =>
           setValues((prev) => ({ ...prev, aiAssistanceMode }))
         }
-        {...aiAssistance}
+        aiAssistance={aiAssistance}
       />
     </SettingsFormShell>
   );

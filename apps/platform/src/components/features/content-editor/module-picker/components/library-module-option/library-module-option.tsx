@@ -2,7 +2,7 @@
 
 import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
 import { ModuleTypeGlyph } from '@platform/components/features/content-editor/module-type-glyph/module-type-glyph';
-import { RadioRowOption } from '@platform/components/features/content-editor/radio-row-option';
+import { RadioRowOption } from '@platform/components/shared/radio-row-option';
 import { MODULE_TYPE_GLYPH_SIZE } from '@platform/constants/module-type-glyph';
 import type { TLibraryModule } from '@platform/server/content/list-library-modules-action';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';

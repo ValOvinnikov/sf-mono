@@ -13,6 +13,7 @@ export type TRadioRowOptionProps = {
   describedBy?: string;
   lockReason?: string;
   isSelected: boolean;
+  isCompact?: boolean;
   ref?: Ref<TMaybeNull<HTMLButtonElement>>;
 };
 
@@ -24,6 +25,7 @@ export const RadioRowOption = ({
   describedBy,
   lockReason,
   isSelected,
+  isCompact = false,
   ref,
 }: TRadioRowOptionProps) => {
   const labelId = useId();
@@ -37,7 +39,11 @@ export const RadioRowOption = ({
     label: labelSlot,
     detail: detailSlot,
     lockReason: lockReasonSlot,
-  } = radioRowOptionVariants({ isSelected, isLocked: Boolean(lockReason) });
+  } = radioRowOptionVariants({
+    isSelected,
+    isLocked: Boolean(lockReason),
+    isCompact,
+  });
   const hasDescription = Boolean(detail || lockReason);
 
   return (

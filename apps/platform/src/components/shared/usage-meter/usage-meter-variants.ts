@@ -1,6 +1,7 @@
 import { METER_TONE } from '@platform/constants/meter';
 import { tv } from '@platform/utils/tv/tv';
 import { SIZE } from '@shinefold/config';
+import type { VariantProps } from 'tailwind-variants';
 
 export const usageMeterVariants = tv({
   slots: {
@@ -23,3 +24,5 @@ export const usageMeterVariants = tv({
     },
   },
 });
+
+export type TUsageMeterVariants = VariantProps<typeof usageMeterVariants>;

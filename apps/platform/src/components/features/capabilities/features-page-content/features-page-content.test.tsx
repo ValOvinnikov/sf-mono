@@ -4,6 +4,7 @@ import { expectArchivedOffersNoSave } from '@platform/testing/assert-archived-sa
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockDbConstants } from '@platform/testing/mock-db-constants';
+import { featuresPageQueries } from '@platform/testing/settings-features/features-page-queries';
 import {
   MOCK_AI_ASSISTS_USED,
   mockSettingsFeaturesValues,
@@ -21,51 +22,35 @@ import {
   ANALYTICS_PROVIDER,
   TENANT_PLAN,
 } from '@shinefold/config/constants';
+import { queries } from '@shinefold/db';
 import {
   DEFAULT_AI_ASSISTANCE_MODE,
   PLAN_ENTITLEMENTS,
 } from '@shinefold/db/constants';
-import type { countAiAssistsThisMonth } from '@shinefold/db/queries/ai-assists';
-import type {
-  getAiAssistanceMode,
-  getSettingsFeaturesAndPreset,
-} from '@shinefold/db/queries/settings-features';
-import type { getStoredTenantAnalytics } from '@shinefold/db/queries/tenant-analytics';
 import { MOCK_GOOGLE_ANALYTICS } from '@shinefold/db/testing/tenant-analytics/fixtures';
 import { mockEntitlementGrant } from '@shinefold/db/testing/tenant-entitlement-grants/mock-entitlement-grant';
 
 import { FeaturesPageContent } from './features-page-content';
 
-const {
-  getSettingsFeaturesAndPresetMock,
-  getStoredTenantAnalyticsMock,
-  getAiAssistanceModeMock,
-  countAiAssistsThisMonthMock,
-} = vi.hoisted(() => ({
-  getSettingsFeaturesAndPresetMock:
-    vi.fn<typeof getSettingsFeaturesAndPreset>(),
-  getStoredTenantAnalyticsMock: vi.fn<typeof getStoredTenantAnalytics>(),
-  getAiAssistanceModeMock: vi.fn<typeof getAiAssistanceMode>(),
-  countAiAssistsThisMonthMock: vi.fn<typeof countAiAssistsThisMonth>(),
-}));
-
 vi.mock('@shinefold/db', async () => ({
   ...(await mockDbConstants()),
-  queries: {
-    settingsFeatures: {
-      getSettingsFeaturesAndPreset: getSettingsFeaturesAndPresetMock,
-      getAiAssistanceMode: getAiAssistanceModeMock,
-    },
-    tenantAnalytics: {
-      getStoredTenantAnalytics: getStoredTenantAnalyticsMock,
-    },
-    aiAssists: { countAiAssistsThisMonth: countAiAssistsThisMonthMock },
-  },
+  queries: featuresPageQueries(),
 }));
 
 vi.mock('@platform/server/auth/auth');
 
 vi.mock('@platform/utils/env/env');
+
+const {
+  getSettingsFeaturesAndPreset: getSettingsFeaturesAndPresetMock,
+  getAiAssistanceMode: getAiAssistanceModeMock,
+} = vi.mocked(queries.settingsFeatures);
+const { getStoredTenantAnalytics: getStoredTenantAnalyticsMock } = vi.mocked(
+  queries.tenantAnalytics,
+);
+const { countAiAssistsThisMonth: countAiAssistsThisMonthMock } = vi.mocked(
+  queries.aiAssists,
+);
 
 const { toggleLabel, analyticsIdLabel, aiAssistance } =
   messages.featuresSettings;

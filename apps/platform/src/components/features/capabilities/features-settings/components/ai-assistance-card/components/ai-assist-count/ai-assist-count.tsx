@@ -2,28 +2,32 @@ import { Text } from '@platform/components/shared/text';
 import { TextLink } from '@platform/components/shared/text-link';
 import { UsageMeter } from '@platform/components/shared/usage-meter';
 import { AI_ASSIST_COUNT_TEST_ID } from '@platform/constants/ai-assistance';
-import { METER_TONE } from '@platform/constants/meter';
-import { DAY_MONTH_LONG_UTC } from '@platform/utils/date-format-options/date-format-options';
+import { allowanceResetsOn } from '@platform/utils/allowance-resets-on/allowance-resets-on';
+import { usageMeterTone } from '@platform/utils/usage-meter-tone/usage-meter-tone';
 import {
   toUsageSummary,
   type TUsageReading,
 } from '@platform/utils/usage-summary/usage-summary';
 import { SIZE } from '@shinefold/config';
-import { utcNextMonthStart } from '@shinefold/utils/date';
 import { useFormatter, useTranslations } from 'next-intl';
 
 import { aiAssistCountVariants } from './ai-assist-count-variants';
 
-export type TAiAssistCountProps = {
-  reading: TUsageReading;
+export type TAiAssistance = {
+  assists: TUsageReading;
   plansHref?: string;
 };
 
-export const AiAssistCount = ({ reading, plansHref }: TAiAssistCountProps) => {
+export type TAiAssistCountProps = {
+  aiAssistance: TAiAssistance;
+};
+
+export const AiAssistCount = ({ aiAssistance }: TAiAssistCountProps) => {
   const t = useTranslations('featuresSettings.aiAssistance');
   const format = useFormatter();
-  const { allowance: total } = reading;
-  const { shown, left } = toUsageSummary(reading);
+  const { assists, plansHref } = aiAssistance;
+  const { allowance: total } = assists;
+  const { shown, left, level } = toUsageSummary(assists);
   const { root, top, label, remaining } = aiAssistCountVariants();
 
   return (
@@ -34,10 +38,7 @@ export const AiAssistCount = ({ reading, plansHref }: TAiAssistCountProps) => {
           {t('countLeft', {
             left,
             total,
-            date: format.dateTime(
-              utcNextMonthStart(new Date()),
-              DAY_MONTH_LONG_UTC,
-            ),
+            date: allowanceResetsOn(format),
           })}
         </Text>
       </div>
@@ -45,10 +46,10 @@ export const AiAssistCount = ({ reading, plansHref }: TAiAssistCountProps) => {
         value={shown}
         max={total}
         aria={{ label: t('meterLabel', { used: shown, total }) }}
-        tone={METER_TONE.BRAND}
+        tone={usageMeterTone({ level, isMonthly: true, isPaused: false })}
         size={SIZE.SM}
       />
-      <Text as="span" variant="hint">
+      <Text as="span" variant="meta">
         {t('countHint')}{' '}
         {plansHref && <TextLink href={plansHref}>{t('plansLink')}</TextLink>}
       </Text>
