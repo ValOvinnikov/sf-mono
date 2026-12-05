@@ -3,10 +3,15 @@ import type {
   TPageTreeRow,
   TPageTreeViewTarget,
 } from '@platform/utils/page-tree/page-tree';
-import { canAddSubPage } from '@platform/utils/page-tree-placement/page-tree-placement';
+import {
+  canAddSubPage,
+  findPageRow,
+} from '@platform/utils/page-tree-placement/page-tree-placement';
+import { isUntranslatedPage } from '@platform/utils/untranslated-page-tree/untranslated-page-tree';
 import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
 import { usePageForestEdit } from '@platform/utils/use-page-forest-edit/use-page-forest-edit';
 import { useState } from 'react';
+import { isDefined } from 'remeda';
 
 import type { TAddedPagesContext } from './added-pages-context';
 
@@ -31,7 +36,14 @@ export const useAddedPages = (
   return {
     ...edit,
     target,
-    canAddSubPage: (id) => canAddSubPage(edit.forest, id),
+    canAddSubPage: (id) => {
+      const row = findPageRow(edit.forest, id);
+      return (
+        isDefined(row) &&
+        !isUntranslatedPage(row) &&
+        canAddSubPage(edit.forest, id)
+      );
+    },
     isOpen: (id) => openIds.has(id),
     setIsOpen,
     addSubPage: (parentId) =>

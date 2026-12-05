@@ -18,6 +18,7 @@ const { EN, NL, FR } = LOCALE_ISO_CODES;
 const MOCK_ENGLISH_AND_DUTCH = [EN, NL] as const;
 const tContentLanguage = makeEnTranslator('contentLanguage');
 const tLanguageNames = makeEnTranslator('languageNames');
+const tContentList = makeEnTranslator('contentList');
 const contentLanguageFaker = createMockFaker(8515);
 
 export const DUTCH_QUERY = `${CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE}=${LOCALE_BCP47_TAGS.NL}`;
@@ -28,6 +29,9 @@ export const MOCK_KEPT_FRENCH: Partial<TContentLanguageState> = {
   live: [EN, NL],
   current: FR,
 };
+
+export const untranslatedFilterName = (count: number) =>
+  tContentList(`status.${CONTENT_LIST_STATUS.UNTRANSLATED}`, { count });
 
 export const languageSwitcherName = (language: TLocaleIsoCode) =>
   tContentLanguage('switcherLabel', { language: tLanguageNames(language) });

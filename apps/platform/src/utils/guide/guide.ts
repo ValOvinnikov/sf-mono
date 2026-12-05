@@ -6,6 +6,7 @@ import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { findPageTrail } from '@platform/utils/page-tree-placement/page-tree-placement';
+import { isUntranslatedPage } from '@platform/utils/untranslated-page-tree/untranslated-page-tree';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
 const UNPUBLISHED_CHANGES: readonly TContentDocumentStatus[] = [
@@ -14,7 +15,9 @@ const UNPUBLISHED_CHANGES: readonly TContentDocumentStatus[] = [
 ];
 
 export const guidePages = ({ children }: TPageTreeRow): TPageTreeRow[] =>
-  children.flatMap((chapter) => [chapter, ...chapter.children]);
+  children
+    .flatMap((chapter) => [chapter, ...chapter.children])
+    .filter((page) => !isUntranslatedPage(page));
 
 const hasUnpublishedChanges = ({ status }: TPageTreeRow) =>
   UNPUBLISHED_CHANGES.includes(status);

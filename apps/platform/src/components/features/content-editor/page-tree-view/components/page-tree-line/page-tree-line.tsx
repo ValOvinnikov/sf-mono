@@ -1,13 +1,16 @@
 import { ContentLanguageLink } from '@platform/components/features/content-editor/content-language-link';
 import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
+import { PageKindGlyph } from '@platform/components/features/content-editor/page-kind-glyph';
 import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { Icon } from '@platform/components/shared/icon';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { Text } from '@platform/components/shared/text';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
+import { CONTENT_GLYPH_SIZE } from '@platform/constants/content-glyph';
 import { ICON_SIZE } from '@platform/constants/icon';
 import { LOCKED_PAGE_TYPE } from '@platform/constants/page-tree';
+import { pageTreeRowKind } from '@platform/utils/page-kind/page-kind';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import { ICONS } from '@shinefold/config';
@@ -41,14 +44,27 @@ export const PageTreeLine = ({
   const t = useTranslations('pageTree');
   const tList = useTranslations('contentList');
   const title = usePageTreeTitle()(row);
-  const { id, type, href, address, languages, status, isGuide } = row;
+  const {
+    id,
+    type,
+    href,
+    address,
+    languages,
+    missingLanguages,
+    status,
+    isGuide,
+  } = row;
   const isLocked = type === LOCKED_PAGE_TYPE;
+  const kind = pageTreeRowKind(row);
   const classes = pageTreeLineVariants({ hasLanguages });
 
   return (
     <div className={classes.frame()} style={pageTreeDepthStyle(depth)}>
       <div className={classes.root()}>
-        <span className={classes.leading()}>{leading}</span>
+        <span className={classes.leading()}>
+          {leading}
+          {kind && <PageKindGlyph kind={kind} size={CONTENT_GLYPH_SIZE.ROW} />}
+        </span>
         <span className={classes.body()}>
           <span className={classes.heading()}>
             <ContentLanguageLink href={href} isPlain={true}>
@@ -91,7 +107,10 @@ export const PageTreeLine = ({
                     <span className={classes.columnName()}>
                       {tList('columnLanguages')}
                     </span>
-                    <ContentLanguages languages={languages} />
+                    <ContentLanguages
+                      languages={languages}
+                      missingLanguages={missingLanguages}
+                    />
                   </>
                 )}
               </span>

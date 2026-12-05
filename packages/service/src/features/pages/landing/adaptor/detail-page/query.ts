@@ -12,9 +12,9 @@ import {
   PAGE_MODULES_EXPRESSION,
   TEMPLATE_HERO_EXPRESSION,
 } from '@shinefold/service/shared/expressions/module/page-modules';
-import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
+import { pageHeadingBlockDraftFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
 import { moduleContentAlignmentLeftCenterFragment } from '@shinefold/service/shared/fragments/module/module-content-alignment';
-import { seoFragment } from '@shinefold/service/shared/fragments/seo/seo';
+import { seoDraftFragment } from '@shinefold/service/shared/fragments/seo/seo';
 import { translationsQuery } from '@shinefold/service/shared/localization/page-translations/translations';
 import type { TRawModule } from '@shinefold/service/shared/transformers/module/to-module';
 import type { TPageQueryParams } from '@shinefold/service/shared/types/page/page-query-params';
@@ -33,14 +33,14 @@ export const landingPageQuery = q
     path: sub.raw(LANDING_PAGE_PATH_EXPRESSION, pagePathParser.unwrap()),
     headingBlock: sub
       .field('headingBlock')
-      .project(pageHeadingBlockFragment)
-      .notNull(),
+      .project(pageHeadingBlockDraftFragment)
+      .nullable(true),
     ...moduleContentAlignmentLeftCenterFragment,
     hero: sub.raw<TMaybeNull<TRawModule<TPageLandingType>>>(
       TEMPLATE_HERO_EXPRESSION,
     ),
     modules: sub.raw<TRawModule<TPageLandingType>[]>(PAGE_MODULES_EXPRESSION),
-    seo: sub.field('seo').project(seoFragment).notNull(),
+    seo: sub.field('seo').project(seoDraftFragment).nullable(true),
     showSectionNavigation: sub.field('showSectionNavigation').nullable(true),
     sectionChain: sub.raw(
       LANDING_PAGE_SECTION_CHAIN_EXPRESSION,

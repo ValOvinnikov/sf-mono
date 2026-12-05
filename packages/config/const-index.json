@@ -322,6 +322,12 @@
         "file": "apps/platform/src/constants/content-list.ts"
       },
       {
+        "ref": "PAGE_KIND.TOPIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
+      },
+      {
         "ref": "SAMPLE_KIND.TOPIC",
         "scope": "app:platform",
         "from": "@platform/constants/sample-content",
@@ -340,6 +346,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/taxonomy.ts"
+      },
+      {
+        "ref": "PAGE_KIND.TAGS",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
       }
     ],
     "IMAGE_ALT": [
@@ -4796,6 +4808,12 @@
         "file": "apps/platform/src/constants/content-section-editors.ts"
       },
       {
+        "ref": "PAGE_KIND.POST",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
+      },
+      {
         "ref": "SAMPLE_KIND.POST",
         "scope": "app:platform",
         "from": "@platform/constants/sample-content",
@@ -5678,6 +5696,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/icon.ts"
+      },
+      {
+        "ref": "PAGE_KIND.TAG",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
       }
     ],
     "REDIRECT": [
@@ -7802,6 +7826,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/site-type.ts"
+      },
+      {
+        "ref": "PAGE_KIND.BLOG",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
       }
     ],
     "PORTFOLIO": [
@@ -8110,6 +8140,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/taxonomy.ts"
+      },
+      {
+        "ref": "PAGE_KIND.TOPICS",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
       }
     ],
     "ALPHABETICAL": [
@@ -9704,10 +9740,10 @@
         "file": "apps/platform/src/constants/accordion.ts"
       },
       {
-        "ref": "MODULE_TYPE_GLYPH_SIZE.ROW",
+        "ref": "CONTENT_GLYPH_SIZE.ROW",
         "scope": "app:platform",
-        "from": "@platform/constants/module-type-glyph",
-        "file": "apps/platform/src/constants/module-type-glyph.ts"
+        "from": "@platform/constants/content-glyph",
+        "file": "apps/platform/src/constants/content-glyph.ts"
       }
     ],
     "FOOT": [
@@ -11774,6 +11810,20 @@
         "file": "apps/platform/src/constants/content-export.ts"
       }
     ],
+    "TILE": [
+      {
+        "ref": "CONTENT_GLYPH_SIZE.TILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-glyph",
+        "file": "apps/platform/src/constants/content-glyph.ts"
+      },
+      {
+        "ref": "ICON_SOLO_LOOK.TILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
+      }
+    ],
     "language": [
       {
         "ref": "CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE",
@@ -12156,6 +12206,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/guide",
         "file": "apps/platform/src/constants/guide.ts"
+      },
+      {
+        "ref": "PAGE_KIND.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
       },
       {
         "ref": "RICH_TEXT_LINK_TARGET.PAGE",
@@ -13644,6 +13700,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/guide",
         "file": "apps/platform/src/constants/guide.ts"
+      },
+      {
+        "ref": "PAGE_KIND.GUIDE",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
       }
     ],
     "CHAPTER": [
@@ -13722,20 +13784,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/icon",
         "file": "apps/platform/src/constants/icon.ts"
-      }
-    ],
-    "TILE": [
-      {
-        "ref": "ICON_SOLO_LOOK.TILE",
-        "scope": "app:platform",
-        "from": "@platform/constants/icon",
-        "file": "apps/platform/src/constants/icon.ts"
-      },
-      {
-        "ref": "MODULE_TYPE_GLYPH_SIZE.TILE",
-        "scope": "app:platform",
-        "from": "@platform/constants/module-type-glyph",
-        "file": "apps/platform/src/constants/module-type-glyph.ts"
       }
     ],
     "PLAIN_IN_STACKED_ROW": [
@@ -14578,12 +14626,50 @@
         "file": "apps/platform/src/constants/owner-access.ts"
       }
     ],
+    "HOME": [
+      {
+        "ref": "PAGE_KIND.HOME",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
+      }
+    ],
+    "PARENT_PAGE": [
+      {
+        "ref": "PAGE_KIND.PARENT_PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
+      }
+    ],
     "LEGAL": [
+      {
+        "ref": "PAGE_KIND.LEGAL",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
+      },
       {
         "ref": "PAGE_TREE_GROUP.LEGAL",
         "scope": "app:platform",
         "from": "@platform/constants/page-tree",
         "file": "apps/platform/src/constants/page-tree.ts"
+      }
+    ],
+    "PRIVACY": [
+      {
+        "ref": "PAGE_KIND.PRIVACY",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
+      }
+    ],
+    "COOKIES": [
+      {
+        "ref": "PAGE_KIND.COOKIES",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-kind",
+        "file": "apps/platform/src/constants/page-kind.ts"
       }
     ],
     "AI_MARK": [
@@ -14629,6 +14715,14 @@
     "PAGE_EDITOR": [
       {
         "ref": "PARITY_BOARD.PAGE_EDITOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "PAGE_GLYPHS": [
+      {
+        "ref": "PARITY_BOARD.PAGE_GLYPHS",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"
@@ -14907,6 +15001,30 @@
     "missing-translation-note": [
       {
         "ref": "PAGE_EDITOR_BOARD_PARITY_NAME.MISSING_TRANSLATION_NOTE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "page-icon": [
+      {
+        "ref": "PAGE_GLYPHS_BOARD_PARITY_NAME.PAGE_ICON",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "section-row-icon": [
+      {
+        "ref": "PAGE_GLYPHS_BOARD_PARITY_NAME.SECTION_ROW_ICON",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "page-option-icon": [
+      {
+        "ref": "PAGE_GLYPHS_BOARD_PARITY_NAME.PAGE_OPTION_ICON",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"

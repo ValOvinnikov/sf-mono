@@ -1,3 +1,4 @@
+import { SANITY_PERSPECTIVE } from '@shinefold/config/constants';
 import type { TTenantSanityContext } from '@shinefold/service/sanity/query/query';
 
 export const MOCK_TENANT_PROJECT_ID = 'tenant-a';
@@ -19,3 +20,7 @@ export function mockTenant(
 }
 
 export const MOCK_TENANT = mockTenant();
+
+export const MOCK_DRAFT_TENANT = mockTenant({
+  perspective: SANITY_PERSPECTIVE.DRAFTS,
+});

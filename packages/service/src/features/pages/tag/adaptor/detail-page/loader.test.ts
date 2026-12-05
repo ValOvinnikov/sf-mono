@@ -24,7 +24,10 @@ import {
   mockRawHeadingBlock,
   mockRawSeo,
 } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import {
+  MOCK_DRAFT_TENANT,
+  mockTenant,
+} from '@shinefold/service/testing/tenant';
 
 import { getTagPageDocument } from './loader';
 import { tagPageQuery } from './query';
@@ -38,9 +41,12 @@ const MOCK_META_TITLE = faker.lorem.sentence();
 
 const tenant = mockTenant();
 
-async function loadPage(overrides: Parameters<typeof mockRawTagPage>[0] = {}) {
+async function loadPage(
+  overrides: Parameters<typeof mockRawTagPage>[0] = {},
+  readTenant = tenant,
+) {
   mockRun.mockResolvedValueOnce(mockRawTagPage(overrides));
-  const result = await getTagPageDocument(MOCK_TAG_SLUG, tenant);
+  const result = await getTagPageDocument(MOCK_TAG_SLUG, readTenant);
   if (!result) throw new Error('expected a tag page');
 
   return result;
@@ -60,6 +66,39 @@ describe(getTagPageDocument, () => {
       slug: MOCK_TAG_SLUG,
       description: MOCK_TAG_PAGE_DESCRIPTION,
     });
+  });
+
+  it('maps a brand-new draft with no heading or SEO to an empty heading', async () => {
+    const { headingBlock } = await loadPage(
+      { headingBlock: null, seo: null },
+      MOCK_DRAFT_TENANT,
+    );
+
+    expect(headingBlock.heading).toBe('');
+  });
+
+  describe('with no tag chosen', () => {
+    beforeEach(() => {
+      mockRun.mockResolvedValueOnce(mockRawTagPage({ tag: null }));
+    });
+
+    it('resolves a draft to no page', async () => {
+      expect(
+        await getTagPageDocument(MOCK_TAG_SLUG, MOCK_DRAFT_TENANT),
+      ).toBeUndefined();
+    });
+
+    it('rejects a published page', async () => {
+      await expect(getTagPageDocument(MOCK_TAG_SLUG, tenant)).rejects.toThrow();
+    });
+  });
+
+  it('rejects a published tag page with no heading block or SEO', async () => {
+    mockRun.mockResolvedValueOnce(
+      mockRawTagPage({ headingBlock: null, seo: null }),
+    );
+
+    await expect(getTagPageDocument(MOCK_TAG_SLUG, tenant)).rejects.toThrow();
   });
 
   it('leaves the seo description unset when none is authored', async () => {

@@ -1,12 +1,12 @@
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config';
 import { toPageTranslations } from '@shinefold/service/shared/localization/page-translations/to-page-translations';
+import { resolveDraftHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/resolve-draft-heading-block';
 import { toHeadingAlignment } from '@shinefold/service/shared/transformers/heading-block/to-heading-alignment';
-import { toHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-heading-block';
 import {
   toHeroSlot,
   toModule,
 } from '@shinefold/service/shared/transformers/module/to-module';
-import { resolveSeo } from '@shinefold/service/shared/transformers/seo/resolve-seo';
+import { resolveDraftSeo } from '@shinefold/service/shared/transformers/seo/resolve-draft-seo';
 
 import type { TRawLandingPage } from './query';
 import {
@@ -54,15 +54,21 @@ function toAdjacentPages({
   };
 }
 
-export function toLandingPage(raw: TRawLandingPage): TLandingPageDocument {
+export function toLandingPage(
+  raw: TRawLandingPage,
+  isDraft: boolean,
+): TLandingPageDocument {
+  const read = { isDraft, documentType: 'page_landing' };
+  const headingBlock = resolveDraftHeadingBlock(raw.headingBlock, read);
+
   return {
     id: raw._id,
     path: raw.path,
-    headingBlock: toHeadingBlock(raw.headingBlock),
+    headingBlock,
     headingAlignment: toHeadingAlignment(raw.contentAlignment),
     hero: toHeroSlot(raw.hero),
     modules: raw.modules.map(toModule),
-    seo: resolveSeo(raw.seo),
+    seo: resolveDraftSeo(raw.seo, headingBlock.heading, read),
     translations: toPageTranslations(raw.translations),
     sectionNavigation: toSectionNavigation(raw),
     adjacentPages: toAdjacentPages(raw),

@@ -2,6 +2,7 @@
 
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-context';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import { findModuleType } from '@platform/utils/module-kind-groups/module-kind-groups';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { useContext } from 'react';
@@ -28,6 +29,7 @@ export const useModuleSectionOf = () => {
       id,
       title: documents[id]?.title ?? kindName,
       kindName,
+      moduleType: type ? findModuleType(type) : undefined,
       useCount: uses[id] ?? 0,
       problem,
       status: documents[id]?.status,

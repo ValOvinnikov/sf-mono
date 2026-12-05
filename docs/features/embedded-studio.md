@@ -274,7 +274,8 @@ https://sanity-cdn.com`, `img-src https://cdn.sanity.io` plus GitHub and
   missing `PREVIEW_LINK_SECRET`, `WEB_APP_URL` or `INTERNAL_PAGES_SECRET`, or
   a failed path request.
 - Framing: `next.config.ts` gives the routes in `DRAFT_PREVIEW_ROUTE_SOURCES`
-  — the two preview routes and the page editor's, dashboard and operator —
+  — the two preview routes and the page, guide, module and template editors',
+  dashboard and operator —
   a static CSP whose `frame-src` is `https:` (`buildContentSecurityPolicy`'s
   `canFrameAnySecureSite`); every other platform page keeps its Stripe-only
   `frame-src`, and every page keeps `frame-ancestors 'none'`. The site itself

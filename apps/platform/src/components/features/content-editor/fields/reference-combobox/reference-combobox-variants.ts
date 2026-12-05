@@ -21,7 +21,7 @@ export const referenceComboboxVariants = tv({
       ),
       'has-[[data-invalid]]:border-platform-bad-line',
     ],
-    entry: ['flex min-w-0 flex-1 items-center gap-1'],
+    entry: ['flex min-w-0 flex-1 items-center gap-2'],
     input: [
       'min-w-0 flex-1 bg-transparent py-[9px] outline-hidden',
       FIELD_INPUT_LINE_HEIGHT_CLASSES,

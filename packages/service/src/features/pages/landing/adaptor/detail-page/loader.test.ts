@@ -27,7 +27,10 @@ import {
   MOCK_ABOUT_SLUG,
   MOCK_PRICING_SLUG,
 } from '@shinefold/service/testing/shared/translated-pages-dataset';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import {
+  MOCK_DRAFT_TENANT,
+  mockTenant,
+} from '@shinefold/service/testing/tenant';
 import { isNull } from '@shinefold/utils/primitives';
 
 import { getPageDocument } from './loader';
@@ -70,9 +73,10 @@ const sectionRoot = mockSectionPage(MOCK_SECTION_SLUG, MOCK_SECTION_SLUG);
 async function loadPage(
   overrides: Parameters<typeof mockRawLandingPage>[0] = {},
   slug = MOCK_ABOUT_SLUG,
+  readTenant = tenant,
 ) {
   mockRun.mockResolvedValueOnce(mockRawLandingPage(overrides));
-  const page = await getPageDocument([slug], tenant);
+  const page = await getPageDocument([slug], readTenant);
   if (!page) throw new Error('expected a landing page');
 
   return page;
@@ -134,6 +138,42 @@ describe(getPageDocument, () => {
 
     expect(seo.title).toBe(MOCK_ABOUT_PAGE_TITLE);
     expect(seo.ogTitle).toBeUndefined();
+  });
+
+  describe('a draft whose heading and SEO are not yet authored', () => {
+    function loadDraft(overrides: Parameters<typeof mockRawLandingPage>[0]) {
+      return loadPage(overrides, MOCK_ABOUT_SLUG, MOCK_DRAFT_TENANT);
+    }
+
+    it('maps a brand-new draft to an empty heading and SEO title', async () => {
+      const { headingBlock, seo } = await loadDraft({
+        headingBlock: null,
+        seo: null,
+      });
+
+      expect({ headingBlock, title: seo.title }).toEqual({
+        headingBlock: { heading: '', supportingText: undefined },
+        title: '',
+      });
+    });
+
+    it('titles a draft with no SEO after its heading', async () => {
+      const { seo } = await loadDraft({
+        headingBlock: mockRawHeadingBlock(MOCK_ABOUT_PAGE_TITLE),
+        seo: null,
+      });
+
+      expect(seo.title).toBe(MOCK_ABOUT_PAGE_TITLE);
+    });
+  });
+
+  it.each([
+    ['heading block', { headingBlock: null }],
+    ['SEO', { seo: null }],
+  ])('rejects a published page with no %s', async (_, overrides) => {
+    mockRun.mockResolvedValueOnce(mockRawLandingPage(overrides));
+
+    await expect(getPageDocument([MOCK_ABOUT_SLUG], tenant)).rejects.toThrow();
   });
 
   it('resolves undefined when no page_landing matches the slug', async () => {
