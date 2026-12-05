@@ -828,13 +828,17 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   title, Meta description, Social title and Social description
   (`AI_TEXT_FIELDS`, located by `AI_TEXT_FIELD_PATH`). The provider hands
   each field its header action, mark, notes and control state through
-  `ContentFieldAssistContext`, which `ContentFieldControl` and
-  `HeadingTextField` read. Suggest shows only while the field is empty or
+  `ContentFieldAssistContext`, which the string and text field kinds and
+  `HeadingTextField` read through `useContentFieldAssist(path)`; the
+  buttons and notes read `usePostAiAssist()`. The tint is `TextInput` and
+  `Textarea`'s `tint`, the busy look `Button`'s `isPending` with
+  `hasPendingSpark`. Suggest shows only while the field is empty or
   still marked ("Suggest again"); a typed field has none. Writing keeps the
   button's size and place ("Writing…"), makes the field read-only and leaves
   the rest of the form usable. A suggestion fills the field as a draft change,
   tints it, puts "Suggested" in its label and offers Keep and Clear; Keep or
-  any edit drops the mark, Clear empties the field. The mark is the hidden
+  any edit drops the mark, Clear empties the field; both move focus to the
+  field. The mark is the hidden
   `aiSuggestedFields` list, saved with the draft. A failed try says "We
   couldn't write a suggestion just now…" under the field until the next try
   or the first typed character. With no assists left the button is locked and
@@ -849,9 +853,10 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   `suggest-post-fields-action.ts`: it refuses a malformed request
   (`NOT_FOUND`), an archived site, AI Off or fewer assists left than fields,
   then `POST`s `{ tenantId, postId, language, fields }` to the web app's
-  `/api/generate-skim/suggest` (`request-post-suggestions.ts`, 90 seconds).
-  A 403 re-checks the refusal; anything else is logged as
-  `ai_suggest.failed` (or `_skipped`) and fails every field asked for. A
+  `/api/generate-skim/suggest` through `callWebRoute`
+  (`server/web-request/`, 90 seconds, shared with Write again). A 403
+  re-checks the refusal; anything else is logged as `ai_suggest.failed` (or
+  `_skipped`) and fails every field asked for. A
   field the answer leaves unfilled fails alone. The count re-reads after
   every answer.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,

@@ -42,7 +42,7 @@ describe(`<${Button.name}/>`, () => {
 
     it('is enabled and not busy when not pending', () => {
       expect(button).toBeEnabled();
-      expect(button).toHaveAttribute(ARIA_ATTRIBUTE.BUSY, 'false');
+      expect(button).toHaveAttribute(ARIA_ATTRIBUTE.BUSY, String(false));
     });
   });
 
@@ -77,7 +77,7 @@ describe(`<${Button.name}/>`, () => {
 
       const button = screen.getByRole('button', { name: MOCK_LABEL });
 
-      expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+      expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
       expect(button).not.toBeDisabled();
 
       await user.tab();
@@ -132,8 +132,8 @@ describe(`<${Button.name}/>`, () => {
         const button = screen.getByRole('button', { name: MOCK_LABEL });
 
         expect(button).toBeEnabled();
-        expect(button).toHaveAttribute(ARIA_ATTRIBUTE.BUSY, 'true');
-        expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, 'true');
+        expect(button).toHaveAttribute(ARIA_ATTRIBUTE.BUSY, String(true));
+        expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
       });
 
       it('renders no status region without a pending label', () => {
@@ -208,6 +208,24 @@ describe(`<${Button.name}/>`, () => {
       const button = screen.getByRole('button', { name: MOCK_LABEL });
 
       expect(button).toBeEnabled();
+    });
+  });
+
+  describe('busy face', () => {
+    it('keeps a hidden busy copy of its children while idle', () => {
+      setup();
+
+      const copies = screen.getAllByText(MOCK_LABEL);
+
+      expect(copies).toHaveLength(2);
+    });
+
+    it('renders its children once when it keeps no room for the busy face', () => {
+      setup({ hasPendingRoom: false });
+
+      const copies = screen.getAllByText(MOCK_LABEL);
+
+      expect(copies).toHaveLength(1);
     });
   });
 

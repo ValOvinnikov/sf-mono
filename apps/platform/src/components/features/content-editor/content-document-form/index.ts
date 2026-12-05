@@ -18,4 +18,5 @@ export { useRevealOpen } from './use-reveal-open';
 export {
   ContentFieldAssistContext,
   type TContentFieldAssist,
+  useContentFieldAssist,
 } from './content-field/content-field-assist-context';

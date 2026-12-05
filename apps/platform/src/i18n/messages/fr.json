@@ -7473,8 +7473,8 @@
       "failed": "Nous n’avons pas pu rédiger de suggestion pour le moment. Réessayez, ou rédigez-la vous-même.",
       "usedUp": "Il ne vous reste plus d’aides IA ce mois-ci. Les prochaines arrivent le {date}.",
       "plansLink": "Voir les offres",
-      "placeholder": "Rédigez-en une, ou appuyez sur Suggérer",
-      "usedUpPlaceholder": "Rédigez-en une",
+      "placeholder": "{field, select, INTRODUCTION {Rédigez-en une, ou appuyez sur Suggérer} META_TITLE {Rédigez-en un, ou appuyez sur Suggérer} META_DESCRIPTION {Rédigez-en une, ou appuyez sur Suggérer} SOCIAL_TITLE {Rédigez-en un, ou appuyez sur Suggérer} SOCIAL_DESCRIPTION {Rédigez-en une, ou appuyez sur Suggérer} other {}}",
+      "usedUpPlaceholder": "{field, select, INTRODUCTION {Rédigez-en une} META_TITLE {Rédigez-en un} META_DESCRIPTION {Rédigez-en une} SOCIAL_TITLE {Rédigez-en un} SOCIAL_DESCRIPTION {Rédigez-en une} other {}}",
       "count": "{left} aides IA sur {total} restantes ce mois-ci",
       "fillEmpty": "{count, plural, one {Suggérer le champ vide} other {Suggérer les # champs vides}}",
       "toReview": "{count} à vérifier"

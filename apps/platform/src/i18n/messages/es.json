@@ -7473,8 +7473,8 @@
       "failed": "Ahora mismo no hemos podido escribir una sugerencia. Inténtalo de nuevo o escríbela tú.",
       "usedUp": "No te quedan asistencias de IA este mes. Llegan más el {date}.",
       "plansLink": "Ver planes",
-      "placeholder": "Escribe uno o pulsa Sugerir",
-      "usedUpPlaceholder": "Escribe uno",
+      "placeholder": "{field, select, INTRODUCTION {Escribe una o pulsa Sugerir} META_TITLE {Escribe uno o pulsa Sugerir} META_DESCRIPTION {Escribe una o pulsa Sugerir} SOCIAL_TITLE {Escribe uno o pulsa Sugerir} SOCIAL_DESCRIPTION {Escribe una o pulsa Sugerir} other {}}",
+      "usedUpPlaceholder": "{field, select, INTRODUCTION {Escribe una} META_TITLE {Escribe uno} META_DESCRIPTION {Escribe una} SOCIAL_TITLE {Escribe uno} SOCIAL_DESCRIPTION {Escribe una} other {}}",
       "count": "Te quedan {left} de {total} asistencias de IA este mes",
       "fillEmpty": "{count, plural, one {Sugerir el campo vacío} other {Sugerir los # campos vacíos}}",
       "toReview": "{count} por revisar"

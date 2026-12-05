@@ -26,7 +26,7 @@ export const cardVariants = tv({
     footerError: ['min-w-0 flex-1 basis-64'],
   },
   variants: {
-    hasFooterError: {
+    isFooterWrapping: {
       true: { footer: ['flex-wrap'] },
       false: {},
     },
@@ -40,7 +40,7 @@ export const cardVariants = tv({
     },
   },
   defaultVariants: {
-    hasFooterError: false,
+    isFooterWrapping: false,
     isDanger: false,
   },
 });

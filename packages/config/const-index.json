@@ -13472,6 +13472,28 @@
         "file": "apps/platform/src/constants/field-appearance.ts"
       }
     ],
+    "SUGGESTED": [
+      {
+        "ref": "FIELD_TINT.SUGGESTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/field-tint",
+        "file": "apps/platform/src/constants/field-tint.ts"
+      }
+    ],
+    "WRITING": [
+      {
+        "ref": "FIELD_TINT.WRITING",
+        "scope": "app:platform",
+        "from": "@platform/constants/field-tint",
+        "file": "apps/platform/src/constants/field-tint.ts"
+      },
+      {
+        "ref": "POST_SUMMARY_STATE.WRITING",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
     "SOURCE": [
       {
         "ref": "FINDINGS_COLUMN.SOURCE",
@@ -15441,14 +15463,6 @@
     "WAITING_TO_GO_LIVE": [
       {
         "ref": "POST_SUMMARY_STATE.WAITING_TO_GO_LIVE",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-summary",
-        "file": "apps/platform/src/constants/post-summary.ts"
-      }
-    ],
-    "WRITING": [
-      {
-        "ref": "POST_SUMMARY_STATE.WRITING",
         "scope": "app:platform",
         "from": "@platform/constants/post-summary",
         "file": "apps/platform/src/constants/post-summary.ts"

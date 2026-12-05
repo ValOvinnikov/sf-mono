@@ -7473,8 +7473,8 @@
       "failed": "Wir konnten gerade keinen Vorschlag schreiben. Versuch es noch einmal oder schreib ihn selbst.",
       "usedUp": "Für diesen Monat sind keine KI-Hilfen mehr übrig. Neue gibt es am {date}.",
       "plansLink": "Tarife ansehen",
-      "placeholder": "Schreib einen oder tippe auf Vorschlagen",
-      "usedUpPlaceholder": "Schreib einen",
+      "placeholder": "{field, select, INTRODUCTION {Schreib eine oder tippe auf Vorschlagen} META_TITLE {Schreib einen oder tippe auf Vorschlagen} META_DESCRIPTION {Schreib eine oder tippe auf Vorschlagen} SOCIAL_TITLE {Schreib einen oder tippe auf Vorschlagen} SOCIAL_DESCRIPTION {Schreib eine oder tippe auf Vorschlagen} other {}}",
+      "usedUpPlaceholder": "{field, select, INTRODUCTION {Schreib eine} META_TITLE {Schreib einen} META_DESCRIPTION {Schreib eine} SOCIAL_TITLE {Schreib einen} SOCIAL_DESCRIPTION {Schreib eine} other {}}",
       "count": "{left} von {total} KI-Hilfen in diesem Monat übrig",
       "fillEmpty": "{count, plural, one {Das leere Feld vorschlagen} other {Die # leeren Felder vorschlagen}}",
       "toReview": "{count} zu prüfen"

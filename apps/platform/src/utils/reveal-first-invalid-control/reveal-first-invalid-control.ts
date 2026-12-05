@@ -1,12 +1,9 @@
+import { FIELD_ENTRY } from '@platform/utils/focus-field-entry/focus-field-entry';
 import { isUndefined } from '@shinefold/utils/primitives';
 import { flushSync } from 'react-dom';
 
 const FIELD_CONTROL =
   'input:not([type="hidden"]), select, textarea, button, [tabindex]:not([tabindex="-1"])';
-
-// Base UI keeps a hidden native input beside its checkbox, radio and select buttons.
-const FIELD_ENTRY =
-  ':is(input:not([type="hidden"]), textarea, [contenteditable="true"]):not([tabindex="-1"], [aria-hidden="true"])';
 
 export type TInvalidControls = {
   ids: string[];

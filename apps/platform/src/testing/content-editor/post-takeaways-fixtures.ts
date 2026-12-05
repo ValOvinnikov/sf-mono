@@ -2,7 +2,7 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TPostTakeaways } from '@shinefold/config/types';
 import { buildTestPostTakeaways } from '@shinefold/db/testing/content-documents/post-fixtures';
 
-const takeawaysFaker = createMockFaker(8500);
+const takeawaysFaker = createMockFaker(85003);
 
 export const MOCK_SUMMARY_GENERATED_AT = takeawaysFaker.date
   .recent()

@@ -829,6 +829,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **FIELD_APPEARANCE**: `DEFAULT`, `WIZARD`
 
+### `@platform/constants/field-tint` — `apps/platform/src/constants/field-tint.ts`
+
+- **FIELD_TINT**: `SUGGESTED`, `WRITING`
+
 ### `@platform/constants/findings` — `apps/platform/src/constants/findings.ts`
 
 - **FINDINGS_COLUMN**: `TENANT`, `SOURCE`, `KIND`, `SEVERITY`, `LAST_SEEN`, `DETAILS`

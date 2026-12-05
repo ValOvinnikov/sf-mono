@@ -9,7 +9,6 @@ import { POST_SEARCH_AND_SHARING_FIELDS } from '@platform/constants/post-editor'
 import { useTranslations } from 'next-intl';
 
 import { SeoCardAiActions } from './components/seo-card-ai-actions/seo-card-ai-actions';
-import { seoCardVariants } from './seo-card-variants';
 
 export const SeoCard = () => {
   const t = useTranslations('postEditor');
@@ -31,7 +30,7 @@ export const SeoCard = () => {
       }
       footer={
         seo.isOffered && (
-          <Card.Footer className={seoCardVariants()}>
+          <Card.Footer canWrap={true}>
             <SeoCardAiActions />
           </Card.Footer>
         )

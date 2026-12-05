@@ -7,15 +7,17 @@ import type { IWithClassName } from '@shinefold/config/types';
 export type TCardFooterProps = IWithChildren &
   IWithClassName & {
     error?: string;
+    canWrap?: boolean;
   };
 
 export const CardFooter = ({
   children,
   error,
+  canWrap = false,
   className,
 }: TCardFooterProps) => {
   const { footer, footerError } = cardVariants({
-    hasFooterError: Boolean(error),
+    isFooterWrapping: canWrap || Boolean(error),
   });
 
   return (

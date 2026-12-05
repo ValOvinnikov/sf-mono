@@ -1,7 +1,7 @@
+import { AI_SUGGEST_REFUSAL } from '@platform/constants/ai-assistance';
 import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { POST_FIELD, SEO_FIELD_NAME } from '@platform/constants/post-editor';
-import { POST_SUMMARY_REFUSAL } from '@platform/constants/post-summary';
 import messages from '@platform/i18n/messages/en.json';
 import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
 import { mockContentEditorDocument } from '@platform/testing/content-editor/editor-view-fixtures';
@@ -167,7 +167,7 @@ describe(`<${PostEditorView.name}/> AI assistance`, () => {
         await waitFor(() => expect(summary.read).toHaveBeenCalled());
       });
 
-      it('drops the mark on Keep and leaves the text', async () => {
+      it('drops the mark on Keep, leaves the text and focuses the field', async () => {
         const keep = screen.getByRole('button', KEEP);
 
         await user.click(keep);
@@ -175,6 +175,7 @@ describe(`<${PostEditorView.name}/> AI assistance`, () => {
 
         expect(badge).not.toBeInTheDocument();
         expect(introduction).toHaveValue(MOCK_INTRODUCTION);
+        expect(introduction).toHaveFocus();
       });
 
       it('drops the mark when the person edits the suggestion', async () => {
@@ -184,13 +185,14 @@ describe(`<${PostEditorView.name}/> AI assistance`, () => {
         expect(badge).not.toBeInTheDocument();
       });
 
-      it('empties it on Clear and offers Suggest again', async () => {
+      it('empties it on Clear, focuses it and offers Suggest again', async () => {
         const clear = screen.getByRole('button', CLEAR);
 
         await user.click(clear);
         const suggests = screen.getAllByRole('button', SUGGEST);
 
         expect(introduction).toHaveValue('');
+        expect(introduction).toHaveFocus();
         expect(suggests).not.toHaveLength(0);
       });
     });
@@ -295,7 +297,7 @@ describe(`<${PostEditorView.name}/> AI assistance`, () => {
     beforeEach(async () => {
       const aiAssist = mockPostAiAssistSetup();
       aiAssist.suggest.mockResolvedValue(
-        refusedOutcome(POST_SUMMARY_REFUSAL.ALLOWANCE_USED),
+        refusedOutcome(AI_SUGGEST_REFUSAL.ALLOWANCE_USED),
       );
       ({ summary } = setup({ aiAssist }));
       await pressSuggest(user);

@@ -24,6 +24,7 @@ export const SeoCardAiActions = () => {
         <Button
           isAriaDisabled={isUsedUp}
           isPending={seo.isWriting}
+          hasPendingSpark={true}
           pendingLabel={t('writing')}
           onClick={() => void suggest(seo.empty)}
           className={action()}

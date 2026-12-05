@@ -5,39 +5,22 @@ import type { TPostSummaryControl } from '@platform/components/features/content-
 import {
   AI_TEXT_FIELD_PATH,
   AI_TEXT_FIELDS,
+  type TAiTextField,
 } from '@platform/constants/post-editor';
 import type { TSuggestPostFields } from '@platform/server/content/suggest-post-fields-action';
 import type { TContentPath } from '@shinefold/config/content-model';
 import type { IWithChildren } from '@shinefold/config/react';
-import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
-import { createContext, useContext, useId } from 'react';
+import { useId } from 'react';
 import { isDeepEqual } from 'remeda';
 
+import { PostAiAssistContext } from './post-ai-assist-context';
 import { toAiFieldAssist } from './to-ai-field-assist';
-import { type TPostAiFields, usePostAiFields } from './use-post-ai-fields';
+import { usePostAiFields } from './use-post-ai-fields';
 
 export type TPostAiAssistSetup = {
   suggest: TSuggestPostFields;
   plansHref?: string;
-};
-
-type TPostAiAssistContext = {
-  ai: TPostAiFields;
-  plansHref: TMaybeUndefined<string>;
-};
-
-const PostAiAssistContext =
-  createContext<TMaybeUndefined<TPostAiAssistContext>>(undefined);
-
-export const usePostAiAssist = (): TPostAiAssistContext => {
-  const value = useContext(PostAiAssistContext);
-
-  if (!value) {
-    throw new Error('usePostAiAssist must be used within PostAiAssistProvider');
-  }
-
-  return value;
 };
 
 type TPostAiAssistProviderProps = IWithChildren & {
@@ -56,7 +39,6 @@ export const PostAiAssistProvider = ({
   const t = useTranslations('postEditor.aiAssist');
   const ai = usePostAiFields(summary, suggest);
   const idPrefix = useId();
-  const placeholder = ai.isUsedUp ? t('usedUpPlaceholder') : t('placeholder');
 
   const findAssist = (path: TContentPath) => {
     const field = aiTextFieldAt(path);
@@ -65,14 +47,15 @@ export const PostAiAssistProvider = ({
     return toAiFieldAssist({
       field,
       ai,
-      usedUpId: `${idPrefix}${field}`,
-      plansHref,
-      placeholder,
+      placeholder: ai.isUsedUp
+        ? t('usedUpPlaceholder', { field })
+        : t('placeholder', { field }),
     });
   };
+  const usedUpIdOf = (field: TAiTextField) => `${idPrefix}${field}`;
 
   return (
-    <PostAiAssistContext value={{ ai, plansHref }}>
+    <PostAiAssistContext value={{ ai, plansHref, usedUpIdOf }}>
       <ContentFieldAssistContext value={findAssist}>
         {children}
       </ContentFieldAssistContext>

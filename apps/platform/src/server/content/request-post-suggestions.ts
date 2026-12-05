@@ -10,18 +10,14 @@ import {
   AI_TEXT_FIELDS,
   type TAiTextField,
 } from '@platform/constants/post-editor';
-import { postToWebApp } from '@platform/server/web-request/post-to-web-app';
-import { logger } from '@platform/utils/logger/logger';
+import { callWebRoute } from '@platform/server/web-request/call-web-route';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
-import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import {
   ACTION_OUTCOME,
-  HTTP_STATUS,
   type TActionResult,
   type TLocaleIsoCode,
 } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
 
 import { loadPostSummary } from './load-post-summary';
@@ -46,9 +42,6 @@ export type TPostSuggestionRequest = {
   fields: TAiTextField[];
 };
 
-// The web route stops itself at 80 seconds; the margin covers the round trip.
-const SUGGEST_TIMEOUT_MS = 90_000;
-
 const suggestResponseSchema = z.object({
   suggestions: z.partialRecord(z.enum(AI_TEXT_FIELDS), z.string().min(1)),
 });
@@ -65,35 +58,20 @@ export const suggestRefusalOf = async (
     : undefined;
 };
 
-export const requestPostSuggestions = async (
+export const requestPostSuggestions = (
   tenant: TPlatformTenant,
   request: TPostSuggestionRequest,
-): Promise<TSuggestPostFieldsResult> => {
-  const context = { tenantId: tenant.id, postId: request.postId };
-  const response = await postToWebApp({
+): Promise<TSuggestPostFieldsResult> =>
+  callWebRoute({
     path: AI_SUGGEST_PATH,
-    body: { ...context, language: request.language, fields: request.fields },
-    timeoutMs: SUGGEST_TIMEOUT_MS,
+    context: { tenantId: tenant.id, postId: request.postId },
+    body: { language: request.language, fields: request.fields },
+    log: { skipped: AI_SUGGEST_LOG.SKIPPED, failed: AI_SUGGEST_LOG.FAILED },
+    readSuccess: async (response) => {
+      const parsed = suggestResponseSchema.safeParse(await response.json());
+      return parsed.success
+        ? { outcome: ACTION_OUTCOME.SUCCESS, ...parsed.data }
+        : undefined;
+    },
+    recheckRefusal: () => suggestRefusalOf(tenant, request),
   });
-
-  if (!response) {
-    logger.error(AI_SUGGEST_LOG.SKIPPED, context);
-    return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
-  }
-  if (response.status === HTTP_STATUS.OK) {
-    const parsed = suggestResponseSchema.safeParse(await response.json());
-    if (parsed.success) {
-      return { outcome: ACTION_OUTCOME.SUCCESS, ...parsed.data };
-    }
-  }
-  if (response.status === HTTP_STATUS.FORBIDDEN) {
-    const refusal = await suggestRefusalOf(tenant, request);
-    if (refusal) return refusedOutcome(refusal);
-  }
-
-  logger.error(AI_SUGGEST_LOG.FAILED, {
-    ...context,
-    responseStatus: response.status,
-  });
-  return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
-};

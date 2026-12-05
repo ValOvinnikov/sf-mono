@@ -59,6 +59,7 @@ const BOARD_WIDE_CELL_WIDTH_PX = {
 } as const;
 const BELOW_TALLER_FOLD_HEADER = ['top'] as const;
 const BELOW_SOCIAL_IMAGE_FIELD = ['top'] as const;
+const BESIDE_BUTTON_WITH_BUSY_ROOM = ['top'] as const;
 const MOCK_BOARD_ALLOWANCE = { left: 183, total: 200 };
 const MOCK_META_TITLE = 'Pricing, explained | Northwind';
 const SUGGEST = t('suggestLabel', { field: AI_ASSIST_FIELD.META_DESCRIPTION });
@@ -126,7 +127,7 @@ const pressSuggest = async () => {
   await userEvent.unhover(suggest);
 };
 
-describe(`<PostAiAssistProvider/> against the AiField board`, () => {
+describe(`<${PostAiAssistProvider.name}/> against the AiField board`, () => {
   it('matches a field at rest', async () => {
     await renderCell({ cell: CELL.AT_REST });
     const anchor = anchorOf(CELL.AT_REST);
@@ -256,7 +257,9 @@ describe(`<PostAiAssistProvider/> against the AiField board`, () => {
     await renderCell({
       cell: CELL.USED_UP,
       summary: mockPostSummarySetup(
-        mockPostSummaryRead({ allowance: { left: 0, total: 200 } }),
+        mockPostSummaryRead({
+          allowance: { ...MOCK_BOARD_ALLOWANCE, left: 0 },
+        }),
       ),
     });
     const anchor = anchorOf(CELL.USED_UP);
@@ -419,6 +422,7 @@ describe(`<PostAiAssistProvider/> against the AiField board`, () => {
           name: NAME.SUMMARY_COUNT,
           locator: page.getByText(t('count', MOCK_BOARD_ALLOWANCE)),
           anchor: anchorOf(CELL.SUMMARY),
+          skipped: BESIDE_BUTTON_WITH_BUSY_ROOM,
         },
       ],
     });

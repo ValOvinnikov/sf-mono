@@ -101,6 +101,12 @@ export const buttonVariants = tv({
       true: { idleFace: ['invisible'] },
       false: { busyFace: ['invisible'], busyGlyph: ['[&_*]:animate-none'] },
     },
+    hasMinWidth: {
+      true: {},
+    },
+    hasPendingSpark: {
+      true: {},
+    },
   },
   compoundVariants: [
     ...FOCUS_GROUNDS.map((focusGround) => ({
@@ -184,6 +190,19 @@ export const buttonVariants = tv({
     },
     {
       variant: BUTTON_VARIANT.SECONDARY,
+      hasPendingSpark: true,
+      isPending: true,
+      class: {
+        root: ['border-platform-control-line-locked text-platform-muted'],
+      },
+    },
+    {
+      variant: STYLED_VARIANTS,
+      hasMinWidth: true,
+      class: { root: ['min-w-[104px] md:min-w-[104px]'] },
+    },
+    {
+      variant: BUTTON_VARIANT.SECONDARY,
       class: {
         root: [
           'disabled:border-platform-control-line-locked disabled:text-platform-muted disabled:opacity-100',
@@ -197,6 +216,8 @@ export const buttonVariants = tv({
     size: SIZE.MD,
     focusGround: FOCUS_RING_GROUND.SURFACE,
     isPending: false,
+    hasMinWidth: false,
+    hasPendingSpark: false,
   },
 });
 

@@ -5,6 +5,7 @@ import {
 } from '@platform/constants/ai-assistance';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
+import { MOCK_POST_EDITOR_CONTEXT } from '@platform/testing/content-editor/post-summary-db';
 import {
   MOCK_REVALIDATE_SECRET,
   MOCK_WEB_APP_URL,
@@ -37,19 +38,14 @@ import { suggestPostFieldsAction } from './suggest-post-fields-action';
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/env/env');
 
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    contentDocuments: { getContentDocument: vi.fn() },
-    aiAssists: { countAiAssistsThisMonth: vi.fn() },
-    settingsFeatures: { getAiAssistanceMode: vi.fn() },
-  },
-}));
+vi.mock('@shinefold/db', async () =>
+  (
+    await import('@platform/testing/content-editor/post-summary-db')
+  ).mockPostSummaryDb(),
+);
 
 const suggestFaker = createMockFaker(8908);
-const MOCK_CONTEXT = mockEditorMembershipContext(
-  mockReadyTenant({ id: MOCK_TENANT_ID }),
-);
-const { aiAssistsPerMonth } = MOCK_CONTEXT.tenant.entitlements;
+const { aiAssistsPerMonth } = MOCK_POST_EDITOR_CONTEXT.tenant.entitlements;
 const MOCK_FIELDS = [AI_ASSIST_FIELD.META_TITLE, AI_ASSIST_FIELD.INTRODUCTION];
 const MOCK_SUGGESTIONS = {
   [AI_ASSIST_FIELD.META_TITLE]: suggestFaker.lorem.words(4),
@@ -82,7 +78,7 @@ const suggest = (
 
 describe(suggestPostFieldsAction, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_POST_EDITOR_CONTEXT);
     getAiAssistanceMode.mockResolvedValue(AI_ASSISTANCE_MODE.ON_REQUEST);
     countAiAssistsThisMonth.mockResolvedValue(0);
     stubWebRevalidateFetch(fetchMock);

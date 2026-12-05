@@ -1,8 +1,8 @@
 'use client';
 
 import {
-  ContentFieldAssistContext,
   useContentDocumentForm,
+  useContentFieldAssist,
 } from '@platform/components/features/content-editor/content-document-form';
 import { withAssistBadge } from '@platform/components/features/content-editor/content-document-form/field-kinds/form-field-props';
 import {
@@ -15,8 +15,8 @@ import { useRevealFocus } from '@platform/components/features/content-editor/con
 import { FormField } from '@platform/components/shared/form-field';
 import { TextInput } from '@platform/components/shared/text-input';
 import { Textarea } from '@platform/components/shared/textarea';
+import { FIELD_TINT } from '@platform/constants/field-tint';
 import { POST_FIELD } from '@platform/constants/post-editor';
-import { useContext } from 'react';
 
 import { headingTextFieldVariants } from './heading-text-field-variants';
 
@@ -43,10 +43,11 @@ export const HeadingTextField = ({
   const titleRevealId = useRevealFocus([POST_FIELD.TITLE]);
   const blockRevealId = useRevealFocus([POST_FIELD.HEADING_BLOCK]);
   const { readOnlyNoticeId } = useContentDocumentForm();
-  const assist = useContext(ContentFieldAssistContext)?.(path);
+  const assist = useContentFieldAssist(path);
+  const tint = assist?.control.tint;
   const control = headingTextFieldVariants({
     isTitle,
-    class: assist?.control.className,
+    isWriting: tint === FIELD_TINT.WRITING,
   });
 
   if (!state) {
@@ -77,6 +78,7 @@ export const HeadingTextField = ({
                 value={readText(value)}
                 onChange={changeText}
                 isReadOnly={isReadOnly}
+                tint={tint}
                 className={control}
               />
             ) : (
@@ -86,6 +88,7 @@ export const HeadingTextField = ({
                 placeholder={placeholder}
                 rows={1}
                 isReadOnly={isReadOnly || assist?.control.isReadOnly}
+                tint={tint}
                 className={control}
               />
             )}

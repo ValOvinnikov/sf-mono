@@ -9,18 +9,14 @@ import {
   type TPostSummaryRefusal,
 } from '@platform/constants/post-summary';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { postToWebApp } from '@platform/server/web-request/post-to-web-app';
+import { callWebRoute } from '@platform/server/web-request/call-web-route';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
-import {
-  ACTION_OUTCOME,
-  HTTP_STATUS,
-  type TActionResult,
-} from '@shinefold/config';
+import { ACTION_OUTCOME, type TActionResult } from '@shinefold/config';
 import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { toOutcome } from '@shinefold/utils/to-outcome';
@@ -37,9 +33,6 @@ export type TWritePostSummaryAgainResult = TActionResult<
 
 export type TWritePostSummaryAgain =
   () => Promise<TWritePostSummaryAgainResult>;
-
-// The web route stops itself at 80 seconds; the margin covers the round trip.
-const REGENERATE_TIMEOUT_MS = 90_000;
 
 const writeAgainInputSchema = z.object({
   tenantId: tenantIdSchema,
@@ -59,35 +52,21 @@ const refusalOf = ({
   return allowance.left > 0 ? undefined : POST_SUMMARY_REFUSAL.ALLOWANCE_USED;
 };
 
-const requestNewSummary = async (
+const requestNewSummary = (
   tenant: TPlatformTenant,
   postId: string,
-): Promise<TWritePostSummaryAgainResult> => {
-  const context = { tenantId: tenant.id, postId };
-  const response = await postToWebApp({
+): Promise<TWritePostSummaryAgainResult> =>
+  callWebRoute({
     path: POST_SUMMARY_REGENERATE_PATH,
-    body: context,
-    timeoutMs: REGENERATE_TIMEOUT_MS,
+    context: { tenantId: tenant.id, postId },
+    log: {
+      skipped: CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_SKIPPED,
+      failed: CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_FAILED,
+    },
+    readSuccess: async () => toOutcome(ACTION_OUTCOME.SUCCESS),
+    recheckRefusal: async () =>
+      refusalOf(await loadPostSummary(tenant, postId)),
   });
-
-  if (!response) {
-    logger.error(CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_SKIPPED, context);
-    return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
-  }
-  if (response.status === HTTP_STATUS.OK) {
-    return toOutcome(ACTION_OUTCOME.SUCCESS);
-  }
-  if (response.status === HTTP_STATUS.FORBIDDEN) {
-    const refusal = refusalOf(await loadPostSummary(tenant, postId));
-    if (refusal) return refusedOutcome(refusal);
-  }
-
-  logger.error(CONTENT_EDITOR_LOG.POST_SUMMARY_WRITE_FAILED, {
-    ...context,
-    responseStatus: response.status,
-  });
-  return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
-};
 
 export const writePostSummaryAgainAction = async (
   tenantId: string,

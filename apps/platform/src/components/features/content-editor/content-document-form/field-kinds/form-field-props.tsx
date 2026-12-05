@@ -1,11 +1,13 @@
 import { FieldNotes } from '@platform/components/features/content-editor/content-document-form/components/field-notes/field-notes';
+import type { TContentFieldAssist } from '@platform/components/features/content-editor/content-document-form/content-field/content-field-assist-context';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import type { TFormFieldProps } from '@platform/components/shared/form-field';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
 export const withAssistBadge = (
   label: string,
-  assist: TFieldKindProps['assist'],
+  assist: TMaybeUndefined<TContentFieldAssist>,
 ): ReactNode =>
   assist?.badge ? (
     <>
@@ -27,7 +29,7 @@ export const toFormFieldProps = (
   }: TFieldKindProps['copy'],
   { lockReason, describedBy, lang }: TFieldKindProps['access'],
   hasOwnAccessibleName?: boolean,
-  assist?: TFieldKindProps['assist'],
+  assist?: TContentFieldAssist,
 ): Omit<TFormFieldProps, 'children'> => ({
   label: withAssistBadge(label, assist),
   hint,

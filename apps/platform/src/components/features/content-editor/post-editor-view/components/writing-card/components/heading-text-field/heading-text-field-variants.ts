@@ -1,10 +1,7 @@
 import { tv } from '@platform/utils/tv/tv';
 
 export const headingTextFieldVariants = tv({
-  base: [
-    'border-platform-line',
-    'not-data-[invalid]:not-read-only:hover:border-platform-control-line',
-  ],
+  base: [],
   variants: {
     isTitle: {
       true: [
@@ -14,6 +11,12 @@ export const headingTextFieldVariants = tv({
         'min-h-[68px] resize-none field-sizing-content',
         'text-platform-16 leading-6 text-platform-muted md:text-platform-15',
         'placeholder:text-platform-muted',
+      ],
+    },
+    isWriting: {
+      false: [
+        'border-platform-line',
+        'not-data-[invalid]:not-read-only:hover:border-platform-control-line',
       ],
     },
   },

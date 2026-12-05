@@ -1,14 +1,15 @@
 'use client';
 
+import type { TFieldTint } from '@platform/constants/field-tint';
 import type { TContentPath } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { createContext, type ReactNode } from 'react';
+import { createContext, type ReactNode, useContext } from 'react';
 
 export type TContentFieldAssist = {
   badge: ReactNode;
   actions: ReactNode;
   footer: ReactNode;
-  control: { className: string; isReadOnly: boolean; placeholder?: string };
+  control: { tint?: TFieldTint; isReadOnly: boolean; placeholder?: string };
   onType: () => void;
 };
 
@@ -19,3 +20,8 @@ export const ContentFieldAssistContext =
       (path: TContentPath) => TMaybeUndefined<TContentFieldAssist>
     >
   >(undefined);
+
+export const useContentFieldAssist = (
+  path: TContentPath,
+): TMaybeUndefined<TContentFieldAssist> =>
+  useContext(ContentFieldAssistContext)?.(path);

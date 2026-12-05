@@ -1,5 +1,5 @@
+export { usePostAiAssist } from './post-ai-assist-context';
 export {
   PostAiAssistProvider,
   type TPostAiAssistSetup,
-  usePostAiAssist,
 } from './post-ai-assist-provider';
