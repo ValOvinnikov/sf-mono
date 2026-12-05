@@ -5,7 +5,7 @@ import { type ReactNode, type Ref, useId } from 'react';
 
 import { radioRowOptionVariants } from './radio-row-option-variants';
 
-export type TRadioRowDescription = {
+type TRadioRowDescription = {
   detail?: ReactNode;
   lockReason?: string;
   describedBy?: string;
