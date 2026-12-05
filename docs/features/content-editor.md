@@ -143,9 +143,11 @@ rest of epic #8390.
   as a status: "{language} isn't live on your plan", with See plans for the
   Owner.
 - A content list follows the chosen language ("The list"); so does the Pages
-  tree, which shows that language's pages and, for a page that exists once per
-  language and has no version in it, the default language's, opening in the
-  chosen language; on a site with one language it shows no Languages column.
+  tree, which shows that language's pages and, for each page with no version
+  in it, the default language's in its place (under its parent's version in
+  the chosen language), reading "{language} missing" in its Languages and
+  opening in the chosen language, where the editor offers to create that
+  version; on a site with one language it shows no Languages column.
   New, a new guide and a new sub-page start in the chosen language, and every
   new document, a duplicate included, opens with `?language=`.
 - An editor of a page that exists once per language (`TRANSLATED_PAGES`)
@@ -168,10 +170,11 @@ rest of epic #8390.
   Trash to keep working on it." with "Open Trash"; for the cookie statement,
   which the worker writes per language, "The {language} cookie statement is
   being added." / "It appears here a few minutes after the language is
-  added." with no action. An archived site shows no action.
+  added." with no action. An archived site shows no action, and in place of
+  the plan and upgrade notice it shows the archived notice.
 - "Create {language} version" (`create-translation-action.ts`, `CREATE` in
   `canTakeContentAction`, so Owner and
-  Editors alike, refused on an archived site) copies the open version's draft,
+  Editors alike, hidden and refused on an archived site) copies the open version's draft,
   else its published copy, under a new id with the chosen `language`, giving
   each field marked `isCopiedToTranslation: false` its default and keeping the
   address, and saves it as a draft linked into the page's translation group.
@@ -226,7 +229,9 @@ rest of epic #8390.
   there is one) with a new id and every address (slug) field dropped, then
   opens it. A post's copy also drops `publishedAt` and `postTakeaways`
   (`DUPLICATE_CLEARED_FIELDS_BY_TYPE` in `constants/content-type-values.ts`) and keeps its author. A type that exists once or once per language offers neither, and
-  the actions refuse it, as they refuse on an archived site. Duplicate also
+  the actions refuse it. On an archived site New and Duplicate are hidden
+  (`ARCHIVED_REFUSED_ACTIONS`, read by `useCanTakeContentAction`) and the
+  actions refuse them. Duplicate also
   refuses (`NOT_FOUND`) an automatic redirect.
 - With a language chosen, a per-language type (posts) lists only that
   language's documents, and a shared type lists every document, titled in that
@@ -446,6 +451,21 @@ edge. When a deep title leaves too little room, the actions drop to their own
 line under it rather than overlap it. The row menu offers Duplicate, and on
 an added page with no sub-pages, below the depth limit, "Add a sub-page".
 
+With a language other than the default chosen, on a site with more than one
+language, a status filter above the card offers All {count} and "Not
+translated {count}" (`?status=UNTRANSLATED`, the content lists' parameter and
+copy). Not translated narrows the tree to the pages with no version in the
+chosen language, a once-per-language page included, keeping each one's parent
+pages for context, keeping a guide that holds any as its one row, and leaving
+out a group with none; its count, and the footer's while narrowed, is those
+pages, a guide's included. An empty result says "Everything is translated
+into {language}." In the default language the filter is absent and the
+parameter reads as All: `resolveTranslationFilter`
+(`utils/translation-filter/`) decides this for Pages and the content lists
+alike, and both render the shared `ContentListFilter`
+(`components/features/content-editor/content-list-filter/`), the lists beside
+their search.
+
 Sub-pages reorder within their sibling group with the shared
 `SortableRows`: drag the grip, Space or Enter then Up and Down, or the Move up
 and Move down buttons (no grip below `md`). A top-level row, a guide included,
@@ -457,7 +477,10 @@ arrow or a drag to the left; moved out to the top level, it lands at its place
 by title. Dragging never moves a page under a different top-level page, and a
 top-level row is not a drop target: any other placement is set with the page's
 "Parent page" field. The tree updates at once and the change is announced; a refused
-save puts it back and shows a toast.
+save puts it back and shows a toast. A page shown in the default language
+because the chosen one has no version of it has no grip, no moves and no "Add
+a sub-page", is never a drop target, and is left out of its siblings' saved
+order; nothing reorders while the tree is narrowed to Not translated.
 
 - `reorderSectionPagesAction` ranks the sub-pages of one parent through
   `@shinefold/db`'s `reorderSectionPages`, which refuses a list that is not
@@ -522,7 +545,10 @@ page's own language).
   not-live warning under it. With no `?language=` the screen shows the
   opened guide in its own language; one naming another language shows the
   guide's version in it, found through its translation group, and its sidebar lists
-  that language's pages; a guide with no version in that language shows the
+  that language's pages, plus each page with no version in it, in the default
+  language, marked "{language} missing" and opening its editor in the chosen
+  language instead of the preview; such a page has no grip, moves, menu or add
+  row, and is never counted, shown as changed or published with the guide; a guide with no version in that language shows the
   no-version state, whose "Create {language} version" creates the guide's
   version. "Edit page" and the editor's "Open guide" keep `?language=`.
 - The Sidebar card starts with "Sidebar title" (`sectionNavigationTitle` on
@@ -702,8 +728,9 @@ whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
   first page. Pages returns to the tree, and Site details to More. Both go
   through the shared leave guard, so a draft that cannot save asks before
   leaving.
-- The header shows the document's preview title ("Untitled {type}" when it has
-  none) and its status: Draft (only a draft copy), Published (only a published
+- The header and the breadcrumb show the document's preview title in the
+  chosen language, else the default language's, as readers see it ("Untitled
+  {type}" when neither has one), and its status: Draft (only a draft copy), Published (only a published
   copy) or Changed (both). Its actions row holds, left to right, the save
   status or "Nothing to publish", the language switcher, Open preview (an
   editor with a preview pane, and the post editor), More actions
@@ -1170,7 +1197,9 @@ publishes a document together with others can pass its own.
   a post](#scheduling-a-post)).
 - With errors, every field's problem shows, and `PublishProblemsDialog`
   (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
-  {field}" (a problem inside an article block names the block, "Aside ·
+  {field}", or "{card} · {field} · {language}" for a per-language field on a
+  site with more than one live language, and marks only that language's
+  field invalid (a problem inside an article block names the block, "Aside ·
   Kind") over its message on `platform-bad-weak`, with "Back to editing".
   The link is a `LINK` button, since it reveals a field rather than
   navigating.
@@ -1354,9 +1383,10 @@ from its publish set). Publish everywhere publishes the module alone.
 - `ContentField` wraps a `LOCALIZED` field's control in `LocalizedField`
   (`content-document-form/localized-field/`). The control is keyed by the
   language, so an editor that keeps its own state (rich text) starts again
-  on a switch, and carries `lang` with the language's BCP 47 tag through
-  `FormField`'s `control.lang` (`TextInput`, `Textarea`, the rich-text
-  editor). Image alt text is the image field's own `alt` subfield, so it is
+  on a switch. Every input of a per-language document, and a `LOCALIZED`
+  field's control on any document, carries `lang` with the language's BCP 47
+  tag through `FormField`'s `control.lang` (`TextInput`, `Textarea`, the
+  rich-text editor). Image alt text is the image field's own `alt` subfield, so it is
   wrapped the same way.
 - Typing into a language with no entry adds
   `{ _key, _type, language, value }`; clearing a value, or emptying a rich
@@ -1980,7 +2010,10 @@ grid or the panel.
   the text stacks above the bar. At the allowance, Upload and the drop tile
   (which reads "Storage full") stay focusable with `isAriaDisabled`, described
   by that note; a dropped file is still taken and refused on its own tile
-  (`STORAGE_FULL`), with "See plans" for the owner. Every page load reads the
+  (`STORAGE_FULL`), with "See plans" for the owner. Below the allowance, a
+  file larger than the space left is refused `NOT_ENOUGH_STORAGE`: "Only
+  {left} of storage is left, which isn't enough for this file." with the same
+  advice and "See plans" (`storageRefusal` picks between the two). Every page load reads the
   current total, so the bar and the block follow what is stored.
 - **Grid** (`media/media-grid/`, prop-driven for the picker), in an "Images"
   card whose header reads "{count} images" (the list's total): the shared
@@ -1992,7 +2025,7 @@ grid or the panel.
   opens the file chooser; files dropped anywhere on the grid upload, and the
   rest of the page swallows stray drops. Files in flight show their own tiles
   first; a refused or failed one stays until dismissed. A polite live region
-  announces each uploaded or refused file, and the page refreshes once a file
+  announces only the latest file to settle (uploaded, refused or failed), and the page refreshes once a file
   is recorded. "No images yet." keeps the drop tile; a search with no match
   says so. A Show choice that finds nothing in a library with images reads
   "Every image is in use." (Not used) or "No image is in use yet." (In use);
@@ -2175,7 +2208,7 @@ refused (with its catalogue line) or failed.
   placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
   decompression bomb. `recordContentAsset` writes the row and takes it back
   when the tenant's fresh total then exceeds `mediaStorageBytes`, so racing
-  uploads never exceed the allowance (`STORAGE_FULL`). A tenant's `url` is
+  uploads never exceed the allowance (`storageRefusal`). A tenant's `url` is
   unique in `content_assets`, so of two records of one file racing past the
   first check, one writes the row and the other is refused as
   `UPLOAD_NOT_OURS` and keeps the file. A URL is unique per tenant, not
@@ -2196,7 +2229,8 @@ refused (with its catalogue line) or failed.
   plan) cannot replace even with a smaller file. `takeBackReplacedFile` then
   takes a fresh total and puts the old file back when a racing replace or
   upload filled the space, so two at once may both be refused, never both
-  kept. A refusal is `STORAGE_FULL`, as for an upload, and deletes only the
+  kept. A refusal is `STORAGE_FULL` or `NOT_ENOUGH_STORAGE` with
+  `{left}`, as for an upload, and deletes only the
   new file. When that recheck throws, it may or may not have put the old
   file back, so the old file is kept and
   `media.replace_limit_recheck_failed` is logged. Otherwise, on success the

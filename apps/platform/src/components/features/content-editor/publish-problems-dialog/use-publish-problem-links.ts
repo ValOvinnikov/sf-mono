@@ -27,6 +27,7 @@ import {
   sectionProblemField,
   type TSectionProblemField,
 } from './section-problem-link';
+import { useProblemFieldName } from './use-problem-field-name';
 
 export type TPublishProblemLink = {
   key: string;
@@ -49,6 +50,7 @@ export const usePublishProblemLinks = (
     references: { documents },
   } = useContentDocumentForm();
   const type = findContentType(document._type);
+  const fieldName = useProblemFieldName(context.liveLanguages);
 
   if (type?.kind !== CONTENT_TYPE_KIND.DOCUMENT) {
     return [];
@@ -60,16 +62,21 @@ export const usePublishProblemLinks = (
   ): TPublishProblemLink => {
     const { path, code } = problem;
     const { sectionTitle, sectionType, copyKey = sectionType } = section;
+    const language = contentProblemLanguage(
+      {},
+      problem,
+      context.defaultLanguage,
+    );
 
     return {
       key: `${toContentPathKey(path)}:${code}`,
       label: tPublish('problemLink', {
         card: sectionTitle ?? untitledContentTitle(tEditor, t, sectionType),
-        field: t(contentModelCopy.label(copyKey)),
+        field: fieldName(copyKey, language),
       }),
       message: problemMessage(copyKey, problem, sectionType),
       path,
-      language: contentProblemLanguage({}, problem, context.defaultLanguage),
+      language,
     };
   };
 
@@ -90,6 +97,11 @@ export const usePublishProblemLinks = (
         : contentModelCopy.typeTitle(type.name),
     );
     const copyKey = at?.copyKey ?? type.name;
+    const language = contentProblemLanguage(
+      document,
+      problem,
+      context.defaultLanguage,
+    );
 
     return {
       key: `${toContentPathKey(path)}:${code}`,
@@ -98,16 +110,12 @@ export const usePublishProblemLinks = (
             card: at.blockType
               ? t(contentModelCopy.typeTitle(at.blockType))
               : cardTitle,
-            field: t(contentModelCopy.label(copyKey)),
+            field: fieldName(copyKey, language),
           })
         : cardTitle,
       message: problemMessage(copyKey, problem, type.name),
       path,
-      language: contentProblemLanguage(
-        document,
-        problem,
-        context.defaultLanguage,
-      ),
+      language,
     };
   });
 };

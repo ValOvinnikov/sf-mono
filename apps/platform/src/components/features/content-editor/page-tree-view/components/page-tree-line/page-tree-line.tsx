@@ -44,7 +44,16 @@ export const PageTreeLine = ({
   const t = useTranslations('pageTree');
   const tList = useTranslations('contentList');
   const title = usePageTreeTitle()(row);
-  const { id, type, href, address, languages, status, isGuide } = row;
+  const {
+    id,
+    type,
+    href,
+    address,
+    languages,
+    missingLanguages,
+    status,
+    isGuide,
+  } = row;
   const isLocked = type === LOCKED_PAGE_TYPE;
   const kind = pageTreeRowKind(row);
   const classes = pageTreeLineVariants({ hasLanguages });
@@ -98,7 +107,10 @@ export const PageTreeLine = ({
                     <span className={classes.columnName()}>
                       {tList('columnLanguages')}
                     </span>
-                    <ContentLanguages languages={languages} />
+                    <ContentLanguages
+                      languages={languages}
+                      missingLanguages={missingLanguages}
+                    />
                   </>
                 )}
               </span>

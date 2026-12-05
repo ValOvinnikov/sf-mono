@@ -1323,6 +1323,7 @@
     "emailLogoTypeUnsupported": "Wähle ein PNG-, JPEG- oder GIF-Bild.",
     "mediaTypeUnsupported": "Wähle ein JPEG-, PNG-, WebP-, AVIF-, GIF- oder SVG-Bild.",
     "storageFull": "Dein Speicher ist voll. Lösche Bilder, die du nicht verwendest, oder wechsle zu einem größeren Tarif.",
+    "notEnoughStorage": "Es sind nur noch {left} Speicher frei – zu wenig für diese Datei. Lösche Bilder, die du nicht verwendest, oder wechsle zu einem größeren Tarif.",
     "uploadNotOurs": "Dieser Upload wurde nicht gefunden. Versuche es erneut.",
     "uploadFailed": "{kind, select, favicon {Das Favicon} logoDark {Das Logo für den Dunkelmodus} other {Das Logo}} konnte nicht hochgeladen werden — bitte erneut versuchen.",
     "removeFailed": "{kind, select, favicon {Das Favicon} logoDark {Das Logo für den Dunkelmodus} other {Das Logo}} konnte nicht entfernt werden — bitte erneut versuchen."
@@ -3308,6 +3309,7 @@
       "nothingToPublish": "Nichts zu veröffentlichen",
       "problemsTitle": "Vor dem Veröffentlichen {count, plural, one {# Sache} other {# Sachen}} beheben",
       "problemLink": "{card} · {field}",
+      "fieldInLanguage": "{field} · {language}",
       "backToEditing": "Zurück zum Bearbeiten",
       "publishedToast": "Veröffentlicht.",
       "scheduledToast": "Geplant für {date}.",

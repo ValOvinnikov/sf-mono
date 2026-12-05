@@ -42,10 +42,8 @@ export const useTableEditing = ({
   const rows = readTableRows(value);
   const headerRows = readHeaderRows(headerValue);
   const positions = cellPositionsOf(rows);
-  const { selected, select, setSelected } = useTableSelection(
-    positions,
-    editorId,
-  );
+  const { selected, isSelectedFocused, select, setSelected } =
+    useTableSelection(positions);
   const columnCount = columnCountOf(rows);
   const canAddColumn = columnCount < RICH_TEXT_TABLE_MAX_COLUMNS;
 
@@ -74,6 +72,7 @@ export const useTableEditing = ({
     headerRows,
     columnCount,
     selected,
+    isSelectedFocused,
     canAddColumn,
     canDeleteRow: hasArrayGotMultipleItems(rows),
     canDeleteColumn: columnCount > 1,

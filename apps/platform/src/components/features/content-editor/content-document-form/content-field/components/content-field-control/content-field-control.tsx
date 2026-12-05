@@ -28,7 +28,8 @@ export const ContentFieldControl = ({
 }: TContentFieldControlProps) => {
   const { readOnlyNoticeId } = useContentDocumentForm();
   const write = useContext(ContentFieldWriteContext);
-  const { kind, valueField, value, lang, setValue, isReadOnly } = state;
+  const { kind, valueField, value, isLocalized, lang, setValue, isReadOnly } =
+    state;
 
   if (kind === CONTENT_FIELD_KIND.GROUP) {
     return null;
@@ -50,7 +51,7 @@ export const ContentFieldControl = ({
     />
   );
 
-  return lang ? (
+  return isLocalized ? (
     <LocalizedField
       path={path}
       label={copy.label}

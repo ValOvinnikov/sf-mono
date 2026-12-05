@@ -17,7 +17,10 @@ import { renderInContentLanguage } from '@platform/testing/content-editor/render
 import { screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
-import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import {
+  MOCK_ARCHIVED_AT,
+  MOCK_TENANT_ID,
+} from '@platform/testing/tenants/fixtures';
 import {
   contentDocumentHref,
   contentSectionPathOf,
@@ -45,7 +48,10 @@ const EDITOR_PATH = contentDocumentHref(PAGES_PATH, MOCK_CONTENT_DOCUMENT_ID);
 const DUTCH = { language: languageNames.NL };
 const CREATE_DUTCH = t('createVersion', DUTCH);
 
-const renderMissing = (overrides: Partial<TTranslationMissingProps> = {}) =>
+const renderMissing = (
+  overrides: Partial<TTranslationMissingProps> = {},
+  languageState = mockContentLanguageState({ current: NL }),
+) =>
   renderInContentLanguage(
     <TranslationMissing
       title={MOCK_PAGE_TITLE}
@@ -56,10 +62,10 @@ const renderMissing = (overrides: Partial<TTranslationMissingProps> = {}) =>
         language: EN,
       }}
       state={TRANSLATION_STATE.MISSING}
-      isArchived={false}
+      archivedAt={undefined}
       {...overrides}
     />,
-    mockContentLanguageState({ current: NL }),
+    languageState,
   );
 
 describe(`<${TranslationMissing.name}/>`, () => {
@@ -168,12 +174,25 @@ describe(`<${TranslationMissing.name}/>`, () => {
       'a cookie statement being added',
       { state: TRANSLATION_STATE.BEING_ADDED },
     ],
-    ['an archived site', { isArchived: true }],
+    ['an archived site', { archivedAt: MOCK_ARCHIVED_AT }],
   ])('offers no create action for %s', (_case, overrides) => {
     renderMissing(overrides);
 
     const create = screen.queryByRole('button', { name: CREATE_DUTCH });
 
     expect(create).not.toBeInTheDocument();
+  });
+
+  it('says the site is archived and offers no plan for the language', () => {
+    renderMissing(
+      { archivedAt: MOCK_ARCHIVED_AT },
+      mockContentLanguageState({ current: NL, live: [EN] }),
+    );
+
+    const archived = screen.getByText(messages.archivedTenantNotice.title);
+    const kept = screen.queryByText(t('keptTitle', DUTCH));
+
+    expect(archived).toBeVisible();
+    expect(kept).not.toBeInTheDocument();
   });
 });

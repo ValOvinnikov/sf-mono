@@ -44,6 +44,7 @@ export const loadGuide = async (
     pageRows,
     pagesPath,
     rowLanguage(top),
+    { listsUntranslated: true },
   );
   const guide = findPageRow(added, top.id);
 

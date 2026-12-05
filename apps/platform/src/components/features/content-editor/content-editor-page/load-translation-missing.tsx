@@ -16,7 +16,7 @@ import type {
 
 type TLoadTranslationMissingInput = Pick<
   TTranslationMissingProps,
-  'isArchived' | 'back'
+  'archivedAt' | 'back'
 > & {
   translations: TMaybeUndefined<TPageTranslations>;
   languageState: TContentLanguageState;

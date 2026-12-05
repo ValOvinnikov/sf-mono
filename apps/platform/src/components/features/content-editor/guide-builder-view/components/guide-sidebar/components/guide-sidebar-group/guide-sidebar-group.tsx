@@ -6,6 +6,7 @@ import { guideSidebarVariants } from '@platform/components/features/content-edit
 import { PageSiblingRows } from '@platform/components/features/content-editor/page-sibling-rows';
 import { GUIDE_ROW_KIND, type TGuideRowKind } from '@platform/constants/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { isUntranslatedPage } from '@platform/utils/untranslated-page-tree/untranslated-page-tree';
 
 export type TGuideSidebarGroupProps = {
   parent: TPageTreeRow;
@@ -49,7 +50,9 @@ export const GuideSidebarGroup = ({
             )}
           </GuideSidebarItem>
         ))}
-        {canEdit && <GuideAddRow parent={parent} kind={kind} />}
+        {canEdit && !isUntranslatedPage(parent) && (
+          <GuideAddRow parent={parent} kind={kind} />
+        )}
       </ul>
     </PageSiblingRows>
   );

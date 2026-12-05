@@ -18,11 +18,13 @@ import { useSendPostTest } from './use-send-post-test';
 type TSendTestControlProps = {
   sendTest: TSendPostTest;
   planLockReason: TMaybeUndefined<string>;
+  isPlanLockExplained: boolean;
 };
 
 export const SendTestControl = ({
   sendTest,
   planLockReason,
+  isPlanLockExplained,
 }: TSendTestControlProps) => {
   const t = useTranslations('postNewsletter.test');
   const { document, language, draftSave } = useContentDocumentForm();
@@ -35,6 +37,8 @@ export const SendTestControl = ({
   const lockReason =
     planLockReason ??
     (hasTitle && hasAddress ? undefined : t('needsTitleAndAddress'));
+  const shownReason =
+    planLockReason && isPlanLockExplained ? undefined : lockReason;
 
   return (
     <>
@@ -43,15 +47,15 @@ export const SendTestControl = ({
         size={SIZE.SM}
         onClick={send}
         isAriaDisabled={!isUndefined(lockReason)}
-        aria-describedby={lockReason && reasonId}
+        aria-describedby={shownReason && reasonId}
         isPending={isSending}
         pendingLabel={t('sending')}
       >
         {t('send')}
       </Button>
-      {lockReason && (
+      {shownReason && (
         <LockedReason id={reasonId} isFieldDescription={false}>
-          {lockReason}
+          {shownReason}
         </LockedReason>
       )}
     </>

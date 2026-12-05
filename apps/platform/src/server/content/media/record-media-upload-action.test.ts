@@ -309,7 +309,7 @@ describe(recordMediaUploadAction, () => {
     {
       scenario: 'plain text disguised as a JPEG',
       bytes: () => Buffer.from(MOCK_MEDIA_FILENAME),
-      usedBytes: 0,
+      leftBytes: mediaStorageBytes,
       failure: {
         outcome: ACTION_OUTCOME.REFUSED,
         reason: UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED,
@@ -318,7 +318,7 @@ describe(recordMediaUploadAction, () => {
     {
       scenario: 'a bitmap disguised as a JPEG',
       bytes: () => Buffer.from(MOCK_BITMAP_SIGNATURE),
-      usedBytes: 0,
+      leftBytes: mediaStorageBytes,
       failure: {
         outcome: ACTION_OUTCOME.REFUSED,
         reason: UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED,
@@ -327,7 +327,7 @@ describe(recordMediaUploadAction, () => {
     {
       scenario: 'a file over the plan’s per-upload limit',
       bytes: () => Buffer.concat([jpeg, Buffer.alloc(mediaUploadBytes)]),
-      usedBytes: 0,
+      leftBytes: mediaStorageBytes,
       failure: {
         outcome: ACTION_OUTCOME.REFUSED,
         reason: UPLOAD_REFUSAL.FILE_TOO_LARGE,
@@ -337,7 +337,7 @@ describe(recordMediaUploadAction, () => {
     {
       scenario: 'an image wider than the largest side',
       bytes: () => buildPngBuffer(MEDIA_MAX_DIMENSION_PX + 1, 1),
-      usedBytes: 0,
+      leftBytes: mediaStorageBytes,
       failure: {
         outcome: ACTION_OUTCOME.REFUSED,
         reason: UPLOAD_REFUSAL.IMAGE_TOO_LARGE,
@@ -347,20 +347,18 @@ describe(recordMediaUploadAction, () => {
     {
       scenario: 'a file larger than the storage left',
       bytes: () => jpeg,
-      usedBytes: 1,
+      leftBytes: 1,
       failure: {
         outcome: ACTION_OUTCOME.REFUSED,
-        reason: UPLOAD_REFUSAL.STORAGE_FULL,
+        reason: UPLOAD_REFUSAL.NOT_ENOUGH_STORAGE,
+        values: { left: formatByteSize(1) },
       },
     },
   ])(
     'refuses $scenario and deletes it',
-    async ({ bytes, usedBytes, failure }) => {
-      const upload = bytes();
-      sumStorageBytesMock.mockResolvedValueOnce(
-        usedBytes && mediaStorageBytes - upload.byteLength + usedBytes,
-      );
-      const { url } = storeUpload(upload, IMAGE_CONTENT_TYPE.JPEG);
+    async ({ bytes, leftBytes, failure }) => {
+      sumStorageBytesMock.mockResolvedValueOnce(mediaStorageBytes - leftBytes);
+      const { url } = storeUpload(bytes(), IMAGE_CONTENT_TYPE.JPEG);
 
       const result = await recordUpload(url);
 
@@ -536,11 +534,14 @@ describe(recordMediaUploadAction, () => {
       });
 
       it('refuses a file that does not fit even once the old file is gone', async () => {
-        const result = await replaceImage({ sizeBytes: jpeg.byteLength - 1 });
+        const freedBytes = jpeg.byteLength - 1;
+
+        const result = await replaceImage({ sizeBytes: freedBytes });
 
         expect(result).toEqual({
           outcome: ACTION_OUTCOME.REFUSED,
-          reason: UPLOAD_REFUSAL.STORAGE_FULL,
+          reason: UPLOAD_REFUSAL.NOT_ENOUGH_STORAGE,
+          values: { left: formatByteSize(freedBytes) },
         });
         expect(replaceContentAssetFileMock).not.toHaveBeenCalled();
       });

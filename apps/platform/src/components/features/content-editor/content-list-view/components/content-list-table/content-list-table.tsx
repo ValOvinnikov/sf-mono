@@ -1,3 +1,4 @@
+import { toContentStatusFilter } from '@platform/components/features/content-editor/content-list-filter';
 import { ContentListFooterEnd } from '@platform/components/features/content-editor/content-list-view/components/content-list-footer-end/content-list-footer-end';
 import { ContentListRow } from '@platform/components/features/content-editor/content-list-view/components/content-list-row/content-list-row';
 import { ContentListToolbar } from '@platform/components/features/content-editor/content-list-view/components/content-list-toolbar/content-list-toolbar';
@@ -18,7 +19,6 @@ import { contentListEmptyMessage } from '@platform/utils/content-list-empty-mess
 import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
 import {
   contentListHref,
-  contentStatusFilter,
   type TContentListQuery,
   type TContentListTarget,
 } from '@platform/utils/content-list-query/content-list-query';
@@ -68,6 +68,7 @@ export const ContentListTable = ({
   const statuses = translationLanguage
     ? [...sectionStatuses, CONTENT_LIST_STATUS.UNTRANSLATED]
     : sectionStatuses;
+  const statusFilter = toContentStatusFilter(t, statuses, status, counts);
   const range = toPageRange({
     page,
     pageSize: CONTENT_LIST_PAGE_SIZE,
@@ -106,15 +107,7 @@ export const ContentListTable = ({
       <DataTableShell.Toolbar>
         <ContentListToolbar
           location={location}
-          filter={{
-            ...contentStatusFilter,
-            label: t('columnStatus'),
-            value: status,
-            options: statuses.map((value) => ({
-              value,
-              label: t(`status.${value}`, { count: counts[value] }),
-            })),
-          }}
+          filter={statusFilter}
           listPath={listPath}
           searchPlaceholder={isRedirects ? undefined : t('searchPlaceholder')}
         />
