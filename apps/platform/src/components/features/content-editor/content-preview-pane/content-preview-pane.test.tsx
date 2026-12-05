@@ -19,6 +19,7 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ContentPreviewPane } from './content-preview-pane';
+import { PreviewHrefContext } from './preview-href-context';
 
 vi.mock('@platform/server/content/resolve-content-preview-action');
 
@@ -31,6 +32,8 @@ const tRefusal = makeEnTranslator('draftPreview');
 const MOCK_PAGE_TITLE = paneFaker.lorem.words(3);
 const MOCK_PREVIEW = mockReadyDraftPreview();
 const FRAME_NAME = t('frameTitle', { title: MOCK_PAGE_TITLE });
+const MOCK_PREVIEW_HREF = paneFaker.internet.url();
+const OPEN_IN_NEW_TAB_NAME = { name: t('openInNewTab') };
 
 let restoreResizeObserver: () => void;
 
@@ -138,5 +141,32 @@ describe(`<${ContentPreviewPane.name}/>`, () => {
 
     expect(message).toBeVisible();
     expect(frame).not.toBeInTheDocument();
+  });
+
+  it('opens the preview in a new tab from its header', async () => {
+    renderWithIntl(
+      <PreviewHrefContext value={MOCK_PREVIEW_HREF}>
+        <ContentPreviewPane
+          tenantId={MOCK_TENANT_ID}
+          documentId={MOCK_CONTENT_DOCUMENT_ID}
+          pageTitle={MOCK_PAGE_TITLE}
+          siteColorMode={COLOR_MODE.READER}
+        />
+      </PreviewHrefContext>,
+    );
+    await screen.findByTitle(FRAME_NAME);
+
+    const link = screen.getByRole('link', OPEN_IN_NEW_TAB_NAME);
+
+    expect(link).toHaveAttribute('href', MOCK_PREVIEW_HREF);
+  });
+
+  it('offers no new-tab link without a preview address', async () => {
+    setup();
+    await screen.findByTitle(FRAME_NAME);
+
+    const link = screen.queryByRole('link', OPEN_IN_NEW_TAB_NAME);
+
+    expect(link).not.toBeInTheDocument();
   });
 });

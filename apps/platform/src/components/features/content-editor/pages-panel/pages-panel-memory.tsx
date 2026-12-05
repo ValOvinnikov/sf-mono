@@ -1,10 +1,10 @@
 'use client';
 
 import { PAGES_PANEL_HIDDEN_COOKIE } from '@platform/constants/pages-panel';
-import { setPersistentCookie } from '@platform/utils/persistent-cookie/persistent-cookie';
+import { usePersistentFlag } from '@platform/utils/use-persistent-flag/use-persistent-flag';
 import type { IWithChildren } from '@shinefold/config/react';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { createContext, use, useRef, useState } from 'react';
+import { createContext, use, useRef } from 'react';
 
 export type TPagesPanelPlace = {
   openChapterIds: readonly string[];
@@ -35,15 +35,15 @@ export const PagesPanelMemoryProvider = ({
   isInitiallyHidden,
   children,
 }: TPagesPanelMemoryProviderProps) => {
-  const [isHidden, setIsHidden] = useState(isInitiallyHidden);
+  const [isHidden, rememberHidden] = usePersistentFlag(
+    PAGES_PANEL_HIDDEN_COOKIE,
+    isInitiallyHidden,
+  );
   const placesRef = useRef(new Map<string, TPagesPanelPlace>());
 
   const memory: TPagesPanelMemory = {
     isHidden,
-    rememberHidden: (next) => {
-      setPersistentCookie(PAGES_PANEL_HIDDEN_COOKIE, String(next));
-      setIsHidden(next);
-    },
+    rememberHidden,
     placeOf: (topId) => placesRef.current.get(topId),
     rememberPlace: (topId, place) => {
       placesRef.current.set(topId, place);

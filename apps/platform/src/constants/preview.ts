@@ -74,4 +74,6 @@ export const PREVIEW_READOUT = {
   LONG_MIN_WIDTH: 476,
 } as const;
 
+export const CONTENT_PREVIEW_HIDDEN_COOKIE = 'platform-content-preview-hidden';
+
 export const PREVIEW_FRAME_STATUS_TEST_ID = 'preview-frame-status-text';

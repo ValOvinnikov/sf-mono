@@ -4,9 +4,8 @@ import {
   ContentDocumentForm,
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
+import { EditorViewSplit } from '@platform/components/features/content-editor/editor-view-split';
 import { ModulePreview } from '@platform/components/features/content-editor/module-editor-view/components/module-preview/module-preview';
-import { ViewSplit } from '@platform/components/shared/view-split';
-import { useViewTabs } from '@platform/components/shared/view-tabs';
 import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
 import type { TColorMode } from '@shinefold/config';
 import type { ReactNode } from 'react';
@@ -28,11 +27,9 @@ export const ModuleEditorView = ({
     document,
     references: { tenantId },
   } = useContentDocumentForm();
-  const tabs = useViewTabs();
 
   return (
-    <ViewSplit
-      tabs={tabs}
+    <EditorViewSplit
       edit={
         <div className={moduleEditorViewVariants()}>
           <ContentDocumentForm />
@@ -47,7 +44,6 @@ export const ModuleEditorView = ({
           siteColorMode={siteColorMode}
         />
       }
-      isPreviewSticky={true}
     />
   );
 };

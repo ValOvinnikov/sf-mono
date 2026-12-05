@@ -701,8 +701,8 @@ whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
   is named, unlinked, until templates have an editor) or "Not used on any
   page yet.". From `lg` the preview pane frames the module on one of its
   pages, chosen in a "Preview on" select, with the module outlined; with no
-  page it shows "Not used on any page yet.". The header's Open preview opens
-  the first page's draft preview.
+  page it shows "Not used on any page yet.". The preview's new-tab button and
+  the phone bar's Open preview open the first page's draft preview.
 
 ## The editor
 
@@ -736,12 +736,12 @@ whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
   chosen language, else the default language's, as readers see it ("Untitled
   {type}" when neither has one), and its status: Draft (only a draft copy), Published (only a published
   copy) or Changed (both). Its actions row holds, left to right, the save
-  status or "Nothing to publish", the language switcher, Open preview (an
-  editor with a preview pane, and the post editor), More actions
-  (Unpublishing and discarding, Trash), then Publish, on one row whose labels
-  never wrap. Below `md` the language switcher spans the content width with
-  More actions under it, and Open preview, Publish and the reason move into a
-  sticky bar at the foot of the screen.
+  status or "Nothing to publish", the language switcher, Preview (an editor
+  with a preview pane, from `lg`) or Open preview (the post editor), More
+  actions (Unpublishing and discarding, Trash), then Publish, on one row whose
+  labels never wrap. Below `md` the language switcher spans the content width
+  with More actions under it, and Open preview, Publish and the reason move
+  into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
   published page moved, so old links keep working. It can't be edited.", and
@@ -1042,13 +1042,30 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   (`content-preview-pane/`): the real site reading the draft, framed. Below
   `lg`, `ViewTabs` "Edit" and "Preview" show one at a time; the shared
   `ViewSplit` (`components/shared/view-split/`), which the email settings
-  use too, lays out both. The pane, titled
+  use too, lays out both through `content-editor/editor-view-split/`.
+- An editor with a preview is not held to the shell's 1180px column: its
+  `ViewSplit` carries `data-shell-wide-content`, and the shell's content
+  column and notice slot drop their cap while it is on screen. From `lg` the
+  edit column is 560px wide and the preview takes the rest of the screen;
+  until both halves reach 560px they split evenly, as they always have. The
+  header and notices above span both columns. Lists, the post editor and
+  every screen without a preview keep the 1180px column.
+- The header's Preview button (`preview-toggle-button/`, `aria-pressed`)
+  shows and hides the preview column from `lg`. It starts shown; the choice
+  is kept in the `platform-content-preview-hidden` cookie, which the content
+  layouts read into `EditorPreviewMemoryProvider`, so it holds across
+  editors and visits. Hidden, the preview pane is not rendered at all, so no
+  frame loads, and the editor narrows to `max-w-3xl`. Below `lg` the button
+  is gone and the Preview tab still shows the preview.
+- The pane, titled
   "Preview · draft", takes the id of the page to show, so another editor can
   pass one. It asks `resolveContentPreviewAction`
   (`server/content/`, `requireContentEditor`) for a freshly signed frame
   address through `resolveDraftPreview`; a refusal shows the draft-preview
   refusal (`components/shared/draft-preview-refusal/`, shared with the
-  preview page) in place of the frame. Its toolbar offers Desktop and Phone,
+  preview page) in place of the frame. The desktop frame draws the site at
+  the column's width, up to its full 1280px and centred past it; the phone
+  frame keeps its page-height size. Its toolbar offers Desktop and Phone,
   and Light and Dark, or only the mode the site's Look fixes
   (`LOCKED_PREVIEW_MODE`, from the site config `load-page-editor.ts` reads).
   The note under it reads "The real site, reading your draft. Readers see it
@@ -1066,11 +1083,12 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   empty one. The pane takes a `focusedModuleId`: opening a section sets it,
   so the frame outlines that section and scrolls it into view, and closing
   it clears it.
-- "Open preview" opens the preview page in a new tab: in the header from
-  `md`, after the language switcher, and below `md` in the phone publish bar,
-  where it and Publish are equal halves (`ContentEditorView`'s
-  `hasPreviewPane`). Its button, `content-editor/open-preview-button/`, and
-  its label are the post editor's too.
+- In an editor with a preview, an icon button in the preview's header, "Open
+  the preview in a new tab", opens the preview page in a new tab
+  (`PreviewHrefContext`, from `ContentEditorView`'s `hasPreviewPane`); below
+  `md` the phone publish bar's "Open preview" does the same, where it and
+  Publish are equal halves. That button, `content-editor/open-preview-button/`,
+  is also the post editor's header link.
 - The page, guide, module and template editor routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the

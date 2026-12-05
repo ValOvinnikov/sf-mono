@@ -20,5 +20,19 @@ export const viewSplitVariants = tv({
         previewPane: [SPLIT_STICKY_CLASSES],
       },
     },
+    isPreviewWide: {
+      // 560px is the edit column's reading width; until both halves reach it they split evenly.
+      true: {
+        root: [
+          'lg:grid-cols-[minmax(0,min(560px,calc((100%_-_var(--spacing-platform-split))/2)))_minmax(0,1fr)]',
+        ],
+      },
+    },
+    isPreviewHidden: {
+      true: {
+        root: ['lg:grid-cols-1'],
+        previewPane: ['lg:hidden'],
+      },
+    },
   },
 });

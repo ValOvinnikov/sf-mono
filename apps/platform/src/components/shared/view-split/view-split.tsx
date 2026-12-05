@@ -5,6 +5,7 @@ import {
   type TViewTabs,
   ViewTabs,
 } from '@platform/components/shared/view-tabs';
+import { SHELL_WIDE_CONTENT_ATTRIBUTE } from '@platform/constants/shell-frame';
 import {
   type TEditPreviewView,
   VIEW_SPLIT_EDIT_PANE_TEST_ID,
@@ -20,6 +21,8 @@ type TViewSplitProps = {
   edit: ReactNode;
   preview: ReactNode;
   isPreviewSticky?: boolean;
+  isPreviewWide?: boolean;
+  isPreviewHidden?: boolean;
 };
 
 export const ViewSplit = ({
@@ -27,6 +30,8 @@ export const ViewSplit = ({
   edit,
   preview,
   isPreviewSticky,
+  isPreviewWide = false,
+  isPreviewHidden = false,
 }: TViewSplitProps) => {
   const t = useTranslations('viewTabs');
   const isEditLoading = useIsNavigatingInPlace();
@@ -34,10 +39,15 @@ export const ViewSplit = ({
     view,
     isPreviewSticky,
     isEditLoading,
+    isPreviewWide,
+    isPreviewHidden,
   });
 
   return (
-    <div className={root()}>
+    <div
+      className={root()}
+      {...(isPreviewWide && { [SHELL_WIDE_CONTENT_ATTRIBUTE]: '' })}
+    >
       <ViewTabs {...tabsProps} />
       <div
         {...panelProps('edit')}

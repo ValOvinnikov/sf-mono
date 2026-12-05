@@ -8,5 +8,8 @@ export const contentEditorViewVariants = tv({
     hasPreviewPane: {
       false: { root: ['max-w-3xl'] },
     },
+    isPreviewHidden: {
+      true: { root: ['lg:max-w-3xl'] },
+    },
   },
 });

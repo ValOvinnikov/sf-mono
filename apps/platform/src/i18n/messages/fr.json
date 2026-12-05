@@ -3601,6 +3601,7 @@
       }
     },
     "openPreview": "Ouvrir l’aperçu",
+    "previewToggle": "Aperçu",
     "inUse": {
       "title": "« {title} » est encore lié",
       "description": {
@@ -3906,6 +3907,7 @@
   },
   "contentPreview": {
     "paneHeading": "Aperçu · brouillon",
+    "openInNewTab": "Ouvrir l’aperçu dans un nouvel onglet",
     "frameTitle": "Aperçu de {title}",
     "note": "Le vrai site, avec votre brouillon. Les lecteurs le verront une fois publié."
   },

@@ -1,9 +1,9 @@
 'use client';
 
-import { setPersistentCookie } from '@platform/utils/persistent-cookie/persistent-cookie';
 import { SIDEBAR_COLLAPSED_COOKIE } from '@platform/utils/sidebar-collapsed-cookie/sidebar-collapsed-cookie';
+import { usePersistentFlag } from '@platform/utils/use-persistent-flag/use-persistent-flag';
 import type { TMaybeUndefined } from '@shinefold/config';
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, type ReactNode } from 'react';
 
 import { sidebarCollapseProviderVariants } from './sidebar-collapse-provider-variants';
 
@@ -25,18 +25,17 @@ export const SidebarCollapseProvider = ({
   isInitiallyCollapsed,
   children,
 }: TSidebarCollapseProviderProps) => {
-  const [isCollapsed, setIsCollapsed] = useState(isInitiallyCollapsed);
+  const [isCollapsed, setIsCollapsed] = usePersistentFlag(
+    SIDEBAR_COLLAPSED_COOKIE,
+    isInitiallyCollapsed,
+  );
 
-  const toggle = () => {
-    const next = !isCollapsed;
-    setPersistentCookie(SIDEBAR_COLLAPSED_COOKIE, String(next));
-    setIsCollapsed(next);
-  };
+  const toggle = () => setIsCollapsed(!isCollapsed);
 
   return (
     <SidebarCollapseContext.Provider value={{ isCollapsed, toggle }}>
       <div
-        data-collapsed={isCollapsed ? 'true' : undefined}
+        data-collapsed={isCollapsed || undefined}
         data-testid="sidebar-collapse-root"
         className={sidebarCollapseProviderVariants()}
       >

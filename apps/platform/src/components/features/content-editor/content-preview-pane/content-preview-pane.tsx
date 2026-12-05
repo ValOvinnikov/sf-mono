@@ -3,8 +3,10 @@
 import { DeviceFrame } from '@platform/components/shared/device-frame';
 import { DraftPreviewIframe } from '@platform/components/shared/draft-preview-iframe';
 import { DraftPreviewRefusal } from '@platform/components/shared/draft-preview-refusal';
+import { ExternalLinkButton } from '@platform/components/shared/external-link-button';
 import { Heading } from '@platform/components/shared/heading';
 import { PreviewFrame } from '@platform/components/shared/preview-frame';
+import { BUTTON_VARIANT } from '@platform/constants/button';
 import { DEVICE_FRAME_FIT } from '@platform/constants/device-frame';
 import {
   LOCKED_PREVIEW_MODE,
@@ -13,16 +15,21 @@ import {
   type TPreviewDevice,
 } from '@platform/constants/preview';
 import { usePreviewColorScheme } from '@platform/utils/use-preview-color-scheme/use-preview-color-scheme';
-import type { TColorMode } from '@shinefold/config';
+import { SIZE, type TColorMode } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
-import { type ReactNode, useRef, useState } from 'react';
+import { type ReactNode, use, useRef, useState } from 'react';
 
+import { PreviewHrefContext } from './preview-href-context';
 import { useContentPreview } from './use-content-preview';
 import { usePreviewFrameMessages } from './use-preview-frame-messages';
 
 const CONTENT_PREVIEW_DEVICES = [PREVIEW_DEVICE.DESKTOP, PREVIEW_DEVICE.PHONE];
 const PAGE_FIT = { mode: DEVICE_FRAME_FIT.PAGE };
+const COLUMN_WIDTH_FIT = {
+  mode: DEVICE_FRAME_FIT.PAGE,
+  availableHeight: Number.POSITIVE_INFINITY,
+};
 
 export type TPreviewFocus = {
   moduleId: TMaybeUndefined<string>;
@@ -54,6 +61,7 @@ export const ContentPreviewPane = ({
   framing,
 }: TContentPreviewPaneProps) => {
   const t = useTranslations('contentPreview');
+  const previewHref = use(PreviewHrefContext);
   const { preview, fetchFrameUrl } = useContentPreview(tenantId, documentId);
   const [device, setDevice] = useState<TPreviewDevice>(PREVIEW_DEVICE.DESKTOP);
   const colorScheme = usePreviewColorScheme(LOCKED_PREVIEW_MODE[siteColorMode]);
@@ -80,12 +88,23 @@ export const ContentPreviewPane = ({
         )
       }
       actions={
-        <PreviewFrame.Toolbar
-          device={device}
-          onDeviceChange={setDevice}
-          devices={CONTENT_PREVIEW_DEVICES}
-          colorScheme={colorScheme}
-        />
+        <>
+          <PreviewFrame.Toolbar
+            device={device}
+            onDeviceChange={setDevice}
+            devices={CONTENT_PREVIEW_DEVICES}
+            colorScheme={colorScheme}
+          />
+          {previewHref && (
+            <ExternalLinkButton
+              href={previewHref}
+              variant={BUTTON_VARIANT.GHOST}
+              size={SIZE.SM}
+              ariaLabel={t('openInNewTab')}
+              title={t('openInNewTab')}
+            />
+          )}
+        </>
       }
       status={
         preview &&
@@ -103,7 +122,9 @@ export const ContentPreviewPane = ({
           <DeviceFrame
             device={device}
             chrome={{ host: new URL(preview.publishedUrl).host, isDark }}
-            fit={PAGE_FIT}
+            fit={
+              device === PREVIEW_DEVICE.DESKTOP ? COLUMN_WIDTH_FIT : PAGE_FIT
+            }
             isInteractive={true}
           >
             <DraftPreviewIframe
