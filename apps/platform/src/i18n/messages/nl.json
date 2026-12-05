@@ -1978,7 +1978,8 @@
     "postTab": "Bericht",
     "detailsTab": "Details",
     "moduleTab": "Nieuwe module",
-    "libraryTab": "Uit de bibliotheek"
+    "libraryTab": "Uit de bibliotheek",
+    "editLoading": "Pagina laden…"
   },
   "languageNames": {
     "EN": "Engels",
