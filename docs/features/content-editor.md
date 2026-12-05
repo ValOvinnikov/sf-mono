@@ -433,6 +433,7 @@ as a row across the card (an `h2` that names the group for screen readers):
 
 Each row links to the page's editor and shows its address, its child count,
 its languages and its status;
+its title is led by the page's icon (below);
 each value carries its column's name for screen readers. A row with children
 has a show/hide toggle, and a row without keeps the toggle's empty slot; from
 `md` a row with no grip keeps the grip's slot too, so titles at one depth line
@@ -505,6 +506,21 @@ order; nothing reorders while the tree is narrowed to Not translated.
 - New page, sub-page and post drafts get the template most of their kind's
   published pages use (`server/content/kind-template.ts`).
 - An archived site shows the tree with no grip, moves, menu or New page.
+
+Every page row carries an icon of its kind (`page-kind-glyph/`, drawings in
+`assets/page-glyphs/`, the `PageGlyphs` board), 40 × 20 and drawn in the
+module icons' four colours, so it follows light and dark. `utils/page-kind/`
+picks it: each page type has a kind in a map type-checked against every
+`page_*` type (Home, Blog, Topics, Topic, Tags, Tag, Post, Cookies; Legal and
+Privacy each share one icon between the list and its documents), and an added
+page is Guide with its sidebar on, Page with pages under it when it has
+sub-pages, and Page otherwise, so its icon follows what the page is now. In
+Pages it sits in the row's leading column after the show/hide toggle, so the
+title and the row's second line stay aligned; in a guide's Sidebar card it
+leads each row, the top page, a chapter and a page alike, read from the
+row the same way, so a chapter with no pages under it yet shows Page. A reference picker
+shows it too (below). The icon is decorative (`aria-hidden`): the title is
+always beside it.
 
 ### Guides
 
@@ -885,7 +901,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   optional edit link, so the post editor shows the same card), with "Edit
   template" in its header on both editors opening the template in the
   Templates section: a fixed row for the hero ("Hero · {type}") and one per
-  template section, on `platform-surface-2` in `platform-muted` with a
+  template section, each led by its module's icon (`ModuleTypeGlyph`,
+  decorative), on `platform-surface-2` in `platform-muted` with a
   neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
   module has a draft, then the placement line ("Shared by every page that
   uses this template."). A template with neither reads "This page's template
@@ -902,7 +919,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   `modules` field, which the form engine shows as `ARRAY_OF_MODULES`
   (an array whose members are `ENTITLED_MODULE` references) through
   `fields/module-sections-field/`, on the sortable list. Each row shows the
-  module's title and, on the right, its type name, or "Used on {count}
+  module's icon (`ModuleTypeGlyph`, the one its type has in "Add a section",
+  decorative), its title and, on the right, its type name, or "Used on {count}
   pages" in `brand` when other pages or posts use it, draft-or-published,
   through templates too, leaving out this page and its translations and
   counting a page in several languages once (`load-module-section-uses.ts`,
@@ -1909,7 +1927,10 @@ for an array whose every member type is an object.
   type's `contentDocumentForm.reference.addOne.<type>` copy where one exists
   ("Add a tag"), and "Add {type}" otherwise. Both share `fields/reference-combobox/`,
   and each option is `fields/reference-candidate-option/`: title over kind and
-  status.
+  status, led by the page's icon when the option is a page or post. The
+  closed face and each chip keep the chosen page's icon. A picker reads the
+  icon from the document's type alone, so an added page there shows Page
+  whether or not it is a guide or has sub-pages.
 - Candidates load each time the list opens, through
   `listReferenceCandidatesAction` (`server/content/`), so a document created
   since the editor opened is offered without a reload; the spinner shows

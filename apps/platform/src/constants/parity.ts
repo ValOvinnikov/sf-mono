@@ -16,6 +16,7 @@ export const PARITY_BOARD = {
   MODULES: 'MODULES',
   MORE: 'MORE',
   PAGE_EDITOR: 'PAGE_EDITOR',
+  PAGE_GLYPHS: 'PAGE_GLYPHS',
   PAGE_PHONE: 'PAGE_PHONE',
   PAGES: 'PAGES',
   POST_EDITOR: 'POST_EDITOR',
@@ -71,6 +72,12 @@ export const PAGE_EDITOR_BOARD_PARITY_NAME = {
   MISSING_TRANSLATION_NOTE: 'missing-translation-note',
 } as const;
 
+export const PAGE_GLYPHS_BOARD_PARITY_NAME = {
+  PAGE_ICON: 'page-icon',
+  SECTION_ROW_ICON: 'section-row-icon',
+  PAGE_OPTION_ICON: 'page-option-icon',
+} as const;
+
 export const PAGE_EDITOR_BOARD_FIELD_ANCHOR = 'button-label';
 
 const PARITY_BOARD_DIRECTORY = 'docs/design-reference/content-editor';
@@ -83,6 +90,7 @@ export const PARITY_BOARD_PATH = {
   [PARITY_BOARD.MODULES]: `${PARITY_BOARD_DIRECTORY}/Modules.html`,
   [PARITY_BOARD.MORE]: `${PARITY_BOARD_DIRECTORY}/More.html`,
   [PARITY_BOARD.PAGE_EDITOR]: `${PARITY_BOARD_DIRECTORY}/PageEditor.html`,
+  [PARITY_BOARD.PAGE_GLYPHS]: `${PARITY_BOARD_DIRECTORY}/PageGlyphs.html`,
   [PARITY_BOARD.PAGE_PHONE]: `${PARITY_BOARD_DIRECTORY}/PagePhone.html`,
   [PARITY_BOARD.PAGES]: `${PARITY_BOARD_DIRECTORY}/Pages.html`,
   [PARITY_BOARD.POST_EDITOR]: `${PARITY_BOARD_DIRECTORY}/PostEditor.html`,
