@@ -8,17 +8,12 @@ import {
   PortableTextEditable,
   type PortableTextBlock,
 } from '@portabletext/editor';
-import {
-  BehaviorPlugin,
-  EventListenerPlugin,
-  NodePlugin,
-} from '@portabletext/editor/plugins';
-import { OneLinePlugin } from '@portabletext/plugin-one-line';
 import { SIZE } from '@shinefold/config';
 import type { TEmailTemplateBlock } from '@shinefold/db/schema/email-templates';
 import { hasArrayGotItems, hasLength } from '@shinefold/utils/primitives';
 import { useMemo } from 'react';
 
+import { PortableTextEditorPlugins } from './components/plugins/portable-text-editor-plugins';
 import { PortableTextEditorTokenDecorations } from './components/token-decorations/portable-text-editor-token-decorations';
 import { hasStyleMenu } from './components/toolbar/get-schema-formats';
 import { PortableTextEditorToolbar } from './components/toolbar/portable-text-editor-toolbar';
@@ -48,6 +43,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
     tokens,
     placeholder,
     insetFocusRingGround,
+    hasAutoFocus = false,
   } = field;
   const { isOneLine = false, ...schemaDefinition } = schema;
   const {
@@ -99,17 +95,12 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
             readOnly: !isEditable,
           }}
         >
-          {isOneLine && <OneLinePlugin />}
-          {hasArrayGotItems(allBehaviors) && (
-            <BehaviorPlugin behaviors={allBehaviors} />
-          )}
-          <NodePlugin nodes={nodes} />
-          <EventListenerPlugin
-            on={(event) => {
-              if (event.type === 'mutation') {
-                onChange((event.value ?? []) as TBlock[]);
-              }
-            }}
+          <PortableTextEditorPlugins
+            isOneLine={isOneLine}
+            hasAutoFocus={hasAutoFocus}
+            behaviors={allBehaviors}
+            nodes={nodes}
+            onMutation={(value) => onChange((value ?? []) as TBlock[])}
           />
           {hasArrayGotItems(tokens) && (
             <PortableTextEditorTokenDecorations

@@ -2,10 +2,10 @@
 
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { contentRuleMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
-import { RadioRowOption } from '@platform/components/features/content-editor/radio-row-option';
 import { Button } from '@platform/components/shared/button';
 import { Dialog } from '@platform/components/shared/dialog';
 import { FormField } from '@platform/components/shared/form-field';
+import { RadioRowOption } from '@platform/components/shared/radio-row-option';
 import { TextInput } from '@platform/components/shared/text-input';
 import {
   AUTHOR_LINK_ADD_ME,
@@ -116,14 +116,14 @@ export const AuthorLinkDialog = ({
             key={id}
             value={id}
             label={personName}
-            detail={role}
+            description={{ detail: role }}
             isSelected={choice === id}
           />
         ))}
         <RadioRowOption
           value={AUTHOR_LINK_ADD_ME}
           label={t('addMe')}
-          describedBy={nameId}
+          description={{ describedBy: nameId }}
           isSelected={choice === AUTHOR_LINK_ADD_ME}
         />
       </RadioGroup>

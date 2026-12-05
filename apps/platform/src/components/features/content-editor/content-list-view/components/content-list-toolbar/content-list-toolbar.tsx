@@ -6,7 +6,10 @@ import {
 } from '@platform/components/features/content-editor/content-list-filter';
 import { useDataTableShellLoading } from '@platform/components/shared/data-table-shell/data-table-shell-loading-context';
 import { ListSearch } from '@platform/components/shared/list-search';
-import { CONTENT_LIST_SEARCH_INPUT_ID } from '@platform/constants/content-list';
+import {
+  CONTENT_LIST_FILTER_CONTROL,
+  CONTENT_LIST_SEARCH_INPUT_ID,
+} from '@platform/constants/content-list';
 import {
   listHref,
   type TListLocation,
@@ -36,25 +39,42 @@ export const ContentListToolbar = <TValue extends string>({
     (next) => listHref(listPath, filter, next),
     startTransition,
   );
-  const { filter: filterClass } = contentListToolbarVariants();
+  const {
+    filter: filterClass,
+    select,
+    search: searchClass,
+  } = contentListToolbarVariants();
+  const listFilter = (
+    <ContentListFilter
+      filter={filter}
+      listPath={listPath}
+      location={location}
+      startTransition={startTransition}
+    />
+  );
+  const search = (
+    <ListSearch
+      inputId={CONTENT_LIST_SEARCH_INPUT_ID}
+      label={t('searchLabel')}
+      placeholder={searchPlaceholder}
+      search={location.search}
+      onSearch={(next) => navigateInPlace({ search: next })}
+    />
+  );
+
+  if (filter.control === CONTENT_LIST_FILTER_CONTROL.SELECT) {
+    return (
+      <>
+        <div className={select()}>{listFilter}</div>
+        <div className={searchClass()}>{search}</div>
+      </>
+    );
+  }
 
   return (
     <>
-      <ListSearch
-        inputId={CONTENT_LIST_SEARCH_INPUT_ID}
-        label={t('searchLabel')}
-        placeholder={searchPlaceholder}
-        search={location.search}
-        onSearch={(search) => navigateInPlace({ search })}
-      />
-      <div className={filterClass()}>
-        <ContentListFilter
-          filter={filter}
-          listPath={listPath}
-          location={location}
-          startTransition={startTransition}
-        />
-      </div>
+      {search}
+      <div className={filterClass()}>{listFilter}</div>
     </>
   );
 };

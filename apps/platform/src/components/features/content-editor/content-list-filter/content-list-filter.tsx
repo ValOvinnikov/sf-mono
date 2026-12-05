@@ -1,6 +1,12 @@
 'use client';
 
+import { FormField } from '@platform/components/shared/form-field';
+import { OptionSelect } from '@platform/components/shared/option-select';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
+import {
+  CONTENT_LIST_FILTER_CONTROL,
+  type TContentListFilterControl,
+} from '@platform/constants/content-list';
 import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import { useContentLanguageTag } from '@platform/context/content-language-provider';
 import {
@@ -15,6 +21,7 @@ export type TContentListFilter<TValue extends string> = TListFilterParam & {
   label: string;
   value: TValue;
   options: { value: TValue; label: string }[];
+  control?: TContentListFilterControl;
 };
 
 export type TContentListFilterProps<TValue extends string> = {
@@ -41,15 +48,27 @@ export const ContentListFilter = <TValue extends string>({
     startTransition,
   );
   const [value, setOptimisticValue] = useOptimistic(filter.value);
+  const choose = (next: TValue) =>
+    navigate({ filter: next }, () => setOptimisticValue(next));
+
+  if (filter.control === CONTENT_LIST_FILTER_CONTROL.SELECT) {
+    return (
+      <FormField label={filter.label}>
+        <OptionSelect<TValue>
+          options={filter.options}
+          value={value}
+          onChange={choose}
+        />
+      </FormField>
+    );
+  }
 
   return (
     <SegmentedControl<TValue>
       aria={{ label: filter.label }}
       options={filter.options}
       value={value}
-      onChange={(next) =>
-        navigate({ filter: next }, () => setOptimisticValue(next))
-      }
+      onChange={choose}
       layout={SEGMENTED_LAYOUT.STRIP}
     />
   );

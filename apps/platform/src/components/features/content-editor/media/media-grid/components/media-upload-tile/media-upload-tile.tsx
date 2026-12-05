@@ -6,7 +6,7 @@ import { Button } from '@platform/components/shared/button';
 import { UpgradeLinkButton } from '@platform/components/shared/upgrade-link-button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { MEDIA_UPLOAD_PHASE } from '@platform/constants/media';
-import { UPLOAD_REFUSAL } from '@platform/constants/upload';
+import { STORAGE_REFUSALS } from '@platform/constants/upload';
 import { SIZE } from '@shinefold/config';
 import { isOneOf } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
@@ -37,7 +37,7 @@ export const MediaUploadTile = ({
   } = upload;
   const isProblem = isOneOf(PROBLEM_PHASES, phase);
   const canUpgradeForStorage =
-    canUpgrade && refusalReason === UPLOAD_REFUSAL.STORAGE_FULL;
+    canUpgrade && isOneOf(STORAGE_REFUSALS, refusalReason);
   const { root, name, status, message, dismiss } = mediaUploadTileVariants({
     isProblem,
   });

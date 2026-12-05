@@ -28,6 +28,7 @@ type TPortableTextEditorField = {
   tokens?: readonly string[];
   placeholder?: string;
   insetFocusRingGround?: TFocusRingGround;
+  hasAutoFocus?: boolean;
 };
 
 export type TPortableTextEditorSchema = SchemaDefinition & {

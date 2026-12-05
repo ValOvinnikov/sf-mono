@@ -17,7 +17,10 @@ import {
   mockPersonDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
-import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
+import {
+  MOCK_LANDING_TEMPLATE_TYPE,
+  mockLandingPageDocument,
+} from '@platform/testing/content-editor/page-editor-fixtures';
 import {
   MOCK_TRASH_NOT_FOUND,
   MOCK_TRASH_SERVER_ERROR,
@@ -44,6 +47,7 @@ import { MEMBERSHIP_ROLE, CONTENT_COPY } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { findDocumentInUse } from './document-in-use/find-document-in-use';
+import { isLastTemplateOfKind } from './is-last-template-of-kind';
 import { moveContentDocumentToTrashAction } from './move-content-document-to-trash-action';
 import { recordContentAuditEvent } from './record-content-audit-event';
 import { revalidateContent } from './revalidate-content';
@@ -54,6 +58,7 @@ vi.mock('@platform/utils/env/env');
 vi.mock('./record-content-audit-event');
 vi.mock('./revalidate-content');
 vi.mock('./document-in-use/find-document-in-use');
+vi.mock('./is-last-template-of-kind');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
@@ -187,6 +192,31 @@ describe(moveContentDocumentToTrashAction, () => {
 
     await expect(moveToTrash(CONTENT_SECTION.PAGES)).resolves.toEqual(
       mockTrashRefusal(CONTENT_TRASH_REFUSAL.OWNER_ONLY),
+    );
+    expect(findDocumentInUse).not.toHaveBeenCalled();
+    expect(moveContentDocumentToTrash).not.toHaveBeenCalled();
+  });
+
+  it('refuses the last template of its kind without looking for its uses', async () => {
+    vi.mocked(requireContentEditor).mockResolvedValueOnce(
+      mockContentEditorContext(MEMBERSHIP_ROLE.OWNER),
+    );
+    getContentDocument.mockResolvedValueOnce(
+      mockStoredContentDocument({
+        document: {
+          _id: MOCK_CONTENT_DOCUMENT_ID,
+          _type: MOCK_LANDING_TEMPLATE_TYPE,
+        },
+      }),
+    );
+    vi.mocked(isLastTemplateOfKind).mockResolvedValueOnce(true);
+
+    await expect(moveToTrash(CONTENT_SECTION.TEMPLATES)).resolves.toEqual(
+      mockTrashRefusal(CONTENT_TRASH_REFUSAL.LAST_TEMPLATE),
+    );
+    expect(isLastTemplateOfKind).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      MOCK_LANDING_TEMPLATE_TYPE,
     );
     expect(findDocumentInUse).not.toHaveBeenCalled();
     expect(moveContentDocumentToTrash).not.toHaveBeenCalled();

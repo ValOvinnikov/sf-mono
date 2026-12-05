@@ -5,27 +5,32 @@ import { type ReactNode, type Ref, useId } from 'react';
 
 import { radioRowOptionVariants } from './radio-row-option-variants';
 
+type TRadioRowDescription = {
+  detail?: ReactNode;
+  lockReason?: string;
+  describedBy?: string;
+};
+
 export type TRadioRowOptionProps = {
   value: string;
   label: string;
-  detail?: ReactNode;
+  description?: TRadioRowDescription;
   glyph?: ReactNode;
-  describedBy?: string;
-  lockReason?: string;
   isSelected: boolean;
+  isCompact?: boolean;
   ref?: Ref<TMaybeNull<HTMLButtonElement>>;
 };
 
 export const RadioRowOption = ({
   value,
   label,
-  detail,
+  description = {},
   glyph,
-  describedBy,
-  lockReason,
   isSelected,
+  isCompact = false,
   ref,
 }: TRadioRowOptionProps) => {
+  const { detail, lockReason, describedBy } = description;
   const labelId = useId();
   const detailId = useId();
   const {
@@ -37,7 +42,11 @@ export const RadioRowOption = ({
     label: labelSlot,
     detail: detailSlot,
     lockReason: lockReasonSlot,
-  } = radioRowOptionVariants({ isSelected, isLocked: Boolean(lockReason) });
+  } = radioRowOptionVariants({
+    isSelected,
+    isLocked: Boolean(lockReason),
+    isCompact,
+  });
   const hasDescription = Boolean(detail || lockReason);
 
   return (

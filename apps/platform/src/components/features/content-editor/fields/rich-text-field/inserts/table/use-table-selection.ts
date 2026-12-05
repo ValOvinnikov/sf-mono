@@ -1,32 +1,31 @@
 'use client';
 
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 
 import { isSamePosition, type TTableCellPosition } from './table-rows';
 
-export const useTableSelection = (
-  positions: readonly TTableCellPosition[],
-  editorId: string,
-) => {
-  const [chosen, setChosen] = useState<TMaybeUndefined<TTableCellPosition>>(
-    positions[0],
-  );
+type TChosenCell = {
+  position: TMaybeUndefined<TTableCellPosition>;
+  isFocused: boolean;
+};
+
+export const useTableSelection = (positions: readonly TTableCellPosition[]) => {
+  const [chosen, setChosen] = useState<TChosenCell>({
+    position: positions[0],
+    isFocused: true,
+  });
+  const { position: chosenPosition, isFocused } = chosen;
   const selected = positions.find(
-    (position) => chosen && isSamePosition(position, chosen),
+    (position) => chosenPosition && isSamePosition(position, chosenPosition),
   );
-  const shouldFocusRef = useRef(true);
 
-  useEffect(() => {
-    if (!shouldFocusRef.current || !selected) return;
-    shouldFocusRef.current = false;
-    document.getElementById(editorId)?.focus();
-  }, [selected, editorId]);
-
-  const select = (position: TTableCellPosition) => {
-    shouldFocusRef.current = true;
-    setChosen(position);
+  return {
+    selected,
+    isSelectedFocused: isFocused,
+    select: (position: TTableCellPosition) =>
+      setChosen({ position, isFocused: true }),
+    setSelected: (position: TMaybeUndefined<TTableCellPosition>) =>
+      setChosen({ position, isFocused: false }),
   };
-
-  return { selected, select, setSelected: setChosen };
 };

@@ -1323,6 +1323,7 @@
     "emailLogoTypeUnsupported": "Elige una imagen PNG, JPEG o GIF.",
     "mediaTypeUnsupported": "Elige una imagen JPEG, PNG, WebP, AVIF, GIF o SVG.",
     "storageFull": "Tu almacenamiento está lleno. Elimina las imágenes que no uses o cambia a un plan mayor.",
+    "notEnoughStorage": "Solo quedan {left} de almacenamiento, que no bastan para este archivo. Elimina las imágenes que no uses o cambia a un plan mayor.",
     "uploadNotOurs": "No se encontró esa subida. Inténtalo de nuevo.",
     "uploadFailed": "No se pudo subir {kind, select, favicon {el favicon} logoDark {el logotipo para el modo oscuro} other {el logotipo}}. Vuelve a intentarlo.",
     "removeFailed": "No se pudo quitar {kind, select, favicon {el favicon} logoDark {el logotipo para el modo oscuro} other {el logotipo}}. Vuelve a intentarlo."
@@ -1965,6 +1966,31 @@
     "analyticsIdInvalid": {
       "GOOGLE_ANALYTICS": "Introduce un ID de medición: G- seguido de mayúsculas y números, por ejemplo G-A1B2C3D4E5.",
       "PLAUSIBLE": "Introduce solo un dominio, sin https:// ni ruta, por ejemplo example.com."
+    },
+    "aiAssistance": {
+      "title": "Asistencia de IA",
+      "description": "La IA puede sugerir el texto rutinario de una entrada. Todo lo que escribe es una sugerencia que puedes cambiar, y cada campo se puede rellenar a mano.",
+      "modeLabel": {
+        "AUTOMATIC": "Automática",
+        "ON_REQUEST": "Bajo petición",
+        "OFF": "Desactivada"
+      },
+      "modeDescription": {
+        "AUTOMATIC": "Rellena los campos que dejaste vacíos cuando se publica una entrada. Ves la lista antes y puedes revisar el resultado después.",
+        "ON_REQUEST": "Junto a cada campo que la IA puede rellenar hay un botón Sugerir. No se escribe nada hasta que lo pulsas.",
+        "OFF": "Ningún botón de IA en ningún sitio, y nada de tu contenido se envía a la IA."
+      },
+      "rulesLabel": "Lo que hace y lo que no hace la asistencia de IA",
+      "rules": {
+        "fillsEmpty": "Solo rellena campos vacíos. Nunca cambia lo que escribió una persona.",
+        "marksSuggested": "Marca lo que rellenó como Sugerido hasta que alguien lo conserva o lo edita.",
+        "covers": "Cubre la introducción, los textos meta y sociales, el texto alternativo de las imágenes, el tema, las etiquetas y el resumen de la entrada."
+      },
+      "countLabel": "Asistencias de IA este mes",
+      "countLeft": "Quedan {left} de {total} · más el {date}",
+      "meterLabel": "{used} de {total} asistencias de IA usadas",
+      "countHint": "Una asistencia es un campo rellenado o un resumen escrito.",
+      "plansLink": "Mira lo que incluye cada plan"
     }
   },
   "languagePicker": {
@@ -3164,7 +3190,11 @@
       },
       "templates": {
         "name": "Plantillas",
-        "description": "Las secciones que comparten todas las páginas de un tipo."
+        "description": "Una plantilla es un hero y secciones que comparten varias páginas. Crea tantas como necesites y elige una en cada página.",
+        "newAction": "Nueva plantilla",
+        "empty": "Aún no hay plantillas.",
+        "noMatches": "Ninguna plantilla coincide con «{search}».",
+        "noFilterMatches": "No hay plantillas para este tipo de página."
       },
       "pages": {
         "name": "Páginas",
@@ -3279,6 +3309,7 @@
       "nothingToPublish": "Nada que publicar",
       "problemsTitle": "Corrige {count, plural, one {# cosa} other {# cosas}} antes de publicar",
       "problemLink": "{card} · {field}",
+      "fieldInLanguage": "{field} · {language}",
       "backToEditing": "Volver a editar",
       "publishedToast": "Publicado.",
       "scheduledToast": "Programada para el {date}.",
@@ -3638,6 +3669,7 @@
     "newKindLabel": "Elige qué crear",
     "createFailed": "No se ha podido crear. Inténtalo de nuevo.",
     "duplicateFailed": "No se ha podido duplicar. Inténtalo de nuevo.",
+    "renameFailed": "No se pudo cambiar el nombre. Inténtalo de nuevo.",
     "startPostFailed": "No se ha podido empezar la entrada. Inténtalo de nuevo.",
     "refusal": {
       "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
@@ -3821,6 +3853,37 @@
     "usedOnTemplate": "Plantilla: {title}",
     "pageCount": "{count, plural, one {# página} other {# páginas}}",
     "notUsed": "Sin usar"
+  },
+  "templateList": {
+    "columnTemplate": "Plantilla",
+    "columnUsedFor": "Se usa para",
+    "columnUsedBy": "La usan",
+    "allKinds": "Todos los tipos de página",
+    "searchPlaceholder": "Buscar plantillas",
+    "notUsed": "Aún sin usar",
+    "count": "{count, plural, one {# plantilla} other {# plantillas}}",
+    "onlyOfKind": "La única plantilla para {kindPlural}.",
+    "rename": {
+      "action": "Cambiar nombre",
+      "title": "Cambiar nombre de la plantilla",
+      "nameLabel": "Nombre",
+      "save": "Guardar",
+      "saving": "Guardando",
+      "cancel": "Cancelar"
+    },
+    "new": {
+      "title": "Nueva plantilla",
+      "nameLabel": "Nombre",
+      "usedForLabel": "Se usa para",
+      "startLabel": "Empezar desde",
+      "blank": "En blanco",
+      "blankDetail": "Aún sin hero ni secciones.",
+      "copyOf": "Una copia de {title}",
+      "copyDetail": "Su hero y sus secciones, para que los cambies.",
+      "createAction": "Crear plantilla",
+      "cancel": "Cancelar",
+      "close": "Cerrar"
+    }
   },
   "moduleEditor": {
     "notUsedYet": "Todavía no se usa en ninguna página.",

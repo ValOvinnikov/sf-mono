@@ -1,5 +1,6 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
+import { useContentLanguage } from '@platform/context/content-language-provider';
 import { contentDocumentTitle } from '@platform/utils/content-document-title/content-document-title';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
@@ -22,6 +23,7 @@ export const useContentDocumentTitle = (
 ): string => {
   const tEditor = useTranslations('contentEditor');
   const tModel = useTranslations('contentModel');
+  const defaultLanguage = useContentLanguage()?.defaultLanguage;
 
   const namingSection = NAMED_BY_SECTION.find((section) =>
     isOneOf(CONTENT_SECTION_EDITORS[section].types, document._type),
@@ -34,6 +36,7 @@ export const useContentDocumentTitle = (
 
   return (
     contentDocumentTitle(document, language) ??
+    (defaultLanguage && contentDocumentTitle(document, defaultLanguage)) ??
     untitledContentTitle(tEditor, tModel, document._type)
   );
 };

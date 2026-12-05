@@ -50,7 +50,9 @@ export const PageTreePage = async ({
 
   return (
     <ContentLanguageProvider value={languageState}>
-      <ContentViewerProvider value={{ canManage }}>
+      <ContentViewerProvider
+        value={{ canManage, isArchived: tenant.isArchived }}
+      >
         <PageTreeView
           target={{
             tenantId: tenant.id,

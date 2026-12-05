@@ -50,6 +50,15 @@ export const CONTENT_LIST_PAGE_SIZE = 20;
 
 export const CONTENT_LIST_SEARCH_INPUT_ID = 'content-list-search-input';
 
+export const CONTENT_LIST_FILTER_CONTROL = {
+  SEGMENTED: 'SEGMENTED',
+  SELECT: 'SELECT',
+} as const;
+
+export type TContentListFilterControl = TValueOf<
+  typeof CONTENT_LIST_FILTER_CONTROL
+>;
+
 export const CONTENT_DOCUMENT_REFUSAL = {
   NOT_FOUND: TENANT_REFUSAL.NOT_FOUND,
   ARCHIVED: TENANT_REFUSAL.ARCHIVED,
@@ -63,6 +72,7 @@ export type TContentDocumentRefusal = TValueOf<typeof CONTENT_DOCUMENT_REFUSAL>;
 export const CONTENT_DOCUMENT_LOG = {
   CREATE_FAILED: 'content.create_failed',
   DUPLICATE_FAILED: 'content.duplicate_failed',
+  RENAME_FAILED: 'content.rename_failed',
 } as const;
 
 export const CONTENT_LIST_COLUMN = {
@@ -74,6 +84,7 @@ export const CONTENT_LIST_COLUMN = {
   KIND: 'KIND',
   TOPIC: 'TOPIC',
   USED_ON: 'USED_ON',
+  USED_BY: 'USED_BY',
   LANGUAGES: 'LANGUAGES',
   UPDATED: 'UPDATED',
   ACTIONS: DATA_TABLE_COLUMN.ACTIONS,

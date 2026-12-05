@@ -89,7 +89,9 @@ export const ContentEditorPage = async ({
   };
   const inLanguage = (editor: ReactNode) => (
     <ContentLanguageProvider value={languageState}>
-      <ContentViewerProvider value={{ canManage }}>
+      <ContentViewerProvider
+        value={{ canManage, isArchived: tenant.isArchived }}
+      >
         {editor}
       </ContentViewerProvider>
     </ContentLanguageProvider>
@@ -101,7 +103,7 @@ export const ContentEditorPage = async ({
     document: loaded.document,
     source: { tenantId: id, section, documentId },
     listPath,
-    isArchived: Boolean(archivedAt),
+    archivedAt,
     back,
   });
   if (translationMissing) return inLanguage(translationMissing);

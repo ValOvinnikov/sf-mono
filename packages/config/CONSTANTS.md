@@ -674,9 +674,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **CONTENT_LIST_STATUS**: `UNTRANSLATED`
 - **CONTENT_LIST_SEARCH_PARAM**: `STATUS`=`"status"`, `PAGE`=`"page"`
+- **CONTENT_LIST_FILTER_CONTROL**: `SEGMENTED`, `SELECT`
 - **CONTENT_DOCUMENT_REFUSAL**: `PERMANENT`, `AT_CEILING`
-- **CONTENT_DOCUMENT_LOG**: `CREATE_FAILED`=`"content.create_failed"`, `DUPLICATE_FAILED`=`"content.duplicate_failed"`
-- **CONTENT_LIST_COLUMN**: `TITLE`, `FROM`, `TO`, `ADDED`, `STATUS`, `KIND`, `TOPIC`, `USED_ON`, `LANGUAGES`, `UPDATED`
+- **CONTENT_DOCUMENT_LOG**: `CREATE_FAILED`=`"content.create_failed"`, `DUPLICATE_FAILED`=`"content.duplicate_failed"`, `RENAME_FAILED`=`"content.rename_failed"`
+- **CONTENT_LIST_COLUMN**: `TITLE`, `FROM`, `TO`, `ADDED`, `STATUS`, `KIND`, `TOPIC`, `USED_ON`, `USED_BY`, `LANGUAGES`, `UPDATED`
 
 ### `@platform/constants/content-permissions` — `apps/platform/src/constants/content-permissions.ts`
 
@@ -702,6 +703,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
 
+- **CONTENT_TRASH_REFUSAL**: `LAST_TEMPLATE`
 - **CONTENT_TRASH_LOG**: `MOVE_FAILED`=`"content_trash.move_failed"`, `RESTORE_FAILED`=`"content_trash.restore_failed"`, `DELETE_FOREVER_FAILED`=`"content_trash.delete_forever_failed"`, `EMPTY_FAILED`=`"content_trash.empty_failed"`, `FILE_DELETE_FAILED`=`"content_trash.file_delete_failed"`
 - **CONTENT_TRASH_ITEM_KIND**: `DOCUMENT`, `IMAGE`
 - **CONTENT_TRASH_COLUMN**: `ITEM`, `KIND`, `DELETED`, `KEPT_FOR`
@@ -984,9 +986,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
-- **PARITY_BOARD**: `AI_MARK`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
+- **PARITY_BOARD**: `AI_MARK`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATE_EDITOR`, `TEMPLATE_FLOWS`, `TEMPLATES`
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
 - **AI_MARK_BOARD_PARITY_NAME**: `MARK_TEXT`=`"mark-text"`, `MARK_BRAND`=`"mark-brand"`, `MARK_ON_DARK`=`"mark-on-dark"`, `MARK_14`=`"mark-14"`, `MARK_16`=`"mark-16"`, `MARK_20`=`"mark-20"`, `MARK_24`=`"mark-24"`, `MARK_48`=`"mark-48"`, `SPINNER_14`=`"spinner-14"`, `SPINNER_18`=`"spinner-18"`, `SPINNER_24`=`"spinner-24"`
+- **AI_PUBLISH_BOARD_PARITY_NAME**: `MODE_AUTOMATIC`=`"mode-automatic"`, `MODE_ON_REQUEST`=`"mode-on-request"`, `MODE_OFF`=`"mode-off"`, `ASSIST_COUNT`=`"assist-count"`
 - **PAGE_EDITOR_BOARD_PARITY_NAME**: `MISSING_TRANSLATION_NOTE`=`"missing-translation-note"`
 - **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
 
@@ -1017,7 +1020,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **POST_SUMMARY_STATE**: `BEFORE_FIRST_PUBLISH`, `WAITING_TO_GO_LIVE`, `WRITING`, `TO_REVIEW`, `HAS_SUMMARY`, `NO_SUMMARY`
 - **POST_SUMMARY_POLL**: `intervalMs`=`10000`, `maxTicks`=`6`
 - **POST_SUMMARY_LOG**: `READ_FAILED`=`"post_summary.read_failed"`, `SAVE_FAILED`=`"post_summary.save_failed"`, `SAVE_REFUSED`=`"post_summary.save_refused"`
-- **POST_SUMMARY_REFUSAL**: `NOT_LIVE`, `ALLOWANCE_USED`
+- **POST_SUMMARY_REFUSAL**: `NOT_LIVE`, `ALLOWANCE_USED`, `AI_OFF`
 
 ### `@platform/constants/preset-list` — `apps/platform/src/constants/preset-list.ts`
 
@@ -1094,7 +1097,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/settings-features` — `apps/platform/src/constants/settings-features.ts`
 
-- **SETTINGS_FEATURES_LOG**: `PLAN_ENTITLEMENT_REJECTED`=`"settings_features.plan_entitlement_rejected"`, `UPDATE_AUDIT_FAILED`=`"settings_features.update_audit_failed"`, `UPDATE_FAILED`=`"settings_features.update_failed"`, `ANALYTICS_UPDATE_AUDIT_FAILED`=`"settings_features.analytics_update_audit_failed"`, `ANALYTICS_UPDATE_FAILED`=`"settings_features.analytics_update_failed"`
+- **SETTINGS_FEATURES_LOG**: `PLAN_ENTITLEMENT_REJECTED`=`"settings_features.plan_entitlement_rejected"`, `UPDATE_AUDIT_FAILED`=`"settings_features.update_audit_failed"`, `UPDATE_FAILED`=`"settings_features.update_failed"`, `ANALYTICS_UPDATE_AUDIT_FAILED`=`"settings_features.analytics_update_audit_failed"`, `ANALYTICS_UPDATE_FAILED`=`"settings_features.analytics_update_failed"`, `AI_ASSISTANCE_UPDATE_AUDIT_FAILED`=`"settings_features.ai_assistance_update_audit_failed"`, `AI_ASSISTANCE_UPDATE_FAILED`=`"settings_features.ai_assistance_update_failed"`
 - **ANALYTICS_FIELD_ERROR**: `ID_INVALID`
 - **FEATURES_FIELD_ERROR**: `CONSENT_BANNER_REQUIRED`
 
@@ -1202,6 +1205,16 @@ Every key/value const an agent should reuse before writing a literal. The
 - **TEAM_ROW_ACCESS**: `LOCKED`, `NO_ACCESS`
 - **TEAM_COLUMN**: `PERSON`, `ROLE`, `ACCESS`, `ACTIONS`
 
+### `@platform/constants/template-list` — `apps/platform/src/constants/template-list.ts`
+
+- **TEMPLATE_LIST_SEARCH_PARAM**: `KIND`=`"kind"`
+
+### `@platform/constants/template-parity` — `apps/platform/src/constants/template-parity.ts`
+
+- **TEMPLATES_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `NEW_TEMPLATE_BUTTON`=`"new-template-button"`, `KIND_FILTER`=`"kind-filter"`, `SEARCH`=`"search"`, `TEMPLATE_ROW`=`"template-row"`, `TEMPLATE_NAME`=`"template-name"`, `TEMPLATE_KIND`=`"template-kind"`, `TEMPLATE_USED_BY`=`"template-used-by"`, `ROW_MENU_BUTTON`=`"row-menu-button"`, `ROW_MENU`=`"row-menu"`, `LIST_COUNT`=`"list-count"`
+- **TEMPLATE_FLOWS_BOARD_PARITY_NAME**: `NEW_TEMPLATE_NAME`=`"new-template-name"`, `NEW_TEMPLATE_KIND`=`"new-template-kind"`, `NEW_TEMPLATE_START`=`"new-template-start"`, `DELETE_REFUSED_PAGES`=`"delete-refused-pages"`
+- **TEMPLATE_FLOWS_BOARD_ANCHOR**: `NEW_TEMPLATE`=`"new-template"`, `DELETE_REFUSED`=`"delete-refused"`
+
 ### `@platform/constants/tenant` — `apps/platform/src/constants/tenant.ts`
 
 - **TENANT_FIELD_ERROR**: `CONFIRM_REQUIRED`, `NAME_MISMATCH`, `NAME_REQUIRED`, `DOMAIN_INVALID`, `DOMAIN_TAKEN`, `DOMAIN_ATTACHED_ELSEWHERE`, `DOMAIN_LOCKED`, `DOMAIN_CUSTOM_MAIN`, `SLUG_REQUIRED`, `SLUG_INVALID`, `SLUG_RESERVED`, `SLUG_TAKEN`, `EMAIL_INVALID`, `LOCALE_UNSUPPORTED`, `PLAN_UNSUPPORTED`, `OWNER_EMAIL_TAKEN`
@@ -1229,7 +1242,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/upload` — `apps/platform/src/constants/upload.ts`
 
-- **UPLOAD_REFUSAL**: `UPLOADS_NOT_CONFIGURED`, `FILE_MISSING`, `FILE_TOO_LARGE`, `UNREADABLE_IMAGE`, `UNRECOGNIZED_TARGET`, `BRAND_IMAGE_TYPE_UNSUPPORTED`, `IMAGE_TOO_SMALL`, `IMAGE_TOO_LARGE`, `FAVICON_NOT_SQUARE`, `SVG_FAVICON_NOT_SQUARE`, `EMAIL_LOGO_SVG`, `EMAIL_LOGO_WEBP`, `EMAIL_LOGO_TYPE_UNSUPPORTED`, `MEDIA_TYPE_UNSUPPORTED`, `STORAGE_FULL`, `UPLOAD_NOT_OURS`
+- **UPLOAD_REFUSAL**: `UPLOADS_NOT_CONFIGURED`, `FILE_MISSING`, `FILE_TOO_LARGE`, `UNREADABLE_IMAGE`, `UNRECOGNIZED_TARGET`, `BRAND_IMAGE_TYPE_UNSUPPORTED`, `IMAGE_TOO_SMALL`, `IMAGE_TOO_LARGE`, `FAVICON_NOT_SQUARE`, `SVG_FAVICON_NOT_SQUARE`, `EMAIL_LOGO_SVG`, `EMAIL_LOGO_WEBP`, `EMAIL_LOGO_TYPE_UNSUPPORTED`, `MEDIA_TYPE_UNSUPPORTED`, `STORAGE_FULL`, `NOT_ENOUGH_STORAGE`, `UPLOAD_NOT_OURS`
 - **UPLOAD_OPERATION**: `UPLOAD`, `CLEAR`
 - **IMAGE_CONTENT_TYPE**: `PNG`=`"image/png"`, `JPEG`=`"image/jpeg"`, `WEBP`=`"image/webp"`, `AVIF`=`"image/avif"`, `GIF`=`"image/gif"`
 - **DETECTED_IMAGE_TYPE**: `PNG`=`"png"`, `JPG`=`"jpg"`, `WEBP`=`"webp"`, `AVIF`=`"avif"`, `GIF`=`"gif"`, `SVG`=`"svg"`

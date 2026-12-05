@@ -16,6 +16,7 @@ import {
 } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
+import { AI_ASSISTANCE_MODE } from '@shinefold/config/constants';
 import {
   POST_PUBLISHED_AT_FIELD,
   POST_TAKEAWAYS_FIELD,
@@ -35,6 +36,7 @@ vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: { getContentDocument: vi.fn() },
     aiAssists: { countAiAssistsThisMonth: vi.fn() },
+    settingsFeatures: { getAiAssistanceMode: vi.fn() },
   },
 }));
 
@@ -50,6 +52,7 @@ const MOCK_PAST = readFaker.date.past().toISOString();
 const MOCK_FUTURE = readFaker.date.future().toISOString();
 const { getContentDocument } = vi.mocked(queries.contentDocuments);
 const { countAiAssistsThisMonth } = vi.mocked(queries.aiAssists);
+const { getAiAssistanceMode } = vi.mocked(queries.settingsFeatures);
 
 const post = (fields: Partial<TContentDocument> = {}) =>
   mockStoredContentDocument({ document: { ...mockPostDocument(), ...fields } });
@@ -78,6 +81,7 @@ const readStored = (
 describe(readPostSummaryAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    getAiAssistanceMode.mockResolvedValue(AI_ASSISTANCE_MODE.ON_REQUEST);
     countAiAssistsThisMonth.mockResolvedValue(MOCK_USED);
     storeCopies({ [CONTENT_COPY.DRAFT]: mockPostDocument() });
   });
@@ -94,7 +98,17 @@ describe(readPostSummaryAction, () => {
         left: aiAssistsPerMonth - MOCK_USED,
         total: aiAssistsPerMonth,
       },
+      isAiOff: false,
     });
+  });
+
+  it('says AI assistance is off when the site turned it off', async () => {
+    getAiAssistanceMode.mockResolvedValueOnce(AI_ASSISTANCE_MODE.OFF);
+
+    await expect(read()).resolves.toEqual(
+      expect.objectContaining({ isAiOff: true }),
+    );
+    expect(getAiAssistanceMode).toHaveBeenCalledWith(MOCK_TENANT_ID);
   });
 
   it.each([

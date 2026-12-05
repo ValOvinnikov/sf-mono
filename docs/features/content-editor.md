@@ -73,7 +73,7 @@ rest of epic #8390.
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
-| `/dashboard/content/templates`              | The first kind's template, in the template editor       |
+| `/dashboard/content/templates`              | Every template, with its kind and how many pages use it |
 | `/dashboard/content/trash`                  | Trash: deleted documents and images, kept for 30 days   |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
@@ -170,10 +170,11 @@ rest of epic #8390.
   Trash to keep working on it." with "Open Trash"; for the cookie statement,
   which the worker writes per language, "The {language} cookie statement is
   being added." / "It appears here a few minutes after the language is
-  added." with no action. An archived site shows no action.
+  added." with no action. An archived site shows no action, and in place of
+  the plan and upgrade notice it shows the archived notice.
 - "Create {language} version" (`create-translation-action.ts`, `CREATE` in
   `canTakeContentAction`, so Owner and
-  Editors alike, refused on an archived site) copies the open version's draft,
+  Editors alike, hidden and refused on an archived site) copies the open version's draft,
   else its published copy, under a new id with the chosen `language`, giving
   each field marked `isCopiedToTranslation: false` its default and keeping the
   address, and saves it as a draft linked into the page's translation group.
@@ -228,7 +229,9 @@ rest of epic #8390.
   there is one) with a new id and every address (slug) field dropped, then
   opens it. A post's copy also drops `publishedAt` and `postTakeaways`
   (`DUPLICATE_CLEARED_FIELDS_BY_TYPE` in `constants/content-type-values.ts`) and keeps its author. A type that exists once or once per language offers neither, and
-  the actions refuse it, as they refuse on an archived site. Duplicate also
+  the actions refuse it. On an archived site New and Duplicate are hidden
+  (`ARCHIVED_REFUSED_ACTIONS`, read by `useCanTakeContentAction`) and the
+  actions refuse them. Duplicate also
   refuses (`NOT_FOUND`) an automatic redirect.
 - With a language chosen, a per-language type (posts) lists only that
   language's documents, and a shared type lists every document, titled in that
@@ -709,8 +712,9 @@ whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
   first page. Pages returns to the tree, and Site details to More. Both go
   through the shared leave guard, so a draft that cannot save asks before
   leaving.
-- The header shows the document's preview title ("Untitled {type}" when it has
-  none) and its status: Draft (only a draft copy), Published (only a published
+- The header and the breadcrumb show the document's preview title in the
+  chosen language, else the default language's, as readers see it ("Untitled
+  {type}" when neither has one), and its status: Draft (only a draft copy), Published (only a published
   copy) or Changed (both). Its actions row holds, left to right, the save
   status or "Nothing to publish", the language switcher, Open preview (an
   editor with a preview pane, and the post editor), More actions
@@ -793,6 +797,14 @@ and Publish as the standard view, laid out in two columns.
   Edit, and every state without one offers "Write it yourself". A summary
   arriving is announced in the form's polite live region. On an archived site
   it shows the word count and no buttons.
+- With the site's AI assistance mode Off (`isAiOff` on the read, from
+  `getAiAssistanceMode`), the card mentions no AI: no Review, Write again,
+  Write one or "{left} of {total} left this month", no "written for you"
+  note and no "Writing a summary…" after a first publish. A summary already
+  in the draft stays as text with Edit and its word count; a post without one
+  says "No summary yet." and offers "Write it yourself".
+  `write-post-summary-again-action.ts` refuses it as `AI_OFF` before
+  anything is sent.
 - Review, Edit and Write it yourself open `summary-dialog/` on the shared
   `Dialog` (a bottom sheet below `md`): the stored summary, read again as it
   opens, in `RichTextField` with the summary's shape (paragraphs, both lists,
@@ -825,8 +837,8 @@ and Publish as the standard view, laid out in two columns.
   is live." on an unpublished or scheduled post, and with "You've used this
   month's {total} summaries. More on {date}." (`utcNextMonthStart`) once the
   allowance is used. `write-post-summary-again-action.ts` refuses an archived
-  site (`ARCHIVED`), a post that is not live (`NOT_LIVE`) or a used allowance
-  (`ALLOWANCE_USED`) from `loadPostSummary`, then `POST`s `{ tenantId,
+  site (`ARCHIVED`), AI assistance Off (`AI_OFF`), a post that is not live
+  (`NOT_LIVE`) or a used allowance (`ALLOWANCE_USED`) from `loadPostSummary`, then `POST`s `{ tenantId,
 postId }` to the web app's `/api/generate-skim/regenerate`
   (./skim-pipeline.md) through `postToWebApp`, waiting up to 90 seconds: 200
   is `SUCCESS`; a 403 is `ALLOWANCE_USED` only when a fresh count shows the
@@ -1015,9 +1027,20 @@ postId }` to the web app's `/api/generate-skim/regenerate`
 
 ### The template editor
 
-- Templates (`/dashboard/content/templates`) opens the first kind that has a
-  template (`redirect-to-first-template.ts`); `templates/<documentId>` is the
-  editor, `CONTENT_EDITOR_VIEW.TEMPLATE` on `ContentEditorPage`, loaded by
+- Templates (`/dashboard/content/templates`, and
+  `/tenants/<id>/content/templates`) is a list (`TemplateListPage`, loaded by
+  `load-template-list.ts`): Template, Status, Used for and Used by ("Not
+  used yet" at none), with a "Used for" select (`?kind=`) and a search, sorted
+  by name. "New template" (owners only) opens a dialog — Name, Used for
+  (starting on Pages) and Start from: Blank or a copy of a template of that
+  kind — that saves a draft (`createTemplateAction`) and opens it. Each row's
+  menu has Rename (`renameTemplateAction`, a dialog), Duplicate and Delete;
+  a template pages use refuses with the in-use dialog, and the last template
+  of its kind cannot be deleted — its Delete is disabled with "The only
+  template for {kindPlural}." and the trash action refuses `LAST_TEMPLATE`
+  (`is-last-template-of-kind.ts`). An editor sees the list with no New
+  template and no row menus; on a phone each template is one row.
+  `templates/<documentId>` is the editor, `CONTENT_EDITOR_VIEW.TEMPLATE` on `ContentEditorPage`, loaded by
   `load-template-editor.ts`. Its header reads "Templates" with "The sections
   every page of one kind shares. Change them here and every such page
   follows." and the breadcrumb ends at the kind's name.
@@ -1156,7 +1179,9 @@ publishes a document together with others can pass its own.
   a post](#scheduling-a-post)).
 - With errors, every field's problem shows, and `PublishProblemsDialog`
   (`content-editor/publish-problems-dialog/`) lists each as a link "{card} ·
-  {field}" (a problem inside an article block names the block, "Aside ·
+  {field}", or "{card} · {field} · {language}" for a per-language field on a
+  site with more than one live language, and marks only that language's
+  field invalid (a problem inside an article block names the block, "Aside ·
   Kind") over its message on `platform-bad-weak`, with "Back to editing".
   The link is a `LINK` button, since it reveals a field rather than
   navigating.
@@ -1340,9 +1365,10 @@ from its publish set). Publish everywhere publishes the module alone.
 - `ContentField` wraps a `LOCALIZED` field's control in `LocalizedField`
   (`content-document-form/localized-field/`). The control is keyed by the
   language, so an editor that keeps its own state (rich text) starts again
-  on a switch, and carries `lang` with the language's BCP 47 tag through
-  `FormField`'s `control.lang` (`TextInput`, `Textarea`, the rich-text
-  editor). Image alt text is the image field's own `alt` subfield, so it is
+  on a switch. Every input of a per-language document, and a `LOCALIZED`
+  field's control on any document, carries `lang` with the language's BCP 47
+  tag through `FormField`'s `control.lang` (`TextInput`, `Textarea`, the
+  rich-text editor). Image alt text is the image field's own `alt` subfield, so it is
   wrapped the same way.
 - Typing into a language with no entry adds
   `{ _key, _type, language, value }`; clearing a value, or emptying a rich
@@ -1963,7 +1989,10 @@ grid or the panel.
   the text stacks above the bar. At the allowance, Upload and the drop tile
   (which reads "Storage full") stay focusable with `isAriaDisabled`, described
   by that note; a dropped file is still taken and refused on its own tile
-  (`STORAGE_FULL`), with "See plans" for the owner. Every page load reads the
+  (`STORAGE_FULL`), with "See plans" for the owner. Below the allowance, a
+  file larger than the space left is refused `NOT_ENOUGH_STORAGE`: "Only
+  {left} of storage is left, which isn't enough for this file." with the same
+  advice and "See plans" (`storageRefusal` picks between the two). Every page load reads the
   current total, so the bar and the block follow what is stored.
 - **Grid** (`media/media-grid/`, prop-driven for the picker), in an "Images"
   card whose header reads "{count} images" (the list's total): the shared
@@ -1975,7 +2004,7 @@ grid or the panel.
   opens the file chooser; files dropped anywhere on the grid upload, and the
   rest of the page swallows stray drops. Files in flight show their own tiles
   first; a refused or failed one stays until dismissed. A polite live region
-  announces each uploaded or refused file, and the page refreshes once a file
+  announces only the latest file to settle (uploaded, refused or failed), and the page refreshes once a file
   is recorded. "No images yet." keeps the drop tile; a search with no match
   says so. A Show choice that finds nothing in a library with images reads
   "Every image is in use." (Not used) or "No image is in use yet." (In use);
@@ -2158,7 +2187,7 @@ refused (with its catalogue line) or failed.
   placeholder from `sharp`, turned upright, whose input-pixel limit refuses a
   decompression bomb. `recordContentAsset` writes the row and takes it back
   when the tenant's fresh total then exceeds `mediaStorageBytes`, so racing
-  uploads never exceed the allowance (`STORAGE_FULL`). A tenant's `url` is
+  uploads never exceed the allowance (`storageRefusal`). A tenant's `url` is
   unique in `content_assets`, so of two records of one file racing past the
   first check, one writes the row and the other is refused as
   `UPLOAD_NOT_OURS` and keeps the file. A URL is unique per tenant, not
@@ -2179,7 +2208,8 @@ refused (with its catalogue line) or failed.
   plan) cannot replace even with a smaller file. `takeBackReplacedFile` then
   takes a fresh total and puts the old file back when a racing replace or
   upload filled the space, so two at once may both be refused, never both
-  kept. A refusal is `STORAGE_FULL`, as for an upload, and deletes only the
+  kept. A refusal is `STORAGE_FULL` or `NOT_ENOUGH_STORAGE` with
+  `{left}`, as for an upload, and deletes only the
   new file. When that recheck throws, it may or may not have put the old
   file back, so the old file is kept and
   `media.replace_limit_recheck_failed` is logged. Otherwise, on success the
