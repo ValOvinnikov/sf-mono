@@ -9,7 +9,6 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import { PUBLISH_SET_CHOICE } from '@platform/constants/content-publish';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import { joinIds } from '@platform/utils/join-ids/join-ids';
-import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
@@ -17,6 +16,7 @@ import { publishActionVariants } from './publish-action-variants';
 import { usePublishSet } from './publish-set-context';
 import { useHasDraft } from './use-has-draft';
 import { usePublish } from './use-publish';
+import { useSharedChangeCopy } from './use-shared-change-copy';
 
 export type TPublishActionProps = {
   reasonId: string;
@@ -26,8 +26,6 @@ export type TPublishActionProps = {
 export const PublishAction = ({ reasonId, publish }: TPublishActionProps) => {
   const { readOnlyNoticeId, publishContent } = useContentDocumentForm();
   const t = useTranslations('contentEditor.publish');
-  const tEditor = useTranslations('contentEditor');
-  const tModel = useTranslations('contentModel');
   const publishSet = usePublishSet();
   const {
     isPending,
@@ -39,6 +37,7 @@ export const PublishAction = ({ reasonId, publish }: TPublishActionProps) => {
   } = usePublish(publish ?? publishContent, publishSet);
   const { isAhead } = usePublishDate();
   const hasDraft = useHasDraft();
+  const sharedCopy = useSharedChangeCopy(sharedChanges);
   const { root, button } = publishActionVariants();
 
   return (
@@ -58,23 +57,16 @@ export const PublishAction = ({ reasonId, publish }: TPublishActionProps) => {
       <PublishProblemsDialog problems={problems} onClose={closeProblems} />
       {publishSet && (
         <SharedChangeDialog
-          title={t('sharedTitle', {
-            count: new Set(
-              sharedChanges.flatMap(({ pages }) => pages.map(({ id }) => id)),
-            ).size,
-          })}
+          title={sharedCopy.title}
           changes={sharedChanges}
-          describeChange={({ title, type }) =>
-            t('sharedUsedOn', {
-              title: title ?? untitledContentTitle(tEditor, tModel, type),
-            })
-          }
+          describeChange={sharedCopy.describeChange}
           onPublishEverywhere={() => void start(PUBLISH_SET_CHOICE.EVERYWHERE)}
           onCopy={
             publishSet.copyForThisPage &&
             (() => void start(PUBLISH_SET_CHOICE.COPY))
           }
           onClose={closeSharedChanges}
+          hasKinds={sharedCopy.isLinkSet}
         />
       )}
     </span>

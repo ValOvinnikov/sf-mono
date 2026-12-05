@@ -1,7 +1,9 @@
+import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
+import { LinkDocumentForm } from '@platform/components/features/content-editor/link-document-form';
+import { NavigationEditorPage } from '@platform/components/features/content-editor/navigation-editor-page';
 import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
 import { PostEditorPage } from '@platform/components/features/content-editor/post-editor-page';
 import { TemplateEditorPage } from '@platform/components/features/content-editor/template-editor-page';
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_EDITOR_VIEW,
   CONTENT_SECTION_EDITORS,
@@ -20,13 +22,12 @@ import {
   contentLanguageTag,
   withContentLanguageParam,
 } from '@platform/utils/content-language-param/content-language-param';
-import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
+import { LINK_DOCUMENT_TYPE } from '@platform/utils/link-document-type/link-document-type';
 import type { TSearchParam } from '@shinefold/config/types';
-import { getTranslations } from 'next-intl/server';
 import type { ReactNode } from 'react';
 
+import { loadEditorBack } from './load-editor-back';
 import { loadTranslationMissing } from './load-translation-missing';
-import { StandardEditorView } from './standard-editor-view';
 
 export type TContentEditorPageProps = {
   context: TTenantMembershipContext;
@@ -58,15 +59,11 @@ export const ContentEditorPage = async ({
     { loaded, referencedDocuments, translations, linkPageLanguages },
     context,
     siteCurrency,
-    tNavSections,
-    tContentEditor,
     post,
   ] = await Promise.all([
     loadEditorDocument(tenant, section, documentId),
     buildContentModelContext(tenant),
     loadSiteCurrency(id),
-    getTranslations('navSections'),
-    getTranslations('contentEditor'),
     isPost ? loadPostEditorSetup(tenant, documentId) : undefined,
   ]);
   const languageState = {
@@ -83,19 +80,14 @@ export const ContentEditorPage = async ({
     references: { tenantId: id, documents: referencedDocuments },
     site: { address: primaryDomain, currency: siteCurrency },
   };
-  const back = {
-    href: withContentLanguageParam(listHref, languageTag),
-    label:
-      section === CONTENT_SECTION.SITE_DETAILS
-        ? tNavSections('contentMore')
-        : contentSectionName(tContentEditor, section),
-  };
+  const list = withContentLanguageParam(listHref, languageTag);
+  const back = await loadEditorBack(section, list);
   const viewProps = {
     loaded,
     actions: bindContentEditorActions(id, section, documentId, listHref),
     setup,
     archivedAt,
-    links: { back, preview: previewHrefOf(documentId) },
+    links: { list, back, preview: previewHrefOf(documentId) },
   };
   const inLanguage = (editor: ReactNode) => (
     <ContentLanguageProvider value={languageState}>
@@ -129,10 +121,17 @@ export const ContentEditorPage = async ({
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {
     return inLanguage(
-      <StandardEditorView
-        viewProps={viewProps}
-        linkPageLanguages={linkPageLanguages}
-      />,
+      <ContentEditorView {...viewProps}>
+        {loaded.document._type === LINK_DOCUMENT_TYPE ? (
+          <LinkDocumentForm initial={linkPageLanguages} />
+        ) : undefined}
+      </ContentEditorView>,
+    );
+  }
+
+  if (view === CONTENT_EDITOR_VIEW.NAVIGATION) {
+    return inLanguage(
+      <NavigationEditorPage tenant={tenant} viewProps={viewProps} />,
     );
   }
 

@@ -1,8 +1,8 @@
-import { TEMPLATE_KIND_TYPES } from '@platform/constants/content-section-editors';
 import {
   PREVIEW_DEVICE,
   PREVIEW_DEVICE_WIDTH,
 } from '@platform/constants/preview';
+import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import {

@@ -1,6 +1,7 @@
 'use client';
 
 import { useRevealOpen } from '@platform/components/features/content-editor/content-document-form';
+import { useOpenListRows } from '@platform/components/features/content-editor/fields/sortable-list-field';
 import {
   isMemberSegment,
   toContentPathKey,
@@ -19,18 +20,14 @@ export const useOpenModuleSection = (
   sections: readonly TModuleSection[],
 ) => {
   const focusModule = useContext(ModuleSectionFocusContext);
-  const [openKey, setOpenKey] = useState<TMaybeUndefined<string>>();
-  const [openedKeys, setOpenedKeys] = useState<readonly string[]>([]);
+  const rows = useOpenListRows(() => focusModule(undefined));
   const [revealed, setRevealed] = useState<TMaybeUndefined<TRevealedSection>>();
 
   const open = (
     section: TMaybeUndefined<Pick<TModuleSection, 'key' | 'id'>>,
   ) => {
-    setOpenKey(section?.key);
+    rows.open(section?.key);
     focusModule(section?.id);
-    if (section && !openedKeys.includes(section.key)) {
-      setOpenedKeys([...openedKeys, section.key]);
-    }
   };
 
   useRevealOpen((fieldPath, innerPath) => {
@@ -47,5 +44,5 @@ export const useOpenModuleSection = (
     setRevealed({ key: section.key, path: inner });
   });
 
-  return { openKey, openedKeys, revealed, open };
+  return { rows, revealed, open };
 };

@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { TEMPLATE_KIND_TYPES } from '@platform/constants/content-section-editors';
+import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
 import { representativePage } from '@platform/server/content/publish-set/find-shared-changes';
 import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
 import {

@@ -65,7 +65,9 @@ export type TPublishSetResult =
   | TSharedChangesRefusal
   | Exclude<TPublishContentResult, { outcome: typeof ACTION_OUTCOME.SUCCESS }>;
 
-type TPublishSet = (input: TPublishSetInput) => Promise<TPublishSetResult>;
+export type TPublishSet = (
+  input: TPublishSetInput,
+) => Promise<TPublishSetResult>;
 
 export type TPublishSetActions = {
   publish: TPublishSet;

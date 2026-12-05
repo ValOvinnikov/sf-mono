@@ -1,13 +1,18 @@
 import {
   CONTENT_SECTION,
+  NAVIGATION_DOCUMENT_ID,
+  NAVIGATION_PREVIEW_DOCUMENT_ID,
+  NAVIGATION_TYPE,
   REDIRECT_TYPE,
+  SITE_DETAILS_DOCUMENT_ID,
   SITE_DETAILS_TYPE,
   type TContentSection,
 } from '@platform/constants/content-editor';
 import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
+import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
+import { LINK_DOCUMENT_TYPE } from '@platform/utils/link-document-type/link-document-type';
 import { MODULE_PACK_BY_TYPE } from '@shinefold/config';
 import { PERSON_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
-import type { TTemplateType } from '@shinefold/config/content-model';
 import type { TValueOf } from '@shinefold/config/utils';
 import { flatMap, keys, values } from 'remeda';
 
@@ -16,22 +21,10 @@ export const CONTENT_EDITOR_VIEW = {
   PAGE: 'PAGE',
   POST: 'POST',
   TEMPLATE: 'TEMPLATE',
+  NAVIGATION: 'NAVIGATION',
 } as const;
 
 type TContentEditorView = TValueOf<typeof CONTENT_EDITOR_VIEW>;
-
-export const TEMPLATE_KIND_TYPES = [
-  'template_home',
-  'template_post',
-  'template_postIndex',
-  'template_topic',
-  'template_topicIndex',
-  'template_tag',
-  'template_tagIndex',
-  'template_landing',
-  'template_privacyIndex',
-  'template_legalIndex',
-] as const satisfies readonly TTemplateType[];
 
 export type TContentSectionEditor = {
   types: readonly string[];
@@ -75,7 +68,7 @@ export const CONTENT_SECTION_EDITORS = {
     view: CONTENT_EDITOR_VIEW.STANDARD,
   },
   [CONTENT_SECTION.LINKS]: {
-    types: ['link'],
+    types: [LINK_DOCUMENT_TYPE],
     view: CONTENT_EDITOR_VIEW.STANDARD,
   },
   [CONTENT_SECTION.REDIRECTS]: {
@@ -87,9 +80,38 @@ export const CONTENT_SECTION_EDITORS = {
     types: [SITE_DETAILS_TYPE],
     view: CONTENT_EDITOR_VIEW.STANDARD,
   },
+  [CONTENT_SECTION.NAVIGATION]: {
+    types: [NAVIGATION_TYPE],
+    inPlaceTypes: [LINK_DOCUMENT_TYPE],
+    view: CONTENT_EDITOR_VIEW.NAVIGATION,
+  },
 } as const satisfies Partial<Record<TContentSection, TContentSectionEditor>>;
 
 export type TEditableContentSection = keyof typeof CONTENT_SECTION_EDITORS;
+
+export const SINGLETON_EDITORS = {
+  [CONTENT_SECTION.SITE_DETAILS]: {
+    documentId: SITE_DETAILS_DOCUMENT_ID,
+    listSection: CONTENT_SECTION.MORE,
+    previewDocumentId: SITE_DETAILS_DOCUMENT_ID,
+  },
+  [CONTENT_SECTION.NAVIGATION]: {
+    documentId: NAVIGATION_DOCUMENT_ID,
+    listSection: CONTENT_SECTION.NAVIGATION,
+    previewDocumentId: NAVIGATION_PREVIEW_DOCUMENT_ID,
+  },
+} as const satisfies Partial<
+  Record<
+    TEditableContentSection,
+    {
+      documentId: string;
+      listSection: TContentSection;
+      previewDocumentId: string;
+    }
+  >
+>;
+
+export type TSingletonContentSection = keyof typeof SINGLETON_EDITORS;
 
 export const CONTENT_EDITOR_TYPES = flatMap(
   values(CONTENT_SECTION_EDITORS),

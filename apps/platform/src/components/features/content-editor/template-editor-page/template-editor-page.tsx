@@ -3,10 +3,8 @@ import {
   type TContentEditorViewProps,
 } from '@platform/components/features/content-editor/content-editor-view/content-editor-view';
 import { TemplateEditorView } from '@platform/components/features/content-editor/template-editor-view';
-import {
-  TEMPLATE_KIND_TYPES,
-  type TEditableContentSection,
-} from '@platform/constants/content-section-editors';
+import type { TEditableContentSection } from '@platform/constants/content-section-editors';
+import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
 import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
 import { loadTemplateEditor } from '@platform/server/content-editor/load-template-editor';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';

@@ -44,7 +44,8 @@
     "contentPages": "Seiten",
     "contentTemplates": "Vorlagen",
     "contentMedia": "Medien",
-    "contentTrash": "Papierkorb"
+    "contentTrash": "Papierkorb",
+    "contentNavigation": "Navigation"
   },
   "signInPage": {
     "heading": "Anmelden",
@@ -285,7 +286,8 @@
       "pages": "Seiten",
       "posts": "Beiträge",
       "templates": "Vorlagen",
-      "media": "Medien"
+      "media": "Medien",
+      "navigation": "Navigation"
     },
     "contentMore": "Mehr"
   },
@@ -3231,6 +3233,10 @@
         "name": "Papierkorb",
         "description": "Gelöschte Elemente, 30 Tage lang aufbewahrt.",
         "count": "{count, plural, one {# Eintrag} other {# Einträge}}"
+      },
+      "navigation": {
+        "name": "Navigation",
+        "description": "Das Menü und die Markenzeile, die jede Seite zeigt."
       }
     },
     "untitled": "{typeName, select, page_post {Beitrag ohne Titel} other {{type} ohne Titel}}",
@@ -3269,7 +3275,8 @@
       "copyForThisPage": "Kopie für diese Seite erstellen",
       "copyTitle": "{title} (Kopie)",
       "copiedToast": "Kopie für diese Seite erstellt und veröffentlicht.",
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "linkSharedTitle": "Dieser Link wird auch an {count, plural, one {# anderen Stelle} other {# anderen Stellen}} verwendet"
     },
     "changedElsewhere": {
       "savedBy": "{name} hat {thing} {time} gespeichert",
@@ -3290,7 +3297,8 @@
         "redirects": "diese Weiterleitung",
         "site-details": "diese Website-Details",
         "other": "diesen Eintrag",
-        "section": "diesen Abschnitt"
+        "section": "diesen Abschnitt",
+        "navigation": "das Menü"
       },
       "trashed": {
         "pages": "Diese Seite wurde in den Papierkorb verschoben.",
@@ -3303,7 +3311,8 @@
         "redirects": "Diese Weiterleitung wurde in den Papierkorb verschoben.",
         "site-details": "Diese Website-Details wurden in den Papierkorb verschoben.",
         "other": "Dieser Eintrag wurde in den Papierkorb verschoben.",
-        "section": "Dieser Abschnitt wurde in den Papierkorb verschoben."
+        "section": "Dieser Abschnitt wurde in den Papierkorb verschoben.",
+        "navigation": "Das Menü wurde in den Papierkorb verschoben."
       }
     },
     "media": {
@@ -3572,7 +3581,10 @@
       "retry": "Erneut versuchen",
       "uploadNotChosen": "Hochgeladen, konnte aber nicht ausgewählt werden. Wähle es aus der Liste."
     },
-    "everythingTranslated": "Alles ist auf {language} übersetzt."
+    "everythingTranslated": "Alles ist auf {language} übersetzt.",
+    "navigation": {
+      "title": "Menü"
+    }
   },
   "contentList": {
     "searchLabel": "Suchen",
@@ -7046,6 +7058,78 @@
           "label": "Alternativtext vorgeschlagen"
         }
       }
+    },
+    "linkRef": {
+      "title": "Menüeintrag",
+      "fields": {
+        "link": {
+          "label": "Link",
+          "help": "Der gespeicherte Link, auf den dieser Eintrag verweist."
+        }
+      }
+    },
+    "linkRefWithSubItems": {
+      "title": "Menüeintrag",
+      "fields": {
+        "link": {
+          "label": "Link",
+          "help": "Der gespeicherte Link, auf den dieser Eintrag verweist."
+        },
+        "subItems": {
+          "label": "Darunter",
+          "help": "Einträge, die im Menü unter diesem erscheinen."
+        }
+      }
+    },
+    "brandTaglineItem": {
+      "title": "Zeile",
+      "fields": {
+        "text": {
+          "label": "Text",
+          "help": "Ein paar Worte neben deinem Logo."
+        }
+      }
+    },
+    "brandTagline": {
+      "title": "Markenzeile",
+      "fields": {
+        "items": {
+          "label": "Zeilen",
+          "help": "Wird neben deinem Logo angezeigt, eine nach der anderen."
+        },
+        "separator": {
+          "label": "Trennzeichen",
+          "help": "Das Zeichen zwischen den Zeilen, wenn mehrere erscheinen.",
+          "options": {
+            "DOT": "·",
+            "PIPE": "|",
+            "BULLET": "•",
+            "SLASH": "/"
+          }
+        }
+      }
+    },
+    "settings_navigation": {
+      "title": "Navigation",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "items": {
+          "label": "Menüeinträge"
+        },
+        "headerAction": {
+          "label": "Aktion in der Kopfzeile",
+          "help": "Ein Link, der am Ende der Kopfzeile als Schaltfläche erscheint."
+        },
+        "tagline": {
+          "label": "Markenzeile"
+        },
+        "showLanguageSwitcher": {
+          "label": "Sprachauswahl anzeigen",
+          "help": "Lässt Lesende in der Kopfzeile zwischen den Sprachen deiner Website wechseln."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -7080,7 +7164,8 @@
         "MONTH": "Monat",
         "YEAR": "Jahr"
       }
-    }
+    },
+    "addLine": "Zeile hinzufügen"
   },
   "sortableRows": {
     "pickedUp": "{title} aufgenommen, Position {position} von {total}.",
@@ -7298,5 +7383,21 @@
     "loading": "Wird geöffnet…",
     "loadFailed": "Konnte nicht geöffnet werden.",
     "retry": "Erneut versuchen"
+  },
+  "navigationEditor": {
+    "menu": "Menü",
+    "empty": "Noch keine Menüeinträge.",
+    "addMenuItem": "Menüeintrag hinzufügen",
+    "underIt": "Darunter",
+    "underItem": "Unter {title}",
+    "itemsUnder": "{count, plural, one {# Eintrag darunter} other {# Einträge darunter}}",
+    "goesToPage": "Seite · {title}",
+    "webAddress": "Webadresse",
+    "pageDeleted": "Die verlinkte Seite wurde gelöscht",
+    "brandLine": "Markenzeile",
+    "brandLineNote": "Wird neben deinem Logo angezeigt, eine nach der anderen.",
+    "headerCard": "Kopfzeile",
+    "headerAction": "Aktion in der Kopfzeile",
+    "addHeaderAction": "Aktion in der Kopfzeile hinzufügen"
   }
 }

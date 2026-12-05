@@ -34,16 +34,14 @@ export const loadOwnIds = async (
 export const otherPageGroups = (
   { referrers, templatePages }: TContentDocumentUses,
   ownIds: ReadonlySet<string>,
+  holderTypes: readonly string[] = SECTION_HOLDER_TYPES,
 ): TContentDocumentListRow[][] =>
   values(
     groupBy(
       [
         ...referrers,
         ...templatePages.filter(({ templateId }) => !ownIds.has(templateId)),
-      ].filter(
-        ({ id, type }) =>
-          isOneOf(SECTION_HOLDER_TYPES, type) && !ownIds.has(id),
-      ),
+      ].filter(({ id, type }) => isOneOf(holderTypes, type) && !ownIds.has(id)),
       ({ id, translationGroupId }) => translationGroupId ?? id,
     ),
   );

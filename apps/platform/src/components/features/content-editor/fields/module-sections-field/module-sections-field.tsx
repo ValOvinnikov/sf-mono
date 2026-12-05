@@ -9,7 +9,6 @@ import {
 import type { TModulePickerChoice } from '@platform/components/features/content-editor/module-picker';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
-import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
 import type { TContentPath } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
@@ -51,22 +50,15 @@ export const ModuleSectionsField = ({
   isReadOnly,
 }: TModuleSectionsFieldProps) => {
   const t = useTranslations('moduleSectionsField');
-  const { statuses, combined } = useEditorDraftSave();
-  const { openKey, openedKeys, revealed, open } = useOpenModuleSection(
-    path,
-    sections,
-  );
+  const { statuses } = useEditorDraftSave();
+  const { rows, revealed, open } = useOpenModuleSection(path, sections);
   const { root, list } = moduleSectionsFieldVariants();
 
   const titleOf = (key: string) =>
     sections.find((section) => section.key === key)?.title ?? '';
 
-  const removeSection = async ({ key }: TModuleSection) => {
-    const isSaved = combined.state === CONTENT_DRAFT_SAVE_STATE.SAVED;
-    if (!isSaved && !(await combined.saveNow())) return;
-    if (openKey === key) open(undefined);
-    remove.onRemove(key);
-  };
+  const removeSection = ({ key }: TModuleSection) =>
+    rows.removeAfterSaving(key, () => remove.onRemove(key));
 
   const addSection = (choice: TModulePickerChoice) => {
     const key = add?.onAdd(choice);
@@ -92,8 +84,10 @@ export const ModuleSectionsField = ({
                   statuses[section.id],
                 )}
                 position={{ index, total: sections.length }}
-                isOpen={openKey === section.key}
-                onOpenChange={(isOpen) => open(isOpen ? section : undefined)}
+                disclosure={{
+                  isOpen: rows.openKey === section.key,
+                  onOpenChange: (isOpen) => open(isOpen ? section : undefined),
+                }}
                 remove={{
                   label: remove.label,
                   onRemove: () => void removeSection(section),
@@ -104,7 +98,7 @@ export const ModuleSectionsField = ({
                   isPanelKeptMounted: true,
                 }}
               >
-                {openedKeys.includes(section.key) && (
+                {rows.hasOpened(section.key) && (
                   <InPlaceDocument
                     documentId={section.id}
                     revealPath={

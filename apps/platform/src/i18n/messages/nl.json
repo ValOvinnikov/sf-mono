@@ -44,7 +44,8 @@
     "contentPages": "Pagina’s",
     "contentTemplates": "Sjablonen",
     "contentMedia": "Media",
-    "contentTrash": "Prullenbak"
+    "contentTrash": "Prullenbak",
+    "contentNavigation": "Navigatie"
   },
   "signInPage": {
     "heading": "Inloggen",
@@ -285,7 +286,8 @@
       "pages": "Pagina’s",
       "posts": "Berichten",
       "templates": "Sjablonen",
-      "media": "Media"
+      "media": "Media",
+      "navigation": "Navigatie"
     },
     "contentMore": "Meer"
   },
@@ -3231,6 +3233,10 @@
         "name": "Prullenbak",
         "description": "Verwijderde items, 30 dagen bewaard.",
         "count": "{count, plural, one {# item} other {# items}}"
+      },
+      "navigation": {
+        "name": "Navigatie",
+        "description": "Het menu en de merkregel die elke pagina toont."
       }
     },
     "untitled": "{typeName, select, page_post {Bericht zonder titel} other {{type} zonder titel}}",
@@ -3269,7 +3275,8 @@
       "copyForThisPage": "Kopie maken voor deze pagina",
       "copyTitle": "{title} (kopie)",
       "copiedToast": "Kopie gemaakt voor deze pagina en gepubliceerd.",
-      "cancel": "Annuleren"
+      "cancel": "Annuleren",
+      "linkSharedTitle": "Deze link wordt ook op {count, plural, one {# andere plek} other {# andere plekken}} gebruikt"
     },
     "changedElsewhere": {
       "savedBy": "{name} heeft {thing} {time} opgeslagen",
@@ -3290,7 +3297,8 @@
         "redirects": "deze doorverwijzing",
         "site-details": "deze websitegegevens",
         "other": "dit item",
-        "section": "deze sectie"
+        "section": "deze sectie",
+        "navigation": "het menu"
       },
       "trashed": {
         "pages": "Deze pagina is naar de prullenbak verplaatst.",
@@ -3303,7 +3311,8 @@
         "redirects": "Deze doorverwijzing is naar de prullenbak verplaatst.",
         "site-details": "Deze websitegegevens zijn naar de prullenbak verplaatst.",
         "other": "Dit item is naar de prullenbak verplaatst.",
-        "section": "Deze sectie is naar de prullenbak verplaatst."
+        "section": "Deze sectie is naar de prullenbak verplaatst.",
+        "navigation": "Het menu is naar de prullenbak verplaatst."
       }
     },
     "media": {
@@ -3572,7 +3581,10 @@
       "retry": "Opnieuw proberen",
       "uploadNotChosen": "Geüpload, maar kon niet worden gekozen. Kies hem uit de lijst."
     },
-    "everythingTranslated": "Alles is vertaald in het {language}."
+    "everythingTranslated": "Alles is vertaald in het {language}.",
+    "navigation": {
+      "title": "Menu"
+    }
   },
   "contentList": {
     "searchLabel": "Zoeken",
@@ -7046,6 +7058,78 @@
           "label": "Alternatieve tekst voorgesteld"
         }
       }
+    },
+    "linkRef": {
+      "title": "Menu-item",
+      "fields": {
+        "link": {
+          "label": "Link",
+          "help": "De opgeslagen link waarnaar dit item verwijst."
+        }
+      }
+    },
+    "linkRefWithSubItems": {
+      "title": "Menu-item",
+      "fields": {
+        "link": {
+          "label": "Link",
+          "help": "De opgeslagen link waarnaar dit item verwijst."
+        },
+        "subItems": {
+          "label": "Eronder",
+          "help": "Items die in het menu onder dit item staan."
+        }
+      }
+    },
+    "brandTaglineItem": {
+      "title": "Regel",
+      "fields": {
+        "text": {
+          "label": "Tekst",
+          "help": "Een paar woorden naast je logo."
+        }
+      }
+    },
+    "brandTagline": {
+      "title": "Merkregel",
+      "fields": {
+        "items": {
+          "label": "Regels",
+          "help": "Naast je logo getoond, één tegelijk."
+        },
+        "separator": {
+          "label": "Scheidingsteken",
+          "help": "Het teken tussen regels als er meer dan één verschijnt.",
+          "options": {
+            "DOT": "·",
+            "PIPE": "|",
+            "BULLET": "•",
+            "SLASH": "/"
+          }
+        }
+      }
+    },
+    "settings_navigation": {
+      "title": "Navigatie",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "items": {
+          "label": "Menu-items"
+        },
+        "headerAction": {
+          "label": "Actie in de koptekst",
+          "help": "Een link die als knop aan het eind van de koptekst staat."
+        },
+        "tagline": {
+          "label": "Merkregel"
+        },
+        "showLanguageSwitcher": {
+          "label": "Taalkeuze tonen",
+          "help": "Laat lezers vanuit de koptekst wisselen tussen de talen van je site."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -7080,7 +7164,8 @@
         "MONTH": "maand",
         "YEAR": "jaar"
       }
-    }
+    },
+    "addLine": "Regel toevoegen"
   },
   "sortableRows": {
     "pickedUp": "{title} opgepakt, positie {position} van {total}.",
@@ -7298,5 +7383,21 @@
     "loading": "Wordt geopend…",
     "loadFailed": "Kon niet worden geopend.",
     "retry": "Opnieuw proberen"
+  },
+  "navigationEditor": {
+    "menu": "Menu",
+    "empty": "Nog geen menu-items.",
+    "addMenuItem": "Menu-item toevoegen",
+    "underIt": "Eronder",
+    "underItem": "Onder {title}",
+    "itemsUnder": "{count, plural, one {# item eronder} other {# items eronder}}",
+    "goesToPage": "Pagina · {title}",
+    "webAddress": "Webadres",
+    "pageDeleted": "De pagina waarnaar het verwees is verwijderd",
+    "brandLine": "Merkregel",
+    "brandLineNote": "Naast je logo getoond, één tegelijk.",
+    "headerCard": "Koptekst",
+    "headerAction": "Actie in de koptekst",
+    "addHeaderAction": "Actie in de koptekst toevoegen"
   }
 }
