@@ -1,4 +1,5 @@
 import type { TContentValueStep } from '@platform/utils/content-field-at/content-field-at';
+import { toStepsContentPath } from '@platform/utils/content-field-at/steps-content-path';
 import {
   readContentValueAt,
   writeContentValueAt,
@@ -34,12 +35,7 @@ const hiddenWhen = (
     isOn,
   );
   const parent = readObject(
-    readContentValueAt(
-      probe,
-      parentSteps.map((step) =>
-        'memberKey' in step ? { _key: step.memberKey } : step.name,
-      ),
-    ),
+    readContentValueAt(probe, toStepsContentPath(parentSteps)),
   );
 
   return (field: TNamedField): boolean =>

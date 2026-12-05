@@ -1,3 +1,5 @@
+import { isOneOf } from '@shinefold/utils/primitives';
+
 import type { TValueOf } from '@shinefold/config/utils';
 
 export const CONTENT_RULE = {
@@ -70,6 +72,9 @@ export const CONTENT_LOOKUP_RULE = {
 } as const;
 
 export type TContentLookupRule = TValueOf<typeof CONTENT_LOOKUP_RULE>;
+
+export const isContentLookupRule = (code: string): code is TContentLookupRule =>
+  isOneOf(Object.values(CONTENT_LOOKUP_RULE), code);
 
 export const RULE_MEASURE = {
   TEXT: 'TEXT',

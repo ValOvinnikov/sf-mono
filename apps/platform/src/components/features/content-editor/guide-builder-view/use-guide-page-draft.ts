@@ -3,7 +3,9 @@ import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { isOutcomeSuccess } from '@shinefold/config';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+import { useGuidePublishContext } from './guide-publish-context';
 
 export const useGuidePageDraft = (
   tenantId: string,
@@ -12,6 +14,8 @@ export const useGuidePageDraft = (
   onSaved?: () => void,
 ) => {
   const [document, setDocument] = useState(loadedDocument);
+  const { noteEdit, noteSave, registerFlush } = useGuidePublishContext();
+  const pageId = loadedDocument._id;
   const draftSave = useDraftAutosave({
     document,
     revision,
@@ -22,11 +26,22 @@ export const useGuidePageDraft = (
         loadedDocument._id,
         input,
       );
-      if (isOutcomeSuccess(result)) onSaved?.();
+      if (isOutcomeSuccess(result)) {
+        noteSave(pageId, {
+          revision: result.revision,
+          hasDraft: !result.matchesPublished,
+        });
+        onSaved?.();
+      }
       return result;
     },
     isEnabled,
   });
+
+  useEffect(
+    () => registerFlush(pageId, draftSave.flush),
+    [registerFlush, pageId, draftSave.flush],
+  );
 
   return {
     document,
@@ -34,6 +49,7 @@ export const useGuidePageDraft = (
     setField: (field: string, value: unknown) => {
       setDocument((current) => ({ ...current, [field]: value }));
       draftSave.noteChange();
+      noteEdit(pageId);
     },
   };
 };

@@ -16,9 +16,15 @@ const UNPUBLISHED_CHANGES: readonly TContentDocumentStatus[] = [
 export const guidePages = ({ children }: TPageTreeRow): TPageTreeRow[] =>
   children.flatMap((chapter) => [chapter, ...chapter.children]);
 
+const hasUnpublishedChanges = ({ status }: TPageTreeRow) =>
+  UNPUBLISHED_CHANGES.includes(status);
+
+export const changedGuidePages = (guide: TPageTreeRow): TPageTreeRow[] =>
+  [guide, ...guidePages(guide)].filter(hasUnpublishedChanges);
+
 export const guideStatus = (guide: TPageTreeRow): TContentDocumentStatus =>
   guide.status !== CONTENT_DOCUMENT_STATUS.DRAFT &&
-  guidePages(guide).some(({ status }) => UNPUBLISHED_CHANGES.includes(status))
+  guidePages(guide).some(hasUnpublishedChanges)
     ? CONTENT_DOCUMENT_STATUS.CHANGED
     : guide.status;
 

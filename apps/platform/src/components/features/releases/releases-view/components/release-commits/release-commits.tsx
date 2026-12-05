@@ -1,6 +1,9 @@
 import { Alert } from '@platform/components/shared/alert';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
-import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
+import {
+  DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
+} from '@platform/constants/data-table';
 import { RELEASE_COMMITS_COLUMN } from '@platform/constants/release';
 import type { TComparedCommit } from '@platform/server/github/github-commit';
 import { formatDate } from '@platform/utils/format-date/format-date';
@@ -42,7 +45,7 @@ export const ReleaseCommits = ({
         items={commits}
         ariaLabel={t('ariaLabel', { tag: lastTag })}
         emptyMessage={t('empty', { tag: lastTag })}
-        isStacked={true}
+        stacking={DATA_TABLE_STACKING.ROWS}
         columns={[
           {
             key: RELEASE_COMMITS_COLUMN.SHA,

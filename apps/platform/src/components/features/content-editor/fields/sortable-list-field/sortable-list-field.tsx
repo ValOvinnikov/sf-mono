@@ -105,12 +105,14 @@ export const SortableListField = ({
                 key={member.key}
                 member={member}
                 position={{ index, total: members.length }}
-                isOpen={openKey === member.key}
-                onOpenChange={(isOpen) => {
-                  if (isOpen && member.problem) {
-                    reveal(member);
-                  }
-                  setOpenKey(isOpen ? member.key : undefined);
+                disclosure={{
+                  isOpen: openKey === member.key,
+                  onOpenChange: (isOpen) => {
+                    if (isOpen && member.problem) {
+                      reveal(member);
+                    }
+                    setOpenKey(isOpen ? member.key : undefined);
+                  },
                 }}
                 remove={{
                   label: t('remove'),

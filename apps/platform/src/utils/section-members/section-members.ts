@@ -1,3 +1,5 @@
+import { NAVIGATION_TYPE } from '@platform/constants/content-editor';
+import { menuLinkMembers } from '@platform/utils/menu-items/menu-link-members';
 import {
   readReferenceId,
   readReferenceMembers,
@@ -35,6 +37,13 @@ export const sectionMembers = (
     ({ id }) => id,
   );
 };
+
+export const publishSetMembers = (
+  document: TContentDocument,
+): TSectionMember[] =>
+  document._type === NAVIGATION_TYPE
+    ? menuLinkMembers(document)
+    : sectionMembers(document);
 
 export const repointSections = (
   document: TContentDocument,

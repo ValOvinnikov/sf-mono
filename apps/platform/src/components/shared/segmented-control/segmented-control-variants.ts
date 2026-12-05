@@ -4,6 +4,7 @@ import {
   SEGMENTED_STRIP_LAYOUTS,
 } from '@platform/constants/segmented-control';
 import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
+import { HIDDEN_SCROLLBAR_CLASSES } from '@platform/utils/scrollbar-classes/scrollbar-classes';
 import { tv } from '@platform/utils/tv/tv';
 
 export const segmentedControlVariants = tv({
@@ -87,7 +88,7 @@ export const segmentedControlVariants = tv({
         root: [
           'flex w-auto max-w-full min-w-0 flex-nowrap gap-[2px] overflow-x-auto',
           'rounded-platform-control border bg-platform-bg p-[2px] lg:flex lg:flex-nowrap',
-          '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+          HIDDEN_SCROLLBAR_CLASSES,
         ],
         option: [
           'shrink-0 justify-center rounded-platform-3 border-0 bg-transparent text-center whitespace-nowrap',

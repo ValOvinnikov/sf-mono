@@ -83,7 +83,7 @@ const setup = customRender(IconToolbar, {
     <>
       <IconSoloToggle
         ariaLabel={MOCK_SOLO_LABEL}
-        tooltip={faker.lorem.words(3)}
+        tooltip={{ label: faker.lorem.words(3) }}
         icon={ICONS.GRID}
         isPressed={false}
         onPressedChange={vi.fn()}

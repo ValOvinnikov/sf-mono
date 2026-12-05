@@ -76,6 +76,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/header-action.ts"
+      },
+      {
+        "ref": "ICON_SOLO_LOOK.BAR",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
       }
     ],
     "MENU": [
@@ -102,6 +108,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/account-menu",
         "file": "apps/platform/src/constants/account-menu.ts"
+      },
+      {
+        "ref": "MENU_ENTRY_LIST_SHAPE.MENU",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
       }
     ],
     "SUCCESS": [
@@ -1348,6 +1360,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/nav-link-style.ts"
+      },
+      {
+        "ref": "ICON_SOLO_LOOK.PLAIN",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
       }
     ],
     "READER": [
@@ -1542,6 +1560,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_VALUE.SLUG",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-type-values",
+        "file": "apps/platform/src/constants/content-type-values.ts"
       }
     ],
     "URL": [
@@ -11142,6 +11166,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "navigation": [
+      {
+        "ref": "CONTENT_SECTION.NAVIGATION",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "trash": [
       {
         "ref": "CONTENT_SECTION.TRASH",
@@ -11297,6 +11329,14 @@
     "content_editor.publish_failed": [
       {
         "ref": "CONTENT_EDITOR_LOG.PUBLISH_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.publish_check_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.PUBLISH_CHECK_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
@@ -11808,6 +11848,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-permissions",
         "file": "apps/platform/src/constants/content-permissions.ts"
+      },
+      {
+        "ref": "CONTENT_EDITOR_VIEW.NAVIGATION",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-section-editors",
+        "file": "apps/platform/src/constants/content-section-editors.ts"
       }
     ],
     "FOOTER": [
@@ -11928,6 +11974,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-publish",
         "file": "apps/platform/src/constants/content-publish.ts"
+      },
+      {
+        "ref": "GUIDE_PUBLISH_HOLD.SHARED_CHANGES",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
       }
     ],
     "ASK": [
@@ -12595,6 +12647,28 @@
     "ACTION": [
       {
         "ref": "DATA_TABLE_PHONE_ROLE.ACTION",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
+      }
+    ],
+    "ROWS": [
+      {
+        "ref": "DATA_TABLE_STACKING.ROWS",
+        "scope": "app:platform",
+        "from": "@platform/constants/data-table",
+        "file": "apps/platform/src/constants/data-table.ts"
+      },
+      {
+        "ref": "PRESET_LIST_LAYOUT.ROWS",
+        "scope": "app:platform",
+        "from": "@platform/constants/preset-list",
+        "file": "apps/platform/src/constants/preset-list.ts"
+      }
+    ],
+    "LINKED_ROWS": [
+      {
+        "ref": "DATA_TABLE_STACKING.LINKED_ROWS",
         "scope": "app:platform",
         "from": "@platform/constants/data-table",
         "file": "apps/platform/src/constants/data-table.ts"
@@ -13418,6 +13492,22 @@
         "file": "apps/platform/src/constants/guide.ts"
       }
     ],
+    "PROBLEMS": [
+      {
+        "ref": "GUIDE_PUBLISH_HOLD.PROBLEMS",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
+      }
+    ],
+    "a": [
+      {
+        "ref": "HTML_TAG.ANCHOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/html-tag",
+        "file": "apps/platform/src/constants/html-tag.ts"
+      }
+    ],
     "button": [
       {
         "ref": "HTML_TAG.BUTTON",
@@ -13467,6 +13557,28 @@
     "LIST_NUMBERED": [
       {
         "ref": "PLATFORM_ICONS.LIST_NUMBERED",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
+      }
+    ],
+    "TILE": [
+      {
+        "ref": "ICON_SOLO_LOOK.TILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
+      },
+      {
+        "ref": "MODULE_TYPE_GLYPH_SIZE.TILE",
+        "scope": "app:platform",
+        "from": "@platform/constants/module-type-glyph",
+        "file": "apps/platform/src/constants/module-type-glyph.ts"
+      }
+    ],
+    "PLAIN_IN_STACKED_ROW": [
+      {
+        "ref": "ICON_SOLO_LOOK.PLAIN_IN_STACKED_ROW",
         "scope": "app:platform",
         "from": "@platform/constants/icon",
         "file": "apps/platform/src/constants/icon.ts"
@@ -14000,6 +14112,54 @@
         "file": "apps/platform/src/constants/media.ts"
       }
     ],
+    "SITE_PAGE": [
+      {
+        "ref": "MENU_LINK_DESTINATION.SITE_PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "WEB_ADDRESS": [
+      {
+        "ref": "MENU_LINK_DESTINATION.WEB_ADDRESS",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "DELETED_PAGE": [
+      {
+        "ref": "MENU_LINK_DESTINATION.DELETED_PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "NOT_SET": [
+      {
+        "ref": "MENU_LINK_DESTINATION.NOT_SET",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "SUB_ITEMS": [
+      {
+        "ref": "MENU_ENTRY_LIST_SHAPE.SUB_ITEMS",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "SINGLE": [
+      {
+        "ref": "MENU_ENTRY_LIST_SHAPE.SINGLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
     "DESKTOP": [
       {
         "ref": "MENU_RADIO_GROUP_SIZE.DESKTOP",
@@ -14048,14 +14208,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/team-access",
         "file": "apps/platform/src/constants/team-access.ts"
-      }
-    ],
-    "TILE": [
-      {
-        "ref": "MODULE_TYPE_GLYPH_SIZE.TILE",
-        "scope": "app:platform",
-        "from": "@platform/constants/module-type-glyph",
-        "file": "apps/platform/src/constants/module-type-glyph.ts"
       }
     ],
     "NOT_PAUSED": [
@@ -14814,14 +14966,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/post-summary",
         "file": "apps/platform/src/constants/post-summary.ts"
-      }
-    ],
-    "ROWS": [
-      {
-        "ref": "PRESET_LIST_LAYOUT.ROWS",
-        "scope": "app:platform",
-        "from": "@platform/constants/preset-list",
-        "file": "apps/platform/src/constants/preset-list.ts"
       }
     ],
     "RESPONSIVE": [

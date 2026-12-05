@@ -1,7 +1,7 @@
 'use client';
 
 import { ContentFieldGroup } from '@platform/components/features/content-editor/content-document-form/components/content-field-group/content-field-group';
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-provider';
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-context';
 import { useContentField } from '@platform/components/features/content-editor/content-document-form/use-content-field';
 import { useContentFieldCopy } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import { useRevealFocus } from '@platform/components/features/content-editor/content-document-form/use-reveal-focus';

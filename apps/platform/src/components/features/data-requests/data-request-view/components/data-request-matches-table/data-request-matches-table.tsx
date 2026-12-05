@@ -12,7 +12,10 @@ import {
   DATA_REQUEST_MATCH_COLUMN,
   type TDataRequestMatchColumn,
 } from '@platform/constants/data-request';
-import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
+import {
+  DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
+} from '@platform/constants/data-table';
 import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
 import type { TDataRequestMatch } from '@platform/server/data-requests/to-data-request-matches';
 import { formatDate } from '@platform/utils/format-date/format-date';
@@ -70,7 +73,7 @@ export const DataRequestMatchesTable = ({
         items={pageRows}
         emptyMessage={t('noResults')}
         ariaLabel={t('regionLabel')}
-        isStacked={true}
+        stacking={DATA_TABLE_STACKING.ROWS}
         columns={Object.values(DATA_REQUEST_MATCH_COLUMN).map((column) => ({
           key: column,
           label: t(COLUMN_LABEL_KEYS[column]),

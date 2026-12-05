@@ -3,6 +3,7 @@ import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_CONTENT_DOCUMENT_TYPE,
   MOCK_DELETED_AT,
   readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
@@ -33,12 +34,12 @@ describe(deleteContentDocumentForever, () => {
     });
     await insertTestContentReference(db(), tenant().id);
 
-    const isDeleted = await deleteContentDocumentForever(
+    const deleted = await deleteContentDocumentForever(
       tenant().id,
       MOCK_CONTENT_DOCUMENT_ID,
     );
 
-    expect(isDeleted).toBe(true);
+    expect(deleted).toEqual({ type: MOCK_CONTENT_DOCUMENT_TYPE });
     await expect(readTestContentDocuments(db(), tenant().id)).resolves.toEqual(
       [],
     );
@@ -48,12 +49,12 @@ describe(deleteContentDocumentForever, () => {
   it('leaves a document outside the trash in place', async () => {
     await insertTestContentDocument(db(), tenant().id, { published });
 
-    const isDeleted = await deleteContentDocumentForever(
+    const deleted = await deleteContentDocumentForever(
       tenant().id,
       MOCK_CONTENT_DOCUMENT_ID,
     );
 
-    expect(isDeleted).toBe(false);
+    expect(deleted).toBeUndefined();
     await expect(
       readTestContentDocuments(db(), tenant().id),
     ).resolves.toHaveLength(1);

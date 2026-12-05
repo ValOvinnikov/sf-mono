@@ -2,6 +2,7 @@ import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_EDITOR_LOG,
 } from '@platform/constants/content-editor';
+import { CONTENT_LIST_VALUE } from '@platform/constants/content-type-values';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import {
@@ -14,6 +15,7 @@ import { mockTenant } from '@platform/testing/tenants/mock-tenant';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
 import { logger } from '@platform/utils/logger/logger';
 import { POST_PAGE_TYPE, REFERENCE_FILTER } from '@shinefold/config/constants';
+import { routes } from '@shinefold/config/routes';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { listReferenceCandidatesAction } from './list-reference-candidates-action';
@@ -30,6 +32,7 @@ const candidatesFaker = createMockFaker(8422);
 
 const MOCK_POST_ID = candidatesFaker.string.uuid();
 const MOCK_DRAFT_POST_ID = candidatesFaker.string.uuid();
+const MOCK_POST_SLUG = candidatesFaker.lorem.slug();
 const MOCK_ERROR = new Error(candidatesFaker.lorem.sentence());
 const MOCK_INPUT = {
   tenantId: MOCK_TENANT_ID,
@@ -45,21 +48,24 @@ beforeEach(() => {
 });
 
 describe(listReferenceCandidatesAction, () => {
-  it('offers the tenant’s matching documents with their title and status', async () => {
+  it('offers the tenant’s matching documents with their title, status and address', async () => {
     vi.mocked(listContentRows).mockResolvedValueOnce([
       mockContentListRow({
         id: MOCK_POST_ID,
         type: POST_PAGE_TYPE,
         hasPublished: true,
+        values: { [CONTENT_LIST_VALUE.SLUG]: MOCK_POST_SLUG },
       }),
       mockContentListRow({ id: MOCK_DRAFT_POST_ID, type: POST_PAGE_TYPE }),
     ]);
 
     const result = await listReferenceCandidatesAction(MOCK_INPUT);
 
-    expect(listContentRows).toHaveBeenCalledWith(MOCK_TENANT_ID, [
-      POST_PAGE_TYPE,
-    ]);
+    expect(listContentRows).toHaveBeenCalledWith(
+      MOCK_TENANT_ID,
+      [POST_PAGE_TYPE],
+      expect.objectContaining({ [POST_PAGE_TYPE]: expect.any(Object) }),
+    );
     expect(result).toEqual({
       isLoaded: true,
       candidates: [
@@ -68,6 +74,7 @@ describe(listReferenceCandidatesAction, () => {
           type: POST_PAGE_TYPE,
           title: MOCK_LINK_TITLE,
           status: CONTENT_DOCUMENT_STATUS.CHANGED,
+          address: routes.post(MOCK_POST_SLUG),
         },
       ],
     });

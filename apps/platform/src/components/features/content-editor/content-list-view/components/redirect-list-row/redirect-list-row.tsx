@@ -41,7 +41,7 @@ export const RedirectListRow = ({ row, target }: TRedirectListRowProps) => {
   return (
     <DataTableShell.Row>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.FROM}>
-        <ContentLanguageLink href={href} hasPhoneTapArea={true}>
+        <ContentLanguageLink href={href}>
           {shownAddress(from)}
         </ContentLanguageLink>
       </DataTableShell.Cell>

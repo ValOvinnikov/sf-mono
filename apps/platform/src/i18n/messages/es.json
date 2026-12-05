@@ -43,7 +43,8 @@
     "contentSiteDetails": "Detalles del sitio",
     "contentPages": "Páginas",
     "contentMedia": "Multimedia",
-    "contentTrash": "Papelera"
+    "contentTrash": "Papelera",
+    "contentNavigation": "Navegación"
   },
   "signInPage": {
     "heading": "Iniciar sesión",
@@ -283,7 +284,8 @@
     "contentSections": {
       "pages": "Páginas",
       "posts": "Entradas",
-      "media": "Multimedia"
+      "media": "Multimedia",
+      "navigation": "Navegación"
     },
     "contentMore": "Más"
   },
@@ -3225,6 +3227,10 @@
         "name": "Papelera",
         "description": "Elementos eliminados, se conservan 30 días.",
         "count": "{count, plural, one {# elemento} other {# elementos}}"
+      },
+      "navigation": {
+        "name": "Navegación",
+        "description": "El menú y la línea de marca que muestra cada página."
       }
     },
     "untitled": "{typeName, select, page_post {Entrada sin título} other {{type} sin título}}",
@@ -3255,6 +3261,7 @@
       "publishedToast": "Publicado.",
       "scheduledToast": "Programada para el {date}.",
       "failed": "No se pudo publicar. Inténtalo de nuevo.",
+      "checkFailed": "No se pudo comprobar este elemento «{type}» antes de publicar. Inténtalo de nuevo.",
       "sharedTitle": "Esto también cambia {count, plural, one {# página más} other {# páginas más}}",
       "sharedUsedOn": "“{title}” se usa en más páginas además de esta.",
       "updatesEverywhere": "Al publicarla, se actualiza en todas partes.",
@@ -3263,7 +3270,8 @@
       "copyForThisPage": "Hacer una copia para esta página",
       "copyTitle": "{title} (copia)",
       "copiedToast": "Se hizo una copia para esta página y se publicó.",
-      "cancel": "Cancelar"
+      "cancel": "Cancelar",
+      "linkSharedTitle": "Este enlace también se usa en {count, plural, one {# otro lugar} other {# otros lugares}}"
     },
     "changedElsewhere": {
       "savedBy": "{name} guardó {thing} {time}",
@@ -3284,7 +3292,8 @@
         "redirects": "esta redirección",
         "site-details": "estos detalles del sitio",
         "other": "este elemento",
-        "section": "esta sección"
+        "section": "esta sección",
+        "navigation": "el menú"
       },
       "trashed": {
         "pages": "Esta página se movió a la papelera.",
@@ -3297,7 +3306,8 @@
         "redirects": "Esta redirección se movió a la papelera.",
         "site-details": "Estos detalles del sitio se movieron a la papelera.",
         "other": "Este elemento se movió a la papelera.",
-        "section": "Esta sección se movió a la papelera."
+        "section": "Esta sección se movió a la papelera.",
+        "navigation": "El menú se movió a la papelera."
       }
     },
     "media": {
@@ -3410,7 +3420,6 @@
         "findSavedLink": "Buscar un enlace guardado",
         "noPageMatch": "Ninguna página ni entrada coincide con «{search}».",
         "noSavedLinkMatch": "Ningún enlace guardado coincide con «{search}».",
-        "savedLinkMeta": "{kind} · {destination}",
         "addressHint": "Incluye https://",
         "openInNewTab": "Abrir en una pestaña nueva",
         "cookieInstead": "Enlazar a la configuración de cookies",
@@ -3566,7 +3575,10 @@
       "retry": "Reintentar",
       "uploadNotChosen": "Se ha subido, pero no se pudo elegir. Elígela de la lista."
     },
-    "everythingTranslated": "Todo está traducido al {language}."
+    "everythingTranslated": "Todo está traducido al {language}.",
+    "navigation": {
+      "title": "Menú"
+    }
   },
   "contentList": {
     "searchLabel": "Buscar",
@@ -3804,6 +3816,9 @@
           "label": "Descripción",
           "help": "Una breve explicación de lo que abarca este tema, visible en la página del tema."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "Ninguna página de tema muestra todavía este tema."
       }
     },
     "blog_tag": {
@@ -3820,6 +3835,9 @@
           "label": "Descripción",
           "help": "Un breve resumen, visible en la página de la etiqueta y usado como su descripción para buscadores."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "Ninguna página de etiqueta muestra todavía esta etiqueta."
       }
     },
     "person": {
@@ -4464,7 +4482,10 @@
           "label": "Dirección"
         },
         "topic": {
-          "label": "Tema"
+          "label": "Tema",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Otra página de tema en este idioma ya muestra este tema. Cada tema tiene una página por idioma."
+          }
         },
         "headingBlock": {
           "label": "Encabezado"
@@ -4533,7 +4554,10 @@
           "label": "Dirección"
         },
         "tag": {
-          "label": "Etiqueta"
+          "label": "Etiqueta",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Otra página de etiqueta en este idioma ya muestra esta etiqueta. Cada etiqueta tiene una página por idioma."
+          }
         },
         "headingBlock": {
           "label": "Encabezado"
@@ -4838,7 +4862,7 @@
       "LANDING_SLUG": "Usa solo minúsculas, números y guiones.",
       "LEGAL_DOCUMENT_SLUG": "Usa solo minúsculas, números y guiones.",
       "MAX_WORDS": "Usa {limit} palabras como máximo.",
-      "MODULES_ENTITLED": "Tu plan no incluye una de estas secciones.",
+      "MODULES_ENTITLED": "{level, select, ERROR {{module} forma parte del plan {plan}. Quítalo o mejora tu plan para publicarlo.} other {Tu plan no incluye una de estas secciones.}}",
       "PRICING_COMPARE_AT_ABOVE_AMOUNT": "El precio anterior debe ser mayor que el precio.",
       "PRICING_PRICE_PERIODS_UNIQUE": "Usa cada periodo de facturación una sola vez.",
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Destaca un plan como máximo.",
@@ -4865,7 +4889,24 @@
       "LINK_INTERNAL_PAGE_REQUIRED": "Elige una página.",
       "REDIRECT_SOURCE_NOT_HOME": "La página de inicio no se puede redirigir.",
       "REDIRECT_SITE_PATH": "Escribe una dirección de este sitio que empiece por /.",
-      "REDIRECT_DESTINATION_DIFFERS": "Envía a los visitantes a otro sitio distinto del de origen."
+      "REDIRECT_DESTINATION_DIFFERS": "Envía a los visitantes a otro sitio distinto del de origen.",
+      "ONE_PER_LANGUAGE": "Ya hay un elemento «{type}» en {language}.",
+      "SLUG_UNIQUE_IN_LANGUAGE": "Otro elemento «{type}» en este idioma ya usa esta dirección.",
+      "LANDING_SLUG_UNIQUE_AMONG_SIBLINGS": "Otra página bajo la misma página principal ya usa esta dirección.",
+      "LANDING_PARENT": "{case, select, CYCLE {Una página no puede estar debajo de sí misma ni de una de sus subpáginas. Elige otra página principal.} LANGUAGE {La página principal debe estar en el mismo idioma que esta página.} other {Las páginas se anidan como máximo {max} niveles, contando esta página y las que haya debajo. Elige una página principal más arriba.}}",
+      "SETTING_MATCHES_DEFAULT_LANGUAGE": "«{field}» está configurado de forma distinta a su página en {language}.",
+      "TEMPLATE_MATCHES_DEFAULT_LANGUAGE": "Esta página usa una plantilla distinta de su página en {language}.",
+      "UNIQUE_LEGAL_PAGE_KIND": "Ya hay una página publicada del tipo {kind} en {language}. Solo las páginas del tipo Otro pueden compartir tipo.",
+      "UNIQUE_TAXONOMY_REFERENCE": "Otro elemento «{type}» en este idioma ya muestra esto. Cada uno tiene una página por idioma.",
+      "TERM_HAS_PAGE": "Ninguna página muestra todavía este elemento «{type}».",
+      "REDIRECT_SOURCE_NOT_CHAINED": "{case, select, DUPLICATE {Otra redirección ya empieza en esta dirección. Edita esa en su lugar.} SENT_HERE {Otra redirección envía a los visitantes a esta dirección. Haz que apunte directamente a la nueva dirección en lugar de encadenar dos redirecciones.} other {Esto enviaría {destination} a {source} y de vuelta. Cambia una de las dos.}}",
+      "REDIRECT_DESTINATION_NOT_CHAINED": "Esta dirección ya está redirigida. Envía a los visitantes a la dirección final en lugar de encadenar dos redirecciones.",
+      "REDIRECT_DESTINATION_PUBLISHED": "No hay ninguna página publicada en esta dirección en este idioma. Publica primero la página o envía a los visitantes a una dirección que exista.",
+      "REDIRECT_SOURCE_NOT_SHADOWED": "Hay una página publicada en esta dirección, así que los visitantes ven esa página y esta redirección no hace nada.",
+      "AUTOMATIC_REDIRECT_UNCHANGED": "Esta redirección se creó automáticamente cuando se movió una página. Cambiarla puede romper enlaces antiguos.",
+      "NEWEST_FEATURED_HAS_CANDIDATE": "Ninguna entrada publicada está marcada como Destacada, así que este elemento «{type}» no mostraría nada.",
+      "PINNED_POST_TRANSLATED": "La entrada fijada no tiene versión en {languages}, así que este hero no se mostrará en las páginas en {languages}.",
+      "TAXONOMY_LIST_MATCHES_KIND": "Este elemento «{type}» muestra {kind, select, TOPICS {temas} other {etiquetas}}; el módulo está configurado para {listKind, select, TOPICS {temas} other {etiquetas}}."
     },
     "pricingTier": {
       "title": "Plan de precios",
@@ -6857,6 +6898,78 @@
           "label": "Texto alternativo sugerido"
         }
       }
+    },
+    "linkRef": {
+      "title": "Elemento del menú",
+      "fields": {
+        "link": {
+          "label": "Enlace",
+          "help": "El enlace guardado al que apunta este elemento."
+        }
+      }
+    },
+    "linkRefWithSubItems": {
+      "title": "Elemento del menú",
+      "fields": {
+        "link": {
+          "label": "Enlace",
+          "help": "El enlace guardado al que apunta este elemento."
+        },
+        "subItems": {
+          "label": "Debajo",
+          "help": "Elementos que aparecen debajo de este en el menú."
+        }
+      }
+    },
+    "brandTaglineItem": {
+      "title": "Línea",
+      "fields": {
+        "text": {
+          "label": "Texto",
+          "help": "Unas pocas palabras junto a tu logotipo."
+        }
+      }
+    },
+    "brandTagline": {
+      "title": "Línea de marca",
+      "fields": {
+        "items": {
+          "label": "Líneas",
+          "help": "Se muestra junto a tu logotipo, de una en una."
+        },
+        "separator": {
+          "label": "Separador",
+          "help": "El signo entre líneas cuando se muestra más de una.",
+          "options": {
+            "DOT": "·",
+            "PIPE": "|",
+            "BULLET": "•",
+            "SLASH": "/"
+          }
+        }
+      }
+    },
+    "settings_navigation": {
+      "title": "Navegación",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "items": {
+          "label": "Elementos del menú"
+        },
+        "headerAction": {
+          "label": "Acción de la cabecera",
+          "help": "Un enlace que aparece como botón al final de la cabecera."
+        },
+        "tagline": {
+          "label": "Línea de marca"
+        },
+        "showLanguageSwitcher": {
+          "label": "Mostrar el selector de idioma",
+          "help": "Permite a los lectores cambiar entre los idiomas de tu sitio desde la cabecera."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -6891,7 +7004,8 @@
         "MONTH": "mes",
         "YEAR": "año"
       }
-    }
+    },
+    "addLine": "Añadir una línea"
   },
   "sortableRows": {
     "pickedUp": "{title} seleccionado, posición {position} de {total}.",
@@ -6968,7 +7082,12 @@
     "tooManyPages": "Puedes añadir hasta {count} páginas a la vez.",
     "moveToChapter": "Mover al capítulo…",
     "moveToChapterLabel": "Capítulos a los que mover {title}",
-    "noOtherChapter": "Añade otro capítulo para mover páginas entre ellos."
+    "noOtherChapter": "Añade otro capítulo para mover páginas entre ellos.",
+    "publishChanges": "Publicar {count, plural, one {# cambio} other {# cambios}}",
+    "publishedPages": "{count, plural, one {# página publicada} other {# páginas publicadas}}.",
+    "unpublishedTitle": "{count, plural, one {# página no se publicó} other {# páginas no se publicaron}}",
+    "unpublishedPage": "{title}: corrige {count, plural, one {# cosa} other {# cosas}}",
+    "unpublishedShared": "{title}: también cambia {count, plural, one {# otra página} other {# otras páginas}}"
   },
   "postEditor": {
     "editPost": "Editar entrada",
@@ -7109,5 +7228,21 @@
     "loading": "Abriendo…",
     "loadFailed": "No se pudo abrir.",
     "retry": "Reintentar"
+  },
+  "navigationEditor": {
+    "menu": "Menú",
+    "empty": "Aún no hay elementos en el menú.",
+    "addMenuItem": "Añadir un elemento al menú",
+    "underIt": "Debajo",
+    "underItem": "Bajo {title}",
+    "itemsUnder": "{count, plural, one {# elemento debajo} other {# elementos debajo}}",
+    "goesToPage": "Página · {title}",
+    "webAddress": "Dirección web",
+    "pageDeleted": "La página a la que apuntaba se eliminó",
+    "brandLine": "Línea de marca",
+    "brandLineNote": "Se muestra junto a tu logotipo, de una en una.",
+    "headerCard": "Cabecera",
+    "headerAction": "Acción de la cabecera",
+    "addHeaderAction": "Añadir una acción a la cabecera"
   }
 }

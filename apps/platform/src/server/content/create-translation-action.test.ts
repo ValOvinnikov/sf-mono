@@ -45,9 +45,7 @@ import { isAtContentCeiling } from './is-at-content-ceiling';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
-vi.mock('@platform/utils/content-permissions/content-permissions', () => ({
-  canTakeContentAction: vi.fn(() => true),
-}));
+vi.mock('@platform/utils/content-permissions/content-permissions');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./is-at-content-ceiling');
 vi.mock('@shinefold/db', () => ({

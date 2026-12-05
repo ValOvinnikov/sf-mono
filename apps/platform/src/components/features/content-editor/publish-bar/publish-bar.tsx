@@ -1,5 +1,8 @@
 import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
-import { PublishAction } from '@platform/components/features/content-editor/publish-action';
+import {
+  PublishAction,
+  useHasDraft,
+} from '@platform/components/features/content-editor/publish-action';
 import { PublishReason } from '@platform/components/features/content-editor/publish-reason';
 import { CONTENT_PUBLISH_BAR_TEST_ID } from '@platform/constants/content-editor';
 import { useTranslations } from 'next-intl';
@@ -14,11 +17,12 @@ type TPublishBarProps = {
 export const PublishBar = ({ previewHref }: TPublishBarProps) => {
   const t = useTranslations('contentEditor');
   const reasonId = useId();
+  const hasDraft = useHasDraft();
   const { root, reason, actions } = publishBarVariants();
 
   return (
     <div className={root()} data-testid={CONTENT_PUBLISH_BAR_TEST_ID}>
-      <PublishReason id={reasonId} className={reason()} />
+      <PublishReason id={reasonId} isShown={!hasDraft} className={reason()} />
       <div className={actions()}>
         {previewHref && (
           <OpenPreviewButton href={previewHref}>

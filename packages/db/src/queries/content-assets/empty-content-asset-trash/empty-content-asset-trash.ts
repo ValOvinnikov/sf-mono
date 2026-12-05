@@ -8,11 +8,11 @@ import { contentAssets } from '@shinefold/db/schema/content-assets';
 
 export async function emptyContentAssetTrash(
   tenantId: string,
-): Promise<string[]> {
+): Promise<{ count: number; fileUrls: string[] }> {
   const deleted = await getDb()
     .delete(contentAssets)
     .where(trashedContentAssets(tenantId))
     .returning({ fileUrl: storedAssetFileUrl });
 
-  return storedFileUrls(deleted);
+  return { count: deleted.length, fileUrls: storedFileUrls(deleted) };
 }

@@ -32,9 +32,9 @@ export const toReferenceValue = (
   ...(isWeak && { _weak: true }),
 });
 
-export const toAssetReference = (assetId: string): TContentValue => ({
+export const toReference = (id: string): TContentValue => ({
   _type: SANITY_BUILT_IN_TYPE.REFERENCE,
-  _ref: assetId,
+  _ref: id,
 });
 
 export const toReferenceSource = (
