@@ -3918,9 +3918,6 @@
     "empty": "Le modèle de cette page n’ajoute encore rien."
   },
   "templateEditor": {
-    "title": "Modèles",
-    "description": "Les sections que partagent toutes les pages d’un même type. Modifiez-les ici et toutes ces pages suivent.",
-    "tabsLabel": "Types de page",
     "kinds": {
       "template_home": {
         "name": "Accueil",
@@ -3973,7 +3970,6 @@
         "other": "pages légales"
       }
     },
-    "usedBy": "Utilisé par {count, plural, one {# {kind}} other {# {kindPlural}}}",
     "postPlacement": "Le titre et le corps de chaque article viennent toujours en premier. Ces sections les suivent sur chaque article.",
     "pagePlacement": "Ces sections précèdent les sections propres à chaque page.",
     "hero": "Bandeau",
@@ -3982,12 +3978,13 @@
     "removeHero": "Retirer",
     "sections": "Sections sur chaque {kind}",
     "sectionCount": "{count, plural, =0 {Aucune section} one {# section} other {# sections}}",
+    "morePages": "{count, plural, one {# autre page} other {# autres pages}}",
     "template": "Modèle",
-    "templateOption": "{title} · {usedBy}",
-    "previewHeading": "Aperçu · exemple : {kind}",
-    "samplePage": "Page d’exemple",
+    "headingDescription": "Pour les {kindPlural} · {count, plural, =0 {pas encore utilisé} one {utilisé par # {kind}} other {utilisé par # {kindPlural}}}. Modifiez-le ici et tout ce qui l’utilise suit.",
+    "previewHeading": "Aperçu",
+    "previewWith": "Aperçu avec",
     "dimmedNote": "Le contenu propre ({kind}) est estompé. Le modèle ajoute ce qui suit.",
-    "noSamplePage": "Aucun élément de type « {kind} » n’utilise encore ce modèle : rien à prévisualiser."
+    "noPage": "Aucune page n’utilise encore ce modèle."
   },
   "contentModel": {
     "blog_topic": {
@@ -5480,7 +5477,8 @@
       "title": "Modèle d’article",
       "fields": {
         "title": {
-          "label": "Titre"
+          "label": "Nom",
+          "help": "Vous seul le voyez, quand vous choisissez un modèle sur une page."
         },
         "hero": {
           "label": "Bandeau"
@@ -5867,7 +5865,8 @@
       "title": "Modèle d’accueil",
       "fields": {
         "title": {
-          "label": "Titre"
+          "label": "Nom",
+          "help": "Vous seul le voyez, quand vous choisissez un modèle sur une page."
         },
         "hero": {
           "label": "Bandeau"
@@ -6479,7 +6478,8 @@
       "title": "Modèle d’atterrissage",
       "fields": {
         "title": {
-          "label": "Titre"
+          "label": "Nom",
+          "help": "Vous seul le voyez, quand vous choisissez un modèle sur une page."
         },
         "hero": {
           "label": "Bandeau"
@@ -6561,7 +6561,8 @@
       "title": "Modèle d’index des articles",
       "fields": {
         "title": {
-          "label": "Titre"
+          "label": "Nom",
+          "help": "Vous seul le voyez, quand vous choisissez un modèle sur une page."
         },
         "hero": {
           "label": "Bandeau"
@@ -6649,7 +6650,8 @@
       "title": "Modèle de thème",
       "fields": {
         "title": {
-          "label": "Titre"
+          "label": "Nom",
+          "help": "Vous seul le voyez, quand vous choisissez un modèle sur une page."
         },
         "hero": {
           "label": "Bandeau"
@@ -6663,7 +6665,8 @@
       "title": "Modèle d’index des thèmes",
       "fields": {
         "title": {
-          "label": "Titre"
+          "label": "Nom",
+          "help": "Vous seul le voyez, quand vous choisissez un modèle sur une page."
         },
         "hero": {
           "label": "Bandeau"
@@ -6677,7 +6680,8 @@
       "title": "Modèle d’étiquette",
       "fields": {
         "title": {
-          "label": "Titre"
+          "label": "Nom",
+          "help": "Vous seul le voyez, quand vous choisissez un modèle sur une page."
         },
         "hero": {
           "label": "Bandeau"
@@ -6691,7 +6695,8 @@
       "title": "Modèle d’index des étiquettes",
       "fields": {
         "title": {
-          "label": "Titre"
+          "label": "Nom",
+          "help": "Vous seul le voyez, quand vous choisissez un modèle sur une page."
         },
         "hero": {
           "label": "Bandeau"
@@ -6705,7 +6710,8 @@
       "title": "Modèle d’index de confidentialité",
       "fields": {
         "title": {
-          "label": "Titre"
+          "label": "Nom",
+          "help": "Vous seul le voyez, quand vous choisissez un modèle sur une page."
         },
         "hero": {
           "label": "Bandeau"
@@ -6719,7 +6725,8 @@
       "title": "Modèle d’index juridique",
       "fields": {
         "title": {
-          "label": "Titre"
+          "label": "Nom",
+          "help": "Vous seul le voyez, quand vous choisissez un modèle sur une page."
         },
         "hero": {
           "label": "Bandeau"

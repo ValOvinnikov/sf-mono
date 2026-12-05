@@ -672,7 +672,11 @@ whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
 - The toolbar holds the list search and a usage filter, "All", "On several
   pages", "On one page" and "Not used", each with its count over the searched
   rows; the filter is the URL's `usage` (`parseModuleListQuery`,
-  `moduleListHref`). `ContentListToolbar` takes either list's filter — its
+  `moduleListHref`). With a language other than the default chosen on a
+  multilingual site, the strip ends with "Not translated {count}", the
+  modules missing values in that language, written as `?status=UNTRANSLATED`
+  like the other lists (`resolveTranslationFilter` and `filteredRows` in
+  `utils/translation-filter/` serve both). `ContentListToolbar` takes either list's filter — its
   query parameter, options and value — and `listHref` writes both addresses.
   The list is not paged.
 - Rows sit under a heading row per kind — Heroes, Explainers, Proof,
@@ -1029,7 +1033,7 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   where it and Publish are equal halves (`ContentEditorView`'s
   `hasPreviewPane`). Its button, `content-editor/open-preview-button/`, and
   its label are the post editor's too.
-- The page, guide and template editor routes, dashboard and operator, are in
+- The page, guide, module and template editor routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the
   site-wide one. That policy comes from a response header, so it applies only
@@ -1038,7 +1042,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   the unsaved-changes guard or a new or duplicated page makes go through
   `navigateTo`, after the guard has saved: `needsNewDocument(from, to)` loads
   the whole document (`loadDocument`) only when the target frames the site
-  and the current page does not, as from the Pages or Templates list.
+  and the current page does not, as from the Pages, Modules or Templates
+  list, so a new module's editor opens with a full page load.
   Between two editors it is a `router.push` inside the unsaved-changes
   provider's transition: the sidebar, header and preview stay on screen, and
   `ViewSplit` dims its edit column, makes it `inert` and `aria-busy`, and announces
@@ -1070,31 +1075,37 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   template for {kindPlural}." and the trash action refuses `LAST_TEMPLATE`
   (`is-last-template-of-kind.ts`). An editor sees the list with no New
   template and no row menus; on a phone each template is one row.
-  `templates/<documentId>` is the editor, `CONTENT_EDITOR_VIEW.TEMPLATE` on `ContentEditorPage`, loaded by
-  `load-template-editor.ts`. Its header reads "Templates" with "The sections
-  every page of one kind shares. Change them here and every such page
-  follows." and the breadcrumb ends at the kind's name.
-- `TemplateEditorView` (`template-editor-view/`) leads with a row of kind tabs
-  in `TEMPLATE_KIND_TYPES` order — Home, Blog post, Blog index, Topic, Topics
-  index, Tag, Tags index, Page, Privacy, Legal — each linking to its kind's
-  most-used template and leaving out a kind with none, the open one marked
-  `aria-current="page"`; below `md` the row scrolls sideways. A kind with several templates adds a "Template" select
-  above the cards, each option with its "Used by" count.
-- The first card names the kind with "Used by {count} {kindPlural}" and the
-  placement line. "Hero" holds one row that opens in place, with Remove; a
-  kind with none reads "No hero on {kindPlural}." with "Choose one", which
-  opens "Add a section" offering only the template's hero types. The hero is
-  a one-row `ModuleSectionsField` with no reordering, its add control
-  replaced by that line. "Sections on
-  every {kind}" holds the `modules` field on the sortable list, as on a page.
-- Counts and sample pages come from `load-template-kinds.ts`: a template's
-  pages are those that use it, a page in several languages once.
-- The preview, "Preview · a sample {kind}", shows one of those pages, chosen
-  in a select, and dims everything but the template's hero and sections
-  (`keptModuleIds`, posted as `DIM_REST`), with "The {kind}'s own content is
-  dimmed. The template adds what follows it." A kind no page uses yet reads
-  "No {kindPlural} use this template yet, so there is nothing to preview." On
-  a phone it is the Preview tab.
+  `templates/<documentId>` is the editor, `CONTENT_EDITOR_VIEW.TEMPLATE` on
+  `ContentEditorPage`, loaded by `load-template-editor.ts`; the back link
+  returns to Templates. Every kind of template opens on this same screen, with
+  no kind tabs and no choice of template. Its heading is the template's name
+  (the breadcrumb ends there too) with a neutral "Template" badge before its
+  status, and the line under it reads "For {kindPlural} · used by {count}
+  {kindPlural}. Change it here and every {kind} that uses it follows." ("not
+  used yet" at none).
+- `TemplateEditorView` (`template-editor-view/`) leads with a "Template" card:
+  Name, the template's `title` saved like any field, hinted "Only you see it,
+  when you choose a template on a page.", and Used by, the pages that use it
+  as links to their editors. Up to three are named; past three it names two
+  and adds "and {count} more pages" (`USED_ON_SHOWN_TITLES`). None reads "Not
+  used yet".
+- "Hero" holds one row that opens in place, with Remove; a kind with none
+  reads "No hero on {kindPlural}." with "Choose one", which opens "Add a
+  section" offering only the template's hero types. The hero is a one-row
+  `ModuleSectionsField` with no reordering, its add control replaced by that
+  line. "Sections on every {kind}" holds the `modules` field on the sortable
+  list, as on a page, under the placement line — a post's template reads
+  "Each post's own title and body always come first. These sections follow
+  them on every post."
+- The pages come from `load-template-pages.ts`: those that use the template,
+  a page in several languages once.
+- The preview, "Preview", shows one of those pages and dims everything but
+  the template's hero and sections (`keptModuleIds`, posted as `DIM_REST`),
+  with "The {kind}'s own content is dimmed. The template adds what follows
+  it." With several pages a compact "Preview with" select
+  (`PreviewPageChoice`, shared with the module editor's "Preview on") chooses
+  which; with one there is no select, and with none the card reads "No page
+  uses this template yet." On a phone it is the Preview tab.
 - Publish uses `publishWithSectionsAction` with the template's section, so the
   hero and sections publish with it and every page of the kind changes. The
   shared-change dialog lists the pages outside this template that use a

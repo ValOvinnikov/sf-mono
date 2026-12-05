@@ -4,9 +4,10 @@ import {
   CONTENT_FIELD_LOCK,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
-import { MODULE_USAGE } from '@platform/constants/module-list';
+import { MODULE_LIST_FILTER } from '@platform/constants/module-list';
 import messages from '@platform/i18n/messages/en.json';
 import { createModuleAction } from '@platform/server/content/create-module-action';
+import { untranslatedFilterName } from '@platform/testing/content-editor/content-language-fixtures';
 import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_NEW_DOCUMENT_ID,
@@ -15,6 +16,7 @@ import {
 } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_MODULE_LIST_PATH,
+  mockModuleListPage,
   mockModuleListQuery,
 } from '@platform/testing/content-editor/module-list-fixtures';
 import {
@@ -27,15 +29,20 @@ import {
   MOCK_HERO_MODULE_TYPE,
   MOCK_PRICING_MODULE_TYPE,
 } from '@platform/testing/content-editor/page-editor-fixtures';
-import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-fixtures';
+import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-page-fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import { loadDocument } from '@platform/utils/load-document/load-document';
 import { moduleListHref } from '@platform/utils/module-list-query/module-list-query';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { MODULE_KIND, MODULE_PACK } from '@shinefold/config/constants';
+import {
+  LOCALE_ISO_CODES,
+  MODULE_KIND,
+  MODULE_PACK,
+} from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 
@@ -43,12 +50,16 @@ import { ContentListView } from './content-list-view';
 
 vi.mock('@platform/i18n/navigation');
 vi.mock('@platform/server/content/create-module-action');
+vi.mock('@platform/utils/load-document/load-document');
 
 const t = makeEnTranslator('moduleList');
 const tPicker = makeEnTranslator('modulePicker');
 const tSection = makeEnTranslator('contentEditor.sections.modules');
 const tGrowth = makeEnTranslator('growthBadge');
 const tModel = makeEnTranslator('contentModel');
+const tEditor = makeEnTranslator('contentEditor');
+const tLanguage = makeEnTranslator('languageNames');
+const { NL } = LOCALE_ISO_CODES;
 const MOCK_TEMPLATE = mockSharedChangePage();
 const MOCK_PAGES = mockUsePages(4);
 const MOCK_HERO_ROW = mockModuleListRow({
@@ -64,11 +75,21 @@ const MOCK_LOCKED_ROW = mockModuleListRow({
   lock: CONTENT_FIELD_LOCK.NOT_ON_PLAN,
 });
 const MOCK_COUNTS = {
-  [MODULE_USAGE.ALL]: 4,
-  [MODULE_USAGE.SEVERAL]: 1,
-  [MODULE_USAGE.ONE]: 1,
-  [MODULE_USAGE.NONE]: 2,
+  [MODULE_LIST_FILTER.ALL]: 4,
+  [MODULE_LIST_FILTER.SEVERAL]: 1,
+  [MODULE_LIST_FILTER.ONE]: 1,
+  [MODULE_LIST_FILTER.NONE]: 2,
+  [MODULE_LIST_FILTER.UNTRANSLATED]: 1,
 };
+const MOCK_DUTCH_LIST = mockModuleListPage({
+  counts: MOCK_COUNTS,
+  sectionTotal: 4,
+  translationLanguage: NL,
+  isMultilingual: true,
+});
+const UNTRANSLATED_FILTER = untranslatedFilterName(
+  MOCK_COUNTS[MODULE_LIST_FILTER.UNTRANSLATED],
+);
 const MOCK_TARGET = mockContentListTarget({
   section: CONTENT_SECTION.MODULES,
   listPath: MOCK_MODULE_LIST_PATH,
@@ -77,7 +98,7 @@ const MOCK_TARGET = mockContentListTarget({
 const setup = customRender(ContentListView, {
   target: MOCK_TARGET,
   query: mockModuleListQuery(),
-  list: {
+  list: mockModuleListPage({
     groups: [
       { kind: MODULE_KIND.HEROES, rows: [MOCK_HERO_ROW] },
       {
@@ -85,11 +106,9 @@ const setup = customRender(ContentListView, {
         rows: [MOCK_SHARED_ROW, MOCK_UNUSED_ROW, MOCK_LOCKED_ROW],
       },
     ],
-    usage: MODULE_USAGE.ALL,
     counts: MOCK_COUNTS,
     sectionTotal: 4,
-    isMultilingual: false,
-  },
+  }),
   trash: mockContentTrashLink(),
   actions: (
     <NewModuleAction
@@ -102,6 +121,9 @@ const setup = customRender(ContentListView, {
     />
   ),
 });
+
+const untranslatedFilter = () =>
+  screen.getByRole('button', { name: UNTRANSLATED_FILTER });
 
 const rowOf = (title: string) =>
   screen.getByRole('row', { name: new RegExp(title) });
@@ -179,7 +201,9 @@ describe(`<${ContentListView.name}/> for modules`, () => {
 
     it('counts each usage filter', () => {
       const several = screen.getByRole('button', {
-        name: t('usage.SEVERAL', { count: MOCK_COUNTS[MODULE_USAGE.SEVERAL] }),
+        name: t('usage.SEVERAL', {
+          count: MOCK_COUNTS[MODULE_LIST_FILTER.SEVERAL],
+        }),
       });
 
       expect(several).toBeVisible();
@@ -187,7 +211,7 @@ describe(`<${ContentListView.name}/> for modules`, () => {
 
     it('keeps the chosen usage filter in the address', async () => {
       const notUsed = screen.getByRole('button', {
-        name: t('usage.NONE', { count: MOCK_COUNTS[MODULE_USAGE.NONE] }),
+        name: t('usage.NONE', { count: MOCK_COUNTS[MODULE_LIST_FILTER.NONE] }),
       });
 
       await user.click(notUsed);
@@ -195,12 +219,20 @@ describe(`<${ContentListView.name}/> for modules`, () => {
       expect(push).toHaveBeenCalledExactlyOnceWith(
         moduleListHref(
           MOCK_MODULE_LIST_PATH,
-          mockModuleListQuery({ usage: MODULE_USAGE.NONE }),
+          mockModuleListQuery({ filter: MODULE_LIST_FILTER.NONE }),
         ),
       );
     });
 
-    it('makes a new module and opens it', async () => {
+    it('offers no not-translated filter in the default language', () => {
+      const untranslated = screen.queryByRole('button', {
+        name: UNTRANSLATED_FILTER,
+      });
+
+      expect(untranslated).not.toBeInTheDocument();
+    });
+
+    it('makes a new module and loads its editor afresh', async () => {
       const newModule = screen.getByRole('button', {
         name: tSection('newAction'),
       });
@@ -222,22 +254,53 @@ describe(`<${ContentListView.name}/> for modules`, () => {
         CONTENT_SECTION.MODULES,
         { type: MOCK_CTA_MODULE_TYPE },
       );
-      expect(push).toHaveBeenCalledExactlyOnceWith(
+      expect(loadDocument).toHaveBeenCalledExactlyOnceWith(
         contentDocumentHref(MOCK_MODULE_LIST_PATH, MOCK_NEW_DOCUMENT_ID),
       );
     });
   });
 
-  it('says when the site has no modules yet', () => {
+  describe('in a language other than the default', () => {
+    beforeEach(() => {
+      setup({ list: MOCK_DUTCH_LIST });
+    });
+
+    it('counts the modules not translated into it', () => {
+      expect(untranslatedFilter()).toBeVisible();
+    });
+
+    it('keeps the not-translated filter in the address', async () => {
+      await user.click(untranslatedFilter());
+
+      expect(push).toHaveBeenCalledExactlyOnceWith(
+        moduleListHref(
+          MOCK_MODULE_LIST_PATH,
+          mockModuleListQuery({ filter: MODULE_LIST_FILTER.UNTRANSLATED }),
+        ),
+      );
+    });
+  });
+
+  it('says when every module is translated into the chosen language', () => {
     setup({
+      query: mockModuleListQuery({
+        filter: MODULE_LIST_FILTER.UNTRANSLATED,
+      }),
       list: {
-        groups: [],
-        usage: MODULE_USAGE.ALL,
-        counts: MOCK_COUNTS,
-        sectionTotal: 0,
-        isMultilingual: false,
+        ...MOCK_DUTCH_LIST,
+        filter: MODULE_LIST_FILTER.UNTRANSLATED,
       },
     });
+
+    const empty = screen.getByText(
+      tEditor('everythingTranslated', { language: tLanguage(NL) }),
+    );
+
+    expect(empty).toBeVisible();
+  });
+
+  it('says when the site has no modules yet', () => {
+    setup({ list: mockModuleListPage({ counts: MOCK_COUNTS }) });
 
     const empty = screen.getByText(tSection('empty'));
 

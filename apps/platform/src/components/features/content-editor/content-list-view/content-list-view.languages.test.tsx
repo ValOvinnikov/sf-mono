@@ -5,6 +5,7 @@ import {
   DUTCH_QUERY,
   languageSwitcherName,
   mockContentLanguageState,
+  untranslatedFilterName,
 } from '@platform/testing/content-editor/content-language-fixtures';
 import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
 import {
@@ -42,9 +43,7 @@ const tLanguage = makeEnTranslator('languageNames');
 const NEW_LINK = tEditor('sections.links.newAction');
 const DUTCH = tLanguage(NL);
 const MOCK_UNTRANSLATED_COUNT = 3;
-const UNTRANSLATED_FILTER = t(`status.${CONTENT_LIST_STATUS.UNTRANSLATED}`, {
-  count: MOCK_UNTRANSLATED_COUNT,
-});
+const UNTRANSLATED_FILTER = untranslatedFilterName(MOCK_UNTRANSLATED_COUNT);
 const MOCK_DUTCH_PAGE: Partial<TContentListPage> = {
   translationLanguage: NL,
   counts: {

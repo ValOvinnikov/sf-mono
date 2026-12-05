@@ -1,6 +1,6 @@
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
-import { loadTemplatePageGroups } from '@platform/server/content-editor/load-template-kinds';
+import { loadTemplatePageGroups } from '@platform/server/content-editor/load-template-pages';
 import { loadTemplateSections } from '@platform/server/content-editor/load-template-sections';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
@@ -15,7 +15,7 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { loadPageTemplates } from './load-page-templates';
 
 vi.mock('@platform/server/content-editor/list-content-rows');
-vi.mock('@platform/server/content-editor/load-template-kinds', () => ({
+vi.mock('@platform/server/content-editor/load-template-pages', () => ({
   loadTemplatePageGroups: vi.fn(),
 }));
 vi.mock('@platform/server/content-editor/load-template-sections', () => ({

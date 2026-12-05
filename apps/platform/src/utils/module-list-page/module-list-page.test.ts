@@ -1,4 +1,7 @@
-import { MODULE_USAGE } from '@platform/constants/module-list';
+import {
+  MODULE_LIST_FILTER,
+  MODULE_USAGE,
+} from '@platform/constants/module-list';
 import {
   MOCK_MODULE_TITLE,
   mockModuleListQuery,
@@ -12,7 +15,7 @@ import {
   MOCK_CTA_MODULE_TYPE,
   MOCK_HERO_MODULE_TYPE,
 } from '@platform/testing/content-editor/page-editor-fixtures';
-import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-fixtures';
+import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-page-fixtures';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import { LOCALE_ISO_CODES, MODULE_KIND } from '@shinefold/config/constants';
 
@@ -30,11 +33,27 @@ const MOCK_ONE_ROW = mockModuleListRow({
 });
 const MOCK_UNUSED_ROW = mockModuleListRow({ type: MOCK_CTA_MODULE_TYPE });
 const MOCK_ROWS = [MOCK_UNUSED_ROW, MOCK_SEVERAL_ROW, MOCK_ONE_ROW];
+const { EN, NL } = LOCALE_ISO_CODES;
+const MOCK_MISSING_DUTCH_ROW = mockModuleListRow({
+  languages: [EN, NL],
+  missingLanguages: [NL],
+});
+const MOCK_DUTCH_ROWS = [MOCK_UNUSED_ROW, MOCK_MISSING_DUTCH_ROW];
 const MOCK_SCOPE = {
-  locale: LOCALE_ISO_CODES.EN,
+  locale: EN,
   untitledTitle: mockUntitledTitle,
+  defaultLanguage: EN,
+  shownLanguage: EN,
   isMultilingual: false,
 };
+const MOCK_DUTCH_SCOPE = {
+  ...MOCK_SCOPE,
+  shownLanguage: NL,
+  isMultilingual: true,
+};
+const MOCK_UNTRANSLATED_QUERY = mockModuleListQuery({
+  filter: MODULE_LIST_FILTER.UNTRANSLATED,
+});
 
 const listPage = (query = mockModuleListQuery()) =>
   toModuleListPage(MOCK_ROWS, query, MOCK_SCOPE);
@@ -70,16 +89,17 @@ describe(toModuleListPage, () => {
 
   it('counts every usage filter over the whole section', () => {
     expect(listPage().counts).toEqual({
-      [MODULE_USAGE.ALL]: 3,
-      [MODULE_USAGE.SEVERAL]: 1,
-      [MODULE_USAGE.ONE]: 1,
-      [MODULE_USAGE.NONE]: 1,
+      [MODULE_LIST_FILTER.ALL]: 3,
+      [MODULE_LIST_FILTER.SEVERAL]: 1,
+      [MODULE_LIST_FILTER.ONE]: 1,
+      [MODULE_LIST_FILTER.NONE]: 1,
+      [MODULE_LIST_FILTER.UNTRANSLATED]: 0,
     });
   });
 
   it('shows only the modules matching the usage filter', () => {
     const { groups } = listPage(
-      mockModuleListQuery({ usage: MODULE_USAGE.NONE }),
+      mockModuleListQuery({ filter: MODULE_LIST_FILTER.NONE }),
     );
 
     expect(groups).toEqual([
@@ -90,8 +110,45 @@ describe(toModuleListPage, () => {
   it('counts only the searched modules while keeping the section total', () => {
     const page = listPage(mockModuleListQuery({ search: MOCK_MODULE_TITLE }));
 
-    expect(page.counts[MODULE_USAGE.ALL]).toBe(1);
-    expect(page.counts[MODULE_USAGE.ONE]).toBe(1);
+    expect(page.counts[MODULE_LIST_FILTER.ALL]).toBe(1);
+    expect(page.counts[MODULE_LIST_FILTER.ONE]).toBe(1);
     expect(page.sectionTotal).toBe(MOCK_ROWS.length);
+  });
+
+  describe('in a language other than the default', () => {
+    it('lists and counts the modules missing values in that language as not translated', () => {
+      const page = toModuleListPage(
+        MOCK_DUTCH_ROWS,
+        MOCK_UNTRANSLATED_QUERY,
+        MOCK_DUTCH_SCOPE,
+      );
+
+      expect(page.groups).toEqual([
+        { kind: MODULE_KIND.CONVERSION, rows: [MOCK_MISSING_DUTCH_ROW] },
+      ]);
+      expect(page.counts[MODULE_LIST_FILTER.UNTRANSLATED]).toBe(1);
+      expect(page.translationLanguage).toBe(NL);
+    });
+
+    it('treats a not-translated filter as all on a one-language site', () => {
+      const page = toModuleListPage(MOCK_DUTCH_ROWS, MOCK_UNTRANSLATED_QUERY, {
+        ...MOCK_DUTCH_SCOPE,
+        isMultilingual: false,
+      });
+
+      expect(page.filter).toBe(MODULE_LIST_FILTER.ALL);
+      expect(page.translationLanguage).toBeUndefined();
+    });
+  });
+
+  it('treats a not-translated filter as all in the default language', () => {
+    const page = toModuleListPage(
+      MOCK_DUTCH_ROWS,
+      MOCK_UNTRANSLATED_QUERY,
+      MOCK_SCOPE,
+    );
+
+    expect(page.filter).toBe(MODULE_LIST_FILTER.ALL);
+    expect(page.counts[MODULE_LIST_FILTER.UNTRANSLATED]).toBe(0);
   });
 });

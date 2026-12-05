@@ -40,6 +40,7 @@ export const loadModuleList = async (
   { listPath, query, shownLanguage, modelContext }: TModuleListScope,
 ): Promise<TModuleListPage> => {
   const contentLanguages = tenantContentLanguages(tenant);
+  const { defaultLanguage, languages } = contentLanguages;
   const [documentRows, locale, tEditor, tModel] = await Promise.all([
     queries.contentDocuments.listContentDocumentRows(
       tenant.id,
@@ -70,6 +71,8 @@ export const loadModuleList = async (
   return toModuleListPage(rows, query, {
     locale,
     untitledTitle: (type) => untitledContentTitle(tEditor, tModel, type),
-    isMultilingual: hasArrayGotMultipleItems(contentLanguages.languages),
+    defaultLanguage,
+    shownLanguage,
+    isMultilingual: hasArrayGotMultipleItems(languages),
   });
 };

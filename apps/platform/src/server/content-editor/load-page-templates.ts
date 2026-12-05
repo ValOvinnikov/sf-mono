@@ -2,10 +2,7 @@ import 'server-only';
 
 import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
-import {
-  loadTemplatePageGroups,
-  type TTemplateChoice,
-} from '@platform/server/content-editor/load-template-kinds';
+import { loadTemplatePageGroups } from '@platform/server/content-editor/load-template-pages';
 import {
   loadTemplateSections,
   type TTemplateSections,
@@ -18,9 +15,15 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength, isOneOf } from '@shinefold/utils/primitives';
 import { sortBy } from 'remeda';
 
+export type TPageTemplateChoice = {
+  id: string;
+  title: TMaybeUndefined<string>;
+  useCount: number;
+};
+
 type TPageTemplatesOfKind = {
   type: TTemplateType;
-  templates: (TTemplateChoice & {
+  templates: (TPageTemplateChoice & {
     sections: TMaybeUndefined<TTemplateSections>;
   })[];
 };

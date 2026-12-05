@@ -10098,20 +10098,6 @@
         "file": "apps/platform/src/constants/aria-attribute.ts"
       }
     ],
-    "page": [
-      {
-        "ref": "ARIA_CURRENT.PAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/aria-current",
-        "file": "apps/platform/src/constants/aria-current.ts"
-      },
-      {
-        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-list",
-        "file": "apps/platform/src/constants/content-list.ts"
-      }
-    ],
     "region": [
       {
         "ref": "ARIA_ROLE.REGION",
@@ -11843,6 +11829,14 @@
     "UNTRANSLATED": [
       {
         "ref": "CONTENT_LIST_STATUS.UNTRANSLATED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "page": [
+      {
+        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
@@ -14774,12 +14768,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"
-      },
-      {
-        "ref": "TEMPLATES_BOARD_PARITY_NAME.PAGE_TITLE",
-        "scope": "app:platform",
-        "from": "@platform/constants/template-parity",
-        "file": "apps/platform/src/constants/template-parity.ts"
       }
     ],
     "upload-button": [
@@ -15305,14 +15293,6 @@
     "author": [
       {
         "ref": "POST_FIELD.AUTHOR",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-editor",
-        "file": "apps/platform/src/constants/post-editor.ts"
-      }
-    ],
-    "sendToSubscribers": [
-      {
-        "ref": "POST_FIELD.SEND_TO_SUBSCRIBERS",
         "scope": "app:platform",
         "from": "@platform/constants/post-editor",
         "file": "apps/platform/src/constants/post-editor.ts"
@@ -17363,6 +17343,46 @@
     "page-template": [
       {
         "ref": "TEMPLATE_FLOWS_BOARD_ANCHOR.PAGE_TEMPLATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "name-field": [
+      {
+        "ref": "TEMPLATE_EDITOR_BOARD_PARITY_NAME.NAME_FIELD",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "used-by": [
+      {
+        "ref": "TEMPLATE_EDITOR_BOARD_PARITY_NAME.USED_BY",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "hero-row": [
+      {
+        "ref": "TEMPLATE_EDITOR_BOARD_PARITY_NAME.HERO_ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "preview-with": [
+      {
+        "ref": "TEMPLATE_EDITOR_BOARD_PARITY_NAME.PREVIEW_WITH",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "preview-note": [
+      {
+        "ref": "TEMPLATE_EDITOR_BOARD_PARITY_NAME.PREVIEW_NOTE",
         "scope": "app:platform",
         "from": "@platform/constants/template-parity",
         "file": "apps/platform/src/constants/template-parity.ts"

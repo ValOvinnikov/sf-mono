@@ -1,8 +1,8 @@
-import type { TTemplateChoice } from '@platform/server/content-editor/load-template-kinds';
+import type { TPageTemplateChoice } from '@platform/server/content-editor/load-page-templates';
 import type { TTemplateType } from '@shinefold/config/content-model';
 import type { ReactNode } from 'react';
 
-export type TPageTemplateOption = TTemplateChoice & {
+export type TPageTemplateOption = TPageTemplateChoice & {
   editHref: string;
   hasHero: boolean;
   sectionsCard: ReactNode;

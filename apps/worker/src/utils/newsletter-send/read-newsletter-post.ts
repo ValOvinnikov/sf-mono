@@ -5,6 +5,12 @@ import {
   type TRawNewsletterPostEmail,
   toNewsletterPostEmail,
 } from '@shinefold/config';
+import { POST_PAGE_TYPE } from '@shinefold/config/constants';
+import {
+  findContentType,
+  POST_SEND_TO_SUBSCRIBERS_FIELD,
+  readStaticFieldDefault,
+} from '@shinefold/config/content-model';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { getContentAsset } from '@shinefold/db/queries/content-assets';
 import type { TTenantSanityCredentials } from '@shinefold/db/queries/tenants';
@@ -28,17 +34,28 @@ const NEWSLETTER_POST_QUERY = `*[_type == "page_post" && _id == $postId][0]{
   ${NEWSLETTER_POST_EMAIL_PROJECTION}, publishedAt, sendToSubscribers
 }`;
 
+function isSendToSubscribersOnByDefault(): boolean {
+  const type = findContentType(POST_PAGE_TYPE);
+  const sendField =
+    type && 'fields' in type
+      ? type.fields.find(({ name }) => name === POST_SEND_TO_SUBSCRIBERS_FIELD)
+      : undefined;
+
+  return sendField ? readStaticFieldDefault(sendField) === true : false;
+}
+
 function toNewsletterPost(
   raw: TRawNewsletterPost,
 ): TMaybeUndefined<TNewsletterPost> {
   const email = toNewsletterPostEmail(raw);
-  const { publishedAt } = raw;
+  const { publishedAt, sendToSubscribers } = raw;
   if (!email || !publishedAt) return undefined;
 
   return {
     ...email,
     publishedAt,
-    isSendToSubscribersOn: raw.sendToSubscribers === true,
+    isSendToSubscribersOn:
+      sendToSubscribers ?? isSendToSubscribersOnByDefault(),
   };
 }
 

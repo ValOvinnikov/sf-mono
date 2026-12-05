@@ -44,7 +44,11 @@ export const parseContentListQuery = ({
   page: parsePage(firstSearchParam(page)),
 });
 
-export type TListFilterParam = { param: string; all: string };
+export type TListFilterParam = {
+  param: string;
+  all: string;
+  paramByValue?: Partial<Record<string, string>>;
+};
 
 export type TListLocation = {
   search: string;
@@ -59,11 +63,11 @@ export const contentStatusFilter: TListFilterParam = {
 
 export const listHref = (
   listPath: string,
-  { param, all }: TListFilterParam,
+  { param, all, paramByValue }: TListFilterParam,
   { filter, search, page = 1, language }: TListLocation & { filter: string },
 ): string => {
   const params = new URLSearchParams();
-  if (filter !== all) params.set(param, filter);
+  if (filter !== all) params.set(paramByValue?.[filter] ?? param, filter);
   if (search) params.set(CONTENT_LIST_SEARCH_PARAM.SEARCH, search);
   if (page > 1) params.set(CONTENT_LIST_SEARCH_PARAM.PAGE, String(page));
   if (language) params.set(CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE, language);

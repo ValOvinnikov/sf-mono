@@ -1,4 +1,4 @@
-import { MODULE_USED_ON_SHOWN_TITLES } from '@platform/constants/module-list';
+import { USED_ON_SHOWN_TITLES } from '@platform/constants/content-editor';
 import type { TModuleUses } from '@platform/server/content-editor/module-uses';
 import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
@@ -35,7 +35,7 @@ export const ModuleUsedOn = ({
       <span className={titles()}>
         {format.list(
           pages
-            .slice(0, MODULE_USED_ON_SHOWN_TITLES)
+            .slice(0, USED_ON_SHOWN_TITLES)
             .map(({ title, type }) => title ?? untitled(type)),
           { type: 'unit' },
         )}

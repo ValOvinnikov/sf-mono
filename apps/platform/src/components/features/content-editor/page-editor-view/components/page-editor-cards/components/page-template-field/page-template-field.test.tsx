@@ -42,12 +42,8 @@ const templateEditorCopy = makeEnTranslator('templateEditor');
 const listCopy = makeEnTranslator('templateList');
 const PAGE_KIND = templateEditorCopy(`kinds.${MOCK_TEMPLATES.type}.name`);
 const UNTITLED = mockUntitledTitle(MOCK_TEMPLATES.type);
-const usedBy = (count: number) =>
-  templateEditorCopy('usedBy', {
-    count,
-    kind: templateEditorCopy(`kinds.${MOCK_TEMPLATES.type}.one`),
-    kindPlural: templateEditorCopy(`kinds.${MOCK_TEMPLATES.type}.other`),
-  });
+const moduleListCopy = makeEnTranslator('moduleList');
+const usedBy = (count: number) => moduleListCopy('pageCount', { count });
 
 let user: UserEvent;
 let savePage: ReturnType<typeof mockSaveContentDraft>;

@@ -3918,9 +3918,6 @@
     "empty": "De sjabloon van deze pagina voegt nog niets toe."
   },
   "templateEditor": {
-    "title": "Sjablonen",
-    "description": "De secties die alle pagina’s van één soort delen. Wijzig ze hier en elke zo’n pagina volgt.",
-    "tabsLabel": "Soorten pagina’s",
     "kinds": {
       "template_home": {
         "name": "Home",
@@ -3973,7 +3970,6 @@
         "other": "juridische pagina’s"
       }
     },
-    "usedBy": "Gebruikt door {count, plural, one {# {kind}} other {# {kindPlural}}}",
     "postPlacement": "De eigen titel en tekst van elk bericht komen altijd eerst. Deze secties volgen erop in elk bericht.",
     "pagePlacement": "Deze secties staan vóór de eigen secties van elke pagina.",
     "hero": "Hero",
@@ -3982,12 +3978,13 @@
     "removeHero": "Verwijderen",
     "sections": "Secties op elke {kind}",
     "sectionCount": "{count, plural, =0 {Geen secties} one {# sectie} other {# secties}}",
+    "morePages": "{count, plural, one {# andere pagina} other {# andere pagina’s}}",
     "template": "Sjabloon",
-    "templateOption": "{title} · {usedBy}",
-    "previewHeading": "Voorbeeld · een {kind}",
-    "samplePage": "Voorbeeldpagina",
+    "headingDescription": "Voor {kindPlural} · {count, plural, =0 {nog niet gebruikt} one {gebruikt door # {kind}} other {gebruikt door # {kindPlural}}}. Wijzig hem hier en alles wat hem gebruikt volgt.",
+    "previewHeading": "Voorbeeld",
+    "previewWith": "Voorbeeld met",
     "dimmedNote": "De eigen inhoud ({kind}) is gedimd. De sjabloon voegt toe wat erna komt.",
-    "noSamplePage": "Nog geen {kindPlural} gebruiken deze sjabloon, dus er is niets te tonen."
+    "noPage": "Nog geen pagina gebruikt deze sjabloon."
   },
   "contentModel": {
     "blog_topic": {
@@ -5480,7 +5477,8 @@
       "title": "Berichtsjabloon",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Naam",
+          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
         },
         "hero": {
           "label": "Hero"
@@ -5867,7 +5865,8 @@
       "title": "Sjabloon voor de startpagina",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Naam",
+          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
         },
         "hero": {
           "label": "Hero"
@@ -6479,7 +6478,8 @@
       "title": "Sjabloon voor landingspagina’s",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Naam",
+          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
         },
         "hero": {
           "label": "Hero"
@@ -6561,7 +6561,8 @@
       "title": "Sjabloon voor het berichtenoverzicht",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Naam",
+          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
         },
         "hero": {
           "label": "Hero"
@@ -6649,7 +6650,8 @@
       "title": "Sjabloon voor onderwerpen",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Naam",
+          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
         },
         "hero": {
           "label": "Hero"
@@ -6663,7 +6665,8 @@
       "title": "Sjabloon voor het onderwerpenoverzicht",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Naam",
+          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
         },
         "hero": {
           "label": "Hero"
@@ -6677,7 +6680,8 @@
       "title": "Sjabloon voor tags",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Naam",
+          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
         },
         "hero": {
           "label": "Hero"
@@ -6691,7 +6695,8 @@
       "title": "Sjabloon voor het tagoverzicht",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Naam",
+          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
         },
         "hero": {
           "label": "Hero"
@@ -6705,7 +6710,8 @@
       "title": "Sjabloon voor het privacyoverzicht",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Naam",
+          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
         },
         "hero": {
           "label": "Hero"
@@ -6719,7 +6725,8 @@
       "title": "Sjabloon voor het juridische overzicht",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Naam",
+          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
         },
         "hero": {
           "label": "Hero"

@@ -7,7 +7,7 @@ import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_GLYPH_SIZE } from '@platform/constants/content-glyph';
 import { DATA_TABLE_STACKING } from '@platform/constants/data-table';
-import { MODULE_USAGE } from '@platform/constants/module-list';
+import { MODULE_LIST_FILTER } from '@platform/constants/module-list';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
 import { contentListEmptyMessage } from '@platform/utils/content-list-empty-message/content-list-empty-message';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
@@ -17,14 +17,14 @@ import type {
   TModuleListRow,
 } from '@platform/utils/module-list-page/module-list-page';
 import {
-  moduleUsageFilter,
+  moduleListFilter,
   type TModuleListQuery,
 } from '@platform/utils/module-list-query/module-list-query';
 import type { TContentModuleKind } from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';
-import { values } from 'remeda';
 
 import { useModuleListColumns } from './use-module-list-columns';
+import { useModuleListFilterOptions } from './use-module-list-filter-options';
 
 const { MODULES } = CONTENT_SECTION;
 
@@ -41,15 +41,20 @@ export type TModuleListTableProps = {
 
 export const ModuleListTable = ({
   target,
-  query: { usage, ...location },
-  list: { groups, counts, sectionTotal, isMultilingual },
+  query: { filter, ...location },
+  list: { groups, counts, sectionTotal, translationLanguage, isMultilingual },
   trash,
 }: TModuleListTableProps) => {
   const t = useTranslations('moduleList');
   const tList = useTranslations('contentList');
   const tEditor = useTranslations('contentEditor');
   const tPicker = useTranslations('modulePicker');
+  const tLanguage = useTranslations('languageNames');
   const columns = useModuleListColumns(isMultilingual);
+  const filterOptions = useModuleListFilterOptions(
+    counts,
+    Boolean(translationLanguage),
+  );
   const entries: TModuleListEntry[] = groups.flatMap(({ kind, rows }) => [
     { kind },
     ...rows.map((row) => ({ row })),
@@ -61,9 +66,11 @@ export const ModuleListTable = ({
       ariaLabel={tEditor(`sections.${MODULES}.name`)}
       emptyMessage={contentListEmptyMessage(tEditor, {
         section: MODULES,
+        status: filter === MODULE_LIST_FILTER.UNTRANSLATED ? filter : undefined,
         search: location.search,
         sectionTotal,
-        translationLanguageName: undefined,
+        translationLanguageName:
+          translationLanguage && tLanguage(translationLanguage),
       })}
       stacking={DATA_TABLE_STACKING.LINKED_ROWS}
       columns={columns}
@@ -100,13 +107,10 @@ export const ModuleListTable = ({
         <ContentListToolbar
           location={location}
           filter={{
-            ...moduleUsageFilter,
+            ...moduleListFilter,
             label: t('columnUsedOn'),
-            value: usage,
-            options: values(MODULE_USAGE).map((value) => ({
-              value,
-              label: t(`usage.${value}`, { count: counts[value] }),
-            })),
+            value: filter,
+            options: filterOptions,
           }}
           listPath={target.listPath}
           searchPlaceholder={tList('searchPlaceholder')}

@@ -1,4 +1,7 @@
-import { ARIA_CURRENT } from '@platform/constants/aria-current';
+import {
+  TEMPLATE_USED_BY_TEST_ID,
+  USED_ON_SHOWN_TITLES,
+} from '@platform/constants/content-editor';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import {
@@ -8,13 +11,13 @@ import {
   mockModulePickerActions,
   mockReference,
 } from '@platform/testing/content-editor/page-editor-fixtures';
-import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import {
   mockContentReferences,
   mockReferenceCandidate,
 } from '@platform/testing/content-editor/reference-fixtures';
 import { renderAsViewer } from '@platform/testing/content-editor/render-as-viewer';
 import { inContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
+import { mockTemplatePages } from '@platform/testing/content-editor/template-editor-fixtures';
 import {
   renderWithIntl,
   screen,
@@ -31,46 +34,31 @@ import { COLOR_MODE } from '@shinefold/config';
 import type { TContentValue } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
-import type { ComponentProps } from 'react';
 
+import type { TTemplatePage } from './template-editor-types';
 import { TemplateEditorView } from './template-editor-view';
 
 vi.mock('@platform/i18n/navigation');
 vi.mock('@platform/server/content/resolve-content-preview-action');
 
-type TTemplateEditorViewProps = ComponentProps<typeof TemplateEditorView>;
-
 const templateFaker = createMockFaker(8487);
 const t = makeEnTranslator('templateEditor');
+const tList = makeEnTranslator('templateList');
 const tPreview = makeEnTranslator('contentPreview');
-const tList = makeEnTranslator('sortableListField');
+const tSortable = makeEnTranslator('sortableListField');
 const tSections = makeEnTranslator('moduleSectionsField');
+const tModel = makeEnTranslator('contentModel');
 const MOCK_READ_ONLY_NOTICE_ID = templateFaker.string.alphanumeric(8);
 const MOCK_POST_TEMPLATE_TYPE = 'template_post';
-const MOCK_HOME_TEMPLATE_TYPE = 'template_home';
-const MOCK_POST_COUNT = 24;
+const MOCK_TEMPLATE_NAME = templateFaker.lorem.words(2);
 const POST_HERO_TYPE_COUNT = 3;
-const MOCK_SAMPLE_PAGE = {
-  id: mockPageId(),
-  type: 'page_post',
-  title: templateFaker.lorem.words(3),
-};
-const MOCK_TABS: TTemplateEditorViewProps['tabs'] = [
-  { type: MOCK_HOME_TEMPLATE_TYPE, href: `/${MOCK_HOME_TEMPLATE_TYPE}` },
-  { type: MOCK_POST_TEMPLATE_TYPE, href: `/${MOCK_POST_TEMPLATE_TYPE}` },
-];
-const MOCK_CURRENT_TEMPLATE = {
-  id: MOCK_CONTENT_DOCUMENT_ID,
-  title: templateFaker.lorem.words(2),
-  useCount: MOCK_POST_COUNT,
-  href: `/${MOCK_CONTENT_DOCUMENT_ID}`,
-};
-const MOCK_OTHER_TEMPLATE = {
-  id: mockPageId(),
-  title: templateFaker.lorem.words(2),
-  useCount: 1,
-  href: `/${MOCK_POST_TEMPLATE_TYPE}`,
-};
+const NAMED_PAST_LIMIT_COUNT = USED_ON_SHOWN_TITLES - 1;
+const MOCK_MORE_PAGE_COUNT = 2;
+const [MOCK_FIRST_PAGE, MOCK_SECOND_PAGE] = mockTemplatePages(2);
+const MOCK_MANY_PAGES = mockTemplatePages(
+  NAMED_PAST_LIMIT_COUNT + MOCK_MORE_PAGE_COUNT,
+);
+const MOCK_LIMIT_PAGES = mockTemplatePages(USED_ON_SHOWN_TITLES);
 const MOCK_HERO_TITLE = templateFaker.lorem.words(2);
 const MOCK_HERO = mockReferenceCandidate({
   type: MOCK_HERO_MODULE_TYPE,
@@ -81,28 +69,26 @@ const MOCK_HERO_DOCUMENT = mockCtaModuleDocument({
   _type: MOCK_HERO_MODULE_TYPE,
   title: MOCK_HERO_TITLE,
 });
-const FRAME_NAME = tPreview('frameTitle', { title: MOCK_SAMPLE_PAGE.title });
+
+const frameOf = ({ title }: TTemplatePage) =>
+  screen.findByTitle(tPreview('frameTitle', { title: title! }));
 
 let inPlace: ReturnType<typeof mockInPlaceActions>;
 
-const setup = async ({
-  templates = [MOCK_CURRENT_TEMPLATE],
+const setup = ({
+  pages = [MOCK_FIRST_PAGE!],
   hero,
   isEditor = false,
 }: {
-  templates?: TTemplateEditorViewProps['templates'];
+  pages?: TTemplatePage[];
   hero?: TContentValue;
   isEditor?: boolean;
 } = {}) => {
   const form = inContentDocumentForm(
     <TemplateEditorView
       kind={MOCK_POST_TEMPLATE_TYPE}
-      tabs={MOCK_TABS}
-      templates={templates}
-      preview={{
-        samplePages: [MOCK_SAMPLE_PAGE],
-        siteColorMode: COLOR_MODE.READER,
-      }}
+      pages={pages}
+      siteColorMode={COLOR_MODE.READER}
       sections={{
         moduleUses: {},
         inPlaceActions: inPlace,
@@ -113,7 +99,7 @@ const setup = async ({
       document: {
         _id: MOCK_CONTENT_DOCUMENT_ID,
         _type: MOCK_POST_TEMPLATE_TYPE,
-        title: MOCK_CURRENT_TEMPLATE.title,
+        title: MOCK_TEMPLATE_NAME,
         hero,
         modules: [],
       },
@@ -126,8 +112,9 @@ const setup = async ({
   } else {
     renderWithIntl(form);
   }
-  await screen.findByTitle(FRAME_NAME);
 };
+
+const usedBy = () => screen.getByTestId(TEMPLATE_USED_BY_TEST_ID);
 
 let restoreResizeObserver: () => void;
 let user: UserEvent;
@@ -148,33 +135,32 @@ afterEach(() => {
 });
 
 describe(`<${TemplateEditorView.name}/>`, () => {
-  describe('with one template of the kind and no hero', () => {
+  describe('used by one page, with no hero', () => {
     beforeEach(async () => {
-      await setup();
+      setup();
+      await frameOf(MOCK_FIRST_PAGE!);
     });
 
-    it('shows one tab per kind, marking the open one', () => {
-      const tabList = screen.getByRole('navigation', { name: t('tabsLabel') });
-      const currentTab = within(tabList).getByRole('link', {
-        current: ARIA_CURRENT.PAGE,
+    it('edits the template’s name', () => {
+      const name = screen.getByRole('textbox', {
+        name: tModel(`${MOCK_POST_TEMPLATE_TYPE}.fields.title.label`),
       });
-      const tabNames = within(tabList)
-        .getAllByRole('link')
-        .map(({ textContent }) => textContent);
 
-      expect(tabNames).toEqual([
-        t(`kinds.${MOCK_HOME_TEMPLATE_TYPE}.name`),
-        t(`kinds.${MOCK_POST_TEMPLATE_TYPE}.name`),
-      ]);
-      expect(currentTab).toHaveTextContent(
-        t(`kinds.${MOCK_POST_TEMPLATE_TYPE}.name`),
-      );
+      expect(name).toHaveValue(MOCK_TEMPLATE_NAME);
     });
 
-    it('reads how many posts use the blog post template', () => {
-      const usedBy = screen.getByText(`Used by ${MOCK_POST_COUNT} posts`);
+    it('links the page that uses it to its editor', () => {
+      const link = within(usedBy()).getByRole('link', {
+        name: MOCK_FIRST_PAGE!.title!,
+      });
 
-      expect(usedBy).toBeInTheDocument();
+      expect(link).toHaveAttribute('href', MOCK_FIRST_PAGE!.href);
+    });
+
+    it('previews that page with no choice of another', () => {
+      const choice = screen.queryByRole('combobox');
+
+      expect(choice).not.toBeInTheDocument();
     });
 
     it('offers only the heroes when a hero is chosen for a kind with none', async () => {
@@ -187,28 +173,67 @@ describe(`<${TemplateEditorView.name}/>`, () => {
       expect(tiles).toHaveLength(POST_HERO_TYPE_COUNT);
     });
 
-    it('previews a sample post of the kind', () => {
-      const heading = screen.getByRole('heading', {
-        name: t('previewHeading', {
-          kind: t(`kinds.${MOCK_POST_TEMPLATE_TYPE}.one`),
-        }),
-      });
+    it('lets the owner add a section', () => {
+      const addSection = screen.getByRole('button', { name: tSections('add') });
 
-      expect(heading).toBeInTheDocument();
+      expect(addSection).toBeInTheDocument();
+    });
+  });
+
+  it('names every page up to three', async () => {
+    setup({ pages: MOCK_LIMIT_PAGES });
+    await frameOf(MOCK_LIMIT_PAGES[0]!);
+    const links = within(usedBy()).getAllByRole('link');
+
+    expect(links).toHaveLength(USED_ON_SHOWN_TITLES);
+  });
+
+  it('past three pages, names two and counts the rest', async () => {
+    setup({ pages: MOCK_MANY_PAGES });
+    await frameOf(MOCK_MANY_PAGES[0]!);
+    const links = within(usedBy()).getAllByRole('link');
+
+    expect(links).toHaveLength(NAMED_PAST_LIMIT_COUNT);
+    expect(usedBy()).toHaveTextContent(
+      t('morePages', { count: MOCK_MORE_PAGE_COUNT }),
+    );
+  });
+
+  it('previews another page that uses it once chosen', async () => {
+    setup({ pages: [MOCK_FIRST_PAGE!, MOCK_SECOND_PAGE!] });
+    await frameOf(MOCK_FIRST_PAGE!);
+    const choice = screen.getByRole('combobox', {
+      name: `${t('previewWith')} ${MOCK_FIRST_PAGE!.title}`,
     });
 
-    it('offers no choice of template', () => {
-      const choice = screen.queryByRole('combobox', { name: t('template') });
+    await user.click(choice);
+    const option = await screen.findByRole('option', {
+      name: MOCK_SECOND_PAGE!.title!,
+    });
+    await user.click(option);
 
-      expect(choice).not.toBeInTheDocument();
+    expect(await frameOf(MOCK_SECOND_PAGE!)).toBeVisible();
+  });
+
+  describe('used by no page', () => {
+    beforeEach(() => {
+      setup({ pages: [] });
+    });
+
+    it('says no page uses it yet', () => {
+      const note = screen.getByText(t('noPage'));
+
+      expect(note).toBeVisible();
+      expect(usedBy()).toHaveTextContent(tList('notUsed'));
     });
   });
 
   describe('with a hero', () => {
     beforeEach(async () => {
-      await setup({ hero: mockReference(MOCK_HERO.id) });
+      setup({ hero: mockReference(MOCK_HERO.id) });
+      await frameOf(MOCK_FIRST_PAGE!);
       const editHero = screen.getByRole('button', {
-        name: tList('editItem', { title: MOCK_HERO_TITLE }),
+        name: tSortable('editItem', { title: MOCK_HERO_TITLE }),
       });
       await user.click(editHero);
     });
@@ -229,22 +254,16 @@ describe(`<${TemplateEditorView.name}/>`, () => {
     });
   });
 
-  it('offers a choice between two templates of one kind', async () => {
-    await setup({ templates: [MOCK_CURRENT_TEMPLATE, MOCK_OTHER_TEMPLATE] });
-    const choice = screen.getByRole('combobox', { name: t('template') });
-
-    expect(choice).toBeInTheDocument();
-  });
-
   describe('for an editor', () => {
     beforeEach(async () => {
-      await setup({ hero: mockReference(MOCK_HERO.id), isEditor: true });
+      setup({ hero: mockReference(MOCK_HERO.id), isEditor: true });
+      await frameOf(MOCK_FIRST_PAGE!);
     });
 
     it('lists the hero without a way to open it', () => {
       const hero = screen.getByText(MOCK_HERO_TITLE);
       const editHero = screen.queryByRole('button', {
-        name: tList('editItem', { title: MOCK_HERO_TITLE }),
+        name: tSortable('editItem', { title: MOCK_HERO_TITLE }),
       });
 
       expect(hero).toBeInTheDocument();
@@ -258,12 +277,5 @@ describe(`<${TemplateEditorView.name}/>`, () => {
 
       expect(addSection).not.toBeInTheDocument();
     });
-  });
-
-  it('lets the owner add a section', async () => {
-    await setup();
-    const addSection = screen.getByRole('button', { name: tSections('add') });
-
-    expect(addSection).toBeInTheDocument();
   });
 });

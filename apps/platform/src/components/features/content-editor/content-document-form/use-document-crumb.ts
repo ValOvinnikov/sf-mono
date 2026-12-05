@@ -3,13 +3,13 @@ import { useContentDocumentTitle } from '@platform/utils/use-content-document-ti
 
 import { useContentDocumentForm } from './content-document-form-context';
 
-export const useDocumentCrumb = (listHref: string, crumb?: string): string => {
+export const useDocumentCrumb = (listHref: string): string => {
   const { document, language } = useContentDocumentForm();
   const title = useContentDocumentTitle(document, language);
 
   useSupplyDocumentCrumb({
     documentId: document._id,
-    title: crumb ?? title,
+    title,
     listHref,
   });
 

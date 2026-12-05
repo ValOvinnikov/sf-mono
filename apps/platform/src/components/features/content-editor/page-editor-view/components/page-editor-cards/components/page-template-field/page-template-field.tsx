@@ -7,7 +7,6 @@ import { useContentFieldCopy } from '@platform/components/features/content-edito
 import { useRevealFocus } from '@platform/components/features/content-editor/content-document-form/use-reveal-focus';
 import { NewTemplateDialog } from '@platform/components/features/content-editor/new-template-dialog';
 import type { TPageTemplates } from '@platform/components/features/content-editor/page-editor-view/page-editor-types';
-import { useTemplateKindCopy } from '@platform/components/features/content-editor/template-editor-view/use-template-kind-copy';
 import { FormField } from '@platform/components/shared/form-field';
 import { TextLink } from '@platform/components/shared/text-link';
 import { CONTENT_ACTION } from '@platform/constants/content-permissions';
@@ -35,10 +34,10 @@ export const PageTemplateField = ({
 }: TPageTemplateFieldProps) => {
   const t = useTranslations('pageEditor');
   const tList = useTranslations('templateList');
+  const tModules = useTranslations('moduleList');
   const tForm = useTranslations('contentDocumentForm');
   const state = useContentField(TEMPLATE_PATH);
   const copy = useContentFieldCopy(state);
-  const kindCopy = useTemplateKindCopy(type);
   const can = useCanTakeContentAction();
   const untitled = useUntitledContentTitle();
   const revealId = useRevealFocus(TEMPLATE_PATH);
@@ -64,7 +63,10 @@ export const PageTemplateField = ({
   const named = options.map(({ id, title, useCount }) => ({
     id,
     name: title ?? untitled(type),
-    usedBy: useCount > 0 ? kindCopy.usedBy(useCount) : tList('notUsed'),
+    usedBy:
+      useCount > 0
+        ? tModules('pageCount', { count: useCount })
+        : tList('notUsed'),
   }));
 
   return (
