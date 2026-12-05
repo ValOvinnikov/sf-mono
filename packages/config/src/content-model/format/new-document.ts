@@ -41,11 +41,16 @@ const getNamedDefaults = (
   return nested && { _type: type, ...nested };
 };
 
+export const readStaticFieldDefault = (field: TField): unknown =>
+  isFunction(field.default) ? undefined : field.default;
+
 export const readFieldDefault = (
   field: TField,
   context: TContentModelContext,
 ): unknown =>
-  isFunction(field.default) ? field.default(context) : field.default;
+  isFunction(field.default)
+    ? field.default(context)
+    : readStaticFieldDefault(field);
 
 const getFieldDefault = (
   field: TNamedField,
