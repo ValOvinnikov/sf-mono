@@ -113,13 +113,17 @@ export const openHomePage = async (page: Page) => {
     .click();
 };
 
+export const publishButton = (page: Page) =>
+  page.getByRole('button', {
+    name: tEditor('publish.publishAction'),
+    exact: true,
+  });
+
+export const moreActionsButton = (page: Page) =>
+  page.getByRole('button', { name: tTrash('moreActions'), exact: true });
+
 export const publishDocument = async (page: Page) => {
-  await page
-    .getByRole('button', {
-      name: tEditor('publish.publishAction'),
-      exact: true,
-    })
-    .click();
+  await publishButton(page).click();
   await expectToast(page, tEditor('publish.publishedToast'));
 };
 
@@ -144,8 +148,4 @@ export const moveRowToTrash = (page: Page, title: string) =>
   moveToTrashFromMenu(page, rowActionsButton(page, title), title);
 
 export const moveOpenDocumentToTrash = (page: Page, title: string) =>
-  moveToTrashFromMenu(
-    page,
-    page.getByRole('button', { name: tTrash('moreActions'), exact: true }),
-    title,
-  );
+  moveToTrashFromMenu(page, moreActionsButton(page), title);
