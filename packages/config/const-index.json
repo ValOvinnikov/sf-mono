@@ -4730,6 +4730,14 @@
         "file": "packages/config/src/constants/http-headers.ts"
       }
     ],
+    "text/html": [
+      {
+        "ref": "MEDIA_TYPE.HTML",
+        "scope": "config",
+        "from": "@shinefold/config/constants",
+        "file": "packages/config/src/constants/http-headers.ts"
+      }
+    ],
     "image/svg+xml": [
       {
         "ref": "MEDIA_TYPE.SVG",
@@ -14781,6 +14789,14 @@
     "array": [
       {
         "ref": "PORTABLE_TEXT_FIELD_TYPE.ARRAY",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
+      }
+    ],
+    "deserialization.success": [
+      {
+        "ref": "PORTABLE_TEXT_EVENT.DESERIALIZATION_SUCCESS",
         "scope": "app:platform",
         "from": "@platform/constants/portable-text",
         "file": "apps/platform/src/constants/portable-text.ts"
