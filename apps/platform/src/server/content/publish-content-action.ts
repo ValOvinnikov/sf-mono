@@ -23,6 +23,7 @@ import type {
   TPublishContentRefusal,
   TPublishContentResult,
 } from './publish-content-result';
+import { recordContentPublished } from './record-content-audit-event';
 import { revalidatePublished } from './revalidate-published';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
@@ -102,6 +103,11 @@ export const publishContentAction = async (
     }
 
     await revalidatePublished(tenant.id, published.data);
+    await recordContentPublished(tenant.id, {
+      rootId: documentId,
+      documents: [published.data],
+      redirects: [],
+    });
 
     return {
       outcome: ACTION_OUTCOME.SUCCESS,

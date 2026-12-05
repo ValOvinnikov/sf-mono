@@ -37,6 +37,7 @@ import { okResult } from '@shinefold/utils';
 
 import { publishNavigationAction } from './publish-navigation-action';
 
+vi.mock('@platform/server/audit/record-audit-event');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');

@@ -6,6 +6,7 @@ import {
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_LINK_TYPE_NAME,
   mockLinkDocument,
 } from '@platform/testing/content-editor/fixtures';
 import {
@@ -22,6 +23,7 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { AUDIT_ACTION } from '@shinefold/config';
 import {
   ERROR_CODE,
   SANITY_WEBHOOK_OPERATION,
@@ -32,12 +34,14 @@ import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
 
+import { recordContentAuditEvent } from './record-content-audit-event';
 import { restoreContentTrashItemAction } from './restore-content-trash-item-action';
 import { revalidateContent } from './revalidate-content';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@platform/utils/env/env');
+vi.mock('./record-content-audit-event');
 vi.mock('./revalidate-content');
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -73,7 +77,7 @@ describe(restoreContentTrashItemAction, () => {
       mockEditorMembershipContext(mockReadyTenant({ id: MOCK_TENANT_ID })),
     );
     restoreContentDocument.mockResolvedValue(
-      okResult({ type: MOCK_LINK._type, published: undefined }),
+      okResult({ type: MOCK_LINK_TYPE_NAME, published: undefined }),
     );
     restoreContentAsset.mockResolvedValue(true);
   });
@@ -91,7 +95,7 @@ describe(restoreContentTrashItemAction, () => {
 
   it('puts a published document back on the site', async () => {
     restoreContentDocument.mockResolvedValueOnce(
-      okResult({ type: MOCK_LINK._type, published: MOCK_LINK }),
+      okResult({ type: MOCK_LINK_TYPE_NAME, published: MOCK_LINK }),
     );
 
     await restoreDocument();
@@ -104,12 +108,26 @@ describe(restoreContentTrashItemAction, () => {
     });
   });
 
+  it('records the restore in the audit log', async () => {
+    await restoreDocument();
+
+    expect(recordContentAuditEvent).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      AUDIT_ACTION.CONTENT_RESTORED,
+      {
+        documentId: MOCK_CONTENT_DOCUMENT_ID,
+        documentType: MOCK_LINK_TYPE_NAME,
+      },
+    );
+  });
+
   it('refuses a document no longer in the trash', async () => {
     restoreContentDocument.mockResolvedValueOnce(
       errorResult(ERROR_CODE.DB_NOT_FOUND),
     );
 
     await expect(restoreDocument()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
   });
 
   it('lets an editor put an image back in Media', async () => {
@@ -120,6 +138,7 @@ describe(restoreContentTrashItemAction, () => {
       MOCK_CONTENT_ASSET_ID,
     );
     expect(restoreContentDocument).not.toHaveBeenCalled();
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
   });
 

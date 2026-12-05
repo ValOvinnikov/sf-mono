@@ -65,11 +65,12 @@ export const publishGuideAction = async (
     const { ready, unpublished } = held.data;
     const listed = ready.flatMap(listedDocuments);
     if (hasLength(listed)) {
-      const published = await publishListedDocuments(
-        tenant.id,
-        membership.userId,
+      const published = await publishListedDocuments({
+        tenantId: tenant.id,
+        userId: membership.userId,
+        rootId: guideId,
         listed,
-      );
+      });
       if (!published.ok) return published.error;
     }
 

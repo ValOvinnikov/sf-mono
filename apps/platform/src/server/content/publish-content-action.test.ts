@@ -53,12 +53,14 @@ import { errorResult, okResult } from '@shinefold/utils';
 
 import { lookupProblems } from './publish-checks/lookup-problems';
 import { publishContentAction } from './publish-content-action';
+import { recordContentPublished } from './record-content-audit-event';
 import { revalidateContent } from './revalidate-content';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
+vi.mock('./record-content-audit-event');
 vi.mock('./revalidate-content');
 vi.mock('./publish-checks/lookup-problems');
 vi.mock('./stored-automatic-redirect');
@@ -119,7 +121,7 @@ describe(publishContentAction, () => {
     );
   });
 
-  it('tells the site the published copy changed', async () => {
+  it('tells the site the published copy changed and records the publish', async () => {
     await publish();
 
     expect(revalidateContent).toHaveBeenCalledExactlyOnceWith({
@@ -128,6 +130,21 @@ describe(publishContentAction, () => {
       before: MOCK_PUBLISHED_BEFORE,
       after: MOCK_DRAFT,
     });
+    expect(recordContentPublished).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      {
+        rootId: MOCK_CONTENT_DOCUMENT_ID,
+        documents: [
+          {
+            id: MOCK_CONTENT_DOCUMENT_ID,
+            revision: MOCK_NEXT_CONTENT_REVISION,
+            before: MOCK_PUBLISHED_BEFORE,
+            after: MOCK_DRAFT,
+          },
+        ],
+        redirects: [],
+      },
+    );
   });
 
   it('tells the site a document was published for the first time', async () => {
@@ -325,6 +342,7 @@ describe(publishContentAction, () => {
       reason: CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH,
     });
     expect(revalidateContent).not.toHaveBeenCalled();
+    expect(recordContentPublished).not.toHaveBeenCalled();
   });
 
   it('logs a failed write and reports a server error', async () => {
@@ -337,5 +355,6 @@ describe(publishContentAction, () => {
       CONTENT_EDITOR_LOG.PUBLISH_FAILED,
       expect.objectContaining({ documentId: MOCK_CONTENT_DOCUMENT_ID }),
     );
+    expect(recordContentPublished).not.toHaveBeenCalled();
   });
 });
