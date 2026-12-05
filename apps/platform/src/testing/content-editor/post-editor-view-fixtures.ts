@@ -58,6 +58,5 @@ export const mockPostEditorViewProps = (): TPostEditorViewProps => ({
     moduleUses: {},
     inPlaceActions: mockInPlaceActions(),
     pickerActions: mockModulePickerActions(),
-    template: undefined,
   },
 });

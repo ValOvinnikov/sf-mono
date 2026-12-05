@@ -2,6 +2,7 @@ import {
   TEMPLATE_USED_BY_TEST_ID,
   USED_ON_SHOWN_TITLES,
 } from '@platform/constants/content-editor';
+import { PAGE_TEMPLATE_TYPE } from '@platform/constants/template-kinds';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import {
@@ -49,9 +50,8 @@ const tSortable = makeEnTranslator('sortableListField');
 const tSections = makeEnTranslator('moduleSectionsField');
 const tModel = makeEnTranslator('contentModel');
 const MOCK_READ_ONLY_NOTICE_ID = templateFaker.string.alphanumeric(8);
-const MOCK_POST_TEMPLATE_TYPE = 'template_post';
 const MOCK_TEMPLATE_NAME = templateFaker.lorem.words(2);
-const POST_HERO_TYPE_COUNT = 3;
+const PAGE_HERO_TYPE_COUNT = 3;
 const NAMED_PAST_LIMIT_COUNT = USED_ON_SHOWN_TITLES - 1;
 const MOCK_MORE_PAGE_COUNT = 2;
 const [MOCK_FIRST_PAGE, MOCK_SECOND_PAGE] = mockTemplatePages(2);
@@ -86,7 +86,7 @@ const setup = ({
 } = {}) => {
   const form = inContentDocumentForm(
     <TemplateEditorView
-      kind={MOCK_POST_TEMPLATE_TYPE}
+      kind={PAGE_TEMPLATE_TYPE}
       pages={pages}
       siteColorMode={COLOR_MODE.READER}
       sections={{
@@ -98,7 +98,7 @@ const setup = ({
     {
       document: {
         _id: MOCK_CONTENT_DOCUMENT_ID,
-        _type: MOCK_POST_TEMPLATE_TYPE,
+        _type: PAGE_TEMPLATE_TYPE,
         title: MOCK_TEMPLATE_NAME,
         hero,
         modules: [],
@@ -143,7 +143,7 @@ describe(`<${TemplateEditorView.name}/>`, () => {
 
     it('edits the template’s name', () => {
       const name = screen.getByRole('textbox', {
-        name: tModel(`${MOCK_POST_TEMPLATE_TYPE}.fields.title.label`),
+        name: tModel(`${PAGE_TEMPLATE_TYPE}.fields.title.label`),
       });
 
       expect(name).toHaveValue(MOCK_TEMPLATE_NAME);
@@ -170,7 +170,7 @@ describe(`<${TemplateEditorView.name}/>`, () => {
       const picker = await screen.findByRole('dialog');
       const tiles = within(picker).getAllByRole('radio');
 
-      expect(tiles).toHaveLength(POST_HERO_TYPE_COUNT);
+      expect(tiles).toHaveLength(PAGE_HERO_TYPE_COUNT);
     });
 
     it('lets the owner add a section', () => {

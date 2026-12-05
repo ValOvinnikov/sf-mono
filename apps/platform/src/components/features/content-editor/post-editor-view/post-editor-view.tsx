@@ -25,7 +25,7 @@ import { PageStack } from '@platform/components/shared/page-stack';
 import type { TPublishContentResult } from '@platform/server/content/publish-content-result';
 import type { TPublishSetResult } from '@platform/server/content/publish-set/publish-set-types';
 import { isOutcomeSuccess } from '@shinefold/config';
-import { type ReactNode, useId } from 'react';
+import { useId } from 'react';
 
 import { postEditorViewVariants } from './post-editor-view-variants';
 import { type TPostSummarySetup, usePostSummary } from './use-post-summary';
@@ -39,7 +39,7 @@ export type TPostEditorViewProps = Omit<
     newsletter: TPostNewsletterSetup;
     aiAssist: TPostAiAssistSetup;
   };
-  sections: TModuleSectionsSetup & { template: ReactNode };
+  sections: TModuleSectionsSetup;
 };
 
 export const PostEditorView = ({
@@ -49,7 +49,7 @@ export const PostEditorView = ({
   archivedAt,
   links,
   post: { summary, newsletter, aiAssist },
-  sections: { template, ...sectionsSetup },
+  sections,
 }: TPostEditorViewProps) => {
   const archivedNoticeId = useId();
   const postSummary = usePostSummary(summary, loaded.document._id);
@@ -102,7 +102,7 @@ export const PostEditorView = ({
     >
       <PublishSetContext value={postActions.publishSet}>
         <PostAiAssistProvider summary={postSummary} setup={aiAssist}>
-          <ModuleSectionsProvider {...sectionsSetup}>
+          <ModuleSectionsProvider {...sections}>
             <PageStack className={postEditorViewVariants()}>
               {links.back && (
                 <BackLink href={links.back.href}>{links.back.label}</BackLink>
@@ -124,7 +124,7 @@ export const PostEditorView = ({
                   />
                 }
                 newsletter={newsletter}
-                sectionsCard={<SectionsCard templateSections={template} />}
+                sectionsCard={<SectionsCard />}
               />
               <PublishBar previewHref={links.preview} />
             </PageStack>

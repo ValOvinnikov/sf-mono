@@ -1,3 +1,4 @@
+import { PAGE_TEMPLATE_TYPE } from '@platform/constants/template-kinds';
 import { loadModuleSectionUses } from '@platform/server/content-editor/load-module-section-uses';
 import { loadSiteColorMode } from '@platform/server/content-editor/load-site-color-mode';
 import { loadTemplatePages } from '@platform/server/content-editor/load-template-pages';
@@ -21,7 +22,6 @@ vi.mock('@platform/server/content-editor/load-site-color-mode', () => ({
 
 const editorFaker = createMockFaker(84871);
 
-const MOCK_POST_TEMPLATE_TYPE = 'template_post' as const;
 const MOCK_PAGE = {
   id: mockPageId(),
   type: 'page_post',
@@ -39,7 +39,7 @@ describe(loadTemplateEditor, () => {
     expect(
       await loadTemplateEditor(tenant, {
         _id: MOCK_CONTENT_DOCUMENT_ID,
-        _type: MOCK_POST_TEMPLATE_TYPE,
+        _type: PAGE_TEMPLATE_TYPE,
       }),
     ).toEqual({
       pages: [MOCK_PAGE],

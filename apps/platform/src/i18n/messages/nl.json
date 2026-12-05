@@ -3924,11 +3924,6 @@
         "one": "homepagina",
         "other": "homepagina’s"
       },
-      "template_post": {
-        "name": "Blogbericht",
-        "one": "bericht",
-        "other": "berichten"
-      },
       "template_postIndex": {
         "name": "Blogoverzicht",
         "one": "blogoverzicht",
@@ -3970,7 +3965,6 @@
         "other": "juridische pagina’s"
       }
     },
-    "postPlacement": "De eigen titel en tekst van elk bericht komen altijd eerst. Deze secties volgen erop in elk bericht.",
     "pagePlacement": "Deze secties staan vóór de eigen secties van elke pagina.",
     "hero": "Hero",
     "noHero": "Geen hero op {kindPlural}.",
@@ -7485,8 +7479,6 @@
     "organise": "Ordenen",
     "searchAndSharing": "SEO en delen op sociale media",
     "layout": "Opmaak",
-    "templatePlacement": "De eigen titel en tekst van elk bericht komen altijd eerst. Deze secties volgen erop in elk bericht.",
-    "noTemplate": "Dit bericht heeft nog geen sjabloon.",
     "summary": {
       "title": "Samenvatting",
       "notPublished": "Niet gepubliceerd",

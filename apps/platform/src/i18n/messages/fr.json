@@ -3924,11 +3924,6 @@
         "one": "page d’accueil",
         "other": "pages d’accueil"
       },
-      "template_post": {
-        "name": "Article du blog",
-        "one": "article",
-        "other": "articles"
-      },
       "template_postIndex": {
         "name": "Index du blog",
         "one": "index du blog",
@@ -3970,7 +3965,6 @@
         "other": "pages légales"
       }
     },
-    "postPlacement": "Le titre et le corps de chaque article viennent toujours en premier. Ces sections les suivent sur chaque article.",
     "pagePlacement": "Ces sections précèdent les sections propres à chaque page.",
     "hero": "Bandeau",
     "noHero": "Aucun bandeau sur les {kindPlural}.",
@@ -7485,8 +7479,6 @@
     "organise": "Organiser",
     "searchAndSharing": "SEO et partage sur les réseaux sociaux",
     "layout": "Mise en page",
-    "templatePlacement": "Le titre et le corps de chaque article viennent toujours en premier. Ces sections les suivent sur chaque article.",
-    "noTemplate": "Cet article n’a pas encore de modèle.",
     "summary": {
       "title": "Résumé",
       "notPublished": "Non publié",

@@ -4,7 +4,6 @@ export const PAGE_TEMPLATE_TYPE = 'template_landing';
 
 export const TEMPLATE_KIND_TYPES = [
   'template_home',
-  'template_post',
   'template_postIndex',
   'template_topic',
   'template_topicIndex',

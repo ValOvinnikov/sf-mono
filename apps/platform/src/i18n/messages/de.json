@@ -3924,11 +3924,6 @@
         "one": "Startseite",
         "other": "Startseiten"
       },
-      "template_post": {
-        "name": "Blogbeitrag",
-        "one": "Beitrag",
-        "other": "Beiträge"
-      },
       "template_postIndex": {
         "name": "Blogübersicht",
         "one": "Blogübersicht",
@@ -3970,7 +3965,6 @@
         "other": "Rechtsseiten"
       }
     },
-    "postPlacement": "Titel und Text jedes Beitrags stehen immer zuerst. Diese Abschnitte folgen in jedem Beitrag darauf.",
     "pagePlacement": "Diese Abschnitte stehen vor den eigenen Abschnitten jeder Seite.",
     "hero": "Hero",
     "noHero": "Kein Hero auf {kindPlural}.",
@@ -7485,8 +7479,6 @@
     "organise": "Einordnen",
     "searchAndSharing": "SEO und Teilen in sozialen Medien",
     "layout": "Layout",
-    "templatePlacement": "Titel und Text jedes Beitrags stehen immer zuerst. Diese Abschnitte folgen darauf in jedem Beitrag.",
-    "noTemplate": "Dieser Beitrag hat noch keine Vorlage.",
     "summary": {
       "title": "Zusammenfassung",
       "notPublished": "Nicht veröffentlicht",

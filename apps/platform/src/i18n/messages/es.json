@@ -3924,11 +3924,6 @@
         "one": "página de inicio",
         "other": "páginas de inicio"
       },
-      "template_post": {
-        "name": "Entrada del blog",
-        "one": "entrada",
-        "other": "entradas"
-      },
       "template_postIndex": {
         "name": "Índice del blog",
         "one": "índice del blog",
@@ -3970,7 +3965,6 @@
         "other": "páginas legales"
       }
     },
-    "postPlacement": "El título y el cuerpo de cada entrada siempre van primero. Estas secciones los siguen en cada entrada.",
     "pagePlacement": "Estas secciones van antes de las secciones propias de cada página.",
     "hero": "Cabecera",
     "noHero": "Sin cabecera en {kindPlural}.",
@@ -7485,8 +7479,6 @@
     "organise": "Organizar",
     "searchAndSharing": "SEO y redes sociales",
     "layout": "Diseño",
-    "templatePlacement": "El título y el cuerpo de cada entrada siempre van primero. Estas secciones los siguen en todas las entradas.",
-    "noTemplate": "Esta entrada aún no tiene plantilla.",
     "summary": {
       "title": "Resumen",
       "notPublished": "Sin publicar",
