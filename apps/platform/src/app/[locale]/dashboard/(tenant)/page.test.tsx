@@ -143,5 +143,13 @@ describe(`<${DashboardOverviewPage.name}/>`, () => {
 
       expect(plansLink).not.toBeInTheDocument();
     });
+
+    it('leaves off the Make it yours card and its Look, Voice and Features links', () => {
+      const makeItYoursHeading = screen.queryByRole('heading', {
+        name: messages.ownerHomePage.makeItYoursCardTitle,
+      });
+
+      expect(makeItYoursHeading).not.toBeInTheDocument();
+    });
   });
 });

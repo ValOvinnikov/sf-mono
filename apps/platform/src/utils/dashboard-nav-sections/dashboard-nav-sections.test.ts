@@ -63,13 +63,14 @@ describe(dashboardNavSections, () => {
     expect(labels).toContain(t('configurationSectionLabel'));
   });
 
-  it('links Pages, Posts, Media, Navigation, More for a Postgres site editor', () => {
+  it('links the five content sections and More for a Postgres site editor', () => {
     const [, content] = dashboardNavSections(
       t,
       EVERY_PLAN_PAGE,
       WITH_CONTENT_EDITOR,
     );
-    const [pages, posts, media, navigation, more, ...rest] = content!.items;
+    const [pages, posts, templates, media, navigation, more, ...rest] =
+      content!.items;
 
     expect(content!.label).toBe(t('contentSectionLabel'));
     expect(pages?.label).toBe(t(`contentSections.${CONTENT_SECTION.PAGES}`));
@@ -79,6 +80,12 @@ describe(dashboardNavSections, () => {
     expect(posts?.label).toBe(t(`contentSections.${CONTENT_SECTION.POSTS}`));
     expect(posts?.href).toBe(
       adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
+    );
+    expect(templates?.label).toBe(
+      t(`contentSections.${CONTENT_SECTION.TEMPLATES}`),
+    );
+    expect(templates?.href).toBe(
+      adminRoutes.dashboardContent(CONTENT_SECTION.TEMPLATES),
     );
     expect(media?.label).toBe(t(`contentSections.${CONTENT_SECTION.MEDIA}`));
     expect(media?.href).toBe(adminRoutes.dashboardMedia());
@@ -108,28 +115,33 @@ describe(dashboardNavSections, () => {
     );
   });
 
-  it('keeps only the always-available pages when the plan gates the rest', () => {
+  it('keeps only the always-available pages when access closes the rest', () => {
     expect(labelsOf(configurationOfDashboard(NO_PLAN_PAGE))).toEqual(
       translated(ALWAYS_AVAILABLE_KEYS),
     );
   });
 
-  it.each(['languages', 'email', 'leads', 'subscribers'] as const)(
-    'shows %s only when the plan can use it',
-    (page) => {
-      const withPage = configurationOfDashboard({
-        ...NO_PLAN_PAGE,
-        [page]: true,
-      });
-      const withoutPage = configurationOfDashboard({
-        ...EVERY_PLAN_PAGE,
-        [page]: false,
-      });
+  it.each([
+    'look',
+    'voice',
+    'features',
+    'languages',
+    'email',
+    'leads',
+    'subscribers',
+  ] as const)('shows %s only when access opens it', (page) => {
+    const withPage = configurationOfDashboard({
+      ...NO_PLAN_PAGE,
+      [page]: true,
+    });
+    const withoutPage = configurationOfDashboard({
+      ...EVERY_PLAN_PAGE,
+      [page]: false,
+    });
 
-      expect(labelsOf(withPage)).toContain(t(page));
-      expect(labelsOf(withoutPage)).not.toContain(t(page));
-    },
-  );
+    expect(labelsOf(withPage)).toContain(t(page));
+    expect(labelsOf(withoutPage)).not.toContain(t(page));
+  });
 
   it.each([
     ['look', adminRoutes.dashboardLook()],

@@ -15,6 +15,7 @@ export const NAVIGATION_TYPE = 'settings_navigation';
 export const CONTENT_SECTION = {
   PAGES: 'pages',
   POSTS: 'posts',
+  TEMPLATES: 'templates',
   MEDIA: 'media',
   MORE: 'more',
   TOPICS: 'topics',

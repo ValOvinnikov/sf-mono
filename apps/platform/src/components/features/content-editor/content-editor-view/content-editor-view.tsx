@@ -35,12 +35,14 @@ import { isString } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
+import type { TContentEditorHeading } from './content-editor-heading';
 import { contentEditorViewVariants } from './content-editor-view-variants';
 
 type TContentEditorLinks = {
   list: string;
   back?: { href: string; label: string };
   preview: string;
+  heading?: TContentEditorHeading;
 };
 
 export type TContentEditorViewProps = Partial<IWithChildren> & {
@@ -61,7 +63,7 @@ export const ContentEditorView = ({
   actions,
   setup,
   archivedAt,
-  links: { list: listHref, back, preview },
+  links: { list: listHref, back, preview, heading },
   hasPreviewPane = false,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
@@ -91,7 +93,8 @@ export const ContentEditorView = ({
         <PageStack className={root()}>
           {back && <BackLink href={back.href}>{back.label}</BackLink>}
           <PageHeader
-            title={<DocumentTitle listHref={listHref} />}
+            title={<DocumentTitle listHref={listHref} heading={heading} />}
+            description={heading?.description}
             badges={<DocumentStatusBadge />}
             isActionsFullWidthBelowMd={true}
             actions={
