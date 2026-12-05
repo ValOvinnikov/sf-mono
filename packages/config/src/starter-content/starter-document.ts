@@ -70,6 +70,7 @@ export type TStarterPost = TStarterModuleList<
   | 'title'
   | 'slug'
   | 'headingBlock'
+  | 'template'
   | 'author'
   | 'publishedAt'
   | 'sendToSubscribers'

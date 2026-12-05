@@ -25,6 +25,7 @@ vi.mock('@sanity/vision');
 faker.seed(8292);
 
 const MODULE_TYPE_PREFIX = 'module_';
+const PAGE_TYPE_PREFIX = 'page_';
 
 const buildFixture = (fixture: TQaFixture) =>
   buildQaFixtureDocuments({
@@ -79,8 +80,8 @@ describe(buildQaFixtureDocuments, () => {
     const dataset = buildFixture(QA_FIXTURE.FREE);
     const referencedIds = new Set(
       dataset
-        .filter(({ _type }) => _type.startsWith('template_'))
-        .flatMap((template) => collectReferenceIds(template)),
+        .filter(({ _type }) => _type.startsWith(PAGE_TYPE_PREFIX))
+        .flatMap((page) => collectReferenceIds(page)),
     );
 
     expect(
@@ -93,11 +94,11 @@ describe(buildQaFixtureDocuments, () => {
 
   it('seeds a newsletter signup on the home page of the Scratch fixture', () => {
     const dataset = buildFixture(QA_FIXTURE.SCRATCH);
-    const homeTemplate = dataset.find(
-      ({ _id }) => _id === STARTER_DOCUMENT_IDS.HOME_TEMPLATE,
+    const homePage = dataset.find(
+      ({ _id }) => _id === STARTER_DOCUMENT_IDS.HOME,
     );
     const referencedIds = new Set(
-      homeTemplate ? collectReferenceIds(homeTemplate) : [],
+      homePage ? collectReferenceIds(homePage) : [],
     );
 
     expect(
