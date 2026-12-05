@@ -10,6 +10,7 @@ import type { TTenantSanityContext } from '@shinefold/service';
 import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import type { TRequestContext } from '@web/server/request-context/build-request-context/build-request-context';
 import type { TNotFoundContext } from '@web/server/request-context/to-not-found-context/to-not-found-context';
+import type { TTenantWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { createMockFaker } from '@web/testing/mock-faker';
 
 const mockFaker = createMockFaker(61053);
@@ -40,6 +41,14 @@ export const MOCK_TENANT_STORE_CONTEXT = mockStoreTenant(
   {},
   { tenantId: MOCK_TENANT_ID },
 );
+
+export const mockTenantWriteContext = (
+  tenant: TTenantWriteContext['tenant'] = MOCK_TENANT_STORE_CONTEXT,
+): TTenantWriteContext => ({
+  tenant,
+  tenantId: MOCK_TENANT_ID,
+  isActive: true,
+});
 
 export const MOCK_REQUEST_CONTEXT: TRequestContext = {
   tenantId: MOCK_TENANT_ID,

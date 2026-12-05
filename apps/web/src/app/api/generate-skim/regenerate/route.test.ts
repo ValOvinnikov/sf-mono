@@ -21,6 +21,7 @@ import {
   MOCK_TENANT_SANITY_CONTEXT,
   MOCK_TENANT_STORE_CONTEXT,
   mockTenant,
+  mockTenantWriteContext,
 } from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
 
@@ -73,11 +74,7 @@ const MOCK_SANITY_READ_TENANT = {
   ...MOCK_TENANT_SANITY_CONTEXT,
   defaultLocale: LOCALE_ISO_CODES.EN,
 };
-const MOCK_WRITE_CONTEXT = {
-  tenant: MOCK_TENANT_STORE_CONTEXT,
-  tenantId: MOCK_TENANT_ID,
-  isActive: true,
-};
+const MOCK_WRITE_CONTEXT = mockTenantWriteContext();
 const MOCK_BODY = { tenantId: MOCK_TENANT_ID, postId: MOCK_POST_ID };
 const MOCK_LOG_CONTEXT = { tenantId: MOCK_TENANT_ID, postId: MOCK_POST_ID };
 

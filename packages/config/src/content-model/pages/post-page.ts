@@ -24,11 +24,10 @@ import {
   CONTENT_LOOKUP_RULE,
   CONTENT_TYPE_KIND,
   POST_PAGE_TYPE,
+  POST_TAGS_MAX,
 } from '@shinefold/config/constants';
 
 import { getTranslatedPageKind } from './translated-page-kind';
-
-const POST_TAGS_MAX = 6;
 
 const POST_TEMPLATE_TYPE = 'template_post';
 

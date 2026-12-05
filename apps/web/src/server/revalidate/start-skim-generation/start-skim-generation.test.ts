@@ -24,6 +24,7 @@ import {
   MOCK_TENANT_SANITY_CONTEXT,
   MOCK_TENANT_STORE_CONTEXT,
   mockTenant,
+  mockTenantWriteContext,
 } from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
 import { after } from 'next/server';
@@ -81,11 +82,7 @@ const MOCK_FUTURE_PUBLISHED_AT = faker.date
   .toISOString();
 const MOCK_TENANT = mockTenant();
 const MOCK_POSTGRES_TENANT = mockTenant(MOCK_POSTGRES_CONTENT_STORE);
-const MOCK_WRITE_CONTEXT = {
-  tenant: MOCK_TENANT_SANITY_CONTEXT,
-  tenantId: MOCK_TENANT_ID,
-  isActive: true,
-};
+const MOCK_WRITE_CONTEXT = mockTenantWriteContext(MOCK_TENANT_SANITY_CONTEXT);
 
 const MOCK_FIRST_PUBLISH = {
   operation: SANITY_WEBHOOK_OPERATION.CREATE,

@@ -13,3 +13,5 @@ export const TAXONOMY_SORT = {
 } as const;
 
 export type TTaxonomySort = TValueOf<typeof TAXONOMY_SORT>;
+
+export const POST_TAGS_MAX = 6;
