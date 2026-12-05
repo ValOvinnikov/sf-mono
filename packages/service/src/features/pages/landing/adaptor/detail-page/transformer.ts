@@ -1,13 +1,12 @@
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config';
 import { toPageTranslations } from '@shinefold/service/shared/localization/page-translations/to-page-translations';
 import { toHeadingAlignment } from '@shinefold/service/shared/transformers/heading-block/to-heading-alignment';
-import { toHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-heading-block';
 import {
   toHeroSlot,
   toModule,
 } from '@shinefold/service/shared/transformers/module/to-module';
-import { resolveSeo } from '@shinefold/service/shared/transformers/seo/resolve-seo';
 
+import { resolveHeadingAndSeo } from './heading-and-seo';
 import type { TRawLandingPage } from './query';
 import {
   findSectionRootIndex,
@@ -54,15 +53,20 @@ function toAdjacentPages({
   };
 }
 
-export function toLandingPage(raw: TRawLandingPage): TLandingPageDocument {
+export function toLandingPage(
+  raw: TRawLandingPage,
+  isDraft: boolean,
+): TLandingPageDocument {
+  const { headingBlock, seo } = resolveHeadingAndSeo(raw, isDraft);
+
   return {
     id: raw._id,
     path: raw.path,
-    headingBlock: toHeadingBlock(raw.headingBlock),
+    headingBlock,
     headingAlignment: toHeadingAlignment(raw.contentAlignment),
     hero: toHeroSlot(raw.hero),
     modules: raw.modules.map(toModule),
-    seo: resolveSeo(raw.seo),
+    seo,
     translations: toPageTranslations(raw.translations),
     sectionNavigation: toSectionNavigation(raw),
     adjacentPages: toAdjacentPages(raw),

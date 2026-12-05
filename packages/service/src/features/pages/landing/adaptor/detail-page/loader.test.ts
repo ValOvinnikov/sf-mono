@@ -3,6 +3,7 @@ import {
   SANITY_CONTENT_REVALIDATE_SECONDS,
   type TMaybeNull,
 } from '@shinefold/config';
+import { SANITY_PERSPECTIVE } from '@shinefold/config/constants';
 import { mockRun } from '@shinefold/service/testing/mock-run-query';
 import {
   MOCK_ABOUT_PAGE_TITLE,
@@ -70,9 +71,10 @@ const sectionRoot = mockSectionPage(MOCK_SECTION_SLUG, MOCK_SECTION_SLUG);
 async function loadPage(
   overrides: Parameters<typeof mockRawLandingPage>[0] = {},
   slug = MOCK_ABOUT_SLUG,
+  readTenant = tenant,
 ) {
   mockRun.mockResolvedValueOnce(mockRawLandingPage(overrides));
-  const page = await getPageDocument([slug], tenant);
+  const page = await getPageDocument([slug], readTenant);
   if (!page) throw new Error('expected a landing page');
 
   return page;
@@ -134,6 +136,49 @@ describe(getPageDocument, () => {
 
     expect(seo.title).toBe(MOCK_ABOUT_PAGE_TITLE);
     expect(seo.ogTitle).toBeUndefined();
+  });
+
+  describe('a draft whose heading and SEO are not yet authored', () => {
+    const draftTenant = mockTenant({ perspective: SANITY_PERSPECTIVE.DRAFTS });
+
+    function loadDraft(overrides: Parameters<typeof mockRawLandingPage>[0]) {
+      return loadPage(overrides, MOCK_ABOUT_SLUG, draftTenant);
+    }
+
+    it('maps a brand-new draft to an empty heading and SEO title', async () => {
+      const { headingBlock, seo } = await loadDraft({
+        headingBlock: null,
+        seo: null,
+      });
+
+      expect({ headingBlock, title: seo.title }).toEqual({
+        headingBlock: { heading: '', supportingText: undefined },
+        title: '',
+      });
+    });
+
+    it('titles a draft with no SEO after its heading', async () => {
+      const { seo } = await loadDraft({
+        headingBlock: mockRawHeadingBlock(MOCK_ABOUT_PAGE_TITLE),
+        seo: null,
+      });
+
+      expect(seo.title).toBe(MOCK_ABOUT_PAGE_TITLE);
+    });
+  });
+
+  it.each([
+    ['heading block', { headingBlock: null }],
+    [
+      'heading',
+      { headingBlock: { heading: null, supportingText: MOCK_SUPPORTING_TEXT } },
+    ],
+    ['SEO', { seo: null }],
+    ['meta title', { seo: { ...mockRawSeo(), metaTitle: null } }],
+  ])('rejects a published page with no %s', async (_, overrides) => {
+    mockRun.mockResolvedValueOnce(mockRawLandingPage(overrides));
+
+    await expect(getPageDocument([MOCK_ABOUT_SLUG], tenant)).rejects.toThrow();
   });
 
   it('resolves undefined when no page_landing matches the slug', async () => {
