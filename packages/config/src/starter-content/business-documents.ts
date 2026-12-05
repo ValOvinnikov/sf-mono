@@ -67,9 +67,9 @@ export function buildBusinessDocuments({
       linkId: ids.BUSINESS_SERVICES_LINK,
     }),
     ...homeSections.documents,
-    ...pages.flatMap(({ pageId, linkId, page }) => [
+    ...pages.flatMap(({ pageId, linkId, page }, position) => [
       internalLink(linkId, page.title, locale, pageId),
-      ...buildContentPage({ locale, pageId, page }),
+      ...buildContentPage({ locale, pageId, position, page }),
     ]),
   ];
 }

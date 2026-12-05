@@ -3,7 +3,6 @@ import { QA_DOCUMENT_ID_PREFIX } from '@shinefold/config/constants';
 export const QA_DOCUMENT_IDS = {
   MODULES_LINK: `${QA_DOCUMENT_ID_PREFIX}link.modules`,
   MODULES_PAGE: `${QA_DOCUMENT_ID_PREFIX}page.modules`,
-  MODULES_TEMPLATE: `${QA_DOCUMENT_ID_PREFIX}template.modules`,
   MODULES_LIST: `${QA_DOCUMENT_ID_PREFIX}module.modulesList`,
   MODULE_PAGE_PREFIX: `${QA_DOCUMENT_ID_PREFIX}page.module.`,
   MODULE_TEMPLATE_PREFIX: `${QA_DOCUMENT_ID_PREFIX}template.module.`,

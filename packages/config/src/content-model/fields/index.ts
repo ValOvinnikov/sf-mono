@@ -34,6 +34,7 @@ export * from './post-takeaways-field';
 export * from './price-period-wording-field';
 export * from './redirect-fields';
 export * from './reference-fields';
+export * from './section-page-order-rank';
 export * from './seo-field';
 export * from './show-toggle-fields';
 export * from './slug-field';

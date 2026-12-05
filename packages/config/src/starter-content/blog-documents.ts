@@ -75,6 +75,7 @@ export function buildBlogDocuments({
         welcomePost.supportingText,
       ),
       content: paragraphs(welcomePost.body),
+      template: reference(ids.POST_TEMPLATE),
       featured: true,
       author: reference(ids.BLOG_AUTHOR),
       topic: reference(ids.BLOG_TOPIC),

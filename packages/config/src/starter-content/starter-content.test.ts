@@ -1,6 +1,7 @@
 import { faker } from '@faker-js/faker';
 import { MOCK_PUBLISHED_AT } from '@shinefold/config/testing/starter-published-at';
 import { toPublishedId } from '@shinefold/utils/sanity-document-id';
+import { groupBy, values } from 'remeda';
 
 import {
   LOCALE_ISO_CODES,
@@ -24,6 +25,7 @@ import {
   toStarterSiteType,
 } from './starter-content';
 import type { TStarterDocumentUnion } from './starter-document';
+import { STARTER_DOCUMENT_IDS } from './starter-document-ids';
 
 type TStarterType = TStarterDocumentUnion['_type'];
 
@@ -98,7 +100,8 @@ const sectionTarget = (
 };
 
 function homeSections(documents: TStarterDocumentUnion[]) {
-  const { hero, modules = [] } = findByType(documents, 'template_home');
+  const { hero } = findByType(documents, 'template_home');
+  const { modules = [] } = findByType(documents, 'page_home');
   return [hero, ...modules].map((slot) => {
     const section = byId(documents, slot?._ref);
     return { section, target: sectionTarget(documents, section) };
@@ -148,6 +151,8 @@ describe(buildStarterDocuments, () => {
       'settings_site',
       'template_home',
       'page_home',
+      'template_landing',
+      'template_post',
       'template_postIndex',
       'page_postIndex',
       'page_cookieStatement',
@@ -326,6 +331,65 @@ describe(buildStarterDocuments, () => {
       hero: undefined,
       modules: undefined,
     });
+  });
+
+  it.each(everyCombination)(
+    '%s in %s seeds one template of each kind',
+    (siteType, locale) => {
+      const templateTypes = build(siteType, locale)
+        .map(({ _type }) => _type)
+        .filter((type) => type.startsWith('template_'));
+
+      expect(new Set(templateTypes).size).toBe(templateTypes.length);
+    },
+  );
+
+  it.each(everyCombination)(
+    '%s in %s gives every landing page the one landing template',
+    (siteType, locale) => {
+      const templateIds = build(siteType, locale).flatMap((document) =>
+        document._type === 'page_landing' ? [document.template._ref] : [],
+      );
+
+      expect(new Set(templateIds)).toStrictEqual(
+        new Set(
+          templateIds.length ? [STARTER_DOCUMENT_IDS.LANDING_TEMPLATE] : [],
+        ),
+      );
+    },
+  );
+
+  it.each(everyCombination)(
+    '%s in %s keeps only the hero on the home template',
+    (siteType, locale) => {
+      expect(
+        findByType(build(siteType, locale), 'template_home').modules,
+      ).toBeUndefined();
+    },
+  );
+
+  it.each(everyCombination)(
+    '%s in %s ranks each landing page among its siblings in the order it is seeded',
+    (siteType, locale) => {
+      const pages = build(siteType, locale).flatMap((document) =>
+        document._type === 'page_landing' ? [document] : [],
+      );
+      const siblingRanks = values(
+        groupBy(pages, ({ parent }) => parent?._ref ?? ''),
+      ).map((siblings) => siblings.map(({ orderRank }) => orderRank));
+
+      for (const ranks of siblingRanks) {
+        expect(ranks.every(Boolean)).toBe(true);
+        expect(ranks).toStrictEqual([...ranks].sort());
+        expect(new Set(ranks).size).toBe(ranks.length);
+      }
+    },
+  );
+
+  it.each(LOCALES)('the %s welcome post uses the post template', (locale) => {
+    expect(
+      findByType(build(SITE_TYPE.BLOG, locale), 'page_post').template?._ref,
+    ).toBe(STARTER_DOCUMENT_IDS.POST_TEMPLATE);
   });
 
   it('opens the Blog home with a hero pinning a post, then posts, topics and a CTA', () => {
@@ -539,9 +603,7 @@ describe(buildGrowthLayer, () => {
   };
 
   const homeModuleIds = (documents: TStarterDocumentUnion[]) =>
-    (findByType(documents, 'template_home').modules ?? []).map(
-      ({ _ref }) => _ref,
-    );
+    (findByType(documents, 'page_home').modules ?? []).map(({ _ref }) => _ref);
 
   it.each([SITE_TYPE.BLOG, SITE_TYPE.DOCS, SITE_TYPE.BLANK])(
     'builds no layer for %s',
