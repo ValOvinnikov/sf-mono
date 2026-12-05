@@ -20,8 +20,8 @@ vi.mock('@shinefold/db/client');
 const { db, tenant, editor } = useContentAssetTestDb();
 
 describe(listTrashedContentAssets, () => {
-  it('lists a trashed image with its filename, deleter and time', async () => {
-    const { id, originalFilename } = await insertTestContentAsset(
+  it('lists a trashed image with its filename, size, deleter and time', async () => {
+    const { id, originalFilename, sizeBytes } = await insertTestContentAsset(
       db(),
       tenant().id,
       { ...MOCK_TRASHED_ASSET_STATE, deletedBy: editor().id },
@@ -31,6 +31,7 @@ describe(listTrashedContentAssets, () => {
       {
         id,
         filename: originalFilename,
+        sizeBytes,
         deletedAt: MOCK_DELETED_AT,
         deletedByName: MOCK_USER_NAME,
       },
