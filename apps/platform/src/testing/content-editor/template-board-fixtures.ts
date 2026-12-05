@@ -1,5 +1,6 @@
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { PAGE_TEMPLATE_TYPE } from '@platform/constants/template-kinds';
+import { mockPageTemplateOption } from '@platform/testing/content-editor/page-template-fixtures';
 import { mockTemplateListRow } from '@platform/testing/content-editor/template-list-fixtures';
 import type { TTemplateListRow } from '@platform/utils/template-list-page/template-list-page';
 
@@ -40,6 +41,11 @@ export const MOCK_TEMPLATE_BOARD_ROWS = MOCK_TEMPLATE_BOARD_SOURCE.map(
       isOnlyOfKind: row.type !== PAGE_TEMPLATE_TYPE,
     }),
 );
+
+export const MOCK_PAGE_TEMPLATE_BOARD_OPTIONS =
+  MOCK_TEMPLATE_BOARD_SOURCE.filter(
+    ({ type }) => type === PAGE_TEMPLATE_TYPE,
+  ).map(({ title, useCount }) => mockPageTemplateOption({ title, useCount }));
 
 export const TEMPLATES_BOARD_OUT_OF_DATE = [
   'toolbar inside the table card',

@@ -5,6 +5,7 @@ import { useRevealOpen } from '@platform/components/features/content-editor/cont
 import { Accordion } from '@platform/components/shared/accordion';
 import { Card } from '@platform/components/shared/card';
 import { ACCORDION_VARIANT } from '@platform/constants/accordion';
+import type { IWithChildren } from '@shinefold/config/react';
 import {
   hasArrayGotMultipleItems,
   isUndefined,
@@ -14,7 +15,7 @@ import { type ReactNode, useId, useState } from 'react';
 import { contentDocumentCardVariants } from './content-document-card-variants';
 import { useCardSummary } from './use-card-summary';
 
-export type TContentDocumentCardProps = {
+export type TContentDocumentCardProps = Partial<IWithChildren> & {
   title: string;
   fieldNames: readonly string[];
   notes?: Readonly<Record<string, string>>;
@@ -28,6 +29,7 @@ export const ContentDocumentCard = ({
   notes,
   afterField,
   isCollapsible = false,
+  children,
 }: TContentDocumentCardProps) => {
   const titleId = useId();
   const summary = useCardSummary(fieldNames, isCollapsible);
@@ -49,6 +51,7 @@ export const ContentDocumentCard = ({
           after={afterField?.[name]}
         />
       ))}
+      {children}
     </div>
   );
 

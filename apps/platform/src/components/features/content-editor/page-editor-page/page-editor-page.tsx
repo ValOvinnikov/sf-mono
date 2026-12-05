@@ -40,20 +40,14 @@ export const PageEditorPage = async ({
   const { setup } = viewProps;
   const { publishSet, inPlaceActions, pickerActions } =
     bindModuleSectionActions(tenant.id, section, documentId);
-  const [
-    {
-      moduleUses,
-      pageSite,
-      guide,
-      templateId,
-      templateSections,
-      siteColorMode,
-    },
-    t,
-  ] = await Promise.all([
-    loadPageEditor(tenant, viewProps.loaded.document, listPath),
-    getTranslations('pageEditor'),
-  ]);
+  const [{ moduleUses, pageSite, guide, templates, siteColorMode }, t] =
+    await Promise.all([
+      loadPageEditor(tenant, viewProps.loaded.document, listPath),
+      getTranslations('pageEditor'),
+    ]);
+  const templatesPath = contentSectionPathOf(listPath)(
+    CONTENT_SECTION.TEMPLATES,
+  );
 
   return (
     <ContentEditorView
@@ -66,7 +60,6 @@ export const PageEditorPage = async ({
       }}
     >
       <PageEditorView
-        hasTemplateHero={Boolean(templateSections?.hero)}
         moduleUses={moduleUses}
         siteColorMode={siteColorMode}
         guideCard={
@@ -83,17 +76,27 @@ export const PageEditorPage = async ({
         }
         inPlaceActions={inPlaceActions}
         pickerActions={pickerActions}
-        templateSections={
-          templateId && (
-            <TemplateSectionsCard
-              sections={templateSections}
-              placement={t('templatePlacement')}
-              editHref={contentDocumentHref(
-                contentSectionPathOf(listPath)(CONTENT_SECTION.TEMPLATES),
-                templateId,
-              )}
-            />
-          )
+        templates={
+          templates && {
+            type: templates.type,
+            listPath: templatesPath,
+            options: templates.templates.map(({ sections, ...choice }) => {
+              const editHref = contentDocumentHref(templatesPath, choice.id);
+
+              return {
+                ...choice,
+                editHref,
+                hasHero: Boolean(sections?.hero),
+                sectionsCard: (
+                  <TemplateSectionsCard
+                    sections={sections}
+                    placement={t('templatePlacement')}
+                    editHref={editHref}
+                  />
+                ),
+              };
+            }),
+          }
         }
       />
     </ContentEditorView>

@@ -105,36 +105,3 @@ export const PARITY_PRESENCE = {
   PRESENT: 'PRESENT',
   ABSENT: 'ABSENT',
 } as const;
-
-export const PARITY_GEOMETRY_PROPERTIES = [
-  'left',
-  'top',
-  'width',
-  'height',
-] as const;
-
-export const PARITY_WIDTH_PROPERTIES = ['left', 'width'] as const;
-
-export const PARITY_STYLE_PROPERTIES = [
-  'font-size',
-  'font-weight',
-  'line-height',
-  'color',
-  'background-color',
-  'border-top-width',
-  'border-right-width',
-  'border-bottom-width',
-  'border-left-width',
-  'border-top-color',
-  'border-right-color',
-  'border-bottom-color',
-  'border-left-color',
-  'border-top-left-radius',
-  'border-top-right-radius',
-  'border-bottom-right-radius',
-  'border-bottom-left-radius',
-  'padding-top',
-  'padding-right',
-  'padding-bottom',
-  'padding-left',
-] as const;

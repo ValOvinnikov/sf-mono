@@ -1,13 +1,14 @@
 import { Select as BaseSelect } from '@base-ui/react/select';
 import { menuSurfaceVariants } from '@platform/components/shared/menu-surface';
 import { selectVariants } from '@platform/components/shared/select/select-variants';
+import type { IWithDataTestId } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
-export type TSelectPopupProps = {
+export type TSelectPopupProps = IWithDataTestId & {
   children: ReactNode;
 };
 
-export const SelectPopup = ({ children }: TSelectPopupProps) => {
+export const SelectPopup = ({ children, dataTestId }: TSelectPopupProps) => {
   const { popup } = selectVariants();
   const { positioner } = menuSurfaceVariants();
 
@@ -18,7 +19,7 @@ export const SelectPopup = ({ children }: TSelectPopupProps) => {
         alignItemWithTrigger={false}
         className={positioner()}
       >
-        <BaseSelect.Popup className={popup()}>
+        <BaseSelect.Popup className={popup()} data-testid={dataTestId}>
           <BaseSelect.List>{children}</BaseSelect.List>
         </BaseSelect.Popup>
       </BaseSelect.Positioner>
