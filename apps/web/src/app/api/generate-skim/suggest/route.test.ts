@@ -1,6 +1,5 @@
 import { faker } from '@faker-js/faker';
 import { AI_ASSIST_FIELD, HTTP_STATUS } from '@shinefold/config/constants';
-import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import { suggestPostFields } from '@web/server/ai-suggestion/suggest-post-fields/suggest-post-fields';
 import { suggestionRequestSchema } from '@web/server/ai-suggestion/suggestion-request/suggestion-request';
 import { readStoreSkimRequest } from '@web/server/skim/read-store-skim-request/read-store-skim-request';
@@ -10,11 +9,8 @@ import {
   mockShortText,
   mockSuggestionRequest,
 } from '@web/testing/server/ai-suggestion/fixtures';
-import {
-  MOCK_TENANT_STORE_CONTEXT,
-  mockTenant,
-  mockTenantWriteContext,
-} from '@web/testing/shared/tenant/fixtures';
+import { mockStoreSkimRequest } from '@web/testing/server/skim/fixtures';
+import { mockTenantWriteContext } from '@web/testing/shared/tenant/fixtures';
 import { NextResponse } from 'next/server';
 
 import { POST } from './route';
@@ -28,7 +24,6 @@ faker.seed(8905);
 
 const MOCK_REQUEST = new Request(faker.internet.url());
 const MOCK_BODY = mockSuggestionRequest();
-const MOCK_TENANT = mockTenant(MOCK_POSTGRES_CONTENT_STORE);
 const MOCK_WRITE_CONTEXT = mockTenantWriteContext();
 const MOCK_SUGGESTIONS = { [AI_ASSIST_FIELD.META_TITLE]: mockShortText() };
 const MOCK_UNFILLED = [AI_ASSIST_FIELD.META_DESCRIPTION];
@@ -36,12 +31,9 @@ const MOCK_REFUSAL_MESSAGE = faker.lorem.sentence();
 
 describe(POST, () => {
   beforeEach(() => {
-    vi.mocked(readStoreSkimRequest).mockResolvedValue({
-      body: MOCK_BODY,
-      tenant: MOCK_TENANT,
-      readTenant: MOCK_TENANT_STORE_CONTEXT,
-      apiKey: MOCK_SUGGESTION_API_KEY,
-    });
+    vi.mocked(readStoreSkimRequest).mockResolvedValue(
+      mockStoreSkimRequest(MOCK_BODY),
+    );
     vi.mocked(toTenantWriteContext).mockReturnValue(MOCK_WRITE_CONTEXT);
     vi.mocked(suggestPostFields).mockResolvedValue({
       isSuggested: true,

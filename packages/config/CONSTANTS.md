@@ -1593,6 +1593,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **TRANSLATION_MAP_LOG**: `FETCH_FAILED`=`"translation_map.fetch_failed"`
 
+### `@web/constants/writing-check` — `apps/web/src/constants/writing-check.ts`
+
+- **WRITING_CHECK_LOG**: `SOURCE_READ_FAILED`=`"writing_check.source_read_failed"`, `CHECK_FAILED`=`"writing_check.check_failed"`
+
 ## app:worker
 
 ### `@worker/constants/access-run` — `apps/worker/src/constants/access-run.ts`

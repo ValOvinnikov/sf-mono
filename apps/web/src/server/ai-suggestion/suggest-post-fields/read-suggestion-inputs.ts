@@ -1,9 +1,4 @@
-import {
-  HTTP_STATUS,
-  type TAiAssistanceMode,
-  type TMaybeUndefined,
-} from '@shinefold/config';
-import { queries } from '@shinefold/db';
+import { HTTP_STATUS } from '@shinefold/config';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { AI_SUGGESTION_LOG } from '@web/constants/ai-suggestion';
 import {
@@ -13,22 +8,6 @@ import {
 import type { TSuggestionRequest } from '@web/server/ai-suggestion/suggestion-request/suggestion-request';
 import type { TSkimRefusal } from '@web/server/skim/skim-write-gate/skim-write-gate';
 import { logger } from '@web/utils/logger/logger';
-
-export const readAssistanceMode = async (
-  tenantId: string,
-  postId: string,
-): Promise<TMaybeUndefined<TAiAssistanceMode>> => {
-  try {
-    return await queries.settingsFeatures.getAiAssistanceMode(tenantId);
-  } catch (error) {
-    logger.error(AI_SUGGESTION_LOG.MODE_LOOKUP_FAILED, {
-      tenantId,
-      postId,
-      error,
-    });
-    return undefined;
-  }
-};
 
 export const readSourceOrRefusal = async (
   request: TSuggestionRequest,
