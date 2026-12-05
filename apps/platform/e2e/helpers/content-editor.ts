@@ -1,4 +1,8 @@
-import { CONTENT_SAVE_STATUS_TEST_ID } from '@platform/constants/content-editor';
+import {
+  CONTENT_SAVE_STATUS_TEST_ID,
+  CONTENT_SECTION,
+  type TContentSection,
+} from '@platform/constants/content-editor';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect, type Locator, type Page } from '@playwright/test';
 
@@ -17,7 +21,7 @@ const SHOW_PAGE_DETAILS_LABEL = makeEnTranslator('contentDocumentForm')(
   'showSection',
   { title: makeEnTranslator('pageEditor')('details') },
 );
-const PAGES_LABEL = makeEnTranslator('navSections')('contentSections.pages');
+const tNavSections = makeEnTranslator('navSections');
 export const DELETE_LABEL = tEditor('trash.deleteButton');
 const DRAFT_SAVED = tEditor('saveStatus.SAVED', { time: '' }).trim();
 export const PUBLISHED_STATUS = tEditor('status.PUBLISHED');
@@ -76,15 +80,24 @@ export const expectSaveStatus = async (page: Page, prefix: string) => {
 export const expectDraftSaved = (page: Page) =>
   expectSaveStatus(page, DRAFT_SAVED);
 
-export const openPages = async (page: Page) => {
-  await openSidebarPage(page, PAGES_LABEL);
+export const openSidebarSection = async (
+  page: Page,
+  section: TContentSection,
+) => {
+  await openSidebarPage(page, tNavSections(`contentSections.${section}`));
   await expect(
     page.getByRole('heading', {
       level: 1,
-      name: tEditor('sections.pages.name'),
+      name: tEditor(`sections.${section}.name`),
     }),
   ).toBeVisible();
 };
+
+export const openPages = (page: Page) =>
+  openSidebarSection(page, CONTENT_SECTION.PAGES);
+
+export const openModules = (page: Page) =>
+  openSidebarSection(page, CONTENT_SECTION.MODULES);
 
 export const openHomePage = async (page: Page) => {
   await openPages(page);

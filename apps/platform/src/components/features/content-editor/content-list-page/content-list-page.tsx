@@ -1,4 +1,5 @@
 import { ContentListView } from '@platform/components/features/content-editor/content-list-view';
+import { NewContentAction } from '@platform/components/features/content-editor/new-content-action';
 import { MORE_CONTENT_SECTIONS } from '@platform/constants/content-nav';
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
@@ -62,7 +63,9 @@ export const ContentListPage = async ({
           }}
           list={list}
           trash={{ count: trashCount, href: trashPath }}
-          authorPrompt={authorPrompt}
+          actions={
+            <NewContentAction target={target} authorPrompt={authorPrompt} />
+          }
           personLink={personLink}
           moreHref={
             isOneOf(MORE_CONTENT_SECTIONS, target.section)

@@ -1,12 +1,10 @@
 'use client';
 
 import { useAlreadyOnPageReason } from '@platform/components/features/content-editor/module-picker/use-already-on-page-reason';
+import { ModulePlanBadge } from '@platform/components/features/content-editor/module-plan-badge';
 import { ModuleTypeGlyph } from '@platform/components/features/content-editor/module-type-glyph/module-type-glyph';
-import { GrowthBadge } from '@platform/components/shared/growth-badge';
 import { Heading } from '@platform/components/shared/heading';
 import { SegmentedRadioGroup } from '@platform/components/shared/segmented-control';
-import { StatusBadge } from '@platform/components/shared/status-badge';
-import { BADGE_TONE } from '@platform/constants/badge-tone';
 import {
   CONTENT_FIELD_LOCK,
   type TContentFieldLock,
@@ -65,18 +63,6 @@ export const ModuleKindTiles = ({
     }
   };
 
-  const planBadge = (type: TModuleType) => {
-    if (locks[type] !== CONTENT_FIELD_LOCK.NOT_ON_PLAN) return undefined;
-
-    return getModulePack(type) === MODULE_PACK.STARTER ? (
-      <StatusBadge tone={BADGE_TONE.PLAN} hasDot={false}>
-        {t('starter')}
-      </StatusBadge>
-    ) : (
-      <GrowthBadge />
-    );
-  };
-
   return (
     <div className={moduleKindTilesVariants()}>
       <Heading level={3} size="smallTitle" id={headingId}>
@@ -96,7 +82,7 @@ export const ModuleKindTiles = ({
           glyph: (
             <ModuleTypeGlyph type={type} size={MODULE_TYPE_GLYPH_SIZE.TILE} />
           ),
-          badge: planBadge(type),
+          badge: <ModulePlanBadge type={type} lock={locks[type]} />,
           lockReason: lockReason(type),
         }))}
       />

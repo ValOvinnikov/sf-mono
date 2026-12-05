@@ -5,7 +5,7 @@ import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-edi
 import { sectionMembers } from '@platform/utils/section-members/section-members';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
-import { CONTENT_COPY } from '@shinefold/db/constants';
+import { CONTENT_COPY, type TContentCopy } from '@shinefold/db/constants';
 import type {
   TContentDocumentListRow,
   TContentDocumentUses,
@@ -52,12 +52,17 @@ export const countPageUses = (
 ): Record<string, number> =>
   mapValues(uses, (use) => otherPageGroups(use, ownIds).length);
 
-export const listModuleUses = (tenantId: string, moduleIds: string[]) =>
+export const listModuleUses = (
+  tenantId: string,
+  moduleIds: string[],
+  copy: TContentCopy = CONTENT_COPY.DRAFT,
+  titlePathByType: Record<string, string> = {},
+) =>
   queries.contentDocuments.listContentDocumentUses(
     tenantId,
     moduleIds,
-    CONTENT_COPY.DRAFT,
-    {},
+    copy,
+    titlePathByType,
   );
 
 export const loadModuleSectionUses = async (

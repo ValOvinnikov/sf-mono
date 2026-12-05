@@ -63,13 +63,13 @@ describe(dashboardNavSections, () => {
     expect(labels).toContain(t('configurationSectionLabel'));
   });
 
-  it('links the five content sections and More for a Postgres site editor', () => {
+  it('links the six content sections and More for a Postgres site editor', () => {
     const [, content] = dashboardNavSections(
       t,
       EVERY_PLAN_PAGE,
       WITH_CONTENT_EDITOR,
     );
-    const [pages, posts, templates, media, navigation, more, ...rest] =
+    const [pages, posts, modules, templates, media, navigation, more, ...rest] =
       content!.items;
 
     expect(content!.label).toBe(t('contentSectionLabel'));
@@ -80,6 +80,12 @@ describe(dashboardNavSections, () => {
     expect(posts?.label).toBe(t(`contentSections.${CONTENT_SECTION.POSTS}`));
     expect(posts?.href).toBe(
       adminRoutes.dashboardContent(CONTENT_SECTION.POSTS),
+    );
+    expect(modules?.label).toBe(
+      t(`contentSections.${CONTENT_SECTION.MODULES}`),
+    );
+    expect(modules?.href).toBe(
+      adminRoutes.dashboardContent(CONTENT_SECTION.MODULES),
     );
     expect(templates?.label).toBe(
       t(`contentSections.${CONTENT_SECTION.TEMPLATES}`),

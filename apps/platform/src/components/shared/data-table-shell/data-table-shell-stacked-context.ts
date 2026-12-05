@@ -12,6 +12,7 @@ type TDataTableShellStackedColumns = Record<
 export type TDataTableShellStacked = {
   columns: TMaybeUndefined<TDataTableShellStackedColumns>;
   hasPhoneTitle: boolean;
+  columnCount: number;
   hasPhoneRowLink: boolean;
 };
 

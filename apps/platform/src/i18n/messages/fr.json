@@ -42,6 +42,7 @@
     "contentList": "Contenu",
     "contentSiteDetails": "Détails du site",
     "contentPages": "Pages",
+    "contentModules": "Modules",
     "contentTemplates": "Modèles",
     "contentMedia": "Médias",
     "contentTrash": "Corbeille",
@@ -285,6 +286,7 @@
     "contentSections": {
       "pages": "Pages",
       "posts": "Articles",
+      "modules": "Modules",
       "templates": "Modèles",
       "media": "Médias",
       "navigation": "Navigation"
@@ -3167,6 +3169,14 @@
         "description": "Les pages fixes de votre site, et les pages que vous ajoutez.",
         "newAction": "Nouvelle page"
       },
+      "modules": {
+        "name": "Modules",
+        "description": "Rédigez une section une fois, traduisez-la une fois et ajoutez-la à n’importe quelle page.",
+        "newAction": "Nouveau module",
+        "empty": "Aucun module pour l’instant.",
+        "noMatches": "Aucun module ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun module ne correspond à ce filtre."
+      },
       "media": {
         "name": "Médias",
         "description": "Des images à utiliser partout sur votre site."
@@ -3269,6 +3279,7 @@
       "failed": "Impossible de publier. Réessayez.",
       "checkFailed": "Impossible de vérifier cet élément « {type} » avant la publication. Réessayez.",
       "sharedTitle": "Cela modifie aussi {count, plural, one {# autre page} other {# autres pages}}",
+      "sharedEverywhereTitle": "Cela modifie {count, plural, one {# page} other {# pages}}",
       "sharedUsedOn": "« {title} » est utilisée sur d’autres pages que celle-ci.",
       "updatesEverywhere": "La publier la met à jour partout.",
       "view": "Voir",
@@ -3290,6 +3301,7 @@
       "things": {
         "pages": "cette page",
         "posts": "cet article",
+        "modules": "cette section",
         "topics": "ce sujet",
         "tags": "ce mot-clé",
         "people": "cette personne",
@@ -3304,6 +3316,7 @@
       "trashed": {
         "pages": "Cette page a été placée dans la corbeille.",
         "posts": "Cet article a été placé dans la corbeille.",
+        "modules": "Cette section a été placée dans la corbeille.",
         "topics": "Ce sujet a été placé dans la corbeille.",
         "tags": "Ce mot-clé a été placé dans la corbeille.",
         "people": "Cette personne a été placée dans la corbeille.",
@@ -3746,6 +3759,7 @@
   },
   "modulePicker": {
     "title": "Ajouter une section",
+    "newModuleTitle": "Nouveau module",
     "close": "Fermer",
     "source": "Provenance de la section",
     "libraryTab": "Depuis la bibliothèque · {count}",
@@ -3782,6 +3796,24 @@
       "LOCKED": "Votre site ne peut pas utiliser ce type de section pour le moment.",
       "OWNER_ONLY": "Seul le propriétaire du site peut faire cela."
     }
+  },
+  "moduleList": {
+    "usage": {
+      "ALL": "Tous {count}",
+      "SEVERAL": "Sur plusieurs pages {count}",
+      "ONE": "Sur une page {count}",
+      "NONE": "Non utilisé {count}"
+    },
+    "columnName": "Nom",
+    "columnType": "Type",
+    "columnUsedOn": "Utilisé sur",
+    "usedOnTemplate": "Modèle : {title}",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "notUsed": "Non utilisé"
+  },
+  "moduleEditor": {
+    "notUsedYet": "Utilisé sur aucune page pour l’instant.",
+    "previewOn": "Aperçu sur"
   },
   "pageEditor": {
     "templatePlacement": "Partagé par toutes les pages qui utilisent ce modèle.",

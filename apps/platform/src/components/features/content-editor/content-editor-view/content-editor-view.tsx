@@ -41,7 +41,7 @@ import { contentEditorViewVariants } from './content-editor-view-variants';
 type TContentEditorLinks = {
   list: string;
   back?: { href: string; label: string };
-  preview: string;
+  preview: TMaybeUndefined<string>;
   heading?: TContentEditorHeading;
 };
 
@@ -104,7 +104,8 @@ export const ContentEditorView = ({
                 }
                 listHref={listHref}
                 preview={
-                  hasPreviewPane && (
+                  hasPreviewPane &&
+                  preview && (
                     <OpenPreviewButton href={preview}>
                       {t('openPreview')}
                     </OpenPreviewButton>

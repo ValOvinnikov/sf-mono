@@ -18,7 +18,7 @@ import { sharedChangeDialogVariants } from './shared-change-dialog-variants';
 type TSharedChangeDialogProps = {
   title: string;
   changes: readonly TSharedChange[];
-  describeChange: (change: TSharedChange) => string;
+  describeChange?: (change: TSharedChange) => string;
   onPublishEverywhere: () => void;
   onCopy?: () => void;
   onClose: () => void;
@@ -79,7 +79,7 @@ export const SharedChangeDialog = ({
         <div className={changesSlot()}>
           {changes.map((change) => (
             <div key={change.id} className={changeSlot()}>
-              <Text>{describeChange(change)}</Text>
+              {describeChange && <Text>{describeChange(change)}</Text>}
               <Text variant="supporting">{t('updatesEverywhere')}</Text>
               <ul role={ARIA_ROLE.LIST} className={list()}>
                 {change.pages.map((page) => (

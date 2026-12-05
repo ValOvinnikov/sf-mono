@@ -9,6 +9,7 @@ import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
 import { ViewTabs } from '@platform/components/shared/view-tabs';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { BUTTON_VARIANT } from '@platform/constants/button';
+import { NO_IDS } from '@platform/constants/content-editor';
 import { MODULE_PICKER_VIEWS } from '@platform/constants/view-tabs';
 import { ALERT_TYPE, ICONS } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
@@ -16,7 +17,11 @@ import { useRef } from 'react';
 
 import { modulePickerVariants } from './module-picker-variants';
 import { useLibraryModules } from './use-library-modules';
-import { type TModulePickerChoice, useModulePicker } from './use-module-picker';
+import {
+  type TModulePickerChoice,
+  type TModulePickerScope,
+  useModulePicker,
+} from './use-module-picker';
 
 const [, LIBRARY_VIEW] = MODULE_PICKER_VIEWS;
 
@@ -24,8 +29,8 @@ export type TModulePickerProps = {
   isOpen: boolean;
   onClose: () => void;
   acceptedTypes: readonly string[];
-  excludedIds: ReadonlySet<string>;
-  placedOnceTypes: ReadonlySet<string>;
+  excludedIds?: ReadonlySet<string>;
+  scope: TModulePickerScope;
   onAdd: (choice: TModulePickerChoice) => void;
 };
 
@@ -34,17 +39,19 @@ export const ModulePicker = ({
   onClose,
   acceptedTypes,
   excludedIds,
-  placedOnceTypes,
+  scope,
   onAdd,
 }: TModulePickerProps) => {
   const t = useTranslations('modulePicker');
   const panelRef = useRef<HTMLDivElement>(null);
   const { tabs, isLibrary, picked, failure, isPending, ...picker } =
-    useModulePicker({ onAdd, onClose });
-  const library = useLibraryModules(isOpen, {
+    useModulePicker({ onAdd, onClose, scope });
+  const hasLibrary = Boolean(excludedIds);
+  const library = useLibraryModules(isOpen && hasLibrary, {
     types: acceptedTypes,
-    excludedIds,
+    excludedIds: excludedIds ?? NO_IDS,
   });
+  const placedOnceTypes = scope.placedOnceTypes ?? NO_IDS;
   const { closeButton, panel } = modulePickerVariants();
   const tabList = tabs.tabsProps.tabs.map((tab) =>
     tab.view === LIBRARY_VIEW && library.modules
@@ -57,7 +64,7 @@ export const ModulePicker = ({
       isOpen={isOpen}
       onOpenChange={(nextIsOpen) => !nextIsOpen && picker.close()}
       isPending={isPending}
-      heading={{ title: t('title') }}
+      heading={{ title: scope.pageTitle ? t('title') : t('newModuleTitle') }}
       popup={{
         isWide: true,
         initialFocus: () =>
@@ -93,9 +100,15 @@ export const ModulePicker = ({
         isDisabled={isPending}
         className={closeButton()}
       />
-      <ViewTabs {...tabs.tabsProps} tabs={tabList} ariaLabel={t('source')} />
+      {hasLibrary && (
+        <ViewTabs {...tabs.tabsProps} tabs={tabList} ariaLabel={t('source')} />
+      )}
       {failure && <Alert type={ALERT_TYPE.ERROR} description={failure} />}
-      <div ref={panelRef} {...tabs.panelProps(tabs.view)} className={panel()}>
+      <div
+        ref={panelRef}
+        {...(hasLibrary && tabs.panelProps(tabs.view))}
+        className={panel()}
+      >
         {isLibrary ? (
           <LibraryPanel
             library={library}
@@ -105,6 +118,7 @@ export const ModulePicker = ({
           />
         ) : (
           <NewModulePanel
+            context={scope.context}
             acceptedTypes={acceptedTypes}
             pickedType={picked.type}
             placedOnceTypes={placedOnceTypes}
