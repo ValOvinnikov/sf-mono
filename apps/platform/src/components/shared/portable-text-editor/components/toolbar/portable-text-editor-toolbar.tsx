@@ -30,6 +30,7 @@ import { useWebLinkControl } from './use-web-link-control';
 export type TPortableTextEditorToolbarProps = {
   schema: SchemaDefinition;
   size?: TPortableTextEditorSize;
+  hasSplitRing?: boolean;
   linkControl?: ReactNode;
   endControls?: ReactNode;
 };
@@ -38,6 +39,7 @@ export type TPortableTextEditorToolbarProps = {
 export const PortableTextEditorToolbar = ({
   schema,
   size = SIZE.MD,
+  hasSplitRing,
   linkControl,
   endControls,
 }: TPortableTextEditorToolbarProps) => {
@@ -66,6 +68,7 @@ export const PortableTextEditorToolbar = ({
   const { root, bar, divider } = portableTextEditorToolbarVariants({
     size,
     isLongForm: hasStyleMenu,
+    hasSplitRing,
   });
 
   const links = (

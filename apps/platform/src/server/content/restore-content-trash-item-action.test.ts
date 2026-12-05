@@ -138,14 +138,24 @@ describe(restoreContentTrashItemAction, () => {
       MOCK_CONTENT_ASSET_ID,
     );
     expect(restoreContentDocument).not.toHaveBeenCalled();
-    expect(recordContentAuditEvent).not.toHaveBeenCalled();
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
+  });
+
+  it('records the image restore in the audit log', async () => {
+    await restoreImage();
+
+    expect(recordContentAuditEvent).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      AUDIT_ACTION.CONTENT_RESTORED,
+      { assetId: MOCK_CONTENT_ASSET_ID },
+    );
   });
 
   it('refuses an image no longer in the trash', async () => {
     restoreContentAsset.mockResolvedValueOnce(false);
 
     await expect(restoreImage()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
   });
 
   it('refuses an unknown kind without restoring', async () => {

@@ -28,16 +28,21 @@ export const ContentTrashRow = ({
   const now = useNow();
   const { id, itemKind, title, kind, deletedAt, deletedByName, daysLeft } = row;
   const time = format.relativeTime(deletedAt, now);
-  const phoneDeleted = deletedByName
-    ? t('phoneDeletedBy', { name: deletedByName, time })
-    : t('phoneDeleted', { time });
   const {
     deleter,
+    phoneDeleter,
     deletedAt: deletedAtSlot,
     keptFor,
   } = contentTrashRowVariants({
     isEndingSoon: daysLeft <= CONTENT_TRASH_WARNING_DAYS,
   });
+  const phoneDeleted = deletedByName
+    ? t.rich('phoneDeletedBy', {
+        name: deletedByName,
+        time,
+        deleter: (chunks) => <span className={phoneDeleter()}>{chunks}</span>,
+      })
+    : t('phoneDeleted', { time });
 
   return (
     <DataTableShell.Row>

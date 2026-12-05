@@ -21,6 +21,7 @@ import {
   MOCK_TENANT_ID,
   MOCK_TENANT_SANITY_CONTEXT,
   mockTenant,
+  mockTenantWriteContext,
 } from '@web/testing/shared/tenant/fixtures';
 import { logger } from '@web/utils/logger/logger';
 
@@ -66,11 +67,7 @@ const MOCK_TAKEAWAY_COUNT = faker.number.int({ min: 3, max: 7 });
 const MOCK_REFUSAL_MESSAGE = faker.lorem.sentence();
 const MOCK_CREDENTIALS = mockTenantSanityCredentials();
 const MOCK_TENANT = mockTenant();
-const MOCK_WRITE_CONTEXT = {
-  tenant: MOCK_TENANT_SANITY_CONTEXT,
-  tenantId: MOCK_TENANT_ID,
-  isActive: true,
-};
+const MOCK_WRITE_CONTEXT = mockTenantWriteContext(MOCK_TENANT_SANITY_CONTEXT);
 const MOCK_BODY = {
   tenantId: MOCK_TENANT_ID,
   postId: MOCK_POST_ID,

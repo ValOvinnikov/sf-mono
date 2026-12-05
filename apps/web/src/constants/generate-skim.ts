@@ -3,6 +3,10 @@ import type { TValueOf } from '@shinefold/config/utils';
 // One deadline over every attempt and retry wait, leaving the body read and save inside the scheduled route's 80s maxDuration; a cut-off call keeps its allowance claim.
 export const SKIM_GENERATION_DEADLINE_MS = 60_000;
 
+export const SKIM_GENERATION_MODEL = 'claude-haiku-5-5';
+
+export const SKIM_GENERATION_MAX_TOKENS = 1024;
+
 export const GENERATE_SKIM_LOG = {
   CONFIG_MISSING: 'generate_skim.config_missing',
   HOST_UNRESOLVABLE: 'generate_skim.host_unresolvable',

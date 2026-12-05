@@ -9,6 +9,7 @@ import {
   tEditor,
 } from './content-editor';
 import { QA_FIXTURE_AUTHOR, QA_FIXTURE_TOPIC } from './qa-fixtures';
+import { chooseCandidate } from './reference-candidate';
 import { startsWith } from './text-match';
 
 const tPostFields = makeEnTranslator('contentModel.page_post.fields');
@@ -39,15 +40,6 @@ export const buildQaPost = (): TQaPost => {
 
 export const openPosts = (page: Page) =>
   openSidebarSection(page, CONTENT_SECTION.POSTS);
-
-const chooseCandidate = async (page: Page, label: string, title: string) => {
-  await page.getByRole('combobox', { name: startsWith(label) }).click();
-  await page
-    .getByRole('listbox')
-    .getByRole('option')
-    .filter({ has: page.getByText(title, { exact: true }) })
-    .click();
-};
 
 const keepFromSubscribers = async (page: Page) => {
   const sendSwitch = page.getByRole('switch', {

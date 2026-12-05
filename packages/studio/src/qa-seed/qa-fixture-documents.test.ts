@@ -1,15 +1,16 @@
 import { faker } from '@faker-js/faker';
 import {
   buildQaFixtureDocuments,
+  qaFixtureLiveLocales,
   STARTER_DOCUMENT_IDS,
 } from '@shinefold/config';
 import {
   getModulePack,
-  LOCALE_ISO_CODES,
   MODULE_PACK,
   QA_FIXTURE,
   type TQaFixture,
 } from '@shinefold/config/constants';
+import { TRANSLATION_METADATA_TYPE } from '@shinefold/config/content-model';
 import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-images';
 import {
   buildSeededSchema,
@@ -32,12 +33,11 @@ const buildFixture = (fixture: TQaFixture) =>
     placeholderImages: MOCK_PLACEHOLDER_IMAGES,
   });
 
-const buildFixtureSchema = (fixture: TQaFixture) =>
-  buildSeededSchema(
-    fixture === QA_FIXTURE.GROWTH_NL
-      ? LOCALE_ISO_CODES.NL
-      : LOCALE_ISO_CODES.EN,
-  );
+const buildFixtureSchema = (fixture: TQaFixture) => {
+  const liveLocales = qaFixtureLiveLocales(fixture);
+
+  return buildSeededSchema(liveLocales[0], liveLocales);
+};
 
 describe(buildQaFixtureDocuments, () => {
   describe.each(Object.values(QA_FIXTURE))('the %s fixture', (fixture) => {
@@ -117,5 +117,23 @@ describe(buildQaFixtureDocuments, () => {
       sectionNavigation: true,
       showSubPagesInNavigation: true,
     });
+  });
+
+  it('links a Dutch Home to the English one in the GROWTH_EN fixture', () => {
+    const dataset = buildFixture(QA_FIXTURE.GROWTH_EN);
+    const homeIds = dataset
+      .filter(({ _type }) => _type === 'page_home')
+      .map(({ _id }) => _id);
+    const groups = dataset.filter(
+      ({ _type }) => _type === TRANSLATION_METADATA_TYPE,
+    );
+
+    expect(homeIds).toHaveLength(2);
+    expect(
+      groups.some((group) => {
+        const linked = collectReferenceIds(group);
+        return homeIds.every((id) => linked.includes(id));
+      }),
+    ).toBe(true);
   });
 });

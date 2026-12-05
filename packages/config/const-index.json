@@ -11118,6 +11118,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
+      },
+      {
+        "ref": "STUDIO_STRUCTURE.PAGES_PANE",
+        "scope": "app:platform",
+        "from": "@platform/constants/studio",
+        "file": "apps/platform/src/constants/studio.ts"
       }
     ],
     "posts": [
@@ -11407,6 +11413,14 @@
     "content_editor.publish_check_failed": [
       {
         "ref": "CONTENT_EDITOR_LOG.PUBLISH_CHECK_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
+    "content_editor.publish_redirect_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.PUBLISH_REDIRECT_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
@@ -13413,6 +13427,14 @@
     "EDITABLE_FOCUS_VISIBLE": [
       {
         "ref": "FOCUS_RING_TRIGGER.EDITABLE_FOCUS_VISIBLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/focus-ring",
+        "file": "apps/platform/src/constants/focus-ring.ts"
+      }
+    ],
+    "OWN_EDITABLE_FORCED_COLORS": [
+      {
+        "ref": "FOCUS_RING_TRIGGER.OWN_EDITABLE_FORCED_COLORS",
         "scope": "app:platform",
         "from": "@platform/constants/focus-ring",
         "file": "apps/platform/src/constants/focus-ring.ts"
@@ -16494,6 +16516,14 @@
         "file": "apps/platform/src/constants/studio-newsletter.ts"
       }
     ],
+    "structure": [
+      {
+        "ref": "STUDIO_STRUCTURE.TOOL",
+        "scope": "app:platform",
+        "from": "@platform/constants/studio",
+        "file": "apps/platform/src/constants/studio.ts"
+      }
+    ],
     "MOVED_UP": [
       {
         "ref": "SUBSCRIBERS_SEARCH_PARAM.MOVED_UP",
@@ -17358,6 +17388,30 @@
         "file": "apps/platform/src/constants/tenant.ts"
       }
     ],
+    "archived": [
+      {
+        "ref": "TENANTS_LIST_SEARCH_PARAM.ARCHIVED",
+        "scope": "app:platform",
+        "from": "@platform/constants/tenants-list",
+        "file": "apps/platform/src/constants/tenants-list.ts"
+      }
+    ],
+    "direction": [
+      {
+        "ref": "TENANTS_LIST_SEARCH_PARAM.DIRECTION",
+        "scope": "app:platform",
+        "from": "@platform/constants/tenants-list",
+        "file": "apps/platform/src/constants/tenants-list.ts"
+      }
+    ],
+    "q": [
+      {
+        "ref": "TENANTS_LIST_SEARCH_PARAM.SEARCH",
+        "scope": "app:platform",
+        "from": "@platform/constants/tenants-list",
+        "file": "apps/platform/src/constants/tenants-list.ts"
+      }
+    ],
     "url": [
       {
         "ref": "TEXT_INPUT_TYPE.URL",
@@ -17554,6 +17608,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/upload",
         "file": "apps/platform/src/constants/upload.ts"
+      },
+      {
+        "ref": "CLAUDE_IMAGE_MEDIA_TYPE.PNG",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
       }
     ],
     "image/jpeg": [
@@ -17562,6 +17622,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/upload",
         "file": "apps/platform/src/constants/upload.ts"
+      },
+      {
+        "ref": "CLAUDE_IMAGE_MEDIA_TYPE.JPEG",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
       }
     ],
     "image/webp": [
@@ -17570,6 +17636,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/upload",
         "file": "apps/platform/src/constants/upload.ts"
+      },
+      {
+        "ref": "CLAUDE_IMAGE_MEDIA_TYPE.WEBP",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
       }
     ],
     "image/avif": [
@@ -17586,6 +17658,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/upload",
         "file": "apps/platform/src/constants/upload.ts"
+      },
+      {
+        "ref": "CLAUDE_IMAGE_MEDIA_TYPE.GIF",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
       }
     ],
     "png": [
@@ -17768,6 +17846,30 @@
         "scope": "app:web",
         "from": "@web/constants/account",
         "file": "apps/web/src/constants/account.ts"
+      }
+    ],
+    "ai_suggestion.mode_lookup_failed": [
+      {
+        "ref": "AI_SUGGESTION_LOG.MODE_LOOKUP_FAILED",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
+      }
+    ],
+    "ai_suggestion.source_read_failed": [
+      {
+        "ref": "AI_SUGGESTION_LOG.SOURCE_READ_FAILED",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
+      }
+    ],
+    "ai_suggestion.generation_failed": [
+      {
+        "ref": "AI_SUGGESTION_LOG.GENERATION_FAILED",
+        "scope": "app:web",
+        "from": "@web/constants/ai-suggestion",
+        "file": "apps/web/src/constants/ai-suggestion.ts"
       }
     ],
     "bar_backgrounds.site_config_fetch_failed": [

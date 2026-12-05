@@ -6,26 +6,18 @@ import {
   SELECT_TENANT_FROM,
   SELECT_TENANT_SEARCH_PARAM,
 } from '@platform/constants/select-tenant';
+import { STUDIO_STRUCTURE } from '@platform/constants/studio';
 import { SUBSCRIBERS_SEARCH_PARAM } from '@platform/constants/subscribers';
 import { contentEditorRoutes } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { DRAFT_PREVIEW_SEGMENT } from '@platform/utils/draft-preview-routes/draft-preview-routes';
-import {
-  ARCHIVED_PARAM_ON,
-  DEFAULT_TENANTS_SORT,
-  type TTenantsListQuery,
-} from '@platform/utils/tenants-list-query/tenants-list-query';
+import { pagedPath } from '@platform/utils/pagination/pagination';
+import { tenantsListHref } from '@platform/utils/tenants-list-query/tenants-list-query';
 import { routes } from '@shinefold/config/routes';
 
 /** Also matched by `ShellFrame` against `useSelectedLayoutSegment()` to make the content column full-bleed. */
 export const STUDIO_SEGMENT = 'studio';
 
-const STUDIO_STRUCTURE_TOOL = 'structure';
-const STUDIO_PAGES_PANE = 'pages';
-
 export const SIGN_IN_PATH = '/sign-in';
-
-const pagedPath = (path: string, page: number) =>
-  page > 1 ? `${path}?page=${page}` : path;
 
 export const adminRoutes = {
   ...contentEditorRoutes,
@@ -39,26 +31,7 @@ export const adminRoutes = {
   mediaUpload: () => '/api/content/media-upload',
   signUp: () => '/signup',
   onboarding: () => '/onboarding',
-  tenants: ({
-    shouldShowArchived = false,
-    sort = DEFAULT_TENANTS_SORT,
-    search = '',
-    page = 1,
-  }: Partial<TTenantsListQuery> = {}) => {
-    const params = new URLSearchParams();
-    if (shouldShowArchived) params.set('archived', ARCHIVED_PARAM_ON);
-    if (
-      sort.column !== DEFAULT_TENANTS_SORT.column ||
-      sort.direction !== DEFAULT_TENANTS_SORT.direction
-    ) {
-      params.set('sort', sort.column);
-      params.set('direction', sort.direction);
-    }
-    if (search) params.set('q', search);
-    if (page > 1) params.set('page', String(page));
-    const query = params.toString();
-    return query ? `/tenants?${query}` : '/tenants';
-  },
+  tenants: tenantsListHref,
   newTenant: () => '/tenants/new',
   findings: () => '/findings',
   releases: () => '/releases',
@@ -84,7 +57,7 @@ export const adminRoutes = {
     pagedPath(`/tenants/${tenantId}/activity`, page),
   tenantStudio: (tenantId: string) => `/tenants/${tenantId}/${STUDIO_SEGMENT}`,
   tenantStudioPages: (tenantId: string) =>
-    `${adminRoutes.tenantStudio(tenantId)}/${STUDIO_STRUCTURE_TOOL}/${STUDIO_PAGES_PANE}`,
+    `${adminRoutes.tenantStudio(tenantId)}/${STUDIO_STRUCTURE.TOOL}/${STUDIO_STRUCTURE.PAGES_PANE}`,
   tenantDraftPreviews: (tenantId: string) =>
     `/tenants/${tenantId}/${DRAFT_PREVIEW_SEGMENT}`,
   tenantDraftPreview: (tenantId: string, documentId: string) =>
@@ -107,7 +80,7 @@ export const adminRoutes = {
   dashboardBilling: () => '/dashboard/billing',
   dashboardStudio: () => `/dashboard/${STUDIO_SEGMENT}`,
   dashboardStudioPages: () =>
-    `${adminRoutes.dashboardStudio()}/${STUDIO_STRUCTURE_TOOL}/${STUDIO_PAGES_PANE}`,
+    `${adminRoutes.dashboardStudio()}/${STUDIO_STRUCTURE.TOOL}/${STUDIO_STRUCTURE.PAGES_PANE}`,
   dashboardDraftPreviews: () => `/dashboard/${DRAFT_PREVIEW_SEGMENT}`,
   dashboardDraftPreview: (documentId: string) =>
     `${adminRoutes.dashboardDraftPreviews()}/${encodeURIComponent(documentId)}`,

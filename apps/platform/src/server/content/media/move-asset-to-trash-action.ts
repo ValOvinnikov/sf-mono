@@ -6,12 +6,13 @@ import {
   type TMediaTrashRefusal,
 } from '@platform/constants/media';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { recordContentAuditEvent } from '@platform/server/content/record-content-audit-event';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import type { TRefusalResult } from '@platform/utils/refused-action/refused-action';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
-import { ACTION_OUTCOME } from '@shinefold/config';
+import { ACTION_OUTCOME, AUDIT_ACTION } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
@@ -38,7 +39,12 @@ export const moveAssetToTrashAction = async (
       parsedAssetId.data,
       membership.userId,
     );
-    if (moved.ok) return toOutcome(ACTION_OUTCOME.SUCCESS);
+    if (moved.ok) {
+      await recordContentAuditEvent(tenant.id, AUDIT_ACTION.CONTENT_TRASHED, {
+        assetId: parsedAssetId.data,
+      });
+      return toOutcome(ACTION_OUTCOME.SUCCESS);
+    }
 
     return moved.error.reason === MEDIA_TRASH_REFUSAL.IN_USE
       ? refusedOutcome(MEDIA_TRASH_REFUSAL.IN_USE, {

@@ -2,6 +2,7 @@ import 'server-only';
 
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { changedElsewhereValues } from '@platform/server/content/changed-elsewhere-values';
+import { planLandingRedirectWrites } from '@platform/server/content/landing-redirects/plan-landing-redirect-writes';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import type {
@@ -48,11 +49,16 @@ export const staleDocumentRefusal = ({
   );
 };
 
-export const listedDocuments = ({ root, members }: TPublishDocumentSet) =>
-  [...(root.hasDraft ? [root] : []), ...members].map(({ id, revision }) => ({
-    id,
-    revision,
-  }));
+const publishedEntries = ({ root, members }: TPublishDocumentSet) => [
+  ...(root.hasDraft ? [root] : []),
+  ...members,
+];
+
+export const publishedDocuments = (set: TPublishDocumentSet) =>
+  publishedEntries(set).map(({ document }) => document);
+
+export const listedDocuments = (set: TPublishDocumentSet) =>
+  publishedEntries(set).map(({ id, revision }) => ({ id, revision }));
 
 export const publishDocumentSet = async ({
   tenantId,
@@ -82,6 +88,10 @@ export const publishDocumentSet = async ({
     userId,
     rootId: set.root.id,
     listed,
+    redirects: await planLandingRedirectWrites(
+      tenantId,
+      publishedDocuments(set),
+    ),
   });
   if (!published.ok) return published.error;
 

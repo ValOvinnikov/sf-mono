@@ -13,7 +13,6 @@ code:
   - apps/worker/src/utils/migration-ledger/**
   - packages/db/src/queries/site-config/insert-site-config-if-missing/**
   - packages/db/src/queries/tenants/set-tenant-site-template-version/**
-  - packages/studio/src/starter-content.test.ts
   - apps/platform/src/server/sample-content/**
   - apps/platform/src/server/content/revalidate-content.ts
   - apps/platform/src/components/features/tenants/owner-home-view/components/sample-content-card/**
