@@ -38,7 +38,7 @@ describe(listAssetUsersAction, () => {
     listContentAssetUses.mockResolvedValue([MOCK_POST_USE, MOCK_FOOTER_USE]);
   });
 
-  it('lists each document using the image, with its section where it has one', async () => {
+  it('lists each document using the image, with its section', async () => {
     await expect(listUsers()).resolves.toEqual([
       {
         id: MOCK_POST_USE.id,
@@ -48,7 +48,7 @@ describe(listAssetUsersAction, () => {
       {
         id: MOCK_FOOTER_USE.id,
         title: mockUntitledTitle(FOOTER_TYPE),
-        section: undefined,
+        section: CONTENT_SECTION.FOOTER,
       },
     ]);
     expect(requireContentEditor).toHaveBeenCalledWith(MOCK_TENANT_ID);

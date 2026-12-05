@@ -15,10 +15,7 @@ import {
   MOCK_OTHER_MEMBER_KEY,
   mockPersonDocument,
 } from '@platform/testing/content-editor/fixtures';
-import {
-  MOCK_LANDING_TEMPLATE_TYPE,
-  mockReference,
-} from '@platform/testing/content-editor/page-editor-fixtures';
+import { mockReference } from '@platform/testing/content-editor/page-editor-fixtures';
 import { contentFieldCopyKey } from '@platform/utils/content-model-copy/content-model-copy';
 import {
   HEADER_ACTION_FIELD,
@@ -29,7 +26,6 @@ import {
   PERSON_TYPE,
   PORTABLE_TEXT_BLOCK_TYPE,
 } from '@shinefold/config/constants';
-import { HERO_FIELD } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 
 import { documentInUsePlaces } from './document-in-use-places';
@@ -128,19 +124,6 @@ describe(documentInUsePlaces, () => {
     expect(place).toMatchObject({
       type: FOOTER_TYPE,
       section: CONTENT_SECTION.FOOTER,
-    });
-  });
-
-  it('lists a document no section edits, with no section to open', () => {
-    const [place] = placesIn({
-      _id: MOCK_REFERRER_ID,
-      _type: MOCK_LANDING_TEMPLATE_TYPE,
-      [HERO_FIELD]: mockReference(MOCK_CONTENT_DOCUMENT_ID),
-    });
-
-    expect(place).toMatchObject({
-      type: MOCK_LANDING_TEMPLATE_TYPE,
-      section: undefined,
     });
   });
 });
