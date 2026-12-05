@@ -128,7 +128,8 @@ URLs carry no locale prefix (next-intl `localePrefix: 'never'`).
   More on a Postgres site, for a viewer who may edit its content (see
   [content editor](./content-editor.md)).
 - **Owner dashboard**: `/dashboard` and its Look, Voice, Features,
-  Languages, Domain, Email, Studio and Help pages. The sidebar ends with a
+  Languages, Domain, Email, Studio and Help pages; an editor is not shown
+  Look, Voice or Features ([tenant access](./tenant-access.md)). The sidebar ends with a
   Support section holding Help on every plan (see [support](./support.md)). `/dashboard/select-tenant` is a
   picker for a user with several workspaces: rows sorted by name, each with
   its domain and "role · plan" (role hidden for a SUPERADMIN's virtual

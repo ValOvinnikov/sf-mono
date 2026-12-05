@@ -30,5 +30,7 @@ export const useCanTakeContentAction = () => {
     canTakeContentAction(viewer, type, action);
 };
 
+export const useCanManage = () => useContext(ContentViewerContext).canManage;
+
 export const useViewOnlySection = (type: string) =>
   viewOnlySectionOf(useContext(ContentViewerContext), type);

@@ -54,6 +54,7 @@ export default async function DashboardOverviewPage() {
         sampleContent: sampleContentFor(tenant, viewer),
       }}
       canUpgrade={canOfferUpgrade(tenant, viewer)}
+      canManage={viewer.canManage}
       usage={{
         links: {
           languages: adminRoutes.dashboardLanguages(),
