@@ -83,6 +83,7 @@ describe(listMembersPendingStudioAccess, () => {
       'an editor of a tenant still provisioning',
       async () => {
         const { id } = await insertTestTenant(db(), {
+          ...MOCK_SANITY_CONTENT_STORE,
           provisioningStatus: TENANT_PROVISIONING_STATUS.PROVISIONING,
         });
         return insertEditor({}, id);
