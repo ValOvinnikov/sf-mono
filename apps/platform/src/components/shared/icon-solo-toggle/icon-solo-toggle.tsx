@@ -3,6 +3,7 @@
 import { Toggle } from '@base-ui/react/toggle';
 import type { TRegisteredIconName } from '@platform/components/shared/icon';
 import { IconSoloControl } from '@platform/components/shared/icon-solo-control';
+import type { IWithClassName } from '@shinefold/config/types';
 
 export type TIconSoloToggleProps = {
   ariaLabel: string;
@@ -11,8 +12,8 @@ export type TIconSoloToggleProps = {
   isPressed: boolean;
   onPressedChange: (isPressed: boolean) => void;
   isTooltipEndAligned?: boolean;
-  className?: string;
-};
+  isPlain?: boolean;
+} & IWithClassName;
 
 export const IconSoloToggle = ({
   isPressed,

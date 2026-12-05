@@ -40,10 +40,11 @@ const DataTableShellParts = {
 
 type TDataTableShellProps<TItem> = Omit<
   TDataTableShellTableProps<TItem>,
-  'isStacked'
+  'isStacked' | 'hasPhoneRowLink'
 > & {
   emptyMessage: string;
   isStacked?: boolean;
+  hasPhoneRowLink?: boolean;
   children?: TCompoundChildren<typeof DataTableShellSlots>;
 };
 
@@ -51,6 +52,7 @@ const DataTableShellRoot = <TItem,>({
   items,
   emptyMessage,
   isStacked = false,
+  hasPhoneRowLink = false,
   children,
   ...table
 }: TDataTableShellProps<TItem>) => {
@@ -69,6 +71,7 @@ const DataTableShellRoot = <TItem,>({
             <DataTableShellTable
               items={items}
               isStacked={isStacked}
+              hasPhoneRowLink={hasPhoneRowLink}
               {...table}
             />
           ) : (

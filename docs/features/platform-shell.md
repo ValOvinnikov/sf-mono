@@ -83,11 +83,15 @@ URLs carry no locale prefix (next-intl `localePrefix: 'never'`).
   and the archived toggle sit above the table's card. When the card is
   narrower than 768px (a phone, or a tablet with the sidebar rail) the table
   uses `DataTableShell`'s stacked layout (`isStacked`): no column headers and
-  no sideways scroll, each tenant a compact row — avatar with the name over
-  its domain (and the matched domain, when there is one), then plan, status
-  and created date on one line, then Pin and a 44px-tall Manage on a line of
-  their own (Manage alone sits beside the name for an archived tenant). A
-  long name or domain is cut with an ellipsis. Sorting is offered only while
+  no sideways scroll, each tenant a compact two-line row — avatar with the
+  name over its domain (and the matched domain, when there is one) with the
+  pin at the right end, then plan, status and created date. The stacked
+  table sets `hasPhoneRowLink`, so the whole row is one link: Manage is not
+  shown but still covers the row, and a tap anywhere but the pin opens the
+  tenant (middle-click or ⌘-click opens a new tab); a screen reader still
+  hears one link and the pin. An archived tenant's row has no pin. A
+  long name or domain is cut with an ellipsis. At 768px and wider rows are
+  not links, so a domain can still be selected and copied. Sorting is offered only while
   the table keeps its columns; a stacked table keeps the chosen order.
 - **Pinned tenants**, on `/tenants`: each operator keeps their own pins, and
   nobody else sees them. Every row of a tenant that is not archived has a pin
@@ -97,10 +101,14 @@ URLs carry no locale prefix (next-intl `localePrefix: 'never'`).
   table, absent when there are none: avatar, name, primary domain, plan and
   status, in name order, whatever the table's page, sort or search. A tile
   opens the same destination as that tenant's Manage button and carries its
-  own unpin button. Collapsed, the section is exactly one row of tiles; when
+  own unpin button. The pin on a tile, and on a phone row, is a plain icon
+  with no border or fill: filled when pinned, outline when not, with a 44px
+  touch target. Collapsed, the section is exactly one row of tiles; when
   the pins do not fit, "Show all N" expands it to a wrapping grid and becomes
   "Show less", and it opens collapsed on every load. On a phone the tiles are
-  one row that swipes sideways, with no "Show all". Pinning and unpinning
+  one row that swipes sideways with no visible scrollbar and no "Show all",
+  each tile four-fifths of the row (two-fifths from 640px) so the next one
+  peeks in. Pinning and unpinning
   update the toggle and the tiles at once and keep the page, sort and search;
   a save that fails is undone on screen with a toast. A saved change is
   announced to assistive technology ("Pinned <name>" / "Unpinned <name>"), and

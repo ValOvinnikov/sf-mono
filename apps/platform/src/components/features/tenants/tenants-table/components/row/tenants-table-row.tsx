@@ -38,7 +38,8 @@ export const TenantsTableRow = ({ tenant }: TTenantsTableRowProps) => {
   const t = useTranslations('tenantsTable');
   const tPlan = useTranslations('planNames');
   const locale = useLocale();
-  const { tname, lines, name, domain, actions } = tenantsTableRowVariants();
+  const { tname, lines, name, domain, actions, manage } =
+    tenantsTableRowVariants();
   const {
     name: tenantName,
     primaryDomain,
@@ -85,7 +86,7 @@ export const TenantsTableRow = ({ tenant }: TTenantsTableRowProps) => {
           <LinkButton
             href={tenantManageHref(tenant)}
             buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY, size: SIZE.SM }}
-
+            className={manage()}
             ariaLabel={t('manageAriaLabel', { tenantName })}
             hasArrow={true}
           >

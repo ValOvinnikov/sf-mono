@@ -16,6 +16,7 @@ export type TIconSoloButtonProps = IWithClassName & {
   icon: TRegisteredIconName;
   onClick: () => void;
   isDisabled?: boolean;
+  isPlain?: boolean;
   ref?: Ref<HTMLButtonElement>;
 };
 

@@ -8,3 +8,6 @@ export const boxOfButton = (name: string) =>
 
 export const isOnOneLine = (first: DOMRect, second: DOMRect) =>
   first.top < second.bottom && second.top < first.bottom;
+
+export const elementAtCentreOf = ({ x, y, width, height }: DOMRect) =>
+  document.elementFromPoint(x + width / 2, y + height / 2);

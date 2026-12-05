@@ -1,3 +1,4 @@
+import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { insetFocusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { tv } from '@platform/utils/tv/tv';
@@ -90,6 +91,15 @@ export const dataTableShellVariants = tv({
         ],
       },
     },
+    hasPhoneRowLink: {
+      true: {
+        row: [
+          '@max-3xl/data-table:group-data-stacked/table:relative',
+          "@max-3xl/data-table:group-data-stacked/table:[&_a]:after:absolute @max-3xl/data-table:group-data-stacked/table:[&_a]:after:inset-0 @max-3xl/data-table:group-data-stacked/table:[&_a]:after:content-['']",
+          '@max-3xl/data-table:group-data-stacked/table:[&_button]:relative @max-3xl/data-table:group-data-stacked/table:[&_button]:z-1',
+        ],
+      },
+    },
     phoneRole: {
       TITLE: {
         cell: [
@@ -99,7 +109,6 @@ export const dataTableShellVariants = tv({
       ACTION: {
         cell: [
           '@max-3xl/data-table:group-data-stacked/table:order-1 @max-3xl/data-table:group-data-stacked/table:shrink-0',
-          '@max-3xl/data-table:group-data-stacked/table:has-[:is(a,button)~:is(a,button)]:order-4 @max-3xl/data-table:group-data-stacked/table:has-[:is(a,button)~:is(a,button)]:basis-full',
         ],
       },
       DETAIL: {
@@ -110,4 +119,15 @@ export const dataTableShellVariants = tv({
       },
     },
   },
+  compoundVariants: [
+    {
+      phoneRole: DATA_TABLE_PHONE_ROLE.ACTION,
+      hasPhoneRowLink: false,
+      class: {
+        cell: [
+          '@max-3xl/data-table:group-data-stacked/table:has-[:is(a,button)~:is(a,button)]:order-4 @max-3xl/data-table:group-data-stacked/table:has-[:is(a,button)~:is(a,button)]:basis-full',
+        ],
+      },
+    },
+  ],
 });

@@ -28,6 +28,7 @@ export type TDataTableShellTableProps<TItem> = {
   columns: TDataTableShellColumn[];
   renderRow: (item: TItem) => ReactNode;
   isStacked: boolean;
+  hasPhoneRowLink: boolean;
 };
 
 export const DataTableShellTable = <TItem,>({
@@ -36,6 +37,7 @@ export const DataTableShellTable = <TItem,>({
   columns,
   renderRow,
   isStacked,
+  hasPhoneRowLink,
 }: TDataTableShellTableProps<TItem>) => {
   const hasWidths = columns.some(({ width }) => width);
   const { scrollRegion, table, thead, tbody, visuallyHidden } =
@@ -90,7 +92,11 @@ export const DataTableShellTable = <TItem,>({
         </thead>
         <tbody className={tbody()} role={stackedRole(ARIA_ROLE.ROWGROUP)}>
           <DataTableShellStackedProvider
-            stacked={{ columns: stackedColumns, hasPhoneTitle }}
+            stacked={{
+              columns: stackedColumns,
+              hasPhoneTitle,
+              hasPhoneRowLink,
+            }}
           >
             {items.map(renderRow)}
           </DataTableShellStackedProvider>

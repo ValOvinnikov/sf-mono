@@ -11,5 +11,10 @@ export const tenantsTableRowVariants = tv({
       'text-platform-12 text-platform-muted @max-3xl/data-table:truncate',
     ],
     actions: ['flex items-center gap-2'],
+    manage: [
+      '@max-3xl/data-table:absolute @max-3xl/data-table:inset-0 @max-3xl/data-table:h-auto @max-3xl/data-table:rounded-none',
+      '@max-3xl/data-table:border-transparent @max-3xl/data-table:bg-transparent @max-3xl/data-table:text-transparent @max-3xl/data-table:shadow-none',
+      '@max-3xl/data-table:opacity-0 @max-3xl/data-table:focus-visible:opacity-100',
+    ],
   },
 });

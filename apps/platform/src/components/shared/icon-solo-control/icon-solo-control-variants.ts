@@ -17,5 +17,11 @@ export const iconSoloControlVariants = tv({
     isInBar: {
       true: 'md:size-platform-control-compact lg:size-platform-control-compact',
     },
+    isPlain: {
+      true: [
+        'border-transparent bg-transparent hover:bg-transparent hover:text-platform-text',
+        'data-[pressed]:border-transparent data-[pressed]:bg-transparent data-[pressed]:hover:bg-transparent',
+      ],
+    },
   },
 });

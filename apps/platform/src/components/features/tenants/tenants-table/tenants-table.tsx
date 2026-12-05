@@ -72,6 +72,7 @@ export const TenantsTable = ({
       }
       ariaLabel={tView('title')}
       isStacked={true}
+      hasPhoneRowLink={true}
       columns={[
         ...Object.values(TENANT_SORT_COLUMN).map((column) => ({
           key: column,

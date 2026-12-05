@@ -663,7 +663,10 @@ tools you have are `loading.tsx`, `<Suspense>`, `cache`, `use`,
   right, `DETAIL`s share line two and wrap, an action cell holding two or
   more controls takes its own line under the details, and `HIDDEN` drops a
   value the stacked row shows elsewhere. A column with no role keeps a line
-  of its own. A class that must follow the stacked row rather than the
+  of its own. A list whose row opens one thing passes `hasPhoneRowLink`:
+  the row's one link covers the stacked row and every button sits above it,
+  and the action cell stays on line one however many controls it holds. Wide
+  rows are never links, so their text stays selectable. A class that must follow the stacked row rather than the
   window uses the card's container, `@max-3xl/data-table:` /
   `@3xl/data-table:`, never `max-md:`.
 - `DataTableShell.Toolbar` sits above the card on the page background at

@@ -59,6 +59,7 @@ export const PinnedTenantTile = ({
         tooltip={{ isEndAligned: true }}
         icon={ICONS.PIN}
         onClick={onUnpin}
+        isPlain={true}
         className={unpin()}
       />
     </li>

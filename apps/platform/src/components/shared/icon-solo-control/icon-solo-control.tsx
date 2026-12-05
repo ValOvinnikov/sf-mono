@@ -21,6 +21,7 @@ type TIconSoloControlProps = {
   icon: TRegisteredIconName;
   isTooltipEndAligned?: boolean;
   isInBar?: boolean;
+  isPlain?: boolean;
 } & IWithClassName;
 
 export const IconSoloControl = ({
@@ -30,6 +31,7 @@ export const IconSoloControl = ({
   icon,
   isTooltipEndAligned,
   isInBar,
+  isPlain,
   className,
 }: TIconSoloControlProps) => {
   const stop = useToolbarTabStop(ariaLabel);
@@ -45,6 +47,7 @@ export const IconSoloControl = ({
           aria-label={ariaLabel}
           className={iconSoloControlVariants({
             isInBar: isInBar || Boolean(stop),
+            isPlain,
             class: className,
           })}
           {...stop}

@@ -85,6 +85,7 @@ export const ContentListTable = ({
           translationLanguage && tLanguage(translationLanguage),
       })}
       isStacked={true}
+      hasPhoneRowLink={true}
       columns={columns}
       renderRow={(row) =>
         isRedirects ? (
