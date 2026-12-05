@@ -1,0 +1,12 @@
+export const MENU_LINK_DESTINATION = {
+  SITE_PAGE: 'SITE_PAGE',
+  WEB_ADDRESS: 'WEB_ADDRESS',
+  DELETED_PAGE: 'DELETED_PAGE',
+  NOT_SET: 'NOT_SET',
+} as const;
+
+export const MENU_ENTRY_LIST_SHAPE = {
+  MENU: 'MENU',
+  SUB_ITEMS: 'SUB_ITEMS',
+  SINGLE: 'SINGLE',
+} as const;

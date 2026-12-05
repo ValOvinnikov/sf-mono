@@ -1,7 +1,7 @@
 import { contentFieldAt } from '@platform/utils/content-field-at/content-field-at';
 import { startsWithContentPath } from '@platform/utils/content-path/content-path';
 import type { TReferencedDocuments } from '@platform/utils/reference-candidate/reference-candidate';
-import { sectionMembers } from '@platform/utils/section-members/section-members';
+import { publishSetMembers } from '@platform/utils/section-members/section-members';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 import {
   findContentType,
@@ -23,7 +23,7 @@ export const sectionProblemField = (
   referenced: TReferencedDocuments,
   path: TContentPath,
 ): TMaybeUndefined<TSectionProblemField> => {
-  const member = sectionMembers(document).find(
+  const member = publishSetMembers(document).find(
     ({ prefix }) =>
       path.length > prefix.length && startsWithContentPath(path, prefix),
   );

@@ -17,7 +17,7 @@ import {
 } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
-import { useTransition } from 'react';
+import { useCallback, useTransition } from 'react';
 
 export const REFUSAL_KEYS = {
   [CONTENT_DOCUMENT_REFUSAL.NOT_FOUND]: 'refusal.NOT_FOUND',
@@ -41,12 +41,15 @@ export const useNewContentFailureToast = () => {
   const t = useTranslations('contentList');
   const toast = useToast();
 
-  return (result: TNewContentFailure, failureKey: TNewContentFailureKey) =>
-    toast.error({
-      message: isOutcomeRefused(result)
-        ? t(REFUSAL_KEYS[result.reason])
-        : t(failureKey),
-    });
+  return useCallback(
+    (result: TNewContentFailure, failureKey: TNewContentFailureKey) =>
+      toast.error({
+        message: isOutcomeRefused(result)
+          ? t(REFUSAL_KEYS[result.reason])
+          : t(failureKey),
+      }),
+    [t, toast],
+  );
 };
 
 export const useNewContentDocument = (listPath: TMaybeUndefined<string>) => {

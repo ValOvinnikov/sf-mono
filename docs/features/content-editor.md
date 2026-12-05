@@ -65,6 +65,7 @@ rest of epic #8390.
 | ------------------------------------------- | ------------------------------------------------------- |
 | `/dashboard/content/media`                  | Media: the site's images, uploaded and opened           |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
+| `/dashboard/content/navigation`             | The site's `settings_navigation` document in its editor |
 | `/dashboard/content/pages`                  | The site's pages as a tree                              |
 | `/dashboard/content/pages/guides/<id>`      | A guide: its sidebar, with the chosen page previewed    |
 | `/dashboard/content/<section>`              | That section's list                                     |
@@ -74,9 +75,9 @@ rest of epic #8390.
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
 - The sidebar's Content section on a Postgres site holds Pages (`BOOK`), Posts
-  (`PEN`), Media (`CAMERA`) and then More, in the expanded sidebar, the
-  collapsed rail and the phone drawer alike; Media keeps its place after
-  Templates and before Navigation as those arrive. The sections with their own
+  (`PEN`), Media (`CAMERA`), Navigation (`MENU`) and then More, in the
+  expanded sidebar, the collapsed rail and the phone drawer alike; Media keeps
+  its place after Templates as those arrive. The sections with their own
   sidebar row are `CONTENT_NAV_SECTIONS` (`constants/content-nav.ts`), in
   sidebar order. A Sanity site keeps its Studio item there instead, and has
   none of them.
@@ -389,8 +390,9 @@ document still links to the one being removed.
   whenever the parameter appears, the same document included, then drops it
   from the address so a reload does not reveal it again. Following a link
   closes the dialog and leaves focus to the reveal; Close or Escape returns
-  focus to the More actions button that opened it. A place whose document has
-  no editor yet (the menu, until Navigation exists) is plain text. Copy is
+  focus to the More actions button that opened it. A menu place opens
+  Navigation with the item in view. A place whose document has no editor yet
+  (the footer) is plain text. Copy is
   `contentEditor.inUse`.
 
 ## Pages
@@ -986,6 +988,43 @@ publishes a document together with others can pass its own.
   lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
+
+### Navigation
+
+The Navigation section (`CONTENT_SECTION.NAVIGATION`) opens the site's one
+`settings_navigation` document directly, like Site details
+(`SINGLETON_EDITORS`); it has no list and no back link. Its editor is
+`NavigationEditorPage` → `NavigationEditorView`, titled "Menu", with the home
+page in the preview pane, and three cards:
+
+- **Menu:** the menu items as a sortable list (`MenuItemsField`,
+  `MenuEntryList`). A `linkRef` and a `linkRefWithSubItems` are both one menu
+  item. Each row shows the link's label and where it goes — "Page · {title}",
+  "Web address" with the external-link icon, or "{count} items under it" — and
+  a link whose page was deleted or trashed shows "The page it pointed to was
+  deleted" with "Fix". Opening an item shows its `link` document's own form in
+  place (`InPlaceDocument`), then "Under it" with its sub-items as a nested
+  list named "Under {title}" and "+ Add an item under {label}". "+ Add a menu
+  item" creates a new `link` draft (`createLinkAction`) and adds a plain
+  `linkRef` to it, or shows the create-failure toast; an item
+  that gains a sub-item becomes a `linkRefWithSubItems` with the same `_key`,
+  and turns back into a `linkRef` when its last sub-item goes, since
+  `subItems` holds at least one. Removing an item saves the open link forms
+  first (`useOpenListRows`, shared with module sections).
+- **Brand line:** the tagline's lines as a sortable list ("+ Add a line"),
+  noted "Shown beside your logo, one at a time.", and its separator.
+- **Header:** the header action, edited in place like a menu item, and "Show
+  the language switcher".
+
+Rows read each link's draft and its page from `loadMenuLinks`, and an open
+link form reports its edits back (`MenuLinksContext`) so the row follows the
+form. Publish publishes the navigation and every changed link in it
+(`publishNavigationAction`, through `publishSetCheckedBy`; the members come
+from `menuLinkMembers`). Before it writes, a changed link used by any other
+published document asks first: the shared-change dialog says "This link is
+also used in {count} other places" and lists each document with its kind
+(`sharedLinkChangesCheck`); it offers no copy. A problem in a link is named
+"{link label} · {field}" and opens that item in place at the field.
 
 ### Publishing a page with its sections
 

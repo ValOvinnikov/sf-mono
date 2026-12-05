@@ -22,6 +22,7 @@ type TSharedChangeDialogProps = {
   onPublishEverywhere: () => void;
   onCopy?: () => void;
   onClose: () => void;
+  hasKinds?: boolean;
 };
 
 export const SharedChangeDialog = ({
@@ -31,6 +32,7 @@ export const SharedChangeDialog = ({
   onPublishEverywhere,
   onCopy,
   onClose,
+  hasKinds = false,
 }: TSharedChangeDialogProps) => {
   const t = useTranslations('contentEditor.publish');
   const publishRef = useRef<TMaybeNull<HTMLButtonElement>>(null);
@@ -81,7 +83,11 @@ export const SharedChangeDialog = ({
               <Text variant="supporting">{t('updatesEverywhere')}</Text>
               <ul role={ARIA_ROLE.LIST} className={list()}>
                 {change.pages.map((page) => (
-                  <SharedChangePageRow key={page.id} page={page} />
+                  <SharedChangePageRow
+                    key={page.id}
+                    page={page}
+                    hasKind={hasKinds}
+                  />
                 ))}
               </ul>
             </div>

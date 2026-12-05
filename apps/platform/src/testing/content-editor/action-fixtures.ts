@@ -1,3 +1,4 @@
+import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
 import type { TPublishContent } from '@platform/server/content/publish-content-result';
 import type { TRevertContent } from '@platform/server/content/revert-content-result';
 import type {
@@ -11,6 +12,12 @@ const savedAtNextRevision = async ({ revision }: { revision: number }) => ({
   outcome: ACTION_OUTCOME.SUCCESS,
   revision: revision + 1,
 });
+
+export const mockDocumentCreated = (id: string) =>
+  ({
+    outcome: ACTION_OUTCOME.SUCCESS,
+    id,
+  }) as const satisfies TNewContentDocumentResult;
 
 export const MOCK_DRAFT_SAVED = {
   outcome: ACTION_OUTCOME.SUCCESS,

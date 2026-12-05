@@ -11,6 +11,9 @@ import { useTranslations } from 'next-intl';
 const SITE_DETAILS_TYPES =
   CONTENT_SECTION_EDITORS[CONTENT_SECTION.SITE_DETAILS].types;
 
+const NAVIGATION_TYPES =
+  CONTENT_SECTION_EDITORS[CONTENT_SECTION.NAVIGATION].types;
+
 export const useContentDocumentTitle = (
   document: TContentDocument,
   language: TLocaleIsoCode,
@@ -20,6 +23,10 @@ export const useContentDocumentTitle = (
 
   if (isOneOf(SITE_DETAILS_TYPES, document._type)) {
     return contentSectionName(tEditor, CONTENT_SECTION.SITE_DETAILS);
+  }
+
+  if (isOneOf(NAVIGATION_TYPES, document._type)) {
+    return tEditor('navigation.title');
   }
 
   return (
