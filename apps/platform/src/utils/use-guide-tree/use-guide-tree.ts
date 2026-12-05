@@ -1,3 +1,4 @@
+import type { TGuideTreeContext } from '@platform/context/guide-tree-context';
 import { useRouter } from '@platform/i18n/navigation';
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import type {
@@ -10,15 +11,9 @@ import { isOutcomeSuccess } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useRef, useTransition } from 'react';
 
-import type {
-  TGuideSidebarChoice,
-  TGuideSidebarContext,
-} from './guide-sidebar-context';
-
-export const useGuideSidebar = (
+export const useGuideTree = (
   guide: TPageTreeRow,
   { tenantId, isArchived }: TPageTreeTarget,
-  choice: TGuideSidebarChoice,
 ) => {
   const router = useRouter();
   const showFailure = useNewContentFailureToast();
@@ -35,8 +30,7 @@ export const useGuideSidebar = (
     });
 
   const root = forest[0] ?? guide;
-  const context: TGuideSidebarContext = {
-    ...choice,
+  const context: TGuideTreeContext = {
     ...edit,
     canEdit: !isArchived,
     chapters: root.children,

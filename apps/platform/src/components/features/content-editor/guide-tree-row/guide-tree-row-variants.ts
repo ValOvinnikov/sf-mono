@@ -4,7 +4,7 @@ import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-
 import { SELECTED_ROW_CLASSES } from '@platform/utils/selected-choice-classes/selected-choice-classes';
 import { tv } from '@platform/utils/tv/tv';
 
-export const guideSidebarRowVariants = tv({
+export const guideTreeRowVariants = tv({
   slots: {
     root: [
       'flex min-h-11 w-full min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-platform-control px-3 py-2 text-start md:min-h-9',
@@ -25,5 +25,22 @@ export const guideSidebarRowVariants = tv({
     isChosen: {
       true: { root: SELECTED_ROW_CLASSES },
     },
+    isCompact: {
+      true: {
+        root: ['gap-1.5 py-0 ps-0 pe-2 text-platform-13/[1.5] md:min-h-8.5'],
+      },
+    },
   },
+  compoundVariants: [
+    {
+      kind: GUIDE_ROW_KIND.GUIDE,
+      isCompact: true,
+      class: { root: ['ps-8.5 md:min-h-9'] },
+    },
+    {
+      kind: GUIDE_ROW_KIND.CHAPTER,
+      isCompact: true,
+      class: { root: ['md:min-h-9'] },
+    },
+  ],
 });

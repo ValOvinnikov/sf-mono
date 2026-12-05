@@ -1,5 +1,5 @@
 import { GuideSidebarTree } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-tree/guide-sidebar-tree';
-import type { TGuideSidebarChoice } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-context';
+import type { TGuideSidebarChoice } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-choice-context';
 import { Card } from '@platform/components/shared/card';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import type {

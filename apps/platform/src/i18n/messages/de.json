@@ -7440,6 +7440,24 @@
     "unpublishedPage": "{title}: {count, plural, one {# Sache} other {# Dinge}} beheben",
     "unpublishedShared": "{title}: ändert auch {count, plural, one {# andere Seite} other {# andere Seiten}}"
   },
+  "pagesPanel": {
+    "label": "Seiten in {title}",
+    "summary": "{count, plural, one {# Seite} other {# Seiten}}. Zum Sortieren ziehen.",
+    "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
+    "hide": "Seitenbereich ausblenden",
+    "show": "Seitenbereich einblenden",
+    "findLabel": "Seite in {title} finden",
+    "findPlaceholder": "Seite finden",
+    "noMatch": "Keine Seite hat diesen Titel.",
+    "showPagesOf": "Seiten von {title} einblenden",
+    "hidePagesOf": "Seiten von {title} ausblenden",
+    "addPageUnder": "Seite unter {title} hinzufügen",
+    "addPage": "Seite hinzufügen",
+    "newPage": "Neue Seite",
+    "changedCount": "{count, plural, one {# Seite geändert} other {# Seiten geändert}}",
+    "publishAll": "Alle veröffentlichen",
+    "close": "Schließen"
+  },
   "postEditor": {
     "editPost": "Beitrag bearbeiten",
     "tabsLabel": "Beitrag oder Details",

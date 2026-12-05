@@ -1,13 +1,13 @@
 'use client';
 
 import { Menu } from '@base-ui/react/menu';
-import { useGuideSidebarContext } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-context';
 import { Icon } from '@platform/components/shared/icon';
 import {
   MENU_SIDE_OFFSET,
   menuSurfaceVariants,
 } from '@platform/components/shared/menu-surface';
 import { MoreActionsMenu } from '@platform/components/shared/more-actions-menu';
+import { useGuideTreeContext } from '@platform/context/guide-tree-context';
 import { ICONS } from '@shinefold/config';
 import type { TMaybeNull } from '@shinefold/config/types';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
@@ -25,7 +25,7 @@ export const GuidePageMenu = ({ id, title }: TGuidePageMenuProps) => {
   const t = useTranslations('guide');
   const tList = useTranslations('contentList');
   const { chapters, nesting, titleOf, moveToChapter, claimMovedFocus } =
-    useGuideSidebarContext();
+    useGuideTreeContext();
   const triggerRef = useRef<TMaybeNull<HTMLButtonElement>>(null);
   const reasonId = useId();
   const chapterIds = chapters

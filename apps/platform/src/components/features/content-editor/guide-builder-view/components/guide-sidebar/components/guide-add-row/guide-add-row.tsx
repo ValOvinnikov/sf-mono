@@ -1,17 +1,16 @@
+import { GuideTitleBox } from '@platform/components/features/content-editor/guide-title-box';
 import { Button } from '@platform/components/shared/button';
-import { FormField } from '@platform/components/shared/form-field';
 import { Icon } from '@platform/components/shared/icon';
-import { TextInput } from '@platform/components/shared/text-input';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { GUIDE_ROW_KIND, type TGuideRowKind } from '@platform/constants/guide';
 import { ICON_SIZE } from '@platform/constants/icon';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { useGuideAddRow } from '@platform/utils/use-guide-add-row/use-guide-add-row';
 import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import { ICONS, SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
 import { guideAddRowVariants } from './guide-add-row-variants';
-import { useGuideAddRow } from './use-guide-add-row';
 
 export type TGuideAddRowProps = {
   parent: TPageTreeRow;
@@ -21,36 +20,18 @@ export type TGuideAddRowProps = {
 export const GuideAddRow = ({ parent, kind }: TGuideAddRowProps) => {
   const t = useTranslations('guide');
   const title = usePageTreeTitle()(parent);
-  const {
-    isOpen,
-    value,
-    error,
-    inputRef,
-    openerRef,
-    open,
-    onChange,
-    onKeyDown,
-    onPaste,
-  } = useGuideAddRow(parent.id);
+  const addRow = useGuideAddRow(parent.id);
+  const { isOpen, openerRef, open } = addRow;
   const isChapter = kind === GUIDE_ROW_KIND.CHAPTER;
   const { root } = guideAddRowVariants();
 
   return (
     <li className={root()}>
       {isOpen ? (
-        <FormField
+        <GuideTitleBox
           label={isChapter ? t('newChapter') : t('newPageIn', { title })}
-          hint={t('addHint')}
-          error={error}
-        >
-          <TextInput
-            ref={inputRef}
-            value={value}
-            onChange={onChange}
-            onKeyDown={onKeyDown}
-            onPaste={onPaste}
-          />
-        </FormField>
+          addRow={addRow}
+        />
       ) : (
         <Button
           ref={openerRef}

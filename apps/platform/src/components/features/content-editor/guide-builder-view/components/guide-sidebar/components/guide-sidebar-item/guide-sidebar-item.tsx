@@ -1,6 +1,6 @@
-import { GuidePageMenu } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-page-menu/guide-page-menu';
-import { GuideSidebarRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-row/guide-sidebar-row';
-import { useGuideSidebarContext } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-context';
+import { useGuideSidebarChoice } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-choice-context';
+import { GuidePageMenu } from '@platform/components/features/content-editor/guide-page-menu';
+import { GuideTreeRow } from '@platform/components/features/content-editor/guide-tree-row';
 import { usePageSiblingRow } from '@platform/components/features/content-editor/page-sibling-rows';
 import {
   SortableRowGrip,
@@ -8,6 +8,7 @@ import {
   type TSortableRowPosition,
 } from '@platform/components/shared/sortable-rows';
 import { GUIDE_ROW_KIND, type TGuideRowKind } from '@platform/constants/guide';
+import { useGuideTreeContext } from '@platform/context/guide-tree-context';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { isUntranslatedPage } from '@platform/utils/untranslated-page-tree/untranslated-page-tree';
 import { useTranslations } from 'next-intl';
@@ -29,7 +30,8 @@ export const GuideSidebarItem = ({
   children,
 }: TGuideSidebarItemProps) => {
   const t = useTranslations('pageTree');
-  const { canEdit, chosenId, onChoose } = useGuideSidebarContext();
+  const { canEdit } = useGuideTreeContext();
+  const { chosenId, onChoose } = useGuideSidebarChoice();
   const { title, isMovingHere, rowRef, rowStyle, classes, grip } =
     usePageSiblingRow(row);
   const { id } = row;
@@ -41,7 +43,7 @@ export const GuideSidebarItem = ({
     <li ref={rowRef} style={rowStyle} className={item()}>
       <div className={line()}>
         {canMove && <SortableRowGrip {...grip} />}
-        <GuideSidebarRow
+        <GuideTreeRow
           page={row}
           kind={kind}
           isChosen={id === chosenId}

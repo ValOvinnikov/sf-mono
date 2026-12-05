@@ -986,7 +986,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
-- **PARITY_BOARD**: `AI_MARK`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATE_EDITOR`, `TEMPLATE_FLOWS`, `TEMPLATES`
+- **PARITY_BOARD**: `AI_MARK`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `SECTION_BUILDER`, `TEMPLATE_EDITOR`, `TEMPLATE_FLOWS`, `TEMPLATES`
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
 - **AI_MARK_BOARD_PARITY_NAME**: `MARK_TEXT`=`"mark-text"`, `MARK_BRAND`=`"mark-brand"`, `MARK_ON_DARK`=`"mark-on-dark"`, `MARK_14`=`"mark-14"`, `MARK_16`=`"mark-16"`, `MARK_20`=`"mark-20"`, `MARK_24`=`"mark-24"`, `MARK_48`=`"mark-48"`, `SPINNER_14`=`"spinner-14"`, `SPINNER_18`=`"spinner-18"`, `SPINNER_24`=`"spinner-24"`
 - **AI_PUBLISH_BOARD_PARITY_NAME**: `MODE_AUTOMATIC`=`"mode-automatic"`, `MODE_ON_REQUEST`=`"mode-on-request"`, `MODE_OFF`=`"mode-off"`, `ASSIST_COUNT`=`"assist-count"`
@@ -1080,6 +1080,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/sample-part` — `apps/platform/src/constants/sample-part.ts`
 
 - **SAMPLE_PART**: `HEADER`=`"header"`, `FOOTER`=`"footer"`, `BRAND`=`"brand"`, `POST_CARD`=`"post-card"`, `POST_IMAGE`=`"post-image"`, `FAQ_ITEM`=`"faq-item"`, `FORM_FIELD`=`"form-field"`, `QUOTE_CARD`=`"quote-card"`, `CTA_BOX`=`"cta-box"`, `BUTTON`=`"button"`, `BUSY_BUTTON`=`"busy-button"`, `BREADCRUMBS`=`"breadcrumbs"`, `COOKIE_BUTTON`=`"cookie-button"`
+
+### `@platform/constants/section-builder-parity` — `apps/platform/src/constants/section-builder-parity.ts`
+
+- **SECTION_BUILDER_BOARD_PARITY_NAME**: `GUIDE_PANEL`=`"guide-panel"`, `GUIDE_PANEL_COLLAPSE`=`"guide-panel-collapse"`, `GUIDE_PANEL_EXPAND`=`"guide-panel-expand"`, `GUIDE_FIND`=`"guide-find"`, `GUIDE_TOP_ROW`=`"guide-top-row"`, `GUIDE_ROW`=`"guide-row"`, `GUIDE_ROW_CURRENT`=`"guide-row-current"`, `GUIDE_ADD_PAGE`=`"guide-add-page"`, `GUIDE_PUBLISH_ALL`=`"guide-publish-all"`
 
 ### `@platform/constants/segmented-control` — `apps/platform/src/constants/segmented-control.ts`
 

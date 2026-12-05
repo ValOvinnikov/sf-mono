@@ -45,6 +45,7 @@ export const PageEditorPage = async ({
       moduleUses,
       pageSite,
       guide,
+      pagesPanelTop,
       templateId,
       templateSections,
       siteColorMode,
@@ -69,6 +70,16 @@ export const PageEditorPage = async ({
         hasTemplateHero={Boolean(templateSections?.hero)}
         moduleUses={moduleUses}
         siteColorMode={siteColorMode}
+        pagesPanel={
+          pagesPanelTop && {
+            top: pagesPanelTop,
+            target: {
+              tenantId: tenant.id,
+              listPath,
+              isArchived: tenant.isArchived,
+            },
+          }
+        }
         guideCard={
           guide && (
             <GuideCard

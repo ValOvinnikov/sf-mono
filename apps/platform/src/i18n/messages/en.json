@@ -7440,6 +7440,24 @@
     "unpublishedPage": "{title}: fix {count, plural, one {# thing} other {# things}}",
     "unpublishedShared": "{title}: also changes {count, plural, one {# other page} other {# other pages}}"
   },
+  "pagesPanel": {
+    "label": "Pages in {title}",
+    "summary": "{count, plural, one {# page} other {# pages}}. Drag to reorder.",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "hide": "Hide the pages panel",
+    "show": "Show the pages panel",
+    "findLabel": "Find a page in {title}",
+    "findPlaceholder": "Find a page",
+    "noMatch": "No page has that title.",
+    "showPagesOf": "Show the pages of {title}",
+    "hidePagesOf": "Hide the pages of {title}",
+    "addPageUnder": "Add a page under {title}",
+    "addPage": "Add a page",
+    "newPage": "New page",
+    "changedCount": "{count, plural, one {# page changed} other {# pages changed}}",
+    "publishAll": "Publish all",
+    "close": "Close"
+  },
   "postEditor": {
     "editPost": "Edit post",
     "tabsLabel": "Post or details",

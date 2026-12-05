@@ -4,7 +4,7 @@ import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { planLandingRedirectWrites } from '@platform/server/content/landing-redirects/plan-landing-redirect-writes';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
-import { loadGuide } from '@platform/server/content-editor/load-guide';
+import { loadPageFamily } from '@platform/server/content-editor/load-page-family';
 import { changedGuidePages } from '@platform/utils/guide/guide';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { ACTION_OUTCOME } from '@shinefold/config';
@@ -45,7 +45,7 @@ export const publishGuideAction = async (
 
   const { revisions } = parsed.data;
   return catchPublishFailure({ tenantId, documentId: guideId }, async () => {
-    const guide = await loadGuide(tenant, guideId, '', undefined);
+    const guide = await loadPageFamily(tenant, guideId);
     if (!guide) return refuse(CONTENT_PUBLISH_REFUSAL.NOT_FOUND);
     const pages = changedGuidePages(guide).filter(({ id }) => id in revisions);
     if (!hasArrayGotItems(pages)) {

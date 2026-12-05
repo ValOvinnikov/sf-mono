@@ -7440,6 +7440,24 @@
     "unpublishedPage": "{title}: los {count, plural, one {# punt} other {# punten}} op",
     "unpublishedShared": "{title}: wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}"
   },
+  "pagesPanel": {
+    "label": "Pagina’s in {title}",
+    "summary": "{count, plural, one {# pagina} other {# pagina’s}}. Sleep om te ordenen.",
+    "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
+    "hide": "Paginapaneel verbergen",
+    "show": "Paginapaneel tonen",
+    "findLabel": "Een pagina zoeken in {title}",
+    "findPlaceholder": "Een pagina zoeken",
+    "noMatch": "Geen pagina heeft die titel.",
+    "showPagesOf": "Pagina’s van {title} tonen",
+    "hidePagesOf": "Pagina’s van {title} verbergen",
+    "addPageUnder": "Pagina toevoegen onder {title}",
+    "addPage": "Pagina toevoegen",
+    "newPage": "Nieuwe pagina",
+    "changedCount": "{count, plural, one {# pagina gewijzigd} other {# pagina’s gewijzigd}}",
+    "publishAll": "Alles publiceren",
+    "close": "Sluiten"
+  },
   "postEditor": {
     "editPost": "Bericht bewerken",
     "tabsLabel": "Bericht of details",

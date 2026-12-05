@@ -13,6 +13,19 @@ vi.mock('@platform/server/content/create-sub-page-action');
 vi.mock('@platform/server/content/move-page-action');
 vi.mock('@platform/server/content/rename-template-action');
 vi.mock('@platform/server/content/reorder-section-pages-action');
+vi.mock('@platform/server/content/list-reference-candidates-action');
+vi.mock('@platform/server/content/list-saved-links-action');
+vi.mock('@platform/server/content/publish-guide-action');
+vi.mock('@platform/server/content/resolve-rich-text-links-action');
+vi.mock('@platform/server/content/save-rich-text-link-action');
+vi.mock('@platform/server/content/media/get-field-images-action');
+vi.mock('@platform/server/content/media/list-media-action');
+vi.mock('@platform/server/content/media/record-media-upload-action', () => ({
+  recordMediaUploadAction: vi.fn(),
+}));
+vi.mock('@platform/server/content/save-pasted-rich-text-links-action', () => ({
+  savePastedRichTextLinksAction: vi.fn(),
+}));
 vi.mock('@platform/server/team/check-member-access-action');
 vi.mock('@platform/server/team/invite-team-member-action');
 vi.mock('@platform/server/team/remove-team-member-action');

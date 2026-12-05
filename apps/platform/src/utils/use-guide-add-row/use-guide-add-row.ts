@@ -1,6 +1,6 @@
-import { useGuideSidebarContext } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-context';
 import { KEY } from '@platform/constants/keyboard';
 import { SUB_PAGE_BATCH_MAX } from '@platform/constants/page-tree';
+import { useGuideTreeContext } from '@platform/context/guide-tree-context';
 import { MEDIA_TYPE } from '@shinefold/config';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { hasArrayGotItems, hasLength } from '@shinefold/utils/primitives';
@@ -23,7 +23,7 @@ const typedLines = (text: string) =>
 
 export const useGuideAddRow = (parentId: string) => {
   const t = useTranslations('guide');
-  const { addPages, isAdding } = useGuideSidebarContext();
+  const { addPages, isAdding } = useGuideTreeContext();
   const [isOpen, setIsOpen] = useState(false);
   const [value, setValue] = useState('');
   const [error, setError] = useState<TMaybeUndefined<string>>();
@@ -83,3 +83,5 @@ export const useGuideAddRow = (parentId: string) => {
     },
   };
 };
+
+export type TGuideAddRow = ReturnType<typeof useGuideAddRow>;

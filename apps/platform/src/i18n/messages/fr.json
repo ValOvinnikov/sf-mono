@@ -7440,6 +7440,24 @@
     "unpublishedPage": "{title} : {count, plural, one {# point à corriger} other {# points à corriger}}",
     "unpublishedShared": "{title} : modifie aussi {count, plural, one {# autre page} other {# autres pages}}"
   },
+  "pagesPanel": {
+    "label": "Pages de {title}",
+    "summary": "{count, plural, one {# page} other {# pages}}. Faites glisser pour réordonner.",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "hide": "Masquer le panneau des pages",
+    "show": "Afficher le panneau des pages",
+    "findLabel": "Trouver une page dans {title}",
+    "findPlaceholder": "Trouver une page",
+    "noMatch": "Aucune page n’a ce titre.",
+    "showPagesOf": "Afficher les pages de {title}",
+    "hidePagesOf": "Masquer les pages de {title}",
+    "addPageUnder": "Ajouter une page sous {title}",
+    "addPage": "Ajouter une page",
+    "newPage": "Nouvelle page",
+    "changedCount": "{count, plural, one {# page modifiée} other {# pages modifiées}}",
+    "publishAll": "Tout publier",
+    "close": "Fermer"
+  },
   "postEditor": {
     "editPost": "Modifier l’article",
     "tabsLabel": "Article ou détails",

@@ -1,10 +1,11 @@
 import { GuideAddRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-add-row/guide-add-row';
 import { GuideSidebarItem } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-item/guide-sidebar-item';
-import { GuideSidebarRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-row/guide-sidebar-row';
-import { useGuideSidebarContext } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-context';
+import { useGuideSidebarChoice } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-choice-context';
 import { guideSidebarVariants } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-variants';
+import { GuideTreeRow } from '@platform/components/features/content-editor/guide-tree-row';
 import { PageSiblingRows } from '@platform/components/features/content-editor/page-sibling-rows';
 import { GUIDE_ROW_KIND, type TGuideRowKind } from '@platform/constants/guide';
+import { useGuideTreeContext } from '@platform/context/guide-tree-context';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { isUntranslatedPage } from '@platform/utils/untranslated-page-tree/untranslated-page-tree';
 
@@ -17,8 +18,9 @@ export const GuideSidebarGroup = ({
   parent,
   kind,
 }: TGuideSidebarGroupProps) => {
-  const context = useGuideSidebarContext();
-  const { canEdit, onChoose } = context;
+  const context = useGuideTreeContext();
+  const { canEdit } = context;
+  const { onChoose } = useGuideSidebarChoice();
   const { id: parentId, children: rows } = parent;
   const isChapterList = kind === GUIDE_ROW_KIND.CHAPTER;
   const { list } = guideSidebarVariants({ isNested: !isChapterList });
@@ -29,7 +31,7 @@ export const GuideSidebarGroup = ({
       rows={rows}
       edit={context}
       renderOverlayRow={(row) => (
-        <GuideSidebarRow
+        <GuideTreeRow
           page={row}
           kind={kind}
           isChosen={false}

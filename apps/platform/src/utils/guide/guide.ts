@@ -8,6 +8,7 @@ import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { findPageTrail } from '@platform/utils/page-tree-placement/page-tree-placement';
 import { isUntranslatedPage } from '@platform/utils/untranslated-page-tree/untranslated-page-tree';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 
 const UNPUBLISHED_CHANGES: readonly TContentDocumentStatus[] = [
   CONTENT_DOCUMENT_STATUS.DRAFT,
@@ -22,8 +23,13 @@ export const guidePages = ({ children }: TPageTreeRow): TPageTreeRow[] =>
 const hasUnpublishedChanges = ({ status }: TPageTreeRow) =>
   UNPUBLISHED_CHANGES.includes(status);
 
-export const changedGuidePages = (guide: TPageTreeRow): TPageTreeRow[] =>
-  [guide, ...guidePages(guide)].filter(hasUnpublishedChanges);
+export const changedGuidePages = (
+  guide: TPageTreeRow,
+  liveStatuses: Readonly<Record<string, TContentDocumentStatus>> = {},
+): TPageTreeRow[] =>
+  [guide, ...guidePages(guide)].filter(({ id, status }) =>
+    UNPUBLISHED_CHANGES.includes(liveStatuses[id] ?? status),
+  );
 
 export const guideStatus = (guide: TPageTreeRow): TContentDocumentStatus =>
   guide.status !== CONTENT_DOCUMENT_STATUS.DRAFT &&
@@ -39,6 +45,16 @@ export const findGuideOf = (
   pageId: string,
 ): TMaybeUndefined<TPageTreeRow> =>
   findPageTrail(forest, pageId)?.find(isGuideTop);
+
+export const findPagesPanelTop = (
+  forest: readonly TPageTreeRow[],
+  pageId: string,
+): TMaybeUndefined<TPageTreeRow> => {
+  const trail = findPageTrail(forest, pageId);
+  const top = trail?.find(isGuideTop) ?? trail?.[0];
+
+  return top && hasArrayGotItems(top.children) ? top : undefined;
+};
 
 export const asGuideRow = (
   guide: TPageTreeRow,
