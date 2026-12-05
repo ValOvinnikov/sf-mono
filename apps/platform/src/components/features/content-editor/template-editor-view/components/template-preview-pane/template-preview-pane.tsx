@@ -4,19 +4,20 @@ import {
   ContentPreviewPane,
   type TPreviewFocus,
 } from '@platform/components/features/content-editor/content-preview-pane';
-import { PreviewPageChoice } from '@platform/components/features/content-editor/preview-page-choice';
+import {
+  PreviewPageChoice,
+  usePreviewPageChoice,
+} from '@platform/components/features/content-editor/preview-page-choice';
 import { useTemplateKindCopy } from '@platform/components/features/content-editor/template-editor-view/use-template-kind-copy';
 import { Card } from '@platform/components/shared/card';
 import { Heading } from '@platform/components/shared/heading';
 import { Text } from '@platform/components/shared/text';
 import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
-import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
 import type { TColorMode } from '@shinefold/config';
 import type { TTemplateType } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
 
 import { templatePreviewPaneVariants } from './template-preview-pane-variants';
 
@@ -39,10 +40,7 @@ export const TemplatePreviewPane = ({
 }: TTemplatePreviewPaneProps) => {
   const t = useTranslations('templateEditor');
   const copy = useTemplateKindCopy(kind);
-  const untitled = useUntitledContentTitle();
-  const [firstPage] = pages;
-  const [pageId, setPageId] = useState(firstPage?.id);
-  const page = pages.find(({ id }) => id === pageId) ?? firstPage;
+  const { chosen: page, choose } = usePreviewPageChoice(pages);
   const { heading } = templatePreviewPaneVariants();
   const title = t('previewHeading');
 
@@ -61,7 +59,7 @@ export const TemplatePreviewPane = ({
     <ContentPreviewPane
       tenantId={tenantId}
       documentId={page.id}
-      pageTitle={page.title ?? untitled(page.type)}
+      pageTitle={page.title}
       siteColorMode={siteColorMode}
       focus={focus}
       savedAt={savedAt}
@@ -76,7 +74,7 @@ export const TemplatePreviewPane = ({
                 label={t('previewWith')}
                 pages={pages}
                 value={page.id}
-                onChange={setPageId}
+                onChange={choose}
               />
             )}
           </div>

@@ -4,10 +4,9 @@ import { TextLink } from '@platform/components/shared/text-link';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import type { TModuleUses } from '@platform/server/content-editor/module-uses';
 import {
-  contentEditorHref,
+  documentEditorHref,
   type TContentSectionPath,
 } from '@platform/utils/content-editor-routes/content-editor-routes';
-import { contentSectionOfType } from '@platform/utils/content-editor-section/content-editor-section';
 import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { getTranslations } from 'next-intl/server';
@@ -51,19 +50,15 @@ export const ModuleUsedOnCard = async ({
       <Card.Body>
         {hasArrayGotItems(places) ? (
           <ul role={ARIA_ROLE.LIST} className={list()}>
-            {places.map(({ id, type, label }) => {
-              const section = contentSectionOfType(type);
+            {places.map((place) => {
+              const href = documentEditorHref(sectionPath, place);
 
               return (
-                <li key={id}>
-                  {section ? (
-                    <TextLink
-                      href={contentEditorHref(sectionPath, section, id)}
-                    >
-                      {label}
-                    </TextLink>
+                <li key={place.id}>
+                  {href ? (
+                    <TextLink href={href}>{place.label}</TextLink>
                   ) : (
-                    label
+                    place.label
                   )}
                 </li>
               );

@@ -6,9 +6,13 @@ import {
 } from '@platform/constants/content-editor';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { GUIDE_SEARCH_PARAM, GUIDE_SEGMENT } from '@platform/constants/guide';
-import { isSingletonContentSection } from '@platform/utils/content-editor-section/content-editor-section';
+import {
+  contentSectionOfType,
+  isSingletonContentSection,
+} from '@platform/utils/content-editor-section/content-editor-section';
 import { withHrefSearchParam } from '@platform/utils/href-search-param/href-search-param';
 import { pagedPath } from '@platform/utils/pagination/pagination';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
 
 const dashboardContent = (section: TContentSection) =>
@@ -42,6 +46,15 @@ export const contentEditorHref = (
   isSingletonContentSection(section)
     ? sectionPath(section)
     : contentDocumentHref(sectionPath(section), documentId);
+
+export const documentEditorHref = (
+  sectionPath: TContentSectionPath,
+  { id, type }: { id: string; type: string },
+): TMaybeUndefined<string> => {
+  const section = contentSectionOfType(type);
+
+  return section && contentEditorHref(sectionPath, section, id);
+};
 
 export const contentFieldHref = (editorHref: string, fieldPathKey: string) =>
   hasLength(fieldPathKey)

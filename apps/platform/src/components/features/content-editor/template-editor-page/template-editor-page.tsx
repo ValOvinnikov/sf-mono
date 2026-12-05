@@ -7,13 +7,12 @@ import type { TEditableContentSection } from '@platform/constants/content-sectio
 import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
 import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
 import { loadTemplateEditor } from '@platform/server/content-editor/load-template-editor';
-import {
-  contentEditorHref,
-  contentSectionPathOf,
-} from '@platform/utils/content-editor-routes/content-editor-routes';
-import { contentSectionOfType } from '@platform/utils/content-editor-section/content-editor-section';
-import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
+import { contentSectionPathOf } from '@platform/utils/content-editor-routes/content-editor-routes';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import {
+  templateEditorHeading,
+  templatePageLinks,
+} from '@platform/utils/template-editor-page/template-editor-page';
 import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { notFound } from 'next/navigation';
@@ -49,7 +48,6 @@ export const TemplateEditorPage = async ({
     loadTemplateEditor(tenant, loaded.document),
     getTranslations('templateEditor'),
   ]);
-  const sectionPath = contentSectionPathOf(listPath);
   const [firstPage] = pages;
 
   const {
@@ -64,14 +62,7 @@ export const TemplateEditorPage = async ({
       hasPreviewPane={true}
       links={{
         ...links,
-        heading: {
-          badge: t('template'),
-          description: t('headingDescription', {
-            count: pages.length,
-            kind: t(`kinds.${kind}.one`),
-            kindPlural: t(`kinds.${kind}.other`),
-          }),
-        },
+        heading: templateEditorHeading(t, kind, pages.length),
         preview: firstPage ? previewHrefOf(firstPage.id) : links.preview,
       }}
       actions={{
@@ -81,19 +72,11 @@ export const TemplateEditorPage = async ({
     >
       <TemplateEditorView
         kind={kind}
-        pages={pages.map((page) => {
-          const pageSection = contentSectionOfType(page.type);
-
-          return {
-            ...page,
-            href:
-              pageSection &&
-              withContentLanguageParam(
-                contentEditorHref(sectionPath, pageSection, page.id),
-                languageTag,
-              ),
-          };
-        })}
+        pages={templatePageLinks(
+          pages,
+          contentSectionPathOf(listPath),
+          languageTag,
+        )}
         siteColorMode={siteColorMode}
         sections={{ moduleUses, inPlaceActions, pickerActions }}
       />

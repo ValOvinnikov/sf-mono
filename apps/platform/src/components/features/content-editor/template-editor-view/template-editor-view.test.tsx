@@ -1,4 +1,7 @@
-import { USED_ON_SHOWN_TITLES } from '@platform/constants/content-editor';
+import {
+  TEMPLATE_USED_BY_TEST_ID,
+  USED_ON_SHOWN_TITLES,
+} from '@platform/constants/content-editor';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import {
@@ -55,6 +58,7 @@ const [MOCK_FIRST_PAGE, MOCK_SECOND_PAGE] = mockTemplatePages(2);
 const MOCK_MANY_PAGES = mockTemplatePages(
   NAMED_PAST_LIMIT_COUNT + MOCK_MORE_PAGE_COUNT,
 );
+const MOCK_LIMIT_PAGES = mockTemplatePages(USED_ON_SHOWN_TITLES);
 const MOCK_HERO_TITLE = templateFaker.lorem.words(2);
 const MOCK_HERO = mockReferenceCandidate({
   type: MOCK_HERO_MODULE_TYPE,
@@ -110,7 +114,7 @@ const setup = ({
   }
 };
 
-const usedBy = () => screen.getByRole('definition');
+const usedBy = () => screen.getByTestId(TEMPLATE_USED_BY_TEST_ID);
 
 let restoreResizeObserver: () => void;
 let user: UserEvent;
@@ -174,6 +178,14 @@ describe(`<${TemplateEditorView.name}/>`, () => {
 
       expect(addSection).toBeInTheDocument();
     });
+  });
+
+  it('names every page up to three', async () => {
+    setup({ pages: MOCK_LIMIT_PAGES });
+    await frameOf(MOCK_LIMIT_PAGES[0]!);
+    const links = within(usedBy()).getAllByRole('link');
+
+    expect(links).toHaveLength(USED_ON_SHOWN_TITLES);
   });
 
   it('past three pages, names two and counts the rest', async () => {

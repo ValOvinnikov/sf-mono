@@ -4,9 +4,10 @@ import { mockSharedChangePage } from '@platform/testing/content-editor/shared-ch
 export const mockTemplatePage = (
   overrides: Partial<TTemplatePage> = {},
 ): TTemplatePage => {
-  const page = mockSharedChangePage(overrides);
+  const { href, ...pageOverrides } = overrides;
+  const page = mockSharedChangePage(pageOverrides);
 
-  return { href: `/${page.id}`, ...page, ...overrides };
+  return { ...page, href: 'href' in overrides ? href : `/${page.id}` };
 };
 
 export const mockTemplatePages = (count: number) =>

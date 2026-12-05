@@ -1,6 +1,13 @@
 import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view/content-editor-view';
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
+import {
+  CONTENT_SECTION,
+  TEMPLATE_USED_BY_TEST_ID,
+} from '@platform/constants/content-editor';
+import {
+  PARITY_BOARD,
+  PARITY_BOARD_PATH,
+  PARITY_GEOMETRY_PROPERTIES,
+} from '@platform/constants/parity';
 import {
   PREVIEW_DEVICE,
   type TPreviewDevice,
@@ -64,7 +71,6 @@ const {
 } = MOCK_TEMPLATE_EDITOR_BOARD_DOCUMENT;
 const KIND = PAGE_TEMPLATE_TYPE;
 const BELOW_HEADER_PROPERTIES = ['top'] as const;
-const PREVIEW_FRAME_PROPERTIES = ['left', 'top', 'width', 'height'] as const;
 const LIST_ROW_PROPERTIES = [
   ...BELOW_HEADER_PROPERTIES,
   'height',
@@ -144,7 +150,7 @@ describe(`<${TemplateEditorView.name}/> against the TemplateEditor board`, () =>
         },
         {
           name: NAME.USED_BY,
-          locator: page.getByRole('definition'),
+          locator: page.getByTestId(TEMPLATE_USED_BY_TEST_ID),
           skipped: BELOW_HEADER_PROPERTIES,
         },
         {
@@ -157,14 +163,14 @@ describe(`<${TemplateEditorView.name}/> against the TemplateEditor board`, () =>
         {
           name: NAME.PREVIEW_WITH,
           locator: page.getByTestId(PREVIEW_PAGE_CHOICE_TEST_ID),
-          skipped: PREVIEW_FRAME_PROPERTIES,
+          skipped: PARITY_GEOMETRY_PROPERTIES,
         },
         {
           name: NAME.PREVIEW_NOTE,
           locator: page.getByText(
             t('dimmedNote', { kind: t(`kinds.${KIND}.one`) }),
           ),
-          skipped: PREVIEW_FRAME_PROPERTIES,
+          skipped: PARITY_GEOMETRY_PROPERTIES,
         },
       ],
     });
