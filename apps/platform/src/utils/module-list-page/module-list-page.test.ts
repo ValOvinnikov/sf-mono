@@ -12,7 +12,7 @@ import {
   MOCK_CTA_MODULE_TYPE,
   MOCK_HERO_MODULE_TYPE,
 } from '@platform/testing/content-editor/page-editor-fixtures';
-import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-fixtures';
+import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-page-fixtures';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import { LOCALE_ISO_CODES, MODULE_KIND } from '@shinefold/config/constants';
 

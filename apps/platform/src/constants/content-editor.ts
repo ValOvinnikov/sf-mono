@@ -139,3 +139,5 @@ export const CONTENT_EDITOR_LOG = {
 } as const;
 
 export const NO_IDS: ReadonlySet<string> = new Set();
+
+export const USED_ON_SHOWN_TITLES = 3;

@@ -7,7 +7,11 @@ import type { TEditableContentSection } from '@platform/constants/content-sectio
 import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
 import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
 import { loadTemplateEditor } from '@platform/server/content-editor/load-template-editor';
-import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
+import {
+  contentEditorHref,
+  contentSectionPathOf,
+} from '@platform/utils/content-editor-routes/content-editor-routes';
+import { contentSectionOfType } from '@platform/utils/content-editor-section/content-editor-section';
 import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
@@ -41,17 +45,12 @@ export const TemplateEditorPage = async ({
   );
   if (!kind) notFound();
 
-  const [{ kinds, templates, samplePages, moduleUses, siteColorMode }, t] =
-    await Promise.all([
-      loadTemplateEditor(tenant, loaded.document),
-      getTranslations('templateEditor'),
-    ]);
-  const hrefOf = (templateId: string) =>
-    withContentLanguageParam(
-      contentDocumentHref(listPath, templateId),
-      languageTag,
-    );
-  const [firstSample] = samplePages;
+  const [{ pages, moduleUses, siteColorMode }, t] = await Promise.all([
+    loadTemplateEditor(tenant, loaded.document),
+    getTranslations('templateEditor'),
+  ]);
+  const sectionPath = contentSectionPathOf(listPath);
+  const [firstPage] = pages;
 
   const {
     publishSet: { publish },
@@ -66,11 +65,14 @@ export const TemplateEditorPage = async ({
       links={{
         ...links,
         heading: {
-          title: t('title'),
-          description: t('description'),
-          crumb: t(`kinds.${kind}.name`),
+          badge: t('template'),
+          description: t('headingDescription', {
+            count: pages.length,
+            kind: t(`kinds.${kind}.one`),
+            kindPlural: t(`kinds.${kind}.other`),
+          }),
         },
-        preview: firstSample ? previewHrefOf(firstSample.id) : links.preview,
+        preview: firstPage ? previewHrefOf(firstPage.id) : links.preview,
       }}
       actions={{
         ...viewProps.actions,
@@ -79,21 +81,20 @@ export const TemplateEditorPage = async ({
     >
       <TemplateEditorView
         kind={kind}
-        tabs={kinds.flatMap(({ type, templates: [first] }) =>
-          first
-            ? [
-                {
-                  type,
-                  href: hrefOf(type === kind ? documentId : first.id),
-                },
-              ]
-            : [],
-        )}
-        templates={templates.map((template) => ({
-          ...template,
-          href: hrefOf(template.id),
-        }))}
-        preview={{ samplePages, siteColorMode }}
+        pages={pages.map((page) => {
+          const pageSection = contentSectionOfType(page.type);
+
+          return {
+            ...page,
+            href:
+              pageSection &&
+              withContentLanguageParam(
+                contentEditorHref(sectionPath, pageSection, page.id),
+                languageTag,
+              ),
+          };
+        })}
+        siteColorMode={siteColorMode}
         sections={{ moduleUses, inPlaceActions, pickerActions }}
       />
     </ContentEditorView>

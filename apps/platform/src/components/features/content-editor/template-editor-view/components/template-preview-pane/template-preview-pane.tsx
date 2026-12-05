@@ -4,14 +4,17 @@ import {
   ContentPreviewPane,
   type TPreviewFocus,
 } from '@platform/components/features/content-editor/content-preview-pane';
-import type { TTemplatePreview } from '@platform/components/features/content-editor/template-editor-view/template-editor-types';
+import { PreviewPageChoice } from '@platform/components/features/content-editor/preview-page-choice';
 import { useTemplateKindCopy } from '@platform/components/features/content-editor/template-editor-view/use-template-kind-copy';
 import { Card } from '@platform/components/shared/card';
 import { Heading } from '@platform/components/shared/heading';
-import { OptionSelect } from '@platform/components/shared/option-select';
 import { Text } from '@platform/components/shared/text';
+import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
+import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
+import type { TColorMode } from '@shinefold/config';
 import type { TTemplateType } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import { hasArrayGotMultipleItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 
@@ -20,7 +23,8 @@ import { templatePreviewPaneVariants } from './template-preview-pane-variants';
 type TTemplatePreviewPaneProps = {
   kind: TTemplateType;
   tenantId: string;
-  preview: TTemplatePreview;
+  pages: readonly TSharedChangePage[];
+  siteColorMode: TColorMode;
   focus: TPreviewFocus;
   savedAt: TMaybeUndefined<Date>;
 };
@@ -28,28 +32,26 @@ type TTemplatePreviewPaneProps = {
 export const TemplatePreviewPane = ({
   kind,
   tenantId,
-  preview: { samplePages, siteColorMode },
+  pages,
+  siteColorMode,
   focus,
   savedAt,
 }: TTemplatePreviewPaneProps) => {
   const t = useTranslations('templateEditor');
   const copy = useTemplateKindCopy(kind);
-  const [sampleId, setSampleId] = useState(samplePages[0]?.id);
-  const sample = samplePages.find(({ id }) => id === sampleId);
+  const untitled = useUntitledContentTitle();
+  const [firstPage] = pages;
+  const [pageId, setPageId] = useState(firstPage?.id);
+  const page = pages.find(({ id }) => id === pageId) ?? firstPage;
   const { heading } = templatePreviewPaneVariants();
-  const title = t('previewHeading', { kind: copy.kind });
+  const title = t('previewHeading');
 
-  if (!sample) {
+  if (!page) {
     return (
       <Card>
         <Card.Header title={title} />
         <Card.Body>
-          <Text variant="meta">
-            {t('noSamplePage', {
-              kind: copy.kind,
-              kindPlural: copy.kindPlural,
-            })}
-          </Text>
+          <Text variant="meta">{t('noPage')}</Text>
         </Card.Body>
       </Card>
     );
@@ -58,8 +60,8 @@ export const TemplatePreviewPane = ({
   return (
     <ContentPreviewPane
       tenantId={tenantId}
-      documentId={sample.id}
-      pageTitle={sample.title ?? copy.name}
+      documentId={page.id}
+      pageTitle={page.title ?? untitled(page.type)}
       siteColorMode={siteColorMode}
       focus={focus}
       savedAt={savedAt}
@@ -69,15 +71,14 @@ export const TemplatePreviewPane = ({
             <Heading level={2} size="previewTitle">
               {title}
             </Heading>
-            <OptionSelect
-              aria={{ label: t('samplePage') }}
-              value={sample.id}
-              onChange={setSampleId}
-              options={samplePages.map(({ id, title: pageTitle }) => ({
-                value: id,
-                label: pageTitle ?? copy.name,
-              }))}
-            />
+            {hasArrayGotMultipleItems(pages) && (
+              <PreviewPageChoice
+                label={t('previewWith')}
+                pages={pages}
+                value={page.id}
+                onChange={setPageId}
+              />
+            )}
           </div>
         ),
         note: t('dimmedNote', { kind: copy.kind }),

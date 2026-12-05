@@ -5,6 +5,8 @@ import {
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
 import { TemplateHeroField } from '@platform/components/features/content-editor/template-editor-view/components/template-hero-field/template-hero-field';
+import { TemplateUsedBy } from '@platform/components/features/content-editor/template-editor-view/components/template-used-by/template-used-by';
+import type { TTemplatePage } from '@platform/components/features/content-editor/template-editor-view/template-editor-types';
 import { useTemplateKindCopy } from '@platform/components/features/content-editor/template-editor-view/use-template-kind-copy';
 import { Card } from '@platform/components/shared/card';
 import { Text } from '@platform/components/shared/text';
@@ -12,43 +14,35 @@ import { readReferenceMembers } from '@platform/utils/reference-value/reference-
 import {
   type TTemplateType,
   MODULES_FIELD,
+  TITLE_FIELD,
 } from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
 
 import { templateEditorCardsVariants } from './template-editor-cards-variants';
 
 type TTemplateEditorCardsProps = {
   kind: TTemplateType;
-  useCount: number;
-  templateChoice?: ReactNode;
+  pages: readonly TTemplatePage[];
 };
 
 export const TemplateEditorCards = ({
   kind,
-  useCount,
-  templateChoice,
+  pages,
 }: TTemplateEditorCardsProps) => {
   const t = useTranslations('templateEditor');
   const copy = useTemplateKindCopy(kind);
   const { document } = useContentDocumentForm();
   const sectionCount = readReferenceMembers(document[MODULES_FIELD]).length;
+  const { root, fields } = templateEditorCardsVariants();
 
   return (
-    <div className={templateEditorCardsVariants()}>
+    <div className={root()}>
       <Card>
-        <Card.Header
-          title={copy.name}
-          supportingText={
-            kind === 'template_post' ? t('postPlacement') : t('pagePlacement')
-          }
-          actions={
-            <Text variant="meta" as="span">
-              {copy.usedBy(useCount)}
-            </Text>
-          }
-        />
-        {templateChoice ? <Card.Body>{templateChoice}</Card.Body> : undefined}
+        <Card.Header title={t('template')} />
+        <Card.Body className={fields()}>
+          <ContentField path={[TITLE_FIELD]} />
+          <TemplateUsedBy pages={pages} />
+        </Card.Body>
       </Card>
       <Card>
         <Card.Header title={t('hero')} />
@@ -62,6 +56,9 @@ export const TemplateEditorCards = ({
             kind: copy.kind,
             kindPlural: copy.kindPlural,
           })}
+          supportingText={
+            kind === 'template_post' ? t('postPlacement') : t('pagePlacement')
+          }
           actions={
             <Text variant="meta" as="span">
               {t('sectionCount', { count: sectionCount })}
