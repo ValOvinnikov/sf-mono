@@ -26,6 +26,8 @@ export const menuSurfaceVariants = tv({
       insetFocusRingClasses(FOCUS_RING_GROUND.POPOVER_HOVER),
     ],
     itemIcon: ['flex-none text-platform-muted'],
+    itemText: ['flex min-w-0 flex-col'],
+    itemReason: ['text-platform-12 font-normal text-platform-muted'],
     separator: ['my-1 h-px bg-platform-popover-line'],
     groupLabel: [MENU_GROUP_LABEL_TYPE, 'px-2 pt-2 pb-1'],
     note: ['px-2 py-1.5'],
@@ -35,6 +37,11 @@ export const menuSurfaceVariants = tv({
       true: {
         item: ['text-platform-bad'],
         itemIcon: ['text-platform-bad'],
+      },
+    },
+    isLocked: {
+      true: {
+        item: ['cursor-default text-platform-muted'],
       },
     },
   },

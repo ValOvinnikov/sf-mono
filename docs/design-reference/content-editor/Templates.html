@@ -1548,10 +1548,252 @@
         border: 1px dashed var(--platform-control-line);
         border-radius: 4px;
       }
+
+      /* Templates: list, editor, preview */
+      .tpl {
+        display: grid;
+        grid-template-columns: 228px minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .rail-h {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 14px 6px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--platform-muted);
+      }
+      .rail-h + .rail-l {
+        padding-bottom: 6px;
+      }
+      .rail-sep {
+        height: 1px;
+        background: var(--platform-line-2);
+      }
+      .rail-i {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        min-height: 40px;
+        padding: 6px 14px;
+        border: 0;
+        background: transparent;
+        font-size: 13.5px;
+        color: var(--platform-text);
+        text-align: left;
+        cursor: pointer;
+      }
+      .rail-i:hover {
+        background: var(--platform-hover-tint);
+      }
+      .rail-i[aria-current='true'] {
+        background: var(--platform-selected-tint);
+        font-weight: 600;
+        box-shadow: inset 3px 0 0 var(--platform-selected-edge);
+      }
+      .rail-n {
+        font-size: 12px;
+        font-weight: 400;
+        color: var(--platform-muted);
+        white-space: nowrap;
+      }
+      .rail-i[aria-current='true'] .rail-n {
+        color: var(--platform-text);
+      }
+      .rail-f {
+        padding: 10px 14px 14px;
+      }
+      .rail-f .btn {
+        width: 100%;
+      }
+      .pv-with {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
+      .opts {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .opt {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 0.5px;
+        padding: 12px;
+        border: 1px solid var(--platform-control-line);
+        border-radius: 4px;
+        background: var(--platform-surface);
+        cursor: pointer;
+      }
+      .opt.on {
+        margin: 0;
+        border: 1.5px solid var(--platform-selected-line);
+        background: var(--platform-selected-tint);
+        box-shadow: 0 0 0 1px var(--platform-selected-edge);
+      }
+      .opt input {
+        width: 16px;
+        height: 16px;
+        margin: 2px 0 0;
+        flex: none;
+        accent-color: var(--platform-brand);
+      }
+      .opt-t {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .opt-d {
+        display: block;
+        margin-top: 2px;
+        font-size: 12.5px;
+        color: var(--platform-muted);
+      }
+      .opt.on .opt-d {
+        color: var(--platform-text);
+      }
+      .pg-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .pg-list li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 12px;
+        border: 1px solid var(--platform-line);
+        border-radius: 4px;
+        font-size: 13px;
+      }
+      /* Guide builder sidebar */
+      .gb {
+        list-style: none;
+        margin: 10px 0 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .gb-ch {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        min-height: 40px;
+        padding-right: 4px;
+        border-radius: 4px;
+      }
+      .gb-ch:hover {
+        background: var(--platform-surface-2);
+      }
+      .gb-fold {
+        width: 28px;
+        height: 28px;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--platform-muted);
+        cursor: pointer;
+      }
+      .gb-fold:hover {
+        background: var(--platform-hover-tint);
+      }
+      .gb-t {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--platform-text);
+      }
+      .gb-n {
+        font-size: 12px;
+        color: var(--platform-muted);
+        white-space: nowrap;
+      }
+      .gb-add {
+        width: 28px;
+        height: 28px;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid transparent;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--platform-muted);
+        cursor: pointer;
+      }
+      .gb-add:hover,
+      .gb-add.shown {
+        border-color: var(--platform-control-line);
+        background: var(--platform-surface);
+        color: var(--platform-text);
+      }
+      .gb-pg {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 36px;
+        margin-left: 32px;
+        padding-right: 8px;
+        border-radius: 4px;
+        font-size: 13.5px;
+      }
+      .gb-pg a {
+        flex: 1;
+        min-width: 0;
+        color: var(--platform-text);
+      }
+      .gb-pg[aria-current='true'] {
+        background: var(--platform-selected-tint);
+        box-shadow: inset 0 0 0 1px var(--platform-selected-edge);
+      }
+      .gb-new {
+        margin: 4px 0 6px 62px;
+      }
+      .gb-tools {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .gb-find {
+        position: relative;
+        flex: 1;
+        min-width: 0;
+      }
+      .gb-find .i {
+        position: absolute;
+        left: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--platform-muted);
+      }
+      .gb-find .inp {
+        padding-left: 32px;
+      }
     </style>
   </head>
   <body>
-    <div class="pf shell" style="min-height: 1060px">
+    <div class="pf shell" style="min-height: 1000px">
       <aside class="side" aria-label="Sidebar">
         <div class="brand">
           <div class="brand-row">
@@ -1755,338 +1997,387 @@
               <li><a href="#">Overview</a></li>
               <li>
                 <span class="crumb-sep" aria-hidden="true">&#8250;</span
-                ><a href="Templates.html">Templates</a>
-              </li>
-              <li>
-                <span class="crumb-sep" aria-hidden="true">&#8250;</span
-                ><span class="crumb-cur" aria-current="page">Blog post</span>
+                ><span class="crumb-cur" aria-current="page">Templates</span>
               </li>
             </ol>
           </nav>
         </header>
         <main class="content" data-parity-root>
-          <a class="btn btn-sm btn-ghost back" href="Templates.html"
-            ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 12H5M11 18l-6-6 6-6" /></svg
-            >Templates</a
-          >
           <div class="ph">
             <div class="ph-title">
-              <div class="ph-row"><h1>Templates</h1></div>
+              <div class="ph-row">
+                <h1 data-parity="page-title">Templates</h1>
+              </div>
               <p class="ph-desc">
-                The sections every page of one kind shares. Change them here and
-                every such page follows.
+                A template is a hero and sections that several pages share. Make
+                as many as you need, then choose one on a page.
               </p>
             </div>
             <div class="ph-actions">
-              <span class="meta" role="status" aria-live="polite"
-                >Draft saved 14:02</span
-              ><button class="btn btn-lg btn-primary" type="button">
-                Publish
-              </button>
+              <a
+                class="btn btn-lg btn-primary"
+                data-parity="new-template-button"
+                href="TemplateFlows.html"
+                ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M5 12h14" /></svg
+                >New template</a
+              >
             </div>
           </div>
-          <div class="seg" role="group" aria-label="Kind of page">
-            <button type="button" aria-pressed="false">Home</button
-            ><button type="button" aria-pressed="true">Blog post</button
-            ><button type="button" aria-pressed="false">Blog index</button
-            ><button type="button" aria-pressed="false">Topic</button
-            ><button type="button" aria-pressed="false">Topics index</button
-            ><button type="button" aria-pressed="false">Tag</button
-            ><button type="button" aria-pressed="false">Tags index</button
-            ><button type="button" aria-pressed="false">Page</button
-            ><button type="button" aria-pressed="false">Privacy</button
-            ><button type="button" aria-pressed="false">Legal</button>
-          </div>
-          <div class="cols">
-            <div class="stack">
-              <section class="card">
-                <div class="card-h">
-                  <div class="card-tg">
-                    <h2 class="card-t">Blog post</h2>
-                    <span class="card-d"
-                      >Each post's own title and body always come first. These
-                      sections follow them on every post.</span
-                    >
-                  </div>
-                  <div class="card-a">
-                    <span class="badge b-neutral nodot">Used by 24 posts</span>
-                  </div>
-                </div>
-              </section>
-              <section class="card">
-                <div class="card-h">
-                  <div class="card-tg"><h2 class="card-t">Hero</h2></div>
-                </div>
-                <div class="card-b">
-                  <p class="text" style="color: var(--platform-muted)">
-                    No hero on blog posts.
-                    <a class="link" href="ModulePicker.html">Choose one</a>
-                  </p>
-                </div>
-              </section>
-              <section class="card">
-                <div class="card-h">
-                  <div class="card-tg">
-                    <h2 class="card-t">Sections on every blog post</h2>
-                    <span class="card-d"
-                      >Owners only. An editor sees this page without the
-                      controls.</span
-                    >
-                  </div>
-                  <div class="card-a"><span class="meta">3 sections</span></div>
-                </div>
-                <div class="card-b slist">
-                  <ul class="slist">
-                    <li class="srow">
-                      <button
-                        class="grip"
-                        type="button"
-                        aria-label="Reorder Related posts"
-                      >
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                          <circle cx="9" cy="6" r="1.2" />
-                          <circle cx="15" cy="6" r="1.2" />
-                          <circle cx="9" cy="12" r="1.2" />
-                          <circle cx="15" cy="12" r="1.2" />
-                          <circle cx="9" cy="18" r="1.2" />
-                          <circle cx="15" cy="18" r="1.2" />
-                        </svg></button
-                      ><span class="srow-t">Related posts</span
-                      ><span class="srow-k">Posts</span
-                      ><button
-                        class="btn btn-xs"
-                        type="button"
-                        aria-label="Edit Related posts"
-                      >
-                        Edit
-                      </button>
-                    </li>
-                    <li class="srow">
-                      <button
-                        class="grip"
-                        type="button"
-                        aria-label="Reorder Get the newsletter"
-                      >
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                          <circle cx="9" cy="6" r="1.2" />
-                          <circle cx="15" cy="6" r="1.2" />
-                          <circle cx="9" cy="12" r="1.2" />
-                          <circle cx="15" cy="12" r="1.2" />
-                          <circle cx="9" cy="18" r="1.2" />
-                          <circle cx="15" cy="18" r="1.2" />
-                        </svg></button
-                      ><span class="srow-t">Get the newsletter</span
-                      ><span class="srow-k"></span
-                      ><span class="badge b-brand nodot">Used on 2 pages</span
-                      ><button
-                        class="btn btn-xs"
-                        type="button"
-                        aria-label="Edit Get the newsletter"
-                      >
-                        Edit
-                      </button>
-                    </li>
-                    <li class="srow">
-                      <button
-                        class="grip"
-                        type="button"
-                        aria-label="Reorder Start writing today"
-                      >
-                        <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                          <circle cx="9" cy="6" r="1.2" />
-                          <circle cx="15" cy="6" r="1.2" />
-                          <circle cx="9" cy="12" r="1.2" />
-                          <circle cx="15" cy="12" r="1.2" />
-                          <circle cx="9" cy="18" r="1.2" />
-                          <circle cx="15" cy="18" r="1.2" />
-                        </svg></button
-                      ><span class="srow-t">Start writing today</span
-                      ><span class="srow-k"></span
-                      ><span class="badge b-brand nodot">Used on 3 pages</span
-                      ><button
-                        class="btn btn-xs"
-                        type="button"
-                        aria-label="Edit Start writing today"
-                      >
-                        Edit
-                      </button>
-                    </li>
-                  </ul>
-                  <a class="add-row" href="ModulePicker.html"
-                    ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M12 5v14M5 12h14" /></svg
-                    >Add section</a
-                  >
-                </div>
-              </section>
+          <section class="card tcard" aria-label="Templates">
+            <div class="t-toolbar">
+              <div class="ff" style="flex: 0 1 220px">
+                <span class="ff-label" id="tl-k">Used for</span
+                ><button
+                  class="sel"
+                  data-parity="kind-filter"
+                  type="button"
+                  aria-haspopup="listbox"
+                  aria-labelledby="tl-k tl-kv"
+                >
+                  <span class="sel-v" id="tl-kv">All kinds of page</span
+                  ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </div>
+              <div class="ff t-search">
+                <label class="ff-label" for="tl-s">Search</label
+                ><input
+                  class="inp"
+                  data-parity="search"
+                  id="tl-s"
+                  placeholder="Search templates"
+                />
+              </div>
             </div>
-            <section class="card" aria-label="Preview">
-              <div class="card-h">
-                <div class="card-tg">
-                  <h2 class="card-t">Preview</h2>
-                  <span class="card-d">A sample post with this template.</span>
-                </div>
-                <div class="card-a">
-                  <button
-                    class="sel sel-compact"
-                    type="button"
-                    aria-haspopup="listbox"
-                    aria-label="Sample post: Pricing, explained"
-                  >
-                    <span class="sel-v">Pricing, explained</span
-                    ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="m6 9 6 6 6-6" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <div class="pv-stage">
-                <div class="pv-site" inert="">
-                  <div style="padding: 22px 18px 14px; opacity: 0.55">
-                    <div style="font-size: 20px; font-weight: 600">
-                      Pricing, explained
-                    </div>
-                    <div
-                      style="
-                        height: 8px;
-                        width: 92%;
-                        border-radius: 4px;
-                        background: #eef0f3;
-                        margin-top: 12px;
-                      "
-                    ></div>
-                    <div
-                      style="
-                        height: 8px;
-                        width: 84%;
-                        border-radius: 4px;
-                        background: #eef0f3;
-                        margin-top: 8px;
-                      "
-                    ></div>
-                    <div
-                      style="
-                        height: 8px;
-                        width: 60%;
-                        border-radius: 4px;
-                        background: #eef0f3;
-                        margin-top: 8px;
-                      "
-                    ></div>
-                  </div>
-                  <div
-                    style="padding: 14px 18px; border-top: 1px solid #eef0f3"
-                  >
-                    <div
-                      style="
-                        font-size: 13px;
-                        font-weight: 600;
-                        margin-bottom: 8px;
-                      "
-                    >
-                      Related posts
-                    </div>
-                    <div
-                      style="
-                        display: grid;
-                        grid-template-columns: repeat(2, minmax(0, 1fr));
-                        gap: 10px;
-                      "
-                    >
-                      <div
-                        style="
-                          height: 60px;
-                          border-radius: 8px;
-                          background: #eef0f3;
-                        "
-                      ></div>
-                      <div
-                        style="
-                          height: 60px;
-                          border-radius: 8px;
-                          background: #eef0f3;
-                        "
-                      ></div>
-                    </div>
-                  </div>
-                  <div
-                    style="
-                      margin: 0 18px 14px;
-                      padding: 14px;
-                      border-radius: 10px;
-                      background: #fbfbfd;
-                      border: 1px solid #e5e7eb;
-                      text-align: center;
-                    "
-                  >
-                    <div style="font-size: 14px; font-weight: 600">
-                      Get the newsletter
-                    </div>
-                    <div
-                      style="
-                        display: flex;
-                        gap: 6px;
-                        justify-content: center;
-                        margin-top: 8px;
-                      "
-                    >
-                      <span
-                        style="
-                          width: 150px;
-                          height: 26px;
-                          border: 1px solid #878f9d;
-                          border-radius: 6px;
-                          background: #fff;
-                        "
-                      ></span
-                      ><span
-                        style="
-                          font-size: 12px;
-                          font-weight: 600;
-                          padding: 5px 10px;
-                          border-radius: 6px;
-                          background: #12141a;
-                          color: #fff;
-                        "
-                        >Subscribe</span
+            <div class="tscroll">
+              <table class="t">
+                <thead>
+                  <tr>
+                    <th scope="col">Template</th>
+                    <th scope="col">Used for</th>
+                    <th scope="col">Used by</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="act">
+                      <span class="sr">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-parity="template-row">
+                    <td>
+                      <a
+                        class="t-title"
+                        data-parity="template-name"
+                        href="TemplateEditor.html"
+                        >Blog index</a
                       >
-                    </div>
-                  </div>
-                  <div
-                    style="
-                      margin: 0 18px 18px;
-                      padding: 18px 14px;
-                      border-radius: 10px;
-                      background: #12141a;
-                      color: #fff;
-                      text-align: center;
-                    "
-                  >
-                    <div style="font-size: 15px; font-weight: 600">
-                      Start writing today
-                    </div>
-                    <span
-                      style="
-                        display: inline-block;
-                        margin-top: 8px;
-                        font-size: 12px;
-                        font-weight: 600;
-                        padding: 6px 12px;
-                        border-radius: 8px;
-                        background: #ffc233;
-                        color: #12141a;
-                      "
-                      >Create your site</span
-                    >
-                  </div>
-                </div>
-                <p class="pv-note">
-                  The post's own content is dimmed. The template adds what
-                  follows it.
-                </p>
-              </div>
-            </section>
+                    </td>
+                    <td data-parity="template-kind">Blog index</td>
+                    <td data-parity="template-used-by">1 page</td>
+                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          data-parity="row-menu-button"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Blog index"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="12" cy="19" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="t-title" href="TemplateEditor.html"
+                        >Blog post</a
+                      >
+                    </td>
+                    <td>Blog posts</td>
+                    <td>24 posts</td>
+                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Blog post"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="12" cy="19" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="t-title" href="TemplateEditor.html"
+                        >Case study</a
+                      >
+                    </td>
+                    <td>Pages</td>
+                    <td>5 pages</td>
+                    <td><span class="badge b-warn">Changed</span></td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="true"
+                          aria-label="More actions for Case study"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="12" cy="19" r="1.3" />
+                          </svg>
+                        </button>
+                        <div
+                          class="menu"
+                          data-parity="row-menu"
+                          role="menu"
+                          aria-label="More actions for Case study"
+                          style="min-width: 180px"
+                        >
+                          <button
+                            class="menu-item"
+                            type="button"
+                            role="menuitem"
+                          >
+                            Rename</button
+                          ><button
+                            class="menu-item"
+                            type="button"
+                            role="menuitem"
+                          >
+                            Duplicate
+                          </button>
+                          <div class="menu-sep" role="separator"></div>
+                          <button
+                            class="menu-item danger"
+                            type="button"
+                            role="menuitem"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="t-title" href="TemplateEditor.html">Event</a>
+                    </td>
+                    <td>Pages</td>
+                    <td>Not used yet</td>
+                    <td><span class="badge b-neutral">Draft</span></td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Event"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="12" cy="19" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="t-title" href="TemplateEditor.html">Home</a>
+                    </td>
+                    <td>Home page</td>
+                    <td>1 page</td>
+                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Home"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="12" cy="19" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="t-title" href="TemplateEditor.html"
+                        >Landing page</a
+                      >
+                    </td>
+                    <td>Pages</td>
+                    <td>3 pages</td>
+                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Landing page"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="12" cy="19" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="t-title" href="TemplateEditor.html">Legal</a>
+                    </td>
+                    <td>Legal documents</td>
+                    <td>3 documents</td>
+                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Legal"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="12" cy="19" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="t-title" href="TemplateEditor.html">Privacy</a>
+                    </td>
+                    <td>Privacy documents</td>
+                    <td>2 documents</td>
+                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Privacy"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="12" cy="19" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="t-title" href="TemplateEditor.html">Tag</a>
+                    </td>
+                    <td>Tag pages</td>
+                    <td>18 tags</td>
+                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Tag"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="12" cy="19" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <a class="t-title" href="TemplateEditor.html">Topic</a>
+                    </td>
+                    <td>Topic pages</td>
+                    <td>6 topics</td>
+                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Topic"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="5" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="12" cy="19" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="t-foot">
+              <span data-parity="list-count">10 templates</span>
+            </div>
+          </section>
+          <div class="stack" style="gap: 8px; align-items: flex-start">
+            <p class="cap-note" style="margin: 0">
+              Board note: one plain list, as Modules is. No tabs and no groups.
+              A template's name opens its editor; New template makes another.
+            </p>
+            <p class="cap-note" style="margin: 0">
+              Board note: &#8220;Used for&#8221; says which kind of page can
+              choose the template. A site starts with one template for each
+              kind, already chosen on its pages.
+            </p>
+            <p class="cap-note" style="margin: 0">
+              Board note: Delete is refused while a page uses the template.
+              Phones: each template is one row with its kind and &#8220;Used
+              by&#8221; on a second line, as on the other lists.
+            </p>
           </div>
         </main>
       </div>
