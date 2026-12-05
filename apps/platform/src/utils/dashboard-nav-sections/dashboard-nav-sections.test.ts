@@ -63,7 +63,7 @@ describe(dashboardNavSections, () => {
     expect(labels).toContain(t('configurationSectionLabel'));
   });
 
-  it('links Pages, Posts, Modules, Templates, Media, Navigation, More for a Postgres site editor', () => {
+  it('links the six content sections and More for a Postgres site editor', () => {
     const [, content] = dashboardNavSections(
       t,
       EVERY_PLAN_PAGE,

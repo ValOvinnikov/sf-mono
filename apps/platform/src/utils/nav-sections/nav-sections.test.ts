@@ -144,7 +144,7 @@ describe(tenantNavSections, () => {
     expect(labels).toContain(t('configurationSectionLabel'));
   });
 
-  it('puts Pages, Posts, Modules, Templates, Media, Navigation, More in a Postgres site’s Content', () => {
+  it('puts the six content sections and More in a Postgres site’s Content', () => {
     const [, postgresContent] = tenantNavSections(
       t,
       MOCK_TENANT_ID,
