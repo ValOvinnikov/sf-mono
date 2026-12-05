@@ -75,6 +75,7 @@ describe(publishModuleAction, () => {
       MOCK_TENANT_ID,
       [{ id: MOCK_SECTION_ID, revision: MOCK_SECTION_REVISION }],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
   });
 

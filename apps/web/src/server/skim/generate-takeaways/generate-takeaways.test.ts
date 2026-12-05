@@ -1,8 +1,11 @@
 import { faker } from '@faker-js/faker';
-import type { ArticleText } from '@shinefold/config';
-import { SUMMARY_BLOCK_STYLE } from '@web/constants/generate-skim';
+import { type ArticleText, RICH_TEXT_STYLE } from '@shinefold/config';
+import {
+  SKIM_GENERATION_MODEL,
+  SUMMARY_BLOCK_STYLE,
+} from '@web/constants/generate-skim';
 
-import { generateTakeaways, SKIM_GENERATION_MODEL } from './generate-takeaways';
+import { generateTakeaways } from './generate-takeaways';
 
 faker.seed(6010);
 
@@ -24,7 +27,7 @@ const MOCK_BODY: ArticleText = [
   {
     _type: 'block',
     _key: faker.string.alphanumeric(8),
-    style: 'normal',
+    style: RICH_TEXT_STYLE.NORMAL,
     children: [
       {
         _type: 'span',
@@ -43,8 +46,6 @@ const MOCK_SDK_ERROR_MESSAGE = faker.lorem.sentence();
 
 describe(generateTakeaways, () => {
   beforeEach(() => {
-    parseMock.mockReset();
-    anthropicCtorMock.mockReset();
     parseMock.mockResolvedValue({
       parsed_output: { blocks: MOCK_SUMMARY_BLOCKS },
     });

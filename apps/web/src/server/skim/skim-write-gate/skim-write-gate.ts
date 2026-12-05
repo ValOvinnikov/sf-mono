@@ -35,10 +35,11 @@ const claimGeneration = async (
   postId: string,
   tenantId: string,
   tenant: TTenantContentContext,
+  assists: number,
 ): Promise<TSkimWriteGate> => {
   let claim: TMaybeNull<TAiAssistsClaim>;
   try {
-    claim = await queries.aiAssists.claimAiAssists(tenantId, 1);
+    claim = await queries.aiAssists.claimAiAssists(tenantId, assists);
   } catch (error) {
     logger.error(GENERATE_SKIM_LOG.CLAIM_FAILED, { postId, tenantId, error });
     return refuse(
@@ -57,6 +58,7 @@ const claimGeneration = async (
 export const gateSkimWrite = async (
   postId: string,
   { tenant, tenantId, isActive }: TTenantWriteContext,
+  assists = 1,
 ): Promise<TSkimWriteGate> => {
   if (!tenantId) {
     return { isAllowed: true, tenant, claim: null };
@@ -76,7 +78,7 @@ export const gateSkimWrite = async (
     return refuseInactive();
   }
 
-  return claimGeneration(postId, tenantId, tenant);
+  return claimGeneration(postId, tenantId, tenant, assists);
 };
 
 export const releaseSkimGeneration = async (

@@ -155,6 +155,7 @@ describe(copySectionsForPageAction, () => {
         { id: copiedModule()?._id, revision: MOCK_COPY_REVISION },
       ],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
     expect(
       recordedAuditEvents(vi.mocked(recordAuditEvent)).map(

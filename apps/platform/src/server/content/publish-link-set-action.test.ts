@@ -135,6 +135,7 @@ describe(publishLinkSetAction, () => {
         { id: MOCK_MENU_LINK_ID, revision: MOCK_SECTION_REVISION },
       ],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
   });
 
@@ -164,6 +165,7 @@ describe(publishLinkSetAction, () => {
         { id: MOCK_MENU_LINK_ID, revision: MOCK_SECTION_REVISION },
       ],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
   });
 

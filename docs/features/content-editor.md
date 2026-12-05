@@ -318,8 +318,12 @@ rest of epic #8390.
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer.
   When its card is narrower than 768px a row takes the shared phone row: the
   item, then its kind, "Deleted {time}" (or "Deleted by {name}, {time}", the
-  time again relative) and "Kept {n} more days" on one wrapped line, with
-  Restore and Delete forever on a line of their own below. Each row offers
+  time again relative, a long name wrapping) and "Kept {n} more days" on one
+  wrapped line, separated by middle dots, with Restore and Delete forever on
+  a line of their own below; when the two buttons wrap they share one width.
+  The list pages like the other content lists (`CONTENT_LIST_PAGE_SIZE`, the
+  `page` search parameter, "Showing {from}–{to} of {count}" beside the page
+  links once there is more than one page), while the header counts every item. Each row offers
   Restore and, for a viewer who can manage, Delete forever, each named with the
   row's title for a screen reader; the card header shows the item count beside
   Empty trash, which carries the `TRASH` icon. Both delete
@@ -729,13 +733,14 @@ and Publish as the standard view, laid out in two columns.
   under the topbar and the page does not scroll: the columns carry
   `data-viewport-pinned`, and the shell's `viewport-pinned` variant
   (`platform-theme.css`) pins `main` to the viewport whenever it holds one.
-  The header and the actions stay put; the writing card is the writing
-  column's full height, and the column scrolls on its own to the section
-  cards under it. In the card Title
-  and Introduction stay in place and the body editor takes the rest of the
-  height; a longer body scrolls inside its box under its toolbar (a long-form
-  `PortableTextEditor` scrolls its editable area). Shorter than 42rem the body
-  would show fewer than six lines, so the page scrolls as a whole instead.
+  The header and the actions stay put, and the writing column scrolls on its
+  own. The body starts at its minimum height (`min-h-60`, about eight lines)
+  and grows with its text, so "From the template" and "Sections after this
+  post" sit directly under a short post; inside the pinned column the body's
+  toolbar sticks flush to the column's top edge, offset by the column's ring
+  clearance (`--platform-scroll-column-inset`), so no text shows above it (the
+  `in-viewport-pinned` variant).
+  Shorter than 42rem the page scrolls as a whole instead.
 - From `lg` a side panel of cards sits beside it, a keyboard-focusable
   region named "Details" that scrolls on its own, each placing fields with
   `ContentDocumentCard`: Publishing (publish date, address, featured; its
@@ -1553,7 +1558,10 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   `text-platform-20`/`16`/`15` semibold, quotes indented behind a
   `platform-line` rule, with the toolbar sticky under the top bar and, below
   `lg`, under any sticky view tabs (the post's Post/Details tabs publish their height as
-  `--platform-sticky-view-tabs`). Lists show their bullets and numbers. In
+  `--platform-sticky-view-tabs`). While the text has focus the toolbar sticks
+  one focus-ring width lower, and the ring is drawn in two halves that meet at
+  the toolbar's bottom edge — top and sides on the toolbar, sides and bottom
+  on the text — so a stuck toolbar keeps the ring closed. Lists show their bullets and numbers. In
   the toolbar the arrow keys move between controls, Home and End jump to the
   first and last, and Escape returns to the text at its selection. Heading text is one line
   (`@portabletext/plugin-one-line`) in the compact shell at a text input's
@@ -1781,7 +1789,9 @@ for an array whose every member type is an object.
   type's preview field, else its first text field, else the type's title), its
   kind or problem on the right, and an `XS` Edit. Edit opens the member's form
   in place, labelled by the row title, and reads Close; one row is open at a
-  time. Remove sits in the open form's foot and asks nothing.
+  time. Remove sits in the open form's foot and asks nothing. Below 768px the
+  title takes its own line and the kind or problem wraps under it, so a long
+  title is never cut short beside the Move buttons.
 - "Add {item}" is a dashed row at the end that appends a member with a new
   `_key` and opens it; a list with several member types offers them in a menu.
   At the list's `max` rule Add is locked with "You can add up to {max}.";

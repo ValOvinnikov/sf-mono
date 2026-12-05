@@ -4,9 +4,11 @@ import {
   service,
   type TTenantContentContext,
 } from '@shinefold/service';
-import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
+import {
+  GENERATE_SKIM_LOG,
+  SKIM_GENERATION_MODEL,
+} from '@web/constants/generate-skim';
 import { draftSummary } from '@web/server/skim/draft-summary/draft-summary';
-import { SKIM_GENERATION_MODEL } from '@web/server/skim/generate-takeaways/generate-takeaways';
 import { saveSummaryDraft } from '@web/server/skim/save-summary-draft/save-summary-draft';
 import {
   gateSkimWrite,

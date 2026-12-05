@@ -1,3 +1,4 @@
+import { CONTENT_LIST_PAGE_SIZE } from '@platform/constants/content-list';
 import { CONTENT_TRASH_ITEM_KIND } from '@platform/constants/content-trash';
 import { deleteContentTrashItemForeverAction } from '@platform/server/content/delete-content-trash-item-forever-action';
 import { emptyContentTrashAction } from '@platform/server/content/empty-content-trash-action';
@@ -17,6 +18,7 @@ import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockRouterRefresh } from '@platform/testing/mock-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
@@ -36,6 +38,7 @@ vi.mock('@platform/server/content/empty-content-trash-action', () => ({
 }));
 
 const t = makeEnTranslator('contentTrash');
+const tList = makeEnTranslator('contentList');
 const RESTORE = t('restoreItem', { title: MOCK_LINK_TITLE });
 const DELETE_FOREVER = t('deleteForever');
 const DELETE_ITEM_FOREVER = t('deleteForeverItem', { title: MOCK_LINK_TITLE });
@@ -47,6 +50,7 @@ const setup = customRender(ContentTrashView, {
   tenantId: MOCK_TENANT_ID,
   rows: [mockContentTrashRow()],
   access: MOCK_OWNER_ACCESS,
+  paging: { page: 1, pageHref: adminRoutes.dashboardContentTrash },
 });
 
 describe(`<${ContentTrashView.name}/>`, () => {
@@ -229,5 +233,25 @@ describe(`<${ContentTrashView.name}/>`, () => {
 
     expect(empty).toBeInTheDocument();
     expect(emptyTrash).not.toBeInTheDocument();
+  });
+
+  it('pages a trash longer than one page and counts every item', () => {
+    const total = CONTENT_LIST_PAGE_SIZE + 1;
+    setup({
+      rows: Array.from({ length: total }, (_, index) =>
+        mockContentTrashRow({ id: String(index) }),
+      ),
+    });
+    const range = screen.getByText(
+      tList('showing', { from: 1, to: CONTENT_LIST_PAGE_SIZE, count: total }),
+    );
+    const count = screen.getByText(t('itemCount', { count: total }));
+    const next = screen.getByRole('link', {
+      name: makeEnTranslator('pagination')('next'),
+    });
+
+    expect(range).toBeInTheDocument();
+    expect(count).toBeInTheDocument();
+    expect(next).toHaveAttribute('href', adminRoutes.dashboardContentTrash(2));
   });
 });

@@ -105,6 +105,11 @@
   --platform-control-compact: 44px;
   --platform-view-tab: 44px;
   --platform-view-tab-border: 1px;
+  --platform-focus-ring-width: 5px;
+  --platform-scroll-column-inset: 0.25rem;
+  --platform-sticky-editor-top: calc(
+    var(--platform-topbar) + var(--platform-sticky-view-tabs, 0px)
+  );
   --platform-view-tabs: calc(
     var(--platform-view-tab) + var(--platform-view-tab-border)
   );
@@ -112,6 +117,8 @@
   --platform-look-index: 65px;
   --platform-spinner-loop: 3s;
   --platform-spinner-ease: cubic-bezier(0.6, 0, 0.3, 1);
+  /* The AI mark's 0.7-unit gap along the fold, as a share of its 5.5-unit half disc. */
+  --platform-ai-crease: 12.7%;
 }
 
 @media (width >= 48rem) {
@@ -487,11 +494,12 @@
   /* `--platform-focus-ground` is set per element by `focusRingClasses` and `insetFocusRingClasses`. */
   --shadow-platform-focus-ring:
     0 0 0 2px var(--platform-focus-ground),
-    0 0 0 4px var(--platform-focus-ring), 0 0 0 5px var(--platform-focus-edge);
+    0 0 0 4px var(--platform-focus-ring),
+    0 0 0 var(--platform-focus-ring-width) var(--platform-focus-edge);
   --inset-shadow-platform-focus-ring:
     inset 0 0 0 2px var(--platform-focus-ground),
     inset 0 0 0 4px var(--platform-focus-ring),
-    inset 0 0 0 5px var(--platform-focus-edge);
+    inset 0 0 0 var(--platform-focus-ring-width) var(--platform-focus-edge);
 }
 
 @theme {
@@ -500,6 +508,8 @@
   --animate-platform-spinner-lit: platform-spinner-lit
     var(--platform-spinner-loop) var(--platform-spinner-ease) infinite;
   --animate-platform-spinner-unlit: platform-spinner-unlit
+    var(--platform-spinner-loop) var(--platform-spinner-ease) infinite;
+  --animate-platform-ai-spinner-spark: platform-ai-spinner-spark
     var(--platform-spinner-loop) var(--platform-spinner-ease) infinite;
 
   @keyframes platform-spinner-orbit {
@@ -563,6 +573,35 @@
       border-radius: 50%;
     }
   }
+
+  @keyframes platform-ai-spinner-spark {
+    0%,
+    8% {
+      scale: 1;
+      rotate: 0deg;
+      opacity: 1;
+    }
+    34% {
+      scale: 0.6;
+      rotate: 90deg;
+      opacity: 0.6;
+    }
+    57% {
+      scale: 1.08;
+      rotate: 180deg;
+      opacity: 1;
+    }
+    80% {
+      scale: 0.6;
+      rotate: 270deg;
+      opacity: 0.6;
+    }
+    100% {
+      scale: 1;
+      rotate: 360deg;
+      opacity: 1;
+    }
+  }
 }
 
 @utility pb-safe-* {
@@ -571,10 +610,19 @@
   );
 }
 
-/* Below 42rem tall the post body would show fewer than six lines, so the page scrolls instead. */
+/* Below 42rem tall a pinned column leaves too little room to write in, so the page scrolls instead. */
 @custom-variant viewport-pinned {
   @media (width >= 64rem) and (height >= 42rem) {
     &:has([data-viewport-pinned]) {
+      @slot;
+    }
+  }
+}
+
+/* A sticky element inside a pinned column sticks to that column's top, which already sits under the topbar. */
+@custom-variant in-viewport-pinned {
+  @media (width >= 64rem) and (height >= 42rem) {
+    [data-viewport-pinned] & {
       @slot;
     }
   }

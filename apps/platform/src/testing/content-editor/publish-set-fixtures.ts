@@ -2,6 +2,7 @@ import type {
   TPublishSet,
   TPublishSetInput,
 } from '@platform/server/content/publish-set/publish-set-types';
+import { arrangePublishWrite } from '@platform/testing/content-editor/arrange-publish-write';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
@@ -22,7 +23,6 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import type { TContentDocumentUses } from '@shinefold/db/queries/content-documents';
-import { okResult } from '@shinefold/utils';
 
 const publishSetFaker = createMockFaker(8483);
 
@@ -79,6 +79,7 @@ type TPublishSetArrangement = {
   hasSectionDraft?: boolean;
   isSectionUntitled?: boolean;
   uses?: Record<string, TContentDocumentUses>;
+  write?: Parameters<typeof arrangePublishWrite>[1];
 };
 
 export const arrangePublishSetQueries = ({
@@ -87,6 +88,7 @@ export const arrangePublishSetQueries = ({
   hasSectionDraft = true,
   isSectionUntitled = false,
   uses = {},
+  write,
 }: TPublishSetArrangement = {}) => {
   const contentDocuments = vi.mocked(queries.contentDocuments);
   contentDocuments.getContentDocument.mockResolvedValue(
@@ -112,16 +114,8 @@ export const arrangePublishSetQueries = ({
   ]);
   contentDocuments.listContentDocumentUses.mockResolvedValue(uses);
   contentDocuments.listContentDocumentTranslations.mockResolvedValue([]);
-  contentDocuments.publishContentDocuments.mockImplementation(
-    async (_tenantId, listed) =>
-      okResult({
-        documents: listed.map(({ id, revision }) => ({
-          id,
-          revision: revision + 1,
-          before: undefined,
-          after: id === MOCK_SECTION_ID ? MOCK_SECTION_DOCUMENT : root,
-        })),
-        redirects: [],
-      }),
+  arrangePublishWrite(
+    (id) => (id === MOCK_SECTION_ID ? MOCK_SECTION_DOCUMENT : root),
+    write,
   );
 };

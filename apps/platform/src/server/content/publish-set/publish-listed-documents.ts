@@ -2,12 +2,16 @@ import 'server-only';
 
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { changedElsewhereValues } from '@platform/server/content/changed-elsewhere-values';
+import { publishWithRedirects } from '@platform/server/content/landing-redirects/publish-with-redirects';
+import type { TPublishRedirectFailure } from '@platform/server/content/publish-content-result';
 import { recordContentPublished } from '@platform/server/content/record-content-audit-event';
 import { revalidatePublished } from '@platform/server/content/revalidate-published';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
-import { queries } from '@shinefold/db';
 import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
-import type { TContentWriteRefusal } from '@shinefold/db/queries/content-documents';
+import type {
+  TContentWriteRefusal,
+  TRedirectWrites,
+} from '@shinefold/db/queries/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 
 import type { TPublishedSetDocument } from './publish-set-types';
@@ -30,6 +34,7 @@ type TListedDocumentsPublish = {
   userId: string;
   rootId: string;
   listed: readonly TPublishedSetDocument[];
+  redirects?: TRedirectWrites;
 };
 
 export const publishListedDocuments = async ({
@@ -37,19 +42,29 @@ export const publishListedDocuments = async ({
   userId,
   rootId,
   listed,
+  redirects: redirectWrites,
 }: TListedDocumentsPublish): Promise<
-  TResult<TPublishedSetDocument[], ReturnType<typeof writeRefusal>>
+  TResult<
+    TPublishedSetDocument[],
+    ReturnType<typeof writeRefusal> | TPublishRedirectFailure
+  >
 > => {
-  const published = await queries.contentDocuments.publishContentDocuments(
+  const published = await publishWithRedirects(
     tenantId,
-    listed,
     userId,
+    listed,
+    redirectWrites,
   );
-  if (!published.ok) return errorResult(writeRefusal(published.error));
+  if (!published.ok) {
+    const { error } = published;
+    return errorResult(Array.isArray(error) ? writeRefusal(error) : error);
+  }
 
   const { documents, redirects } = published.data;
   await Promise.all(
-    documents.map((document) => revalidatePublished(tenantId, document)),
+    [...documents, ...redirects].map((change) =>
+      revalidatePublished(tenantId, change),
+    ),
   );
   await recordContentPublished(tenantId, { rootId, documents, redirects });
   return okResult(documents.map(({ id, revision }) => ({ id, revision })));

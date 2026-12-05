@@ -1,7 +1,7 @@
 ---
 title: Landing tree
 status: built
-layers: [config, studio, service, web]
+layers: [config, studio, service, web, platform-app]
 code:
   - packages/config/src/constants/landing-page.ts
   - packages/config/src/constants/reserved-slug.ts
@@ -28,6 +28,7 @@ code:
   - apps/web/src/server/landing/**
   - apps/web/src/utils/redirect-moved-landing-page/**
   - apps/web/src/metadata/landing-page-metadata/**
+  - apps/platform/src/server/content/landing-redirects/**
 epics: []
 ---
 
@@ -35,7 +36,7 @@ epics: []
 
 ## What it does
 
-Landing pages are the site's free-form pages, and they nest: an editor puts a page under a parent to build sections such as `/modules/faq`. A section can show its own sidebar navigation and breadcrumbs while the header and footer stay the site's main navigation. When an editor moves or renames a published Landing page, the Studio adds a redirect from the old address so existing links keep working; editors can also add redirects by hand.
+Landing pages are the site's free-form pages, and they nest: an editor puts a page under a parent to build sections such as `/modules/faq`. A section can show its own sidebar navigation and breadcrumbs while the header and footer stay the site's main navigation. When an editor moves or renames a published Landing page, publishing it adds a redirect from the old address so existing links keep working — the Studio does it on a Sanity site and the platform on a Postgres site; editors can also add redirects by hand.
 
 ## Surfaces and routes
 
@@ -43,6 +44,7 @@ Landing pages are the site's free-form pages, and they nest: an editor puts a pa
 - **Studio** — Pages → Landing is a page tree: each page with children opens as "Page" plus a drag-orderable "Section pages" list (`@sanity/orderable-document-list`). Redirects live under Settings → Redirect.
 - **Platform** — on a Postgres site, More → Redirects lists every redirect with its from and to addresses, kind and who added it when; a manual one is edited and published there, and an automatic one is read-only, refused on save, publish and duplicate by the server, but can still be deleted (see [content-editor](./content-editor.md)).
 - Moving a page (slug or parent) and publishing it runs the wrapped Publish action, which writes the redirect before the publish.
+- On a Postgres site, publishing a moved page from its editor (alone or with its changed sections), including after a move in Pages, writes the same redirect changes in the platform, in the one statement that publishes the page.
 
 ## Data
 
@@ -70,10 +72,11 @@ Landing pages are the site's free-form pages, and they nest: an editor puts a pa
 - **Redirects cover Landing paths only.** When a Landing path finds no page, the site looks up redirects for that language: an exact source first, then the longest prefix redirect, carrying the rest of the path. Permanent answers 308, Temporary 307; otherwise the page 404s. A destination that is not a same-origin path is ignored.
 - A published page at the source always wins over a redirect (the Studio warns). A destination with no published page in that language is an error, as are a duplicate source, a redirect chain in either direction, a destination equal to the source, and `/` as a source.
 - On publishing a moved page, the Studio creates an automatic Permanent redirect from the old path (a prefix redirect when the page has descendants), rebases redirects that pointed under the old path, and deletes redirects whose source is now a live page or that would loop. If that write fails, the publish is cancelled with a "Not published" toast.
+- The platform plans the same changes from the published placement in Postgres, for a page published on its own, with its sections or as part of a guide: nothing for a page with no published copy, an unchanged address or an unpublished new parent. A redirect that changed since it was read, or any write that throws while redirects are attached (whatever its cause), publishes nothing and shows "Not published. The redirect from this page's old address couldn't be saved. Try publishing again." A refusal of the page itself takes precedence and shows as it would without redirects. When two pages published together disagree about an existing redirect, deleting it wins over retargeting it. Each created, changed and deleted redirect is revalidated on the site beside the page; a failed revalidation is logged and changes nothing.
 
 ## Dependencies
 
-- Layers: `config` (depth, reserved slugs, redirect status, redirect planning), `studio`, `service` (`service.pages.landing.v1`), `web`.
+- Layers: `config` (depth, reserved slugs, redirect status, redirect planning), `studio`, `service` (`service.pages.landing.v1`), `web`, `platform-app` (redirects on publish on a Postgres site, through `@shinefold/db`'s `readLandingPlacement` and `publishContentDocuments`).
 - Features: [page-types](./page-types.md), [section-pages-module](./section-pages-module.md) (cards for a page's children), [languages](./languages.md), [seo-and-feeds](./seo-and-feeds.md) (sitemap entries, metadata), [navigation](./navigation.md), [links](./links.md), [errors-and-404](./errors-and-404.md).
 - Env vars: none of its own.
 
@@ -89,12 +92,14 @@ Landing pages are the site's free-form pages, and they nest: an editor puts a pa
 - `apps/web/src/components/features/landing/section-navigation/section-navigation.tsx`
 - `apps/web/src/components/features/landing/adjacent-page-links/adjacent-page-links.tsx`
 - `apps/web/src/utils/redirect-moved-landing-page/redirect-moved-landing-page.ts`
+- `apps/platform/src/server/content/landing-redirects/plan-landing-redirect-writes.ts` and `publish-with-redirects.ts`
 
 ## Tests and stories
 
 - Studio: `validate-landing-parent`, `validate-landing-slug`, `validate-landing-slug-unique-among-siblings`, `validate-redirect-chain`, `validate-redirect-page`, `validate-setting-matches-default-language`, `is-inside-section`, `landing-parent-chain`, `page-tree` and `apply-landing-redirects` tests beside their sources.
 - Config: `plan-landing-redirects.test.ts` and `landing-paths.test.ts` in `content-model/landing-redirects/`.
 - Service: `packages/service/src/features/pages/landing/**/*.test.ts`, `landing-page-path.test.ts`.
+- Platform: `plan-landing-redirect-writes.test.ts` and `publish-with-redirects.test.ts` in `server/content/landing-redirects/`; the moved-page cases in `publish-content-action`, `publish-with-sections-action` and `publish-guide-action` tests; `revalidate-published.test.ts`; the "Not published" toast in `content-editor-view.lookups` and `guide-builder-view` tests.
 - Web: `landing-page.test.tsx`, `landing-module-renderer.test.tsx`, `landing-breadcrumbs.test.tsx`, `section-navigation.test.tsx`, `sidebar-nav.test.tsx`, `adjacent-page-links.test.tsx`, `redirect-moved-landing-page.test.ts`, `build-landing-page-metadata.test.ts`.
 - Stories: `landing-page-layout.stories.tsx`, `section-navigation.stories.tsx`, `sidebar-nav.stories.tsx`, `adjacent-page-links.stories.tsx`.
 

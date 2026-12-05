@@ -17,14 +17,13 @@ import {
   findSectionDocument,
   type TContentRevisionInput,
 } from './admit-content-revision-action';
-import { changedElsewhereValues } from './changed-elsewhere-values';
+import { planLandingRedirectWrites } from './landing-redirects/plan-landing-redirect-writes';
 import { checkDocumentPublish } from './publish-checks/check-document-publish';
 import type {
   TPublishContentRefusal,
   TPublishContentResult,
 } from './publish-content-result';
-import { recordContentPublished } from './record-content-audit-event';
-import { revalidatePublished } from './revalidate-published';
+import { publishListedDocuments } from './publish-set/publish-listed-documents';
 import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 export const publishContentAction = async (
@@ -87,31 +86,26 @@ export const publishContentAction = async (
         : undefined;
     if (checked && !checked.ok) return checked.error;
 
-    const published = await queries.contentDocuments.publishContentDocument(
+    const redirects = await planLandingRedirectWrites(
       tenant.id,
-      documentId,
-      revision,
-      membership.userId,
+      draft ? [draft.document] : [],
     );
-    if (!published.ok) {
-      return published.error
-        ? refusedOutcome(
-            CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE,
-            changedElsewhereValues(published.error),
-          )
-        : refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
-    }
-
-    await revalidatePublished(tenant.id, published.data);
-    await recordContentPublished(tenant.id, {
+    const published = await publishListedDocuments({
+      tenantId: tenant.id,
+      userId: membership.userId,
       rootId: documentId,
-      documents: [published.data],
-      redirects: [],
+      listed: [{ id: documentId, revision }],
+      redirects,
     });
+    if (!published.ok) return published.error;
+    const [publishedDocument] = published.data;
+    if (!publishedDocument) {
+      return refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
+    }
 
     return {
       outcome: ACTION_OUTCOME.SUCCESS,
-      revision: published.data.revision,
+      revision: publishedDocument.revision,
       problems: checked?.data ?? [],
     };
   } catch (error) {

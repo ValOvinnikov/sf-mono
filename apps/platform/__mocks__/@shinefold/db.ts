@@ -11,6 +11,9 @@ export const queries = {
     publishContentDocuments: vi.fn(),
     copyModulesForPage: vi.fn(),
   },
+  contentRules: {
+    readLandingPlacement: vi.fn(),
+  },
   contentAssets: {
     listContentAssetUses: vi.fn(),
   },

@@ -657,7 +657,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
 - **SANITY_BUILT_IN_TYPE**: `IMAGE`=`"image"`, `REFERENCE`=`"reference"`
 - **CONTENT_EDITOR_SEARCH_PARAM**: `FIELD`=`"field"`
-- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_CHECK_FAILED`=`"content_editor.publish_check_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `PAGE_LANGUAGES_FAILED`=`"content_editor.page_languages_failed"`, `MODULE_LIBRARY_FAILED`=`"content_editor.module_library_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `MATCHING_DRAFT_DISCARD_FAILED`=`"content_editor.matching_draft_discard_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `MATCH_SETTING_FAILED`=`"content_editor.match_setting_failed"`, `MATCH_SETTING_REFUSED`=`"content_editor.match_setting_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`, `POST_SEND_STATUS_FAILED`=`"content_editor.post_send_status_failed"`, `POST_SEND_NOW_FAILED`=`"content_editor.post_send_now_failed"`, `POST_TEST_SEND_FAILED`=`"content_editor.post_test_send_failed"`, `POST_SUMMARY_WRITE_FAILED`=`"content_editor.post_summary_write_failed"`, `POST_SUMMARY_WRITE_SKIPPED`=`"content_editor.post_summary_write_skipped"`, `CREATE_TRANSLATION_FAILED`=`"content_editor.create_translation_failed"`, `AUDIT_FAILED`=`"content_editor.audit_failed"`
+- **CONTENT_EDITOR_LOG**: `PUBLISH_FAILED`=`"content_editor.publish_failed"`, `PUBLISH_CHECK_FAILED`=`"content_editor.publish_check_failed"`, `PUBLISH_REDIRECT_FAILED`=`"content_editor.publish_redirect_failed"`, `PUBLISH_REFUSED`=`"content_editor.publish_refused"`, `UNPUBLISH_FAILED`=`"content_editor.unpublish_failed"`, `DISCARD_DRAFT_FAILED`=`"content_editor.discard_draft_failed"`, `REVALIDATE_ERROR`=`"content_editor.revalidate_error"`, `REVALIDATE_FAILED`=`"content_editor.revalidate_failed"`, `REVALIDATE_SKIPPED`=`"content_editor.revalidate_skipped"`, `REFERENCE_CANDIDATES_FAILED`=`"content_editor.reference_candidates_failed"`, `PAGE_LANGUAGES_FAILED`=`"content_editor.page_languages_failed"`, `MODULE_LIBRARY_FAILED`=`"content_editor.module_library_failed"`, `LOAD_DRAFT_FAILED`=`"content_editor.load_draft_failed"`, `SAVE_DRAFT_FAILED`=`"content_editor.save_draft_failed"`, `MATCHING_DRAFT_DISCARD_FAILED`=`"content_editor.matching_draft_discard_failed"`, `SAVE_DRAFT_REFUSED`=`"content_editor.save_draft_refused"`, `MATCH_SETTING_FAILED`=`"content_editor.match_setting_failed"`, `MATCH_SETTING_REFUSED`=`"content_editor.match_setting_refused"`, `PAGE_REORDER_FAILED`=`"content_editor.page_reorder_failed"`, `PAGE_MOVE_FAILED`=`"content_editor.page_move_failed"`, `PAGE_RANK_SKIPPED`=`"content_editor.page_rank_skipped"`, `RICH_TEXT_LINKS_FAILED`=`"content_editor.rich_text_links_failed"`, `RICH_TEXT_LINK_SAVE_FAILED`=`"content_editor.rich_text_link_save_failed"`, `POST_SEND_STATUS_FAILED`=`"content_editor.post_send_status_failed"`, `POST_SEND_NOW_FAILED`=`"content_editor.post_send_now_failed"`, `POST_TEST_SEND_FAILED`=`"content_editor.post_test_send_failed"`, `POST_SUMMARY_WRITE_FAILED`=`"content_editor.post_summary_write_failed"`, `POST_SUMMARY_WRITE_SKIPPED`=`"content_editor.post_summary_write_skipped"`, `CREATE_TRANSLATION_FAILED`=`"content_editor.create_translation_failed"`, `AUDIT_FAILED`=`"content_editor.audit_failed"`
 
 ### `@platform/constants/content-export` — `apps/platform/src/constants/content-export.ts`
 
@@ -831,7 +831,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/focus-ring` — `apps/platform/src/constants/focus-ring.ts`
 
 - **FOCUS_RING_GROUND**: `SIDE`, `BG`, `SURFACE`, `SURFACE_2`, `SURFACE_HEAD`, `POPOVER`, `POPOVER_HOVER`, `HOVER_TINT`, `THEME_TRACK`, `SELECTED_TINT`, `PILL_NEUTRAL`
-- **FOCUS_RING_TRIGGER**: `FOCUS_VISIBLE`, `LIST_HIGHLIGHTED`, `INNER_FOCUS_VISIBLE`, `EDITABLE_FOCUS_VISIBLE`
+- **FOCUS_RING_TRIGGER**: `FOCUS_VISIBLE`, `LIST_HIGHLIGHTED`, `INNER_FOCUS_VISIBLE`, `EDITABLE_FOCUS_VISIBLE`, `OWN_EDITABLE_FORCED_COLORS`
 
 ### `@platform/constants/get-started` — `apps/platform/src/constants/get-started.ts`
 
@@ -984,8 +984,9 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
-- **PARITY_BOARD**: `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
+- **PARITY_BOARD**: `AI_MARK`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
+- **AI_MARK_BOARD_PARITY_NAME**: `MARK_TEXT`=`"mark-text"`, `MARK_BRAND`=`"mark-brand"`, `MARK_ON_DARK`=`"mark-on-dark"`, `MARK_14`=`"mark-14"`, `MARK_16`=`"mark-16"`, `MARK_20`=`"mark-20"`, `MARK_24`=`"mark-24"`, `MARK_48`=`"mark-48"`, `SPINNER_14`=`"spinner-14"`, `SPINNER_18`=`"spinner-18"`, `SPINNER_24`=`"spinner-24"`
 - **AI_PUBLISH_BOARD_PARITY_NAME**: `MODE_AUTOMATIC`=`"mode-automatic"`, `MODE_ON_REQUEST`=`"mode-on-request"`, `MODE_OFF`=`"mode-off"`, `ASSIST_COUNT`=`"assist-count"`
 - **PAGE_EDITOR_BOARD_PARITY_NAME**: `MISSING_TRANSLATION_NOTE`=`"missing-translation-note"`
 - **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
@@ -1169,6 +1170,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **STUDIO_NEWSLETTER_LOG**: `STATUS_FAILED`=`"studio_newsletter.status_failed"`, `TEST_SEND_FAILED`=`"studio_newsletter.test_send_failed"`, `SEND_NOW_FAILED`=`"studio_newsletter.send_now_failed"`, `SEND_NOW_ENQUEUE_REFUSED`=`"studio_newsletter.send_now_enqueue_refused"`
 
+### `@platform/constants/studio` — `apps/platform/src/constants/studio.ts`
+
+- **STUDIO_STRUCTURE**: `TOOL`=`"structure"`, `PAGES_PANE`=`"pages"`
+
 ### `@platform/constants/subscribers` — `apps/platform/src/constants/subscribers.ts`
 
 - **SUBSCRIBERS_SEARCH_PARAM**: `MOVED_UP`
@@ -1206,6 +1211,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **TENANT_FIELD_LOCK_KIND**: `STEP`, `RUNNING`, `SUCCEEDED`, `ARCHIVED`, `CUSTOM_MAIN_DOMAIN`, `SUBSCRIBED`
 - **TENANT_LOG**: `CREATE_AUDIT_FAILED`=`"tenants.create_audit_failed"`, `CREATE_DRAFT_FAILED`=`"tenants.create_draft_failed"`, `DELETE_AUDIT_FAILED`=`"tenants.delete_audit_failed"`, `DELETE_FAILED`=`"tenants.delete_failed"`, `DOMAIN_AVAILABILITY_APEX_UNDETERMINED`=`"tenants.domain_availability_apex_undetermined"`, `DOMAIN_AVAILABILITY_CHECK_ERROR`=`"tenants.domain_availability_check_error"`, `DOMAIN_AVAILABILITY_CHECK_FAILED`=`"tenants.domain_availability_check_failed"`, `DOMAIN_AVAILABILITY_CHECK_PAGINATION_EXHAUSTED`=`"tenants.domain_availability_check_pagination_exhausted"`, `DOMAIN_AVAILABILITY_INVALID_DOMAIN`=`"tenants.domain_availability_invalid_domain"`, `OWNER_INVITE_EMAIL_FAILED`=`"tenants.owner_invite_email_failed"`, `PIN_FAILED`=`"tenants.pin_failed"`, `PLAN_CHANGE_EMAIL_FAILED`=`"tenants.plan_change_email_failed"`, `PLAN_CHANGE_EMAIL_OWNER_MISSING`=`"tenants.plan_change_email_owner_missing"`, `PLAN_CHANGE_EMAIL_UNCONFIGURED`=`"tenants.plan_change_email_unconfigured"`, `PLATFORM_TENANT_REFUSED`=`"tenants.platform_tenant_refused"`, `ROOT_DOMAIN_MISSING`=`"tenants.root_domain_missing"`, `SIGN_IN_ACTIVITY_FAILED`=`"tenant.sign_in_activity_failed"`, `SIGN_IN_OWNER_LOOKUP_FAILED`=`"tenant.sign_in_owner_lookup_failed"`, `SUSPENSION_AUDIT_FAILED`=`"tenant.suspension_audit_failed"`, `SUSPENSION_BLOCK_FAILED`=`"tenant.suspension_block_failed"`, `SUSPENSION_BLOCK_LIFT_FAILED`=`"tenant.suspension_block_lift_failed"`, `SUSPENSION_BLOCK_UNDO_FAILED`=`"tenant.suspension_block_undo_failed"`, `SUSPENSION_CASE_DISCARD_FAILED`=`"tenant.suspension_case_discard_failed"`, `SUSPENSION_CASE_REOPEN_FAILED`=`"tenant.suspension_case_reopen_failed"`, `SUSPENSION_EMAIL_FAILED`=`"tenant.suspension_email_failed"`, `SUSPENSION_EMAIL_OWNER_MISSING`=`"tenant.suspension_email_owner_missing"`, `SUSPENSION_EMAIL_REPLY_TO_MISSING`=`"tenant.suspension_email_reply_to_missing"`, `SUSPENSION_EMAIL_UNCONFIGURED`=`"tenant.suspension_email_unconfigured"`, `SUSPENSION_SAVE_FAILED`=`"tenant.suspension_save_failed"`, `UNPIN_FAILED`=`"tenants.unpin_failed"`, `UPDATE_DETAILS_AUDIT_FAILED`=`"tenants.update_details_audit_failed"`, `UPDATE_DETAILS_FAILED`=`"tenants.update_details_failed"`, `UPDATE_LANGUAGES_AUDIT_FAILED`=`"tenants.update_languages_audit_failed"`, `UPDATE_LANGUAGES_FAILED`=`"tenants.update_languages_failed"`, `UPDATE_LANGUAGES_REJECTED`=`"tenants.update_languages_rejected"`
 - **TENANT_VISIBILITY**: `ACTIVE`, `ALL`
+
+### `@platform/constants/tenants-list` — `apps/platform/src/constants/tenants-list.ts`
+
+- **TENANTS_LIST_SEARCH_PARAM**: `ARCHIVED`=`"archived"`, `DIRECTION`=`"direction"`, `SEARCH`=`"q"`
 
 ### `@platform/constants/text-input` — `apps/platform/src/constants/text-input.ts`
 
@@ -1254,6 +1263,11 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@web/constants/account` — `apps/web/src/constants/account.ts`
 
 - **ACCOUNT_LOG**: `PROVIDER_UNLINK_FAILED`=`"account.provider_unlink_failed"`, `DISPLAY_NAME_UPDATE_FAILED`=`"account.display_name_update_failed"`, `EXPORT_FAILED`=`"account.export_failed"`, `DELETE_FAILED`=`"account.delete_failed"`
+
+### `@web/constants/ai-suggestion` — `apps/web/src/constants/ai-suggestion.ts`
+
+- **AI_SUGGESTION_LOG**: `MODE_LOOKUP_FAILED`=`"ai_suggestion.mode_lookup_failed"`, `SOURCE_READ_FAILED`=`"ai_suggestion.source_read_failed"`, `GENERATION_FAILED`=`"ai_suggestion.generation_failed"`
+- **CLAUDE_IMAGE_MEDIA_TYPE**: `JPEG`=`"image/jpeg"`, `PNG`=`"image/png"`, `GIF`=`"image/gif"`, `WEBP`=`"image/webp"`
 
 ### `@web/constants/bar-backgrounds` — `apps/web/src/constants/bar-backgrounds.ts`
 

@@ -10,18 +10,23 @@ import { revalidateContent } from './revalidate-content';
 
 type TPublishedChange = {
   before: TMaybeUndefined<TContentDocument>;
-  after: TContentDocument;
+  after: TMaybeUndefined<TContentDocument>;
+};
+
+const operationOf = ({ before, after }: TPublishedChange) => {
+  if (!before) return SANITY_WEBHOOK_OPERATION.CREATE;
+  return after
+    ? SANITY_WEBHOOK_OPERATION.UPDATE
+    : SANITY_WEBHOOK_OPERATION.DELETE;
 };
 
 export const revalidatePublished = (
   tenantId: string,
-  { before, after }: TPublishedChange,
+  change: TPublishedChange,
 ): Promise<void> =>
   revalidateContent({
     tenantId,
-    operation: before
-      ? SANITY_WEBHOOK_OPERATION.UPDATE
-      : SANITY_WEBHOOK_OPERATION.CREATE,
-    before: before ?? null,
-    after,
+    operation: operationOf(change),
+    before: change.before ?? null,
+    after: change.after ?? null,
   });
