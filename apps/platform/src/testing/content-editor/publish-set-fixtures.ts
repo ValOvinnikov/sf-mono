@@ -79,6 +79,7 @@ type TPublishSetArrangement = {
   hasSectionDraft?: boolean;
   isSectionUntitled?: boolean;
   uses?: Record<string, TContentDocumentUses>;
+  write?: Parameters<typeof arrangePublishWrite>[1];
 };
 
 export const arrangePublishSetQueries = ({
@@ -87,6 +88,7 @@ export const arrangePublishSetQueries = ({
   hasSectionDraft = true,
   isSectionUntitled = false,
   uses = {},
+  write,
 }: TPublishSetArrangement = {}) => {
   const contentDocuments = vi.mocked(queries.contentDocuments);
   contentDocuments.getContentDocument.mockResolvedValue(
@@ -112,7 +114,8 @@ export const arrangePublishSetQueries = ({
   ]);
   contentDocuments.listContentDocumentUses.mockResolvedValue(uses);
   contentDocuments.listContentDocumentTranslations.mockResolvedValue([]);
-  arrangePublishWrite((id) =>
-    id === MOCK_SECTION_ID ? MOCK_SECTION_DOCUMENT : root,
+  arrangePublishWrite(
+    (id) => (id === MOCK_SECTION_ID ? MOCK_SECTION_DOCUMENT : root),
+    write,
   );
 };

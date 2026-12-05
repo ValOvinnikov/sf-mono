@@ -3,17 +3,21 @@ import {
   mockReference,
 } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
+import { mockRedirectDocument } from '@platform/testing/content-editor/redirect-fixtures';
 import {
   LANDING_PARENT_FIELD,
+  REDIRECT_DESTINATION_FIELD,
+  REDIRECT_SOURCE_FIELD,
   SLUG_FIELD,
 } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
+import type { TWrittenRedirect } from '@shinefold/db/queries/content-documents';
 import type { TLandingPlacement } from '@shinefold/db/queries/content-rules';
 
 const landingRedirectFaker = createMockFaker(8525);
 
-export const MOCK_OLD_LANDING_SLUG = landingRedirectFaker.lorem.slug();
+const MOCK_OLD_LANDING_SLUG = landingRedirectFaker.lorem.slug();
 export const MOCK_NEW_LANDING_SLUG = landingRedirectFaker.lorem.slug();
 export const MOCK_PARENT_LANDING_SLUG = landingRedirectFaker.lorem.slug();
 export const MOCK_CHILD_LANDING_SLUG = landingRedirectFaker.lorem.slug();
@@ -30,7 +34,7 @@ const mockSlugValue = (current: string) => ({
   current,
 });
 
-export const mockSluggedLanding = (
+const mockSluggedLanding = (
   slug: string,
   overrides: Partial<TContentDocument> = {},
 ): TContentDocument =>
@@ -55,3 +59,19 @@ export const mockLandingPlacement = (
   redirects: [],
   ...overrides,
 });
+
+export const MOCK_OLD_LANDING_PATH = `/${MOCK_OLD_LANDING_SLUG}`;
+export const MOCK_NEW_LANDING_PATH = `/${MOCK_NEW_LANDING_SLUG}`;
+export const MOCK_MOVED_LANDING = mockSluggedLanding(MOCK_NEW_LANDING_SLUG);
+export const MOCK_PUBLISHED_LANDING = mockSluggedLanding(MOCK_OLD_LANDING_SLUG);
+export const MOCK_MOVED_PLACEMENT = mockLandingPlacement({
+  publishedChain: [MOCK_PUBLISHED_LANDING],
+});
+export const MOCK_CREATED_REDIRECT: TWrittenRedirect = {
+  id: MOCK_EXISTING_REDIRECT_ID,
+  before: undefined,
+  after: mockRedirectDocument({
+    [REDIRECT_SOURCE_FIELD]: MOCK_OLD_LANDING_PATH,
+    [REDIRECT_DESTINATION_FIELD]: MOCK_NEW_LANDING_PATH,
+  }),
+};

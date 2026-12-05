@@ -15,6 +15,13 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { mockContentDocumentTranslation } from '@platform/testing/content-editor/guide-fixtures';
 import {
+  MOCK_CREATED_REDIRECT,
+  MOCK_MOVED_LANDING,
+  MOCK_MOVED_PLACEMENT,
+  MOCK_NEW_LANDING_PATH,
+  MOCK_OLD_LANDING_PATH,
+} from '@platform/testing/content-editor/landing-redirect-fixtures';
+import {
   MOCK_LANDING_TEMPLATE_TYPE,
   mockReference,
 } from '@platform/testing/content-editor/page-editor-fixtures';
@@ -124,6 +131,38 @@ describe(publishWithSectionsAction, () => {
       MOCK_CONTEXT.membership.userId,
       undefined,
     );
+  });
+
+  it('publishes a moved landing page with its redirect and counts it', async () => {
+    arrangePublishSetQueries({
+      root: MOCK_MOVED_LANDING,
+      write: {
+        placement: MOCK_MOVED_PLACEMENT,
+        writtenRedirects: [MOCK_CREATED_REDIRECT],
+      },
+    });
+
+    await publish();
+
+    expect(publishContentDocuments).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      [{ id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION }],
+      MOCK_CONTEXT.membership.userId,
+      expect.objectContaining({
+        create: [
+          expect.objectContaining({
+            source: MOCK_OLD_LANDING_PATH,
+            destination: MOCK_NEW_LANDING_PATH,
+          }),
+        ],
+      }),
+    );
+    expect(
+      recordedAuditEvents(vi.mocked(recordAuditEvent)).map(({ details }) => [
+        details?.['documentId'],
+        details?.['redirectsCreated'],
+      ]),
+    ).toEqual([[MOCK_CONTENT_DOCUMENT_ID, 1]]);
   });
 
   it('publishes a template with its changed section from the Templates section', async () => {

@@ -15,6 +15,14 @@ import {
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
 import {
+  MOCK_CREATED_REDIRECT,
+  MOCK_MOVED_LANDING,
+  MOCK_MOVED_PLACEMENT,
+  MOCK_NEW_LANDING_PATH,
+  MOCK_OLD_LANDING_PATH,
+  MOCK_PUBLISHED_LANDING,
+} from '@platform/testing/content-editor/landing-redirect-fixtures';
+import {
   mockContentProblem,
   mockLookupProblem,
 } from '@platform/testing/content-editor/problem-fixtures';
@@ -366,5 +374,63 @@ describe(publishContentAction, () => {
       expect.objectContaining({ documentId: MOCK_CONTENT_DOCUMENT_ID }),
     );
     expect(recordContentPublished).not.toHaveBeenCalled();
+  });
+
+  describe('for a landing page moved since it was published', () => {
+    beforeEach(() => {
+      const stored = mockStoredContentDocument({
+        document: MOCK_MOVED_LANDING,
+      });
+      getContentDocument.mockResolvedValue(stored);
+      getContentDocumentDraft.mockResolvedValue(stored);
+      vi.mocked(queries.contentRules.readLandingPlacement).mockResolvedValue(
+        MOCK_MOVED_PLACEMENT,
+      );
+      publishContentDocuments.mockResolvedValue(
+        okResult({
+          documents: [
+            {
+              id: MOCK_CONTENT_DOCUMENT_ID,
+              revision: MOCK_NEXT_CONTENT_REVISION,
+              before: MOCK_PUBLISHED_LANDING,
+              after: MOCK_MOVED_LANDING,
+            },
+          ],
+          redirects: [MOCK_CREATED_REDIRECT],
+        }),
+      );
+    });
+
+    it('publishes it with the redirect from its old address and records both', async () => {
+      await publish(CONTENT_SECTION.PAGES);
+
+      expect(publishContentDocuments).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        [{ id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION }],
+        MOCK_CONTEXT.membership.userId,
+        expect.objectContaining({
+          create: [
+            expect.objectContaining({
+              source: MOCK_OLD_LANDING_PATH,
+              destination: MOCK_NEW_LANDING_PATH,
+            }),
+          ],
+        }),
+      );
+      expect(recordContentPublished).toHaveBeenCalledWith(
+        MOCK_TENANT_ID,
+        expect.objectContaining({ redirects: [MOCK_CREATED_REDIRECT] }),
+      );
+    });
+
+    it('says the page was not published when the redirect write fails', async () => {
+      publishContentDocuments.mockRejectedValueOnce(new Error());
+
+      await expect(publish(CONTENT_SECTION.PAGES)).resolves.toEqual({
+        outcome: ACTION_OUTCOME.SERVER_ERROR,
+        hasRedirectFailed: true,
+      });
+      expect(recordContentPublished).not.toHaveBeenCalled();
+    });
   });
 });

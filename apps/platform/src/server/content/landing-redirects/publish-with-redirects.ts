@@ -17,6 +17,8 @@ import type {
   TWrittenRedirect,
 } from '@shinefold/db/queries/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
+import { partition } from 'remeda';
 
 type TPublishedContent = Extract<
   TPublishContentDocumentsResult,
@@ -86,8 +88,14 @@ export const publishWithRedirects = async (
     return errorResult(PUBLISH_REDIRECT_FAILURE);
   }
   if (!published.ok) {
-    const refused = published.error.find(({ id }) => redirectIds.has(id));
-    if (!refused) return errorResult(published.error);
+    const [redirectRefusals, documentRefusals] = partition(
+      published.error,
+      ({ id }) => redirectIds.has(id),
+    );
+    const [refused] = redirectRefusals;
+    if (hasArrayGotItems(documentRefusals) || !refused) {
+      return errorResult(documentRefusals);
+    }
     logger.warn(CONTENT_EDITOR_LOG.PUBLISH_REDIRECT_FAILED, {
       ...logContext,
       redirectId: refused.id,

@@ -2,15 +2,17 @@ import {
   MOCK_CHILD_LANDING_SLUG,
   MOCK_EXISTING_REDIRECT_ID,
   MOCK_EXISTING_REDIRECT_REVISION,
+  MOCK_MOVED_LANDING,
+  MOCK_NEW_LANDING_PATH,
   MOCK_NEW_LANDING_SLUG,
-  MOCK_OLD_LANDING_SLUG,
+  MOCK_OLD_LANDING_PATH,
+  MOCK_PUBLISHED_LANDING,
   MOCK_OTHER_REDIRECT_SOURCE,
   MOCK_PARENT_LANDING,
   MOCK_PARENT_LANDING_ID,
   MOCK_PARENT_LANDING_SLUG,
   mockChildOfParentLanding,
   mockLandingPlacement,
-  mockSluggedLanding,
 } from '@platform/testing/content-editor/landing-redirect-fixtures';
 import { mockCtaModuleDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
@@ -21,11 +23,6 @@ import { planLandingRedirectWrites } from './plan-landing-redirect-writes';
 
 vi.mock('@shinefold/db');
 
-const OLD_PATH = `/${MOCK_OLD_LANDING_SLUG}`;
-const NEW_PATH = `/${MOCK_NEW_LANDING_SLUG}`;
-const MOVED_LANDING = mockSluggedLanding(MOCK_NEW_LANDING_SLUG);
-const PUBLISHED_LANDING = mockSluggedLanding(MOCK_OLD_LANDING_SLUG);
-
 const { readLandingPlacement } = vi.mocked(queries.contentRules);
 
 const existingRedirect = (destination: string, source: string) => ({
@@ -35,13 +32,13 @@ const existingRedirect = (destination: string, source: string) => ({
   revision: MOCK_EXISTING_REDIRECT_REVISION,
 });
 
-const plan = (landing = MOVED_LANDING) =>
+const plan = (landing = MOCK_MOVED_LANDING) =>
   planLandingRedirectWrites(MOCK_TENANT_ID, [landing]);
 
 describe(planLandingRedirectWrites, () => {
   beforeEach(() => {
     readLandingPlacement.mockResolvedValue(
-      mockLandingPlacement({ publishedChain: [PUBLISHED_LANDING] }),
+      mockLandingPlacement({ publishedChain: [MOCK_PUBLISHED_LANDING] }),
     );
   });
 
@@ -51,8 +48,8 @@ describe(planLandingRedirectWrites, () => {
         {
           id: expect.any(String),
           language: LOCALE_ISO_CODES.EN,
-          source: OLD_PATH,
-          destination: NEW_PATH,
+          source: MOCK_OLD_LANDING_PATH,
+          destination: MOCK_NEW_LANDING_PATH,
           isPrefix: false,
           status: REDIRECT_STATUS.PERMANENT,
           isAutomatic: true,
@@ -68,7 +65,7 @@ describe(planLandingRedirectWrites, () => {
 
     expect(readLandingPlacement).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
-      MOVED_LANDING._id,
+      MOCK_MOVED_LANDING._id,
       MOCK_PARENT_LANDING_ID,
       LOCALE_ISO_CODES.EN,
     );
@@ -77,7 +74,7 @@ describe(planLandingRedirectWrites, () => {
   it('builds the new address from the new parent’s published chain', async () => {
     readLandingPlacement.mockResolvedValue(
       mockLandingPlacement({
-        publishedChain: [PUBLISHED_LANDING],
+        publishedChain: [MOCK_PUBLISHED_LANDING],
         parentChain: [MOCK_PARENT_LANDING],
       }),
     );
@@ -86,7 +83,7 @@ describe(planLandingRedirectWrites, () => {
 
     expect(planned?.create).toEqual([
       expect.objectContaining({
-        source: OLD_PATH,
+        source: MOCK_OLD_LANDING_PATH,
         destination: `/${MOCK_PARENT_LANDING_SLUG}/${MOCK_NEW_LANDING_SLUG}`,
       }),
     ]);
@@ -95,7 +92,7 @@ describe(planLandingRedirectWrites, () => {
   it('covers the old addresses of its sub-pages with one redirect', async () => {
     readLandingPlacement.mockResolvedValue(
       mockLandingPlacement({
-        publishedChain: [PUBLISHED_LANDING],
+        publishedChain: [MOCK_PUBLISHED_LANDING],
         descendants: [{ slug: MOCK_CHILD_LANDING_SLUG }],
       }),
     );
@@ -103,15 +100,20 @@ describe(planLandingRedirectWrites, () => {
     const planned = await plan();
 
     expect(planned?.create).toEqual([
-      expect.objectContaining({ source: OLD_PATH, isPrefix: true }),
+      expect.objectContaining({
+        source: MOCK_OLD_LANDING_PATH,
+        isPrefix: true,
+      }),
     ]);
   });
 
   it('points a redirect to the old address at the new one, at its revision', async () => {
     readLandingPlacement.mockResolvedValue(
       mockLandingPlacement({
-        publishedChain: [PUBLISHED_LANDING],
-        redirects: [existingRedirect(OLD_PATH, MOCK_OTHER_REDIRECT_SOURCE)],
+        publishedChain: [MOCK_PUBLISHED_LANDING],
+        redirects: [
+          existingRedirect(MOCK_OLD_LANDING_PATH, MOCK_OTHER_REDIRECT_SOURCE),
+        ],
       }),
     );
 
@@ -121,7 +123,7 @@ describe(planLandingRedirectWrites, () => {
       {
         id: MOCK_EXISTING_REDIRECT_ID,
         revision: MOCK_EXISTING_REDIRECT_REVISION,
-        destination: NEW_PATH,
+        destination: MOCK_NEW_LANDING_PATH,
       },
     ]);
   });
@@ -129,8 +131,10 @@ describe(planLandingRedirectWrites, () => {
   it('removes a redirect whose source is now the live page', async () => {
     readLandingPlacement.mockResolvedValue(
       mockLandingPlacement({
-        publishedChain: [PUBLISHED_LANDING],
-        redirects: [existingRedirect(MOCK_OTHER_REDIRECT_SOURCE, NEW_PATH)],
+        publishedChain: [MOCK_PUBLISHED_LANDING],
+        redirects: [
+          existingRedirect(MOCK_OTHER_REDIRECT_SOURCE, MOCK_NEW_LANDING_PATH),
+        ],
       }),
     );
 
@@ -145,7 +149,7 @@ describe(planLandingRedirectWrites, () => {
   });
 
   it('plans nothing when the address did not change', async () => {
-    await expect(plan(PUBLISHED_LANDING)).resolves.toBeUndefined();
+    await expect(plan(MOCK_PUBLISHED_LANDING)).resolves.toBeUndefined();
   });
 
   it('plans nothing for a page with no published copy', async () => {

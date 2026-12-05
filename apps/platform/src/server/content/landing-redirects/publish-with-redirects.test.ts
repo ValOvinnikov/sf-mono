@@ -33,20 +33,20 @@ vi.mock('@platform/utils/logger/logger');
 vi.mock('@shinefold/db');
 vi.mock('@platform/server/content/revalidate-content');
 
-const LISTED = [
+const MOCK_LISTED = [
   { id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION },
 ];
-const REDIRECT_BEFORE = mockRedirectDocument();
-const REDIRECT_AFTER = mockRedirectDocument({
+const MOCK_REDIRECT_BEFORE = mockRedirectDocument();
+const MOCK_REDIRECT_AFTER = mockRedirectDocument({
   [REDIRECT_DESTINATION_FIELD]: MOCK_OTHER_REDIRECT_SOURCE,
 });
-const PUBLISHED = {
+const MOCK_PUBLISHED = {
   id: MOCK_CONTENT_DOCUMENT_ID,
   revision: MOCK_NEXT_CONTENT_REVISION,
   before: undefined,
   after: mockLandingPageDocument(),
 };
-const REDIRECT_WRITES: TRedirectWrites = {
+const MOCK_REDIRECT_WRITES: TRedirectWrites = {
   create: [],
   update: [],
   remove: [
@@ -60,10 +60,15 @@ const REDIRECT_WRITES: TRedirectWrites = {
 const { publishContentDocuments } = vi.mocked(queries.contentDocuments);
 
 const publishedWith = (redirects: TWrittenRedirect[]) =>
-  okResult({ documents: [PUBLISHED], redirects });
+  okResult({ documents: [MOCK_PUBLISHED], redirects });
 
 const publish = (redirects?: TRedirectWrites) =>
-  publishWithRedirects(MOCK_TENANT_ID, MOCK_SIGN_IN_USER_ID, LISTED, redirects);
+  publishWithRedirects(
+    MOCK_TENANT_ID,
+    MOCK_SIGN_IN_USER_ID,
+    MOCK_LISTED,
+    redirects,
+  );
 
 describe(publishWithRedirects, () => {
   beforeEach(() => {
@@ -71,25 +76,31 @@ describe(publishWithRedirects, () => {
   });
 
   it('publishes the documents and the redirect writes in one statement', async () => {
-    await expect(publish(REDIRECT_WRITES)).resolves.toEqual(publishedWith([]));
+    await expect(publish(MOCK_REDIRECT_WRITES)).resolves.toEqual(
+      publishedWith([]),
+    );
     expect(publishContentDocuments).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
-      LISTED,
+      MOCK_LISTED,
       MOCK_SIGN_IN_USER_ID,
-      REDIRECT_WRITES,
+      MOCK_REDIRECT_WRITES,
     );
   });
 
   it.each([
-    [SANITY_WEBHOOK_OPERATION.CREATE, undefined, REDIRECT_AFTER],
-    [SANITY_WEBHOOK_OPERATION.UPDATE, REDIRECT_BEFORE, REDIRECT_AFTER],
-    [SANITY_WEBHOOK_OPERATION.DELETE, REDIRECT_BEFORE, undefined],
+    [SANITY_WEBHOOK_OPERATION.CREATE, undefined, MOCK_REDIRECT_AFTER],
+    [
+      SANITY_WEBHOOK_OPERATION.UPDATE,
+      MOCK_REDIRECT_BEFORE,
+      MOCK_REDIRECT_AFTER,
+    ],
+    [SANITY_WEBHOOK_OPERATION.DELETE, MOCK_REDIRECT_BEFORE, undefined],
   ])('tells the site about a %s redirect', async (operation, before, after) => {
     publishContentDocuments.mockResolvedValueOnce(
       publishedWith([{ id: MOCK_EXISTING_REDIRECT_ID, before, after }]),
     );
 
-    await publish(REDIRECT_WRITES);
+    await publish(MOCK_REDIRECT_WRITES);
 
     expect(revalidateContent).toHaveBeenCalledExactlyOnceWith({
       tenantId: MOCK_TENANT_ID,
@@ -109,7 +120,7 @@ describe(publishWithRedirects, () => {
       ]),
     );
 
-    await expect(publish(REDIRECT_WRITES)).resolves.toEqual(
+    await expect(publish(MOCK_REDIRECT_WRITES)).resolves.toEqual(
       errorResult({
         outcome: ACTION_OUTCOME.SERVER_ERROR,
         hasRedirectFailed: true,
@@ -125,7 +136,7 @@ describe(publishWithRedirects, () => {
   it('fails, and logs, when the write with redirects throws', async () => {
     publishContentDocuments.mockRejectedValueOnce(new Error());
 
-    await expect(publish(REDIRECT_WRITES)).resolves.toEqual(
+    await expect(publish(MOCK_REDIRECT_WRITES)).resolves.toEqual(
       errorResult({
         outcome: ACTION_OUTCOME.SERVER_ERROR,
         hasRedirectFailed: true,
@@ -150,8 +161,28 @@ describe(publishWithRedirects, () => {
     ];
     publishContentDocuments.mockResolvedValueOnce(errorResult(refusals));
 
-    await expect(publish(REDIRECT_WRITES)).resolves.toEqual(
+    await expect(publish(MOCK_REDIRECT_WRITES)).resolves.toEqual(
       errorResult(refusals),
+    );
+  });
+
+  it('returns the page’s own refusal before a refused redirect', async () => {
+    const pageRefusal = {
+      id: MOCK_CONTENT_DOCUMENT_ID,
+      reason: CONTENT_WRITE_REFUSAL.NO_DRAFT,
+    };
+    publishContentDocuments.mockResolvedValueOnce(
+      errorResult([
+        pageRefusal,
+        {
+          id: MOCK_EXISTING_REDIRECT_ID,
+          reason: CONTENT_WRITE_REFUSAL.NOT_FOUND,
+        },
+      ]),
+    );
+
+    await expect(publish(MOCK_REDIRECT_WRITES)).resolves.toEqual(
+      errorResult([pageRefusal]),
     );
   });
 });
