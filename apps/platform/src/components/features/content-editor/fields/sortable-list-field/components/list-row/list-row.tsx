@@ -51,6 +51,7 @@ export const ListRow = ({
     status,
     isProblemWarning,
     detailIcon,
+    glyph,
   },
   position,
   disclosure: { isOpen, onOpenChange },
@@ -86,6 +87,7 @@ export const ListRow = ({
           {!isReadOnly && isReorderable && (
             <SortableRowGrip title={title} {...sortable} />
           )}
+          {glyph}
           <span className={classes.label()}>
             <span id={titleId} className={classes.title()}>
               {title}

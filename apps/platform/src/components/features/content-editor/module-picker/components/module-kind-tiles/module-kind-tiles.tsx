@@ -9,7 +9,7 @@ import {
   CONTENT_FIELD_LOCK,
   type TContentFieldLock,
 } from '@platform/constants/content-editor';
-import { MODULE_TYPE_GLYPH_SIZE } from '@platform/constants/module-type-glyph';
+import { CONTENT_GLYPH_SIZE } from '@platform/constants/content-glyph';
 import { SEGMENTED_RADIO_LAYOUT } from '@platform/constants/segmented-control';
 import type { TModuleKindGroup } from '@platform/utils/module-kind-groups/module-kind-groups';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
@@ -79,9 +79,7 @@ export const ModuleKindTiles = ({
         options={types.map((type) => ({
           value: type,
           label: kindOf(type),
-          glyph: (
-            <ModuleTypeGlyph type={type} size={MODULE_TYPE_GLYPH_SIZE.TILE} />
-          ),
+          glyph: <ModuleTypeGlyph type={type} size={CONTENT_GLYPH_SIZE.TILE} />,
           badge: <ModulePlanBadge type={type} lock={locks[type]} />,
           lockReason: lockReason(type),
         }))}

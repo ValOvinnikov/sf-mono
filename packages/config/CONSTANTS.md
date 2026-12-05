@@ -665,6 +665,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **SANITY_EXPORT_ASSET_KIND**: `IMAGE`=`"image"`, `FILE`=`"file"`
 - **SANITY_EXPORT_FILE**: `DATA`=`"data.ndjson"`, `ASSET_MAP`=`"assets.json"`
 
+### `@platform/constants/content-glyph` — `apps/platform/src/constants/content-glyph.ts`
+
+- **CONTENT_GLYPH_SIZE**: `TILE`, `ROW`
+
 ### `@platform/constants/content-language` — `apps/platform/src/constants/content-language.ts`
 
 - **CONTENT_LANGUAGE_SEARCH_PARAM**: `LANGUAGE`=`"language"`
@@ -947,10 +951,6 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **MODULE_PICKER_REFUSAL**: `LOCKED`
 
-### `@platform/constants/module-type-glyph` — `apps/platform/src/constants/module-type-glyph.ts`
-
-- **MODULE_TYPE_GLYPH_SIZE**: `TILE`, `ROW`
-
 ### `@platform/constants/newsletter-pause` — `apps/platform/src/constants/newsletter-pause.ts`
 
 - **NEWSLETTER_PAUSE_REFUSAL**: `NOT_PAUSED`
@@ -977,6 +977,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/owner-access` — `apps/platform/src/constants/owner-access.ts`
 
 - **OWNER_ACCESS_LOG**: `REQUEST_FAILED`=`"owner_access.request_failed"`
+
+### `@platform/constants/page-kind` — `apps/platform/src/constants/page-kind.ts`
+
+- **PAGE_KIND**: `HOME`, `PAGE`, `GUIDE`, `PARENT_PAGE`, `BLOG`, `POST`, `TOPICS`, `TOPIC`, `TAGS`, `TAG`, `LEGAL`, `PRIVACY`, `COOKIES`
 
 ### `@platform/constants/page-tree` — `apps/platform/src/constants/page-tree.ts`
 
