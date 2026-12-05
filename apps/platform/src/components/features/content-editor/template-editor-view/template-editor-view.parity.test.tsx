@@ -31,6 +31,10 @@ vi.mock(
   () => ({}),
 );
 vi.mock('@platform/server/content/resolve-rich-text-links-action', () => ({}));
+vi.mock(
+  '@platform/server/content/save-pasted-rich-text-links-action',
+  () => ({}),
+);
 vi.mock('@platform/server/content/save-rich-text-link-action', () => ({}));
 vi.mock('@platform/server/content/resolve-content-preview-action');
 
