@@ -21,6 +21,7 @@ import {
   TEMPLATE_FLOWS_BOARD_OUT_OF_DATE,
 } from '@platform/testing/content-editor/template-board-fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { clickThenUnhover } from '@platform/testing/parity/click-then-unhover';
 import type { TParityElement } from '@platform/testing/parity/compare-screen-with-board';
 import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen-matches-board';
 import { renderScreen } from '@platform/testing/parity/render-screen';
@@ -90,7 +91,7 @@ describe(`<${PageTemplateField.name}/> against the Template flows board`, () => 
   });
 
   it('matches the board’s list of templates', async () => {
-    await templateSelect().click();
+    await clickThenUnhover(templateSelect());
 
     await expectMatchesBoard([
       {
