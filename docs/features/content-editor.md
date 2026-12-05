@@ -972,12 +972,17 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   and the current page does not, as from the Pages or Templates list.
   Between two editors it is a `router.push` inside the unsaved-changes
   provider's transition: the sidebar, header and preview stay on screen, and
-  `ViewSplit` dims its edit column, marks it `aria-busy` and announces
-  "Loading the page…" until the next editor arrives. No route between the
-  editors has a `loading.tsx` of its own, so nothing swaps them for
-  `PageSkeleton`: the page editor has its own `content/pages/<documentId>`
-  route beside the section editors' `[section]/[documentId]`, whose skeleton
-  stays for posts and the other sections. Each refresh signs a token and makes one uncached draft
+  `ViewSplit` dims its edit column, makes it `inert` and `aria-busy`, and announces
+  "Loading the page…" until the next editor arrives. The editors sit under no `loading.tsx`
+  of their own section: the Pages and Templates lists keep their
+  `PageSkeleton` inside a `(list)` route group, and the page editor has its
+  own `content/pages/<documentId>` route beside the section editors'
+  `[section]/[documentId]`, whose skeleton stays for posts and the other
+  sections. So page → page, guide → page and template → template keep the
+  header and cards on screen; a move across sections (page ↔ template)
+  crosses `content/loading.tsx` and still shows `PageSkeleton` while the next
+  editor loads. The preview reloads in the new editor when it arrives.
+  Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
 

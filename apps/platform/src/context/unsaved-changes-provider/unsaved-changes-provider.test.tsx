@@ -277,6 +277,7 @@ describe(`<${UnsavedChangesProvider.name}/>`, () => {
       await waitFor(() =>
         expect(push).toHaveBeenCalledExactlyOnceWith(MOCK_NEXT_FRAMING_HREF),
       );
+      expect(saveBeforeLeaving).toHaveBeenCalledOnce();
       expect(loadDocument).not.toHaveBeenCalled();
     });
   });

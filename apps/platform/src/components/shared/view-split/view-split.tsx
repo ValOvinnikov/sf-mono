@@ -43,6 +43,7 @@ export const ViewSplit = ({
         {...panelProps('edit')}
         className={editPane()}
         aria-busy={isEditLoading || undefined}
+        inert={isEditLoading}
         data-testid={VIEW_SPLIT_EDIT_PANE_TEST_ID}
       >
         {edit}

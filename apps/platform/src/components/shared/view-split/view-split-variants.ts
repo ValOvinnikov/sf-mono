@@ -12,7 +12,7 @@ export const viewSplitVariants = tv({
       preview: { editPane: ['max-lg:hidden'] },
     },
     isEditLoading: {
-      true: { editPane: ['pointer-events-none opacity-50'] },
+      true: { editPane: ['opacity-50'] },
     },
     isPreviewSticky: {
       true: {
