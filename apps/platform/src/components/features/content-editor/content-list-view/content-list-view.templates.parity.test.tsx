@@ -1,10 +1,12 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
 import {
-  PARITY_BOARD,
-  PARITY_BOARD_PATH,
   PARITY_GEOMETRY_PROPERTIES,
+  PARITY_INLINE_PADDING_PROPERTIES,
+  PARITY_POSITION_PROPERTIES,
+  PARITY_RADIUS_PROPERTIES,
   PARITY_WIDTH_PROPERTIES,
-} from '@platform/constants/parity';
+} from '@platform/constants/parity-properties';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { TEMPLATES_BOARD_PARITY_NAME as NAME } from '@platform/constants/template-parity';
 import { rowMenuName } from '@platform/testing/content-editor/row-menu-name';
@@ -31,7 +33,6 @@ const [FIRST_ROW] = MOCK_TEMPLATE_BOARD_ROWS;
 const FIRST_TITLE = FIRST_ROW?.title ?? '';
 const BELOW_TOOLBAR_PROPERTIES = ['top'] as const;
 const ROW_BORDER_PROPERTIES = ['border-bottom-color'] as const;
-const INLINE_PADDING_PROPERTIES = ['padding-left', 'padding-right'] as const;
 const CELL_PROPERTIES = [
   ...PARITY_WIDTH_PROPERTIES,
   ...BELOW_TOOLBAR_PROPERTIES,
@@ -39,16 +40,13 @@ const CELL_PROPERTIES = [
 ] as const;
 const ROW_MENU_BUTTON_PROPERTIES = [
   ...BELOW_TOOLBAR_PROPERTIES,
-  ...INLINE_PADDING_PROPERTIES,
+  ...PARITY_INLINE_PADDING_PROPERTIES,
 ] as const;
 const LINK_PROPERTIES = [
   ...PARITY_WIDTH_PROPERTIES,
   ...BELOW_TOOLBAR_PROPERTIES,
   'height',
-  'border-top-left-radius',
-  'border-top-right-radius',
-  'border-bottom-right-radius',
-  'border-bottom-left-radius',
+  ...PARITY_RADIUS_PROPERTIES,
 ] as const;
 
 const renderTemplates = () =>
@@ -75,12 +73,15 @@ const listElements = () => [
   {
     name: NAME.KIND_FILTER,
     locator: page.getByRole('combobox', { name: t('columnUsedFor') }),
-    skipped: ['left', 'top'] as const,
+    skipped: PARITY_POSITION_PROPERTIES,
   },
   {
     name: NAME.SEARCH,
     locator: page.getByRole('searchbox', { name: tList('searchLabel') }),
-    skipped: ['left', 'top', ...INLINE_PADDING_PROPERTIES] as const,
+    skipped: [
+      ...PARITY_POSITION_PROPERTIES,
+      ...PARITY_INLINE_PADDING_PROPERTIES,
+    ],
   },
   {
     name: NAME.TEMPLATE_ROW,

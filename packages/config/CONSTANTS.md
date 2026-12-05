@@ -595,6 +595,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ARIA_ATTRIBUTE**: `ACTIVEDESCENDANT`=`"aria-activedescendant"`, `BUSY`=`"aria-busy"`, `CHECKED`=`"aria-checked"`, `CONTROLS`=`"aria-controls"`, `CURRENT`=`"aria-current"`, `DESCRIBEDBY`=`"aria-describedby"`, `DISABLED`=`"aria-disabled"`, `EXPANDED`=`"aria-expanded"`, `HASPOPUP`=`"aria-haspopup"`, `HIDDEN`=`"aria-hidden"`, `INVALID`=`"aria-invalid"`, `KEYSHORTCUTS`=`"aria-keyshortcuts"`, `LABEL`=`"aria-label"`, `LABELLEDBY`=`"aria-labelledby"`, `LIVE`=`"aria-live"`, `MODAL`=`"aria-modal"`, `MULTILINE`=`"aria-multiline"`, `POSINSET`=`"aria-posinset"`, `PRESSED`=`"aria-pressed"`, `READONLY`=`"aria-readonly"`, `SELECTED`=`"aria-selected"`, `SETSIZE`=`"aria-setsize"`, `SORT`=`"aria-sort"`, `VALUEMAX`=`"aria-valuemax"`, `VALUENOW`=`"aria-valuenow"`, `VALUETEXT`=`"aria-valuetext"`
 
+### `@platform/constants/aria-current` — `apps/platform/src/constants/aria-current.ts`
+
+- **ARIA_CURRENT**: `PAGE`=`"page"`
+
 ### `@platform/constants/aria-role` — `apps/platform/src/constants/aria-role.ts`
 
 - **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `ROWHEADER`=`"rowheader"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `ALERT`=`"alert"`, `GROUP`=`"group"`, `LIST`=`"list"`, `RADIO`=`"radio"`
@@ -873,6 +877,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **GUIDE_ROW_KIND**: `GUIDE`, `CHAPTER`, `PAGE`
 - **GUIDE_PUBLISH_HOLD**: `PROBLEMS`, `SHARED_CHANGES`
+- **GUIDE_TREE_ADD_PLACE**: `LIST_END`, `CHAPTER`
 
 ### `@platform/constants/html-tag` — `apps/platform/src/constants/html-tag.ts`
 
@@ -1002,7 +1007,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
-- **PARITY_BOARD**: `AI_FIELD`, `AI_MARK`, `AI_PHONE`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_GLYPHS`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATE_EDITOR`, `TEMPLATE_FLOWS`, `TEMPLATES`
+- **PARITY_BOARD**: `AI_FIELD`, `AI_MARK`, `AI_PHONE`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_GLYPHS`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `SECTION_BUILDER`, `TEMPLATE_EDITOR`, `TEMPLATE_FLOWS`, `TEMPLATES`
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
 - **PAGE_EDITOR_BOARD_PARITY_NAME**: `MISSING_TRANSLATION_NOTE`=`"missing-translation-note"`
 - **PAGE_GLYPHS_BOARD_PARITY_NAME**: `PAGE_ICON`=`"page-icon"`, `SECTION_ROW_ICON`=`"section-row-icon"`, `PAGE_OPTION_ICON`=`"page-option-icon"`
@@ -1096,6 +1101,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/sample-part` — `apps/platform/src/constants/sample-part.ts`
 
 - **SAMPLE_PART**: `HEADER`=`"header"`, `FOOTER`=`"footer"`, `BRAND`=`"brand"`, `POST_CARD`=`"post-card"`, `POST_IMAGE`=`"post-image"`, `FAQ_ITEM`=`"faq-item"`, `FORM_FIELD`=`"form-field"`, `QUOTE_CARD`=`"quote-card"`, `CTA_BOX`=`"cta-box"`, `BUTTON`=`"button"`, `BUSY_BUTTON`=`"busy-button"`, `BREADCRUMBS`=`"breadcrumbs"`, `COOKIE_BUTTON`=`"cookie-button"`
+
+### `@platform/constants/section-builder-parity` — `apps/platform/src/constants/section-builder-parity.ts`
+
+- **SECTION_BUILDER_BOARD_PARITY_NAME**: `GUIDE_PANEL`=`"guide-panel"`, `GUIDE_PANEL_COLLAPSE`=`"guide-panel-collapse"`, `GUIDE_PANEL_EXPAND`=`"guide-panel-expand"`, `GUIDE_FIND`=`"guide-find"`, `GUIDE_TOP_ROW`=`"guide-top-row"`, `GUIDE_ROW`=`"guide-row"`, `GUIDE_ROW_CURRENT`=`"guide-row-current"`, `GUIDE_ADD_PAGE`=`"guide-add-page"`, `GUIDE_PUBLISH_ALL`=`"guide-publish-all"`
 
 ### `@platform/constants/segmented-control` — `apps/platform/src/constants/segmented-control.ts`
 
@@ -1221,6 +1230,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **TEAM_ROW_ACCESS**: `LOCKED`, `NO_ACCESS`
 - **TEAM_COLUMN**: `PERSON`, `ROLE`, `ACCESS`, `ACTIONS`
 
+### `@platform/constants/template-kinds` — `apps/platform/src/constants/template-kinds.ts`
+
+- **TEMPLATE_CHOICE_ACTION**: `NEW_TEMPLATE`
+
 ### `@platform/constants/template-list` — `apps/platform/src/constants/template-list.ts`
 
 - **TEMPLATE_LIST_SEARCH_PARAM**: `KIND`=`"kind"`
@@ -1228,8 +1241,8 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/template-parity` — `apps/platform/src/constants/template-parity.ts`
 
 - **TEMPLATES_BOARD_PARITY_NAME**: `NEW_TEMPLATE_BUTTON`=`"new-template-button"`, `KIND_FILTER`=`"kind-filter"`, `SEARCH`=`"search"`, `TEMPLATE_ROW`=`"template-row"`, `TEMPLATE_NAME`=`"template-name"`, `TEMPLATE_KIND`=`"template-kind"`, `TEMPLATE_USED_BY`=`"template-used-by"`, `ROW_MENU_BUTTON`=`"row-menu-button"`, `ROW_MENU`=`"row-menu"`, `LIST_COUNT`=`"list-count"`
-- **TEMPLATE_FLOWS_BOARD_PARITY_NAME**: `NEW_TEMPLATE_NAME`=`"new-template-name"`, `NEW_TEMPLATE_KIND`=`"new-template-kind"`, `NEW_TEMPLATE_START`=`"new-template-start"`, `DELETE_REFUSED_PAGES`=`"delete-refused-pages"`
-- **TEMPLATE_FLOWS_BOARD_ANCHOR**: `NEW_TEMPLATE`=`"new-template"`, `DELETE_REFUSED`=`"delete-refused"`
+- **TEMPLATE_FLOWS_BOARD_PARITY_NAME**: `NEW_TEMPLATE_NAME`=`"new-template-name"`, `NEW_TEMPLATE_KIND`=`"new-template-kind"`, `NEW_TEMPLATE_START`=`"new-template-start"`, `DELETE_REFUSED_PAGES`=`"delete-refused-pages"`, `TEMPLATE_SELECT`=`"template-select"`, `TEMPLATE_OPTIONS`=`"template-options"`, `EDIT_TEMPLATE_LINK`=`"edit-template-link"`
+- **TEMPLATE_FLOWS_BOARD_ANCHOR**: `NEW_TEMPLATE`=`"new-template"`, `DELETE_REFUSED`=`"delete-refused"`, `PAGE_TEMPLATE`=`"page-template"`
 - **TEMPLATE_EDITOR_BOARD_PARITY_NAME**: `NAME_FIELD`=`"name-field"`, `USED_BY`=`"used-by"`, `HERO_ROW`=`"hero-row"`, `PREVIEW_WITH`=`"preview-with"`, `PREVIEW_NOTE`=`"preview-note"`
 
 ### `@platform/constants/tenant` — `apps/platform/src/constants/tenant.ts`

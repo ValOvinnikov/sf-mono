@@ -946,11 +946,25 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   type's order — title, parent, address, heading, supporting text, heading
   alignment, as the type has them. Title's hint reads "The name of this page
   in your Pages list. Readers never see it." When the page's template has a
-  hero (`templateSections.hero`, the data "From the template" shows), Heading
+  hero (the chosen template's `hasHero`, from the data "From the template" shows), Heading
   adds "This page's template has a hero, so readers see that instead of this
   heading.", since the site shows the page heading only on a template with
   no hero. The lines reach the fields through `ContentDocumentCard`'s and
   `ContentField`'s `notes`, keyed by field name and passed down into a group.
+- "Page" ends with the Template field (`page-template-field/`) on every type
+  with a `template`: a select showing the chosen template's name and "Used by
+  {count} pages" ("Not used yet" at none), its list holding every template
+  made for this kind of page and none other, with no empty choice. Its hint
+  reads "Its hero and sections come before this page's own." with "Edit this
+  template" opening the chosen template's editor. An owner's list ends with
+  "New template", which opens the Templates list's New template dialog with
+  the kind already set; an editor can choose but not make one. Choosing is a
+  draft change like any other and goes live on Publish; the page's own
+  sections are untouched. The server loads the kind's templates with their
+  use counts and sections (`load-page-templates.ts`) and renders a "From the
+  template" card for each, so that card, the hero note under Heading and the
+  preview follow the choice at once. A new page still starts on the template
+  most pages of its kind use (`server/content/kind-template.ts`).
 - "From the template" (`template-sections-card/`, a server component taking
   the template's sections, a placement line, an optional empty note and an
   optional edit link, so the post editor shows the same card), with "Edit
@@ -963,9 +977,7 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   uses this template."). A template with neither reads "This page's template
   adds nothing yet." It is read on the server with `getContentDocument` and
   the section rows (`server/content-editor/load-template-sections.ts`),
-  alongside the page's other loads (`load-page-editor.ts`). The
-  page's `template` is never a field here; a new page gets its template when
-  it is created.
+  alongside the page's other loads (`load-page-editor.ts`).
 - "Sections on this page" with "{count} sections" in its header ("No
   sections" at none) and "Optional. Only this page shows these, after the
   template's." under its title. With none of its own it reads "This page has
@@ -1098,6 +1110,50 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
+
+### The pages panel
+
+- A page with a page above or under it (`findPagesPanelTop`, from
+  `loadLandingPagePlace`: the trail's guide, or else the trail's top page when
+  it has pages under it) opens wrapped in `PagesPanel`
+  (`components/features/content-editor/pages-panel/`, placed around
+  `PageEditorView` by `PageEditorPage`) left of the cards; a page with
+  neither has no panel. A guide's pages and an ordinary page tree
+  show the same panel.
+- From `lg` the panel is a 18.25rem sticky column whose card ("Pages in
+  {title}") scrolls inside itself: the top page, then the chapters, each
+  folding, with their pages, the open page marked (`aria-current="page"`).
+  The tree is `GuideTree` (`components/features/content-editor/guide-tree/`),
+  the one the guide builder's sidebar also renders: its `view` sets the
+  chosen row, where adding happens (`GUIDE_TREE_ADD_PLACE`: under each
+  chapter here, at the list's end in the sidebar), the compact look (rows
+  without the Published badge, the page menu laid over the row's end and shown
+  on hover, focus or touch), read-only rows and folding. Choosing one is a client navigation: the editor below the
+  `content/pages/layout.tsx` remounts, but `PagesPanelMemoryProvider` in that
+  layout keeps each tree's folds, scroll and search, so only the open page's
+  chapter starts unfolded the first time. "Find a page" shows from 10 pages
+  (`PAGES_PANEL_FIND_FROM_PAGE_COUNT`, a `ListSearch` in its compact look:
+  hidden label, search icon) and narrows the tree to the matching
+  titles and their chapters, with moves off while it does.
+- Its hide button stores `platform-pages-panel-hidden`
+  (`PAGES_PANEL_HIDDEN_COOKIE`), read by both route trees' layout
+  (`resolveIsPagesPanelHidden`), so the choice follows the person. Hidden, a
+  show button and the open page's path sit above the editor. Below `lg` that
+  row always shows and the button opens the panel as a phone sheet. Both
+  buttons are `IconSoloToggle`s, pressed while the panel or sheet shows;
+  hiding moves focus to the show button and showing to the hide button
+  (`usePagesPanelToggle`).
+- Editing reuses the guide builder's tree (`useGuideTree`,
+  `GuideTreeContext`): drag, keyboard moves and the page menu's "Move to…"
+  reorder and move pages, the + on a chapter and "Add a page" in the footer
+  turn into `GuideTitleBox`, and Enter adds a draft (`createSubPageAction`)
+  without leaving the open page. An archived site shows none of them.
+- "Publish all" with "{count} pages changed" shows in the footer while a page
+  other than the open one has unpublished changes. It flushes the open
+  page's save, then publishes the tree's changed pages through
+  `usePublishPageFamily` and `publishGuideAction`, which reads any page's
+  family with `loadPageFamily` (`loadGuide` builds on its `pageFamilyOf`), so an ordinary tree publishes the same way
+  as a guide. The header's Publish still publishes the open page only.
 
 ### The template editor
 

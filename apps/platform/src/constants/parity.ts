@@ -22,6 +22,7 @@ export const PARITY_BOARD = {
   PAGE_PHONE: 'PAGE_PHONE',
   PAGES: 'PAGES',
   POST_EDITOR: 'POST_EDITOR',
+  SECTION_BUILDER: 'SECTION_BUILDER',
   TEMPLATE_EDITOR: 'TEMPLATE_EDITOR',
   TEMPLATE_FLOWS: 'TEMPLATE_FLOWS',
   TEMPLATES: 'TEMPLATES',
@@ -75,6 +76,7 @@ export const PARITY_BOARD_PATH = {
   [PARITY_BOARD.PAGE_PHONE]: `${PARITY_BOARD_DIRECTORY}/PagePhone.html`,
   [PARITY_BOARD.PAGES]: `${PARITY_BOARD_DIRECTORY}/Pages.html`,
   [PARITY_BOARD.POST_EDITOR]: `${PARITY_BOARD_DIRECTORY}/PostEditor.html`,
+  [PARITY_BOARD.SECTION_BUILDER]: `${PARITY_BOARD_DIRECTORY}/SectionBuilder.html`,
   [PARITY_BOARD.TEMPLATE_EDITOR]: `${PARITY_BOARD_DIRECTORY}/TemplateEditor.html`,
   [PARITY_BOARD.TEMPLATE_FLOWS]: `${PARITY_BOARD_DIRECTORY}/TemplateFlows.html`,
   [PARITY_BOARD.TEMPLATES]: `${PARITY_BOARD_DIRECTORY}/Templates.html`,
@@ -86,36 +88,3 @@ export const PARITY_PRESENCE = {
   PRESENT: 'PRESENT',
   ABSENT: 'ABSENT',
 } as const;
-
-export const PARITY_GEOMETRY_PROPERTIES = [
-  'left',
-  'top',
-  'width',
-  'height',
-] as const;
-
-export const PARITY_WIDTH_PROPERTIES = ['left', 'width'] as const;
-
-export const PARITY_STYLE_PROPERTIES = [
-  'font-size',
-  'font-weight',
-  'line-height',
-  'color',
-  'background-color',
-  'border-top-width',
-  'border-right-width',
-  'border-bottom-width',
-  'border-left-width',
-  'border-top-color',
-  'border-right-color',
-  'border-bottom-color',
-  'border-left-color',
-  'border-top-left-radius',
-  'border-top-right-radius',
-  'border-bottom-right-radius',
-  'border-bottom-left-radius',
-  'padding-top',
-  'padding-right',
-  'padding-bottom',
-  'padding-left',
-] as const;

@@ -12,7 +12,6 @@ import type { TSuggestPostFields } from '@platform/server/content/suggest-post-f
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
 import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import {
-  clickThenUnhover,
   MOCK_BOARD_ALLOWANCE,
   MOCK_BOARD_SUGGESTED_TAGS,
   MOCK_BOARD_TERM_REFERENCES,
@@ -27,6 +26,7 @@ import {
 } from '@platform/testing/content-editor/post-summary-fixtures';
 import { inContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { clickThenUnhover } from '@platform/testing/parity/click-then-unhover';
 import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen-matches-board';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';

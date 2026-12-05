@@ -13,6 +13,7 @@ vi.mock('@platform/server/content/create-sub-page-action');
 vi.mock('@platform/server/content/move-page-action');
 vi.mock('@platform/server/content/rename-template-action');
 vi.mock('@platform/server/content/reorder-section-pages-action');
+vi.mock('@platform/server/content/publish-guide-action');
 vi.mock('@platform/server/team/check-member-access-action');
 vi.mock('@platform/server/team/invite-team-member-action');
 vi.mock('@platform/server/team/remove-team-member-action');

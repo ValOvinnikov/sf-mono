@@ -1,16 +1,18 @@
-import { GuideSidebarGroup } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-group/guide-sidebar-group';
-import { GuideSidebarRow } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/components/guide-sidebar-row/guide-sidebar-row';
 import {
-  GuideSidebarContext,
-  type TGuideSidebarChoice,
-} from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-context';
-import { guideSidebarVariants } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/guide-sidebar-variants';
-import { useGuideSidebar } from '@platform/components/features/content-editor/guide-builder-view/components/guide-sidebar/use-guide-sidebar';
-import { GUIDE_ROW_KIND } from '@platform/constants/guide';
+  GuideTree,
+  type TGuideTreeView,
+} from '@platform/components/features/content-editor/guide-tree';
+import { GUIDE_TREE_ADD_PLACE } from '@platform/constants/guide';
+import { GuideTreeContext } from '@platform/context/guide-tree-context';
 import type {
   TPageTreeRow,
   TPageTreeTarget,
 } from '@platform/utils/page-tree/page-tree';
+import { useGuideTree } from '@platform/utils/use-guide-tree/use-guide-tree';
+
+export type TGuideSidebarChoice = Required<
+  Pick<TGuideTreeView, 'chosenId' | 'onChoose'>
+>;
 
 export type TGuideSidebarTreeProps = {
   guide: TPageTreeRow;
@@ -23,25 +25,14 @@ export const GuideSidebarTree = ({
   target,
   choice,
 }: TGuideSidebarTreeProps) => {
-  const { root, context } = useGuideSidebar(guide, target, choice);
-  const { chosenId, onChoose } = choice;
-  const { list } = guideSidebarVariants();
+  const { root, context } = useGuideTree(guide, target);
 
   return (
-    <GuideSidebarContext value={context}>
-      <ul className={list()}>
-        <li>
-          <GuideSidebarRow
-            page={root}
-            kind={GUIDE_ROW_KIND.GUIDE}
-            isChosen={root.id === chosenId}
-            onChoose={onChoose}
-          />
-        </li>
-        <li>
-          <GuideSidebarGroup parent={root} kind={GUIDE_ROW_KIND.CHAPTER} />
-        </li>
-      </ul>
-    </GuideSidebarContext>
+    <GuideTreeContext value={context}>
+      <GuideTree
+        top={root}
+        view={{ ...choice, addPlace: GUIDE_TREE_ADD_PLACE.LIST_END }}
+      />
+    </GuideTreeContext>
   );
 };

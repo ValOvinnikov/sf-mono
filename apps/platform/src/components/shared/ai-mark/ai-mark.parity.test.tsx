@@ -3,7 +3,9 @@ import { Spinner } from '@platform/components/shared/spinner';
 import type { TSpinnerVariants } from '@platform/components/shared/spinner/spinner-variants';
 import { AI_MARK_TEST_ID } from '@platform/constants/ai-mark';
 import { AI_MARK_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-parity';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
+import { PARITY_POSITION_PROPERTIES } from '@platform/constants/parity-properties';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { SPINNER_TONE } from '@platform/constants/spinner';
 import { boxOfText } from '@platform/testing/parity/element-box';
@@ -21,7 +23,6 @@ faker.seed(8906);
 
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.AI_MARK];
 const DEVICE = PREVIEW_DEVICE.DESKTOP;
-const SPECIMEN_POSITION = ['left', 'top'] as const;
 const MOCK_WORD = faker.lorem.word();
 const MOCK_SPINNER_LABEL = faker.lorem.words(2);
 
@@ -53,7 +54,7 @@ type TSpecimenProps = IWithChildren &
   };
 
 const Specimen = ({ name, className, children }: TSpecimenProps) => (
-  <div role="group" aria-label={name} className={className}>
+  <div role={ARIA_ROLE.GROUP} aria-label={name} className={className}>
     {children}
   </div>
 );
@@ -148,7 +149,7 @@ describe(`<${AiMark.name}/> against the AiMark board`, () => {
         elements: names.map((name) => ({
           name,
           locator: locate(name),
-          skipped: SPECIMEN_POSITION,
+          skipped: PARITY_POSITION_PROPERTIES,
         })),
       });
     },

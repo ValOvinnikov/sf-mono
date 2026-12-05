@@ -3893,6 +3893,8 @@
     "templatePlacement": "Gilt für jede Seite, die diese Vorlage nutzt.",
     "pageCard": "Seite",
     "titleHint": "Der Name dieser Seite in deiner Seitenliste. Leser sehen ihn nie.",
+    "templateHint": "Ihr Hero und ihre Abschnitte stehen vor den eigenen Abschnitten dieser Seite.",
+    "editThisTemplate": "Diese Vorlage bearbeiten",
     "headingCoveredByHero": "Die Vorlage dieser Seite hat einen Hero, daher sehen Leser diesen statt dieser Überschrift.",
     "sections": "Abschnitte auf dieser Seite",
     "sectionsOptional": "Optional. Nur diese Seite zeigt sie, nach denen der Vorlage.",
@@ -7445,7 +7447,25 @@
     "publishedPages": "{count, plural, one {# Seite} other {# Seiten}} veröffentlicht.",
     "unpublishedTitle": "{count, plural, one {# Seite wurde} other {# Seiten wurden}} nicht veröffentlicht",
     "unpublishedPage": "{title}: {count, plural, one {# Sache} other {# Dinge}} beheben",
-    "unpublishedShared": "{title}: ändert auch {count, plural, one {# andere Seite} other {# andere Seiten}}"
+    "unpublishedShared": "{title}: ändert auch {count, plural, one {# andere Seite} other {# andere Seiten}}",
+    "showPagesOf": "Seiten von {title} einblenden",
+    "hidePagesOf": "Seiten von {title} ausblenden",
+    "addPageUnder": "Seite unter {title} hinzufügen"
+  },
+  "pagesPanel": {
+    "label": "Seiten in {title}",
+    "summary": "{count, plural, one {# Seite} other {# Seiten}}. Zum Sortieren ziehen.",
+    "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
+    "hide": "Seitenbereich ausblenden",
+    "show": "Seitenbereich einblenden",
+    "findLabel": "Seite in {title} finden",
+    "findPlaceholder": "Seite finden",
+    "noMatch": "Keine Seite hat diesen Titel.",
+    "addPage": "Seite hinzufügen",
+    "newPage": "Neue Seite",
+    "changedCount": "{count, plural, one {# Seite geändert} other {# Seiten geändert}}",
+    "publishAll": "Alle veröffentlichen",
+    "close": "Schließen"
   },
   "postEditor": {
     "editPost": "Beitrag bearbeiten",

@@ -56,6 +56,7 @@ import Power from '@platform/assets/icons/power.svg';
 import Quote from '@platform/assets/icons/quote.svg';
 import Redirect from '@platform/assets/icons/redirect.svg';
 import Rocket from '@platform/assets/icons/rocket.svg';
+import Search from '@platform/assets/icons/search.svg';
 import SelectChevron from '@platform/assets/icons/select-chevron.svg';
 import Send from '@platform/assets/icons/send.svg';
 import Settings from '@platform/assets/icons/settings.svg';
@@ -147,6 +148,7 @@ export const ICON_REGISTRY = {
   [ICONS.POWER]: Power,
   [ICONS.QUOTE]: Quote,
   [ICONS.ROCKET]: Rocket,
+  [ICONS.SEARCH]: Search,
   [ICONS.SEND]: Send,
   [ICONS.SETTINGS]: Settings,
   [ICONS.SHIELD_CHECK]: ShieldCheck,

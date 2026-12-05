@@ -1,6 +1,6 @@
 'use client';
 
-import { NewTemplateDialog } from '@platform/components/features/content-editor/template-list-page/components/new-template-dialog/new-template-dialog';
+import { NewTemplateDialog } from '@platform/components/features/content-editor/new-template-dialog';
 import { Button } from '@platform/components/shared/button';
 import { Icon } from '@platform/components/shared/icon';
 import { BUTTON_VARIANT } from '@platform/constants/button';

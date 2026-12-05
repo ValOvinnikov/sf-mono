@@ -5,19 +5,27 @@ import {
   IconSoloControl,
   type TIconSoloControlProps,
 } from '@platform/components/shared/icon-solo-control';
+import type { Ref } from 'react';
 
-export type TIconSoloToggleProps = Omit<TIconSoloControlProps, 'control'> & {
+type TIconSoloTogglePressed = {
   isPressed: boolean;
   onPressedChange: (isPressed: boolean) => void;
 };
 
+export type TIconSoloToggleProps = Omit<TIconSoloControlProps, 'control'> & {
+  pressed: TIconSoloTogglePressed;
+  ref?: Ref<HTMLButtonElement>;
+};
+
 export const IconSoloToggle = ({
-  isPressed,
-  onPressedChange,
+  pressed: { isPressed, onPressedChange },
+  ref,
   ...control
 }: TIconSoloToggleProps) => (
   <IconSoloControl
     {...control}
-    control={<Toggle pressed={isPressed} onPressedChange={onPressedChange} />}
+    control={
+      <Toggle ref={ref} pressed={isPressed} onPressedChange={onPressedChange} />
+    }
   />
 );

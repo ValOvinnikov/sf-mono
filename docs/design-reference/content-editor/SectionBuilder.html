@@ -2266,6 +2266,7 @@
               class="card gpanel"
               aria-label="Pages in Guides"
               data-parity="guide-panel"
+              data-parity-anchor="pages-panel"
             >
               <div class="card-h" style="min-height: 0">
                 <div class="card-tg">
@@ -2293,13 +2294,18 @@
                 </div>
               </div>
               <div class="gpanel-b">
-                <div class="gb-find" data-parity="guide-find">
+                <div class="gb-find">
                   <label class="sr" for="gp-find"
                     >Find a page in this guide</label
                   ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                     <circle cx="11" cy="11" r="7" />
                     <path d="m20 20-3.5-3.5" /></svg
-                  ><input class="inp" id="gp-find" placeholder="Find a page" />
+                  ><input
+                    class="inp"
+                    id="gp-find"
+                    placeholder="Find a page"
+                    data-parity="guide-find"
+                  />
                 </div>
                 <ul class="gb">
                   <li

@@ -3,11 +3,8 @@ import {
   CONTENT_SECTION,
   TEMPLATE_USED_BY_TEST_ID,
 } from '@platform/constants/content-editor';
-import {
-  PARITY_BOARD,
-  PARITY_BOARD_PATH,
-  PARITY_GEOMETRY_PROPERTIES,
-} from '@platform/constants/parity';
+import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
+import { PARITY_GEOMETRY_PROPERTIES } from '@platform/constants/parity-properties';
 import {
   PREVIEW_DEVICE,
   type TPreviewDevice,
@@ -37,23 +34,6 @@ import { page } from 'vitest/browser';
 
 import { TemplateEditorView } from './template-editor-view';
 
-vi.mock('@platform/server/content/media/get-field-images-action', () => ({}));
-vi.mock('@platform/server/content/media/list-media-action', () => ({}));
-vi.mock(
-  '@platform/server/content/list-reference-candidates-action',
-  () => ({}),
-);
-vi.mock('@platform/server/content/list-saved-links-action', () => ({}));
-vi.mock(
-  '@platform/server/content/media/record-media-upload-action',
-  () => ({}),
-);
-vi.mock('@platform/server/content/resolve-rich-text-links-action', () => ({}));
-vi.mock(
-  '@platform/server/content/save-pasted-rich-text-links-action',
-  () => ({}),
-);
-vi.mock('@platform/server/content/save-rich-text-link-action', () => ({}));
 vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
   resolveContentPreviewAction: vi.fn(),
 }));

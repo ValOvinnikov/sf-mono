@@ -33,8 +33,7 @@ let restoreResizeObserver: () => void;
 const setup = async () => {
   renderInContentDocumentForm(
     <PageEditorView
-      templateSections={undefined}
-      hasTemplateHero={false}
+      templates={undefined}
       moduleUses={{}}
       siteColorMode={COLOR_MODE.READER}
       inPlaceActions={mockInPlaceActions()}

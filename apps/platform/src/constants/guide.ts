@@ -39,3 +39,10 @@ export const GUIDE_PUBLISH_HOLD = {
 } as const;
 
 export type TGuidePublishHold = TValueOf<typeof GUIDE_PUBLISH_HOLD>;
+
+export const GUIDE_TREE_ADD_PLACE = {
+  LIST_END: 'LIST_END',
+  CHAPTER: 'CHAPTER',
+} as const;
+
+export type TGuideTreeAddPlace = TValueOf<typeof GUIDE_TREE_ADD_PLACE>;

@@ -4,6 +4,7 @@ import { ModuleTypeGlyph } from '@platform/components/features/content-editor/mo
 import { PageTreeView } from '@platform/components/features/content-editor/page-tree-view/page-tree-view';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import {
   CONTENT_GLYPH_SIZE,
   CONTENT_GLYPH_TEST_ID,
@@ -13,6 +14,7 @@ import {
   PARITY_BOARD,
   PARITY_BOARD_PATH,
 } from '@platform/constants/parity';
+import { PARITY_POSITION_PROPERTIES } from '@platform/constants/parity-properties';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { mockContentTrashLink } from '@platform/testing/content-editor/list-fixtures';
 import {
@@ -27,7 +29,6 @@ import { page } from 'vitest/browser';
 
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.PAGE_GLYPHS];
 const DEVICE = PREVIEW_DEVICE.DESKTOP;
-const SPECIMEN_POSITION = ['left', 'top'] as const;
 const MOCK_SECTION_KEY = 'latest-posts';
 const MOCK_SECTION_TITLE = 'Latest posts';
 const MOCK_SECTION_KIND = 'Posts';
@@ -41,7 +42,7 @@ const MOCK_HOME_TREE = {
 type TSpecimenProps = IWithChildren & { name: string };
 
 const Specimen = ({ name, children }: TSpecimenProps) => (
-  <div role="group" aria-label={name}>
+  <div role={ARIA_ROLE.GROUP} aria-label={name}>
     {children}
   </div>
 );
@@ -109,7 +110,7 @@ describe('Page and module icons against the PageGlyphs board', () => {
       elements: Object.values(NAME).map((name) => ({
         name,
         locator: glyphIn(name),
-        skipped: SPECIMEN_POSITION,
+        skipped: PARITY_POSITION_PROPERTIES,
       })),
     });
   });

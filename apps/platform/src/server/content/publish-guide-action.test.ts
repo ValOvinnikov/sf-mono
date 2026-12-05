@@ -3,7 +3,7 @@ import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { GUIDE_PUBLISH_HOLD } from '@platform/constants/guide';
 import { recordAuditEvent } from '@platform/server/audit/record-audit-event';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { loadGuide } from '@platform/server/content-editor/load-guide';
+import { loadPageFamily } from '@platform/server/content-editor/load-page-family';
 import {
   MOCK_CONTENT_REVISION,
   MOCK_STORED_AT,
@@ -50,7 +50,7 @@ import { revalidateContent } from './revalidate-content';
 vi.mock('@platform/server/audit/record-audit-event');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
-vi.mock('@platform/server/content-editor/load-guide');
+vi.mock('@platform/server/content-editor/load-page-family');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
 vi.mock('./publish-checks/lookup-problems');
@@ -123,7 +123,7 @@ const publish = (revisions: Record<string, number> = MOCK_REVISIONS) =>
 describe(publishGuideAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
-    vi.mocked(loadGuide).mockResolvedValue(MOCK_GUIDE);
+    vi.mocked(loadPageFamily).mockResolvedValue(MOCK_GUIDE);
     vi.mocked(validateContentDocument).mockReturnValue([]);
     vi.mocked(lookupProblems).mockResolvedValue([]);
     vi.mocked(canTakeContentAction).mockReturnValue(true);
@@ -284,8 +284,8 @@ describe(publishGuideAction, () => {
     expect(contentDocuments.publishContentDocuments).not.toHaveBeenCalled();
   });
 
-  it('refuses a page that is not a guide', async () => {
-    vi.mocked(loadGuide).mockResolvedValue(undefined);
+  it('refuses a page that is not a page you added', async () => {
+    vi.mocked(loadPageFamily).mockResolvedValue(undefined);
 
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
@@ -294,7 +294,7 @@ describe(publishGuideAction, () => {
   });
 
   it('refuses a guide with no changed page', async () => {
-    vi.mocked(loadGuide).mockResolvedValue(
+    vi.mocked(loadPageFamily).mockResolvedValue(
       mockPageTreeRow({ id: MOCK_TOP._id, isGuide: true }),
     );
 
@@ -381,7 +381,7 @@ describe(publishGuideAction, () => {
   });
 
   it('answers a server error when loading the guide throws', async () => {
-    vi.mocked(loadGuide).mockRejectedValue(new Error());
+    vi.mocked(loadPageFamily).mockRejectedValue(new Error());
 
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SERVER_ERROR,

@@ -3893,6 +3893,8 @@
     "templatePlacement": "Shared by every page that uses this template.",
     "pageCard": "Page",
     "titleHint": "The name of this page in your Pages list. Readers never see it.",
+    "templateHint": "Its hero and sections come before this page’s own.",
+    "editThisTemplate": "Edit this template",
     "headingCoveredByHero": "This page’s template has a hero, so readers see that instead of this heading.",
     "sections": "Sections on this page",
     "sectionsOptional": "Optional. Only this page shows these, after the template’s.",
@@ -7445,7 +7447,25 @@
     "publishedPages": "{count, plural, one {# page} other {# pages}} published.",
     "unpublishedTitle": "{count, plural, one {# page was} other {# pages were}} not published",
     "unpublishedPage": "{title}: fix {count, plural, one {# thing} other {# things}}",
-    "unpublishedShared": "{title}: also changes {count, plural, one {# other page} other {# other pages}}"
+    "unpublishedShared": "{title}: also changes {count, plural, one {# other page} other {# other pages}}",
+    "showPagesOf": "Show the pages of {title}",
+    "hidePagesOf": "Hide the pages of {title}",
+    "addPageUnder": "Add a page under {title}"
+  },
+  "pagesPanel": {
+    "label": "Pages in {title}",
+    "summary": "{count, plural, one {# page} other {# pages}}. Drag to reorder.",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "hide": "Hide the pages panel",
+    "show": "Show the pages panel",
+    "findLabel": "Find a page in {title}",
+    "findPlaceholder": "Find a page",
+    "noMatch": "No page has that title.",
+    "addPage": "Add a page",
+    "newPage": "New page",
+    "changedCount": "{count, plural, one {# page changed} other {# pages changed}}",
+    "publishAll": "Publish all",
+    "close": "Close"
   },
   "postEditor": {
     "editPost": "Edit post",

@@ -3893,6 +3893,8 @@
     "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
     "pageCard": "Página",
     "titleHint": "El nombre de esta página en tu lista de páginas. Los lectores nunca lo ven.",
+    "templateHint": "Su cabecera y sus secciones van antes de las propias de esta página.",
+    "editThisTemplate": "Editar esta plantilla",
     "headingCoveredByHero": "La plantilla de esta página tiene una cabecera, así que los lectores ven eso en lugar de este encabezado.",
     "sections": "Secciones de esta página",
     "sectionsOptional": "Opcional. Solo esta página las muestra, después de las de la plantilla.",
@@ -7445,7 +7447,25 @@
     "publishedPages": "{count, plural, one {# página publicada} other {# páginas publicadas}}.",
     "unpublishedTitle": "{count, plural, one {# página no se publicó} other {# páginas no se publicaron}}",
     "unpublishedPage": "{title}: corrige {count, plural, one {# cosa} other {# cosas}}",
-    "unpublishedShared": "{title}: también cambia {count, plural, one {# otra página} other {# otras páginas}}"
+    "unpublishedShared": "{title}: también cambia {count, plural, one {# otra página} other {# otras páginas}}",
+    "showPagesOf": "Mostrar las páginas de {title}",
+    "hidePagesOf": "Ocultar las páginas de {title}",
+    "addPageUnder": "Añadir una página en {title}"
+  },
+  "pagesPanel": {
+    "label": "Páginas de {title}",
+    "summary": "{count, plural, one {# página} other {# páginas}}. Arrastra para reordenar.",
+    "pageCount": "{count, plural, one {# página} other {# páginas}}",
+    "hide": "Ocultar el panel de páginas",
+    "show": "Mostrar el panel de páginas",
+    "findLabel": "Buscar una página en {title}",
+    "findPlaceholder": "Buscar una página",
+    "noMatch": "Ninguna página tiene ese título.",
+    "addPage": "Añadir una página",
+    "newPage": "Nueva página",
+    "changedCount": "{count, plural, one {# página cambiada} other {# páginas cambiadas}}",
+    "publishAll": "Publicar todo",
+    "close": "Cerrar"
   },
   "postEditor": {
     "editPost": "Editar entrada",

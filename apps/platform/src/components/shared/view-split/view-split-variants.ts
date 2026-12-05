@@ -1,3 +1,4 @@
+import { SPLIT_STICKY_CLASSES } from '@platform/utils/split-sticky-classes/split-sticky-classes';
 import { tv } from '@platform/utils/tv/tv';
 
 export const viewSplitVariants = tv({
@@ -16,9 +17,7 @@ export const viewSplitVariants = tv({
     },
     isPreviewSticky: {
       true: {
-        previewPane: [
-          'lg:sticky lg:top-[calc(var(--spacing-platform-topbar)+var(--spacing-platform-split))]',
-        ],
+        previewPane: [SPLIT_STICKY_CLASSES],
       },
     },
   },

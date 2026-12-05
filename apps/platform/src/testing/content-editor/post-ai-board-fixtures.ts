@@ -4,10 +4,11 @@ import {
   mockContentReferences,
   mockReferenceCandidate,
 } from '@platform/testing/content-editor/reference-fixtures';
+import { clickThenUnhover } from '@platform/testing/parity/click-then-unhover';
 import { toReference } from '@platform/utils/reference-value/reference-value';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
 import { AI_SUGGESTED_FIELDS_FIELD } from '@shinefold/config/content-model/fields';
-import { type Locator, userEvent } from 'vitest/browser';
+import type { Locator } from 'vitest/browser';
 
 export const MOCK_BOARD_ALLOWANCE = { left: 183, total: 200 };
 
@@ -52,11 +53,6 @@ export const mockBoardTaggedDocument = () =>
       },
     ],
   });
-
-export const clickThenUnhover = async (target: Locator) => {
-  await userEvent.click(target);
-  await userEvent.unhover(target);
-};
 
 export const openFold = async (trigger: Locator) => {
   await clickThenUnhover(trigger);

@@ -11,6 +11,7 @@ import {
   asGuideRow,
   changedGuidePages,
   findGuideOf,
+  findPagesPanelTop,
   guidePages,
   guideStatus,
 } from '@platform/utils/guide/guide';
@@ -36,6 +37,8 @@ const withPageStatus = (
       mockPageTreeRow({ children: [mockPageTreeRow({ status: pageStatus })] }),
     ],
   });
+
+const PARENT_OF_A_GUIDE = 'the parent of a guide';
 
 describe('guide', () => {
   it('lists each chapter followed by its pages', () => {
@@ -86,7 +89,7 @@ describe('guide', () => {
 
   it.each([
     ['a page outside any guide', MOCK_OUTSIDE.id],
-    ['the parent of a guide', MOCK_PARENT.id],
+    [PARENT_OF_A_GUIDE, MOCK_PARENT.id],
   ])('finds no guide for %s', (_, pageId) => {
     expect(findGuideOf([MOCK_PARENT, MOCK_OUTSIDE], pageId)).toBeUndefined();
   });
@@ -110,6 +113,43 @@ describe('guide', () => {
       changedChapter.id,
       draftPage.id,
     ]);
+  });
+
+  it.each([
+    ['a page in a guide', MOCK_PAGE.id, MOCK_GUIDE.id],
+    ['the top of a guide', MOCK_GUIDE.id, MOCK_GUIDE.id],
+    [PARENT_OF_A_GUIDE, MOCK_PARENT.id, MOCK_PARENT.id],
+  ])('shows the pages panel of %s from its top', (_, pageId, topId) => {
+    expect(findPagesPanelTop([MOCK_PARENT, MOCK_OUTSIDE], pageId)?.id).toBe(
+      topId,
+    );
+  });
+
+  it('shows the pages panel of a page under a page that is not a guide from its top', () => {
+    const child = mockPageTreeRow();
+    const top = mockPageTreeRow({
+      children: [mockPageTreeRow({ children: [child] })],
+    });
+
+    expect(findPagesPanelTop([top], child.id)?.id).toBe(top.id);
+  });
+
+  it('shows no pages panel for a page with nothing above or under it', () => {
+    expect(
+      findPagesPanelTop([MOCK_PARENT, MOCK_OUTSIDE], MOCK_OUTSIDE.id),
+    ).toBeUndefined();
+  });
+
+  it('lists a page by the status its open editor reports', () => {
+    const guide = mockPageTreeRow({
+      children: [mockPageTreeRow({ children: [MOCK_PAGE] })],
+    });
+
+    expect(
+      changedGuidePages(guide, {
+        [MOCK_PAGE.id]: CONTENT_DOCUMENT_STATUS.CHANGED,
+      }).map(({ id }) => id),
+    ).toStrictEqual([MOCK_PAGE.id]);
   });
 
   it('finds the outermost guide, as the site does', () => {
