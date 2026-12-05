@@ -51,10 +51,19 @@ const restoreDocument = async (
 const restoreImage = async (
   tenantId: string,
   assetId: string,
-): Promise<TContentTrashResult> =>
-  (await queries.contentAssets.restoreContentAsset(tenantId, assetId))
-    ? contentTrashSuccess()
-    : contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
+): Promise<TContentTrashResult> => {
+  const restored = await queries.contentAssets.restoreContentAsset(
+    tenantId,
+    assetId,
+  );
+  if (!restored) return contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
+
+  await recordContentAuditEvent(tenantId, AUDIT_ACTION.CONTENT_RESTORED, {
+    assetId,
+  });
+
+  return contentTrashSuccess();
+};
 
 const RESTORE_BY_KIND = {
   [CONTENT_TRASH_ITEM_KIND.DOCUMENT]: restoreDocument,

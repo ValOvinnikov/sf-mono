@@ -111,8 +111,10 @@ platform-wide Findings page. Tenant owners see neither.
     the page's event when the publish added redirects. Unpublishing records
     `CONTENT_UNPUBLISHED`, moving to the trash `CONTENT_TRASHED` (with
     `wasPublished`), restoring `CONTENT_RESTORED` and deleting for good
-    `CONTENT_DELETED_FOREVER`, each with `documentId` and `documentType`;
-    restoring or deleting an image records nothing. Emptying the trash records
+    `CONTENT_DELETED_FOREVER`, each with `documentId` and `documentType`.
+    Moving an image to the trash, restoring it and deleting it for good
+    record the same three actions with only the image's `assetId`, never its
+    file name or alt text. Emptying the trash records
     `CONTENT_TRASH_EMPTIED` with the `count` of documents and images removed,
     and nothing when the trash was already empty. No publish passes redirects
     yet, so `redirectsCreated` is not written until one does.
