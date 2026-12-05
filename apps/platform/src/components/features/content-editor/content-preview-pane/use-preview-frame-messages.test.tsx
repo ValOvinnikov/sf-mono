@@ -29,12 +29,14 @@ const MOCK_LOADED_MESSAGE = { type: PREVIEW_FRAME_MESSAGE_TYPE.LOADED };
 type THookProps = {
   colorMode: TColorMode;
   focusedModuleId: TMaybeUndefined<string>;
+  keptModuleIds?: readonly string[];
   savedAt: TMaybeUndefined<Date>;
 };
 
 const MOCK_IDLE_PROPS: THookProps = {
   colorMode: COLOR_MODE.LIGHT,
   focusedModuleId: undefined,
+  keptModuleIds: undefined,
   savedAt: undefined,
 };
 
@@ -148,6 +150,27 @@ describe(usePreviewFrameMessages, () => {
       );
 
       expect(focusedIds).toEqual([[MOCK_MODULE_ID], []]);
+    });
+
+    it('dims all but the kept sections, outlining one once it opens', () => {
+      const kept = { ...MOCK_IDLE_PROPS, keptModuleIds: [MOCK_MODULE_ID] };
+
+      rerender(kept);
+      rerender({ ...kept, focusedModuleId: MOCK_MODULE_ID });
+      const focuses = messagesOfType(PREVIEW_FRAME_MESSAGE_TYPE.FOCUS).map(
+        ([{ moduleIds, mode }]) => ({ moduleIds, mode }),
+      );
+
+      expect(focuses).toEqual([
+        {
+          moduleIds: [MOCK_MODULE_ID],
+          mode: PREVIEW_FRAME_FOCUS_MODE.DIM_REST,
+        },
+        {
+          moduleIds: [MOCK_MODULE_ID],
+          mode: PREVIEW_FRAME_FOCUS_MODE.OUTLINE,
+        },
+      ]);
     });
 
     it('tells the frame a newly chosen colour mode', () => {

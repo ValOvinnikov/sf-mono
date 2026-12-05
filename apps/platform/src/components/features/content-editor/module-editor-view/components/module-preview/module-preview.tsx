@@ -56,24 +56,26 @@ export const ModulePreview = ({
       documentId={page.id}
       pageTitle={titleOf(page)}
       siteColorMode={siteColorMode}
-      focusedModuleId={moduleId}
+      focus={{ moduleId }}
       savedAt={savedAt}
-      controls={
-        <span className={controls()}>
-          <Text as="span" id={labelId} variant="meta">
-            {t('previewOn')}
-          </Text>
-          <OptionSelect
-            aria={{ labelledBy: labelId }}
-            options={pages.map((option) => ({
-              value: option.id,
-              label: titleOf(option),
-            }))}
-            value={page.id}
-            onChange={setPageId}
-          />
-        </span>
-      }
+      framing={{
+        heading: (
+          <span className={controls()}>
+            <Text as="span" id={labelId} variant="meta">
+              {t('previewOn')}
+            </Text>
+            <OptionSelect
+              aria={{ labelledBy: labelId }}
+              options={pages.map((option) => ({
+                value: option.id,
+                label: titleOf(option),
+              }))}
+              value={page.id}
+              onChange={setPageId}
+            />
+          </span>
+        ),
+      }}
     />
   );
 };

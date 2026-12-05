@@ -10,13 +10,14 @@ import {
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import { MODULES_FIELD } from '@shinefold/config/content-model';
 import { useTranslations } from 'next-intl';
-import { useContext, useState } from 'react';
+import { type ReactNode, useContext, useState } from 'react';
 
 export type TModuleSectionAddProps = {
   types: readonly string[];
   excludedIds: ReadonlySet<string>;
   placedOnceTypes: ReadonlySet<string>;
   onAdd: (choice: TModulePickerChoice) => void;
+  trigger?: (open: () => void) => ReactNode;
 };
 
 export const ModuleSectionAdd = ({
@@ -24,6 +25,7 @@ export const ModuleSectionAdd = ({
   excludedIds,
   placedOnceTypes,
   onAdd,
+  trigger,
 }: TModuleSectionAddProps) => {
   const t = useTranslations('moduleSectionsField');
   const pickerActions = useContext(ModulePickerActionsContext);
@@ -36,15 +38,21 @@ export const ModuleSectionAdd = ({
     return null;
   }
 
+  const openPicker = () => setIsOpen(true);
+
   return (
     <>
-      <ListAdd
-        label={t('add')}
-        options={[{ type: MODULES_FIELD, name: t('add') }]}
-        onAdd={() => setIsOpen(true)}
-        lockReason={undefined}
-        isLink={false}
-      />
+      {trigger ? (
+        trigger(openPicker)
+      ) : (
+        <ListAdd
+          label={t('add')}
+          options={[{ type: MODULES_FIELD, name: t('add') }]}
+          onAdd={openPicker}
+          lockReason={undefined}
+          isLink={false}
+        />
+      )}
       <ModulePicker
         isOpen={isOpen}
         onClose={() => setIsOpen(false)}

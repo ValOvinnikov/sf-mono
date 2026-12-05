@@ -42,7 +42,7 @@ const SingletonEditorPage = ({
     documentId,
     listPath,
     listHref: listPath,
-    previewHref: () =>
+    previewHrefOf: () =>
       tenantId
         ? adminRoutes.tenantDraftPreview(tenantId, previewDocumentId)
         : adminRoutes.dashboardDraftPreview(previewDocumentId),

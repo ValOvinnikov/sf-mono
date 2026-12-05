@@ -23,6 +23,7 @@ type TPreviewFrameMessagesOptions = {
   siteOrigin: TMaybeUndefined<string>;
   colorMode: TColorMode;
   focusedModuleId: TMaybeUndefined<string>;
+  keptModuleIds?: readonly string[];
   savedAt: TMaybeUndefined<Date>;
   fetchFrameUrl: () => Promise<TMaybeUndefined<string>>;
 };
@@ -37,6 +38,7 @@ export const usePreviewFrameMessages = ({
   siteOrigin,
   colorMode,
   focusedModuleId,
+  keptModuleIds,
   savedAt,
   fetchFrameUrl,
 }: TPreviewFrameMessagesOptions): void => {
@@ -51,14 +53,21 @@ export const usePreviewFrameMessages = ({
     post({ type: PREVIEW_FRAME_MESSAGE_TYPE.COLOR_MODE, colorMode }),
   );
 
-  const postFocus = useEffectEvent(() =>
+  const postFocus = useEffectEvent(() => {
+    const isDimming = isUndefined(focusedModuleId) && Boolean(keptModuleIds);
+
     post({
       type: PREVIEW_FRAME_MESSAGE_TYPE.FOCUS,
-      moduleIds: isUndefined(focusedModuleId) ? [] : [focusedModuleId],
-      mode: PREVIEW_FRAME_FOCUS_MODE.OUTLINE,
+      moduleIds: isUndefined(focusedModuleId)
+        ? [...(keptModuleIds ?? [])]
+        : [focusedModuleId],
+      mode: isDimming
+        ? PREVIEW_FRAME_FOCUS_MODE.DIM_REST
+        : PREVIEW_FRAME_FOCUS_MODE.OUTLINE,
       outlineColor: readHighlightColor(),
-    }),
-  );
+    });
+  });
+  const keptKey = keptModuleIds?.join(' ');
 
   const refresh = useEffectEvent(async () => {
     lastRefreshRef.current = Date.now();
@@ -85,7 +94,7 @@ export const usePreviewFrameMessages = ({
 
   useEffect(() => {
     postFocus();
-  }, [focusedModuleId]);
+  }, [focusedModuleId, keptKey]);
 
   useEffect(() => {
     if (isUndefined(savedAt)) return;

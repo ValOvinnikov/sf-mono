@@ -16,6 +16,7 @@ export const CONTENT_SECTION = {
   PAGES: 'pages',
   POSTS: 'posts',
   MODULES: 'modules',
+  TEMPLATES: 'templates',
   MEDIA: 'media',
   MORE: 'more',
   TOPICS: 'topics',

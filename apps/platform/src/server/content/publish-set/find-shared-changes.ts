@@ -9,7 +9,7 @@ import {
 } from '@platform/server/content-editor/load-module-section-uses';
 import {
   loadModuleUses,
-  toUsePage,
+  representativePage,
 } from '@platform/server/content-editor/module-uses';
 import { contentDocumentTitle } from '@platform/utils/content-document-title/content-document-title';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
@@ -70,7 +70,7 @@ export const findSharedChanges = async (
     const use = uses[id];
     const pages = use
       ? otherPageGroups(use, ownIds, holderTypes).flatMap((group) =>
-          toUsePage(group, tenant.locale),
+          representativePage(group, tenant),
         )
       : [];
 

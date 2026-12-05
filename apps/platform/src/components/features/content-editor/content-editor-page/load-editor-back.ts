@@ -4,12 +4,13 @@ import { backListSection } from '@platform/utils/content-editor-section/content-
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import { getTranslations } from 'next-intl/server';
 
-export const loadEditorBackLink = async (
+export const loadEditorBack = async (
   section: TEditableContentSection,
   href: string,
 ) => {
   const backSection = backListSection(section);
   if (!backSection) return undefined;
+
   const [tNavSections, tContentEditor] = await Promise.all([
     getTranslations('navSections'),
     getTranslations('contentEditor'),

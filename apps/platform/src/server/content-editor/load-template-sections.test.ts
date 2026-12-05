@@ -20,9 +20,7 @@ vi.mock('@shinefold/db', () => ({
   queries: { contentDocuments: { getContentDocument: vi.fn() } },
 }));
 
-vi.mock('@platform/server/content-editor/list-content-rows', () => ({
-  listContentRows: vi.fn(),
-}));
+vi.mock('@platform/server/content-editor/list-content-rows');
 
 const templateFaker = createMockFaker(8482);
 

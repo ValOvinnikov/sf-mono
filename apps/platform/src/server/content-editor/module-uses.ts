@@ -13,6 +13,7 @@ import {
   SECTION_HOLDER_TYPES,
 } from '@platform/server/content-editor/load-module-section-uses';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
+import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { TContentCopy } from '@shinefold/db/constants';
@@ -39,15 +40,15 @@ const toUsePlace = (
   title: contentTitleText(title, language),
 });
 
-export const toUsePage = (
+export const representativePage = (
   rows: readonly TContentDocumentListRow[],
-  language: TLocaleIsoCode,
+  { locale }: Pick<TPlatformTenant, 'locale'>,
 ): TSharedChangePage[] => {
-  const [row] = sortBy(rows, (candidate) =>
-    !candidate.language || candidate.language === language ? 0 : 1,
+  const [row] = sortBy(rows, ({ language }) =>
+    !language || language === locale ? 0 : 1,
   );
 
-  return row ? [toUsePlace(row, language)] : [];
+  return row ? [toUsePlace(row, locale)] : [];
 };
 
 export const toModuleUses = (
@@ -56,7 +57,7 @@ export const toModuleUses = (
 ): TModuleUses => ({
   pages: use
     ? otherPageGroups(use, NO_IDS).flatMap((group) =>
-        toUsePage(group, language),
+        representativePage(group, { locale: language }),
       )
     : [],
   templates: uniqueBy(

@@ -16,7 +16,7 @@ type TModuleEditorPageProps = {
   documentId: string;
   listPath: string;
   language: TLocaleIsoCode;
-  previewHref: (documentId: string) => string;
+  previewHrefOf: (documentId: string) => string;
   viewProps: TContentEditorViewProps;
 };
 
@@ -25,7 +25,7 @@ export const ModuleEditorPage = async ({
   documentId,
   listPath,
   language,
-  previewHref,
+  previewHrefOf,
   viewProps,
 }: TModuleEditorPageProps) => {
   const { uses, siteColorMode } = await loadModuleEditor(
@@ -40,7 +40,7 @@ export const ModuleEditorPage = async ({
       {...viewProps}
       links={{
         ...viewProps.links,
-        preview: firstPage && previewHref(firstPage.id),
+        preview: firstPage && previewHrefOf(firstPage.id),
       }}
       hasPreviewPane={true}
       actions={{

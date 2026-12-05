@@ -1,6 +1,4 @@
-import { ModuleEditorPage } from '@platform/components/features/content-editor/module-editor-page';
 import { NavigationEditorPage } from '@platform/components/features/content-editor/navigation-editor-page';
-import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
 import { PostEditorPage } from '@platform/components/features/content-editor/post-editor-page';
 import {
   CONTENT_EDITOR_VIEW,
@@ -23,8 +21,9 @@ import {
 import type { TSearchParam } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
-import { loadEditorBackLink } from './load-editor-back-link';
+import { loadEditorBack } from './load-editor-back';
 import { loadTranslationMissing } from './load-translation-missing';
+import { SectionsEditorPage } from './sections-editor-page';
 import { StandardEditorView } from './standard-editor-view';
 
 export type TContentEditorPageProps = {
@@ -33,7 +32,7 @@ export type TContentEditorPageProps = {
   documentId: string;
   listPath: string;
   listHref: string;
-  previewHref: (documentId: string) => string;
+  previewHrefOf: (documentId: string) => string;
   language: TSearchParam;
 };
 
@@ -43,7 +42,7 @@ export const ContentEditorPage = async ({
   documentId,
   listPath,
   listHref,
-  previewHref,
+  previewHrefOf,
   language,
 }: TContentEditorPageProps) => {
   const {
@@ -79,13 +78,13 @@ export const ContentEditorPage = async ({
     site: { address: primaryDomain, currency: siteCurrency },
   };
   const list = withContentLanguageParam(listHref, languageTag);
-  const back = await loadEditorBackLink(section, list);
+  const back = await loadEditorBack(section, list);
   const viewProps = {
     loaded,
     actions: bindContentEditorActions(id, section, documentId, listHref),
     setup,
     archivedAt,
-    links: { list, back, preview: previewHref(documentId) },
+    links: { list, back, preview: previewHrefOf(documentId) },
   };
   const inLanguage = (editor: ReactNode) => (
     <ContentLanguageProvider value={languageState}>
@@ -108,7 +107,12 @@ export const ContentEditorPage = async ({
 
   if (post) {
     return inLanguage(
-      <PostEditorPage tenant={tenant} viewProps={viewProps} post={post} />,
+      <PostEditorPage
+        tenant={tenant}
+        listPath={listPath}
+        viewProps={viewProps}
+        post={post}
+      />,
     );
   }
 
@@ -121,33 +125,27 @@ export const ContentEditorPage = async ({
     );
   }
 
-  if (view === CONTENT_EDITOR_VIEW.MODULE) {
-    return inLanguage(
-      <ModuleEditorPage
-        tenant={tenant}
-        documentId={documentId}
-        listPath={listPath}
-        language={languageState.current}
-        previewHref={previewHref}
-        viewProps={viewProps}
-      />,
-    );
-  }
-
   if (view === CONTENT_EDITOR_VIEW.NAVIGATION) {
     return inLanguage(
       <NavigationEditorPage tenant={tenant} viewProps={viewProps} />,
     );
   }
 
+  const sectionsPage = {
+    tenant,
+    section,
+    documentId,
+    listPath,
+    languageTag,
+    viewProps,
+  };
+
   return inLanguage(
-    <PageEditorPage
-      tenant={tenant}
-      section={section}
-      documentId={documentId}
-      listPath={listPath}
-      languageTag={languageTag}
-      viewProps={viewProps}
+    <SectionsEditorPage
+      view={view}
+      page={sectionsPage}
+      language={languageState.current}
+      previewHrefOf={previewHrefOf}
     />,
   );
 };
