@@ -7,7 +7,7 @@ import { guideHref } from '@platform/utils/content-editor-routes/content-editor-
 import { contentListHref } from '@platform/utils/content-list-query/content-list-query';
 import { adminRoutes } from '@platform/utils/routes/routes';
 
-import { isFramingRoute } from './draft-preview-routes';
+import { isFramingRoute, needsNewDocument } from './draft-preview-routes';
 
 describe(isFramingRoute.name, () => {
   it.each([
@@ -61,5 +61,29 @@ describe(isFramingRoute.name, () => {
     adminRoutes.dashboardLook(),
   ])('keeps the site-wide framing policy on %s', (path) => {
     expect(isFramingRoute(path)).toBe(false);
+  });
+});
+
+describe(needsNewDocument.name, () => {
+  const pageEditor = adminRoutes.dashboardContentDocument(
+    CONTENT_SECTION.PAGES,
+    MOCK_CONTENT_DOCUMENT_ID,
+  );
+  const templateEditor = adminRoutes.dashboardContentDocument(
+    CONTENT_SECTION.TEMPLATES,
+    MOCK_CONTENT_DOCUMENT_ID,
+  );
+  const pagesList = adminRoutes.dashboardContent(CONTENT_SECTION.PAGES);
+
+  it('loads a new document to enter a screen that frames the site', () => {
+    expect(needsNewDocument(pagesList, pageEditor)).toBe(true);
+  });
+
+  it('moves in place between two screens that frame the site', () => {
+    expect(needsNewDocument(pageEditor, templateEditor)).toBe(false);
+  });
+
+  it('moves in place to a screen that keeps the site-wide policy', () => {
+    expect(needsNewDocument(pageEditor, pagesList)).toBe(false);
   });
 });

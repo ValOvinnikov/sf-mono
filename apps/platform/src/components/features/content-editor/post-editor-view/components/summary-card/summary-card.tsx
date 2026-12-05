@@ -41,7 +41,7 @@ export const SummaryCard = ({ summary, isArchived }: TSummaryCardProps) => {
   const card = useSummaryCard(summary);
   const {
     state,
-    current: { wordCount, allowance },
+    current: { wordCount, allowance, isAiOff },
     save,
   } = summary;
   const { body, allowance: allowanceSlot } = summaryCardVariants();
@@ -75,12 +75,14 @@ export const SummaryCard = ({ summary, isArchived }: TSummaryCardProps) => {
             </Button>
           )}
           {isWriting && <Spinner label={t('writing')} hasLabel={true} />}
-          {!isArchived && !isWriting && (
+          {!isAiOff && !isArchived && !isWriting && (
             <WriteSummaryControl summary={summary} />
           )}
-          <Text as="span" variant="meta" className={allowanceSlot()}>
-            {t('allowance', allowance)}
-          </Text>
+          {!isAiOff && (
+            <Text as="span" variant="meta" className={allowanceSlot()}>
+              {t('allowance', allowance)}
+            </Text>
+          )}
         </Card.Body>
       </Card>
       <SummaryDialog

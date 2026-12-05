@@ -20,7 +20,7 @@ The design behind epic #8901, "optional AI assistance fills a post's routine fie
 
 The three 1280px boards are sheets of states, not whole screens. Each board's sheet is its `data-parity-root`, and each named state sits in a cell marked `data-parity-anchor`, so a parity test positions an element from its cell and not from the page. A cell is narrower than the built screen's card, so a test that renders the element at full width leaves width out of the comparison. `AiPhone` is one phone screen with its scroll area as the root.
 
-No `PARITY_BOARD` key exists for these boards yet; the first ticket to compare against one adds it.
+`PARITY_BOARD.AI_PUBLISH` is the only key among these boards so far; the first ticket to compare against each other board adds its key.
 
 ## Which ticket builds what
 

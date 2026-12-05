@@ -19,19 +19,22 @@ import {
   FORM_STATUS,
   type TCapability,
 } from '@shinefold/config';
+import type { TTenantEntitlements } from '@shinefold/db/utils/resolve-tenant-entitlements/resolve-tenant-entitlements';
 import { isUndefined } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useId } from 'react';
 
+import { AiAssistanceCard } from './components/ai-assistance-card';
+import type { TAiAssistance } from './components/ai-assistance-card/components/ai-assist-count/ai-assist-count';
 import { AnalyticsSettingRow } from './components/analytics-setting-row';
 import { CapabilityToggleRow } from './components/capability-toggle-row';
 import { useFeaturesForm } from './use-features-form';
 
 export type TFeaturesSettingsProps = {
   tenantId: string;
-  entitledCapabilities: readonly TCapability[];
+  entitlements: Pick<TTenantEntitlements, 'capabilities' | 'hasOwnAnalytics'>;
   grants: TGrantAccess<TCapability>;
-  hasOwnAnalytics: boolean;
+  aiAssistance: TAiAssistance;
   initialValues: TFeaturesFormValues;
   savedAt?: Date;
   archivedAt?: Date;
@@ -40,14 +43,15 @@ export type TFeaturesSettingsProps = {
 // A locked control is only a courtesy; the Server Actions re-check the plan.
 export const FeaturesSettings = ({
   tenantId,
-  entitledCapabilities,
+  entitlements,
   grants,
-  hasOwnAnalytics,
+  aiAssistance,
   initialValues,
   savedAt,
   archivedAt,
 }: TFeaturesSettingsProps) => {
   const t = useTranslations('featuresSettings');
+  const { capabilities: entitledCapabilities, hasOwnAnalytics } = entitlements;
   const analyticsIdFieldId = useId();
   const {
     values,
@@ -85,6 +89,7 @@ export const FeaturesSettings = ({
 
   return (
     <SettingsFormShell
+      // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not POST_FIELD.HEADING
       title={t('heading')}
       description={t('description')}
       form={form}
@@ -140,6 +145,13 @@ export const FeaturesSettings = ({
           })}
         </Card.Body>
       </Card>
+      <AiAssistanceCard
+        mode={values.aiAssistanceMode}
+        onModeChange={(aiAssistanceMode) =>
+          setValues((prev) => ({ ...prev, aiAssistanceMode }))
+        }
+        aiAssistance={aiAssistance}
+      />
     </SettingsFormShell>
   );
 };

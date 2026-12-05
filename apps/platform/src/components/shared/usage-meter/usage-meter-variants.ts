@@ -1,10 +1,12 @@
 import { METER_TONE } from '@platform/constants/meter';
 import { tv } from '@platform/utils/tv/tv';
+import { SIZE } from '@shinefold/config';
+import type { VariantProps } from 'tailwind-variants';
 
 export const usageMeterVariants = tv({
   slots: {
     root: ['w-full'],
-    track: ['block h-2 w-full overflow-hidden rounded-full bg-platform-line'],
+    track: ['block w-full overflow-hidden rounded-full bg-platform-line'],
     indicator: ['block h-full rounded-full'],
   },
   variants: {
@@ -16,5 +18,11 @@ export const usageMeterVariants = tv({
     isFull: {
       true: { indicator: ['rounded-none'] },
     },
+    size: {
+      [SIZE.SM]: { track: ['h-1.5'] },
+      [SIZE.MD]: { track: ['h-2'] },
+    },
   },
 });
+
+export type TUsageMeterVariants = VariantProps<typeof usageMeterVariants>;

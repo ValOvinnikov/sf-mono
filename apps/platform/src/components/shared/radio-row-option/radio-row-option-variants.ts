@@ -45,5 +45,26 @@ export const radioRowOptionVariants = tv({
       },
       false: {},
     },
+    isCompact: {
+      true: {
+        root: ['gap-2.5 rounded-platform-control p-3'],
+        dot: ['mt-0.5 size-4'],
+        mark: ['size-1.5'],
+        label: ['text-platform-13'],
+      },
+      false: {},
+    },
   },
+  compoundVariants: [
+    {
+      isCompact: true,
+      isSelected: true,
+      class: { detail: ['text-platform-text'] },
+    },
+    {
+      isCompact: true,
+      isSelected: false,
+      class: { root: ['border-platform-control-line'] },
+    },
+  ],
 });
