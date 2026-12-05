@@ -116,7 +116,7 @@ describe(`<${PageTemplateField.name}/>`, () => {
         listbox = await openTemplates();
       });
 
-      it('lists the kind’s templates with their use, naming an untitled one as the Templates list does', async () => {
+      it('lists the kind’s templates with their use, naming an untitled one', async () => {
         const names = within(listbox)
           .getAllByRole('option')
           .map(({ textContent }) => textContent);
