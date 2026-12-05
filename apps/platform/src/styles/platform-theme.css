@@ -496,7 +496,7 @@
   --inset-shadow-platform-focus-ring:
     inset 0 0 0 2px var(--platform-focus-ground),
     inset 0 0 0 4px var(--platform-focus-ring),
-    inset 0 0 0 5px var(--platform-focus-edge);
+    inset 0 0 0 var(--platform-focus-ring-width) var(--platform-focus-edge);
 }
 
 @theme {

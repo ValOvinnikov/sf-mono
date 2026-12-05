@@ -1,4 +1,11 @@
+import { CONTENT_LIST_SEARCH_PARAM } from '@platform/constants/content-list';
+
 export type TPageHref = (page: number) => string;
+
+export type TPaging = {
+  page: number;
+  pageHref: TPageHref;
+};
 
 export const parsePage = (raw: unknown): number => {
   const page = Number(raw);
@@ -6,7 +13,7 @@ export const parsePage = (raw: unknown): number => {
 };
 
 export const pagedPath = (path: string, page: number) =>
-  page > 1 ? `${path}?page=${page}` : path;
+  page > 1 ? `${path}?${CONTENT_LIST_SEARCH_PARAM.PAGE}=${page}` : path;
 
 export const countPages = (total: number, pageSize: number): number =>
   Math.max(1, Math.ceil(total / pageSize));

@@ -18,7 +18,7 @@ import type { TContentTrashRow } from '@platform/server/content-editor/load-cont
 import {
   slicePage,
   toPageRange,
-  type TPageHref,
+  type TPaging,
 } from '@platform/utils/pagination/pagination';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
@@ -30,16 +30,11 @@ type TContentTrashAccess = {
   isArchived: boolean;
 };
 
-type TContentTrashPaging = {
-  page: number;
-  pageHref: TPageHref;
-};
-
 export type TContentTrashViewProps = {
   tenantId: string;
   rows: TContentTrashRow[];
   access: TContentTrashAccess;
-  paging: TContentTrashPaging;
+  paging: TPaging;
 };
 
 export const ContentTrashView = ({

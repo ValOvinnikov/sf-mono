@@ -830,7 +830,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/focus-ring` — `apps/platform/src/constants/focus-ring.ts`
 
 - **FOCUS_RING_GROUND**: `SIDE`, `BG`, `SURFACE`, `SURFACE_2`, `SURFACE_HEAD`, `POPOVER`, `POPOVER_HOVER`, `HOVER_TINT`, `THEME_TRACK`, `SELECTED_TINT`, `PILL_NEUTRAL`
-- **FOCUS_RING_TRIGGER**: `FOCUS_VISIBLE`, `LIST_HIGHLIGHTED`, `INNER_FOCUS_VISIBLE`, `EDITABLE_FOCUS_VISIBLE`
+- **FOCUS_RING_TRIGGER**: `FOCUS_VISIBLE`, `LIST_HIGHLIGHTED`, `INNER_FOCUS_VISIBLE`, `EDITABLE_FOCUS_VISIBLE`, `OWN_EDITABLE_FORCED_COLORS`
 
 ### `@platform/constants/get-started` — `apps/platform/src/constants/get-started.ts`
 
@@ -1161,6 +1161,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/studio-newsletter` — `apps/platform/src/constants/studio-newsletter.ts`
 
 - **STUDIO_NEWSLETTER_LOG**: `STATUS_FAILED`=`"studio_newsletter.status_failed"`, `TEST_SEND_FAILED`=`"studio_newsletter.test_send_failed"`, `SEND_NOW_FAILED`=`"studio_newsletter.send_now_failed"`, `SEND_NOW_ENQUEUE_REFUSED`=`"studio_newsletter.send_now_enqueue_refused"`
+
+### `@platform/constants/studio` — `apps/platform/src/constants/studio.ts`
+
+- **STUDIO_STRUCTURE**: `TOOL`=`"structure"`, `PAGES_PANE`=`"pages"`
 
 ### `@platform/constants/subscribers` — `apps/platform/src/constants/subscribers.ts`
 

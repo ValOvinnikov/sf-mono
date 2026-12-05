@@ -22,7 +22,9 @@ export default async function TenantContentTrashPage({
 
   return ContentTrashPage({
     context: await requireContentEditor(tenantId),
-    page: parsePage(search.page),
-    pageHref: (target) => adminRoutes.tenantContentTrash(tenantId, target),
+    paging: {
+      page: parsePage(search.page),
+      pageHref: (target) => adminRoutes.tenantContentTrash(tenantId, target),
+    },
   });
 }

@@ -1,4 +1,3 @@
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   NO_ACCESS_SEARCH_PARAM,
   type TNoAccessReason,
@@ -7,6 +6,7 @@ import {
   SELECT_TENANT_FROM,
   SELECT_TENANT_SEARCH_PARAM,
 } from '@platform/constants/select-tenant';
+import { STUDIO_STRUCTURE } from '@platform/constants/studio';
 import { SUBSCRIBERS_SEARCH_PARAM } from '@platform/constants/subscribers';
 import { contentEditorRoutes } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { DRAFT_PREVIEW_SEGMENT } from '@platform/utils/draft-preview-routes/draft-preview-routes';
@@ -16,9 +16,6 @@ import { routes } from '@shinefold/config/routes';
 
 /** Also matched by `ShellFrame` against `useSelectedLayoutSegment()` to make the content column full-bleed. */
 export const STUDIO_SEGMENT = 'studio';
-
-const STUDIO_STRUCTURE_TOOL = 'structure';
-const STUDIO_PAGES_PANE = CONTENT_SECTION.PAGES;
 
 export const SIGN_IN_PATH = '/sign-in';
 
@@ -60,7 +57,7 @@ export const adminRoutes = {
     pagedPath(`/tenants/${tenantId}/activity`, page),
   tenantStudio: (tenantId: string) => `/tenants/${tenantId}/${STUDIO_SEGMENT}`,
   tenantStudioPages: (tenantId: string) =>
-    `${adminRoutes.tenantStudio(tenantId)}/${STUDIO_STRUCTURE_TOOL}/${STUDIO_PAGES_PANE}`,
+    `${adminRoutes.tenantStudio(tenantId)}/${STUDIO_STRUCTURE.TOOL}/${STUDIO_STRUCTURE.PAGES_PANE}`,
   tenantDraftPreviews: (tenantId: string) =>
     `/tenants/${tenantId}/${DRAFT_PREVIEW_SEGMENT}`,
   tenantDraftPreview: (tenantId: string, documentId: string) =>
@@ -83,7 +80,7 @@ export const adminRoutes = {
   dashboardBilling: () => '/dashboard/billing',
   dashboardStudio: () => `/dashboard/${STUDIO_SEGMENT}`,
   dashboardStudioPages: () =>
-    `${adminRoutes.dashboardStudio()}/${STUDIO_STRUCTURE_TOOL}/${STUDIO_PAGES_PANE}`,
+    `${adminRoutes.dashboardStudio()}/${STUDIO_STRUCTURE.TOOL}/${STUDIO_STRUCTURE.PAGES_PANE}`,
   dashboardDraftPreviews: () => `/dashboard/${DRAFT_PREVIEW_SEGMENT}`,
   dashboardDraftPreview: (documentId: string) =>
     `${adminRoutes.dashboardDraftPreviews()}/${encodeURIComponent(documentId)}`,

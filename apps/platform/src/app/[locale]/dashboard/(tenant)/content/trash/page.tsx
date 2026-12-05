@@ -23,7 +23,9 @@ export default async function DashboardContentTrashPage({
 
   return ContentTrashPage({
     context,
-    page: parsePage(search.page),
-    pageHref: adminRoutes.dashboardContentTrash,
+    paging: {
+      page: parsePage(search.page),
+      pageHref: adminRoutes.dashboardContentTrash,
+    },
   });
 }
