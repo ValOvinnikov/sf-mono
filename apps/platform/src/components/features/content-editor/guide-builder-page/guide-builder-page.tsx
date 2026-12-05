@@ -44,7 +44,13 @@ export const GuideBuilderPage = async ({
   search,
 }: TGuideBuilderPageProps) => {
   const { tenant } = context;
-  const { id: tenantId, locale, additionalLocales, isArchived } = tenant;
+  const {
+    id: tenantId,
+    locale,
+    additionalLocales,
+    isArchived,
+    archivedAt,
+  } = tenant;
   const [guide, siteColorMode] = await Promise.all([
     loadGuide(
       tenant,
@@ -87,7 +93,7 @@ export const GuideBuilderPage = async ({
             language: guideLanguage,
           }}
           state={translations?.states[current] ?? TRANSLATION_STATE.MISSING}
-          isArchived={isArchived}
+          archivedAt={archivedAt}
         />
       </ContentLanguageProvider>
     );

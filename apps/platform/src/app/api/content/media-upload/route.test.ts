@@ -144,6 +144,16 @@ describe(POST, () => {
       used: mediaStorageBytes - 1,
       failure: {
         outcome: ACTION_OUTCOME.REFUSED,
+        reason: UPLOAD_REFUSAL.NOT_ENOUGH_STORAGE,
+        values: { left: formatByteSize(1) },
+      },
+    },
+    {
+      scenario: 'on full storage',
+      sizeBytes: 1,
+      used: mediaStorageBytes,
+      failure: {
+        outcome: ACTION_OUTCOME.REFUSED,
         reason: UPLOAD_REFUSAL.STORAGE_FULL,
       },
     },

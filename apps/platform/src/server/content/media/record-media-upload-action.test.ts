@@ -344,15 +344,6 @@ describe(recordMediaUploadAction, () => {
         values: { size: MEDIA_MAX_DIMENSION_PX },
       },
     },
-    {
-      scenario: 'a file larger than the storage left',
-      bytes: () => jpeg,
-      usedBytes: 1,
-      failure: {
-        outcome: ACTION_OUTCOME.REFUSED,
-        reason: UPLOAD_REFUSAL.STORAGE_FULL,
-      },
-    },
   ])(
     'refuses $scenario and deletes it',
     async ({ bytes, usedBytes, failure }) => {
@@ -365,6 +356,35 @@ describe(recordMediaUploadAction, () => {
       const result = await recordUpload(url);
 
       expect(result).toEqual(failure);
+      expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
+      expect(recordContentAssetMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it.each([
+    { scenario: 'when it is full', leftBytes: () => 0 },
+    { scenario: 'by how much is left', leftBytes: () => jpeg.byteLength - 1 },
+  ])(
+    'refuses a file larger than the storage left, saying so $scenario, and deletes it',
+    async ({ leftBytes }) => {
+      const left = leftBytes();
+      sumStorageBytesMock.mockResolvedValueOnce(mediaStorageBytes - left);
+      const { url } = storeUpload(jpeg, IMAGE_CONTENT_TYPE.JPEG);
+
+      const result = await recordUpload(url);
+
+      expect(result).toEqual(
+        left
+          ? {
+              outcome: ACTION_OUTCOME.REFUSED,
+              reason: UPLOAD_REFUSAL.NOT_ENOUGH_STORAGE,
+              values: { left: formatByteSize(left) },
+            }
+          : {
+              outcome: ACTION_OUTCOME.REFUSED,
+              reason: UPLOAD_REFUSAL.STORAGE_FULL,
+            },
+      );
       expect(del).toHaveBeenCalledWith(url, { token: MOCK_BLOB_TOKEN });
       expect(recordContentAssetMock).not.toHaveBeenCalled();
     },
@@ -536,11 +556,14 @@ describe(recordMediaUploadAction, () => {
       });
 
       it('refuses a file that does not fit even once the old file is gone', async () => {
-        const result = await replaceImage({ sizeBytes: jpeg.byteLength - 1 });
+        const freedBytes = jpeg.byteLength - 1;
+
+        const result = await replaceImage({ sizeBytes: freedBytes });
 
         expect(result).toEqual({
           outcome: ACTION_OUTCOME.REFUSED,
-          reason: UPLOAD_REFUSAL.STORAGE_FULL,
+          reason: UPLOAD_REFUSAL.NOT_ENOUGH_STORAGE,
+          values: { left: formatByteSize(freedBytes) },
         });
         expect(replaceContentAssetFileMock).not.toHaveBeenCalled();
       });

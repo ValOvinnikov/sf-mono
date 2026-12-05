@@ -1323,6 +1323,7 @@
     "emailLogoTypeUnsupported": "Kies een PNG-, JPEG- of GIF-afbeelding.",
     "mediaTypeUnsupported": "Kies een JPEG-, PNG-, WebP-, AVIF-, GIF- of SVG-afbeelding.",
     "storageFull": "Je opslag is vol. Verwijder afbeeldingen die je niet gebruikt, of stap over op een groter abonnement.",
+    "notEnoughStorage": "Er is nog maar {left} opslag over, te weinig voor dit bestand. Verwijder afbeeldingen die je niet gebruikt, of stap over op een groter abonnement.",
     "uploadNotOurs": "Die upload is niet gevonden. Probeer het opnieuw.",
     "uploadFailed": "{kind, select, favicon {Het favicon} logoDark {Het logo voor donkere modus} other {Het logo}} kon niet worden geüpload — probeer het opnieuw.",
     "removeFailed": "{kind, select, favicon {Het favicon} logoDark {Het logo voor donkere modus} other {Het logo}} kon niet worden verwijderd — probeer het opnieuw."
@@ -3278,6 +3279,7 @@
       "nothingToPublish": "Niets te publiceren",
       "problemsTitle": "Los {count, plural, one {# punt} other {# punten}} op voor het publiceren",
       "problemLink": "{card} · {field}",
+      "fieldInLanguage": "{field} · {language}",
       "backToEditing": "Terug naar bewerken",
       "publishedToast": "Gepubliceerd.",
       "scheduledToast": "Ingepland voor {date}.",

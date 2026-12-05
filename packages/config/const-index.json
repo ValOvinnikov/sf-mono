@@ -17676,6 +17676,14 @@
         "file": "apps/platform/src/constants/upload.ts"
       }
     ],
+    "NOT_ENOUGH_STORAGE": [
+      {
+        "ref": "UPLOAD_REFUSAL.NOT_ENOUGH_STORAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
     "UPLOAD_NOT_OURS": [
       {
         "ref": "UPLOAD_REFUSAL.UPLOAD_NOT_OURS",

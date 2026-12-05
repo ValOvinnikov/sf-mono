@@ -1323,6 +1323,7 @@
     "emailLogoTypeUnsupported": "Choose a PNG, JPEG, or GIF image.",
     "mediaTypeUnsupported": "Choose a JPEG, PNG, WebP, AVIF, GIF or SVG image.",
     "storageFull": "Your storage is full. Delete images you don't use, or move to a bigger plan.",
+    "notEnoughStorage": "Only {left} of storage is left, which isn't enough for this file. Delete images you don't use, or move to a bigger plan.",
     "uploadNotOurs": "That upload couldn't be found. Try again.",
     "uploadFailed": "Couldn't upload the {kind, select, favicon {favicon} logoDark {logo for dark mode} other {logo}} — try again.",
     "removeFailed": "Couldn't remove the {kind, select, favicon {favicon} logoDark {logo for dark mode} other {logo}} — try again."
@@ -3278,6 +3279,7 @@
       "nothingToPublish": "Nothing to publish",
       "problemsTitle": "Fix {count, plural, one {# thing} other {# things}} before publishing",
       "problemLink": "{card} · {field}",
+      "fieldInLanguage": "{field} · {language}",
       "backToEditing": "Back to editing",
       "publishedToast": "Published.",
       "scheduledToast": "Scheduled for {date}.",
