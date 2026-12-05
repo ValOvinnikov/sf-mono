@@ -3883,6 +3883,10 @@
       "createAction": "Sjabloon maken",
       "cancel": "Annuleren",
       "close": "Sluiten"
+    },
+    "pageTemplateName": {
+      "named": "Sjabloon {title}",
+      "untitled": "Sjabloon nieuwe pagina"
     }
   },
   "moduleEditor": {

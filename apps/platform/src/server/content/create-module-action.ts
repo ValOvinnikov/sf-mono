@@ -86,6 +86,8 @@ export const createModuleAction = async (
     userId: membership.userId,
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
     buildDocument: (id) =>
-      buildNewKindDocument(tenant, type, id, { [TITLE_FIELD]: title }),
+      buildNewKindDocument({ tenant, userId: membership.userId }, type, id, {
+        [TITLE_FIELD]: title,
+      }),
   });
 };

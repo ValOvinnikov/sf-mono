@@ -3883,6 +3883,10 @@
       "createAction": "Crear plantilla",
       "cancel": "Cancelar",
       "close": "Cerrar"
+    },
+    "pageTemplateName": {
+      "named": "Plantilla {title}",
+      "untitled": "Plantilla de página nueva"
     }
   },
   "moduleEditor": {

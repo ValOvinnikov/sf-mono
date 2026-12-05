@@ -1,5 +1,5 @@
+import type { TTemplateKindType } from '@platform/constants/template-kinds';
 import type { TPageTemplateChoice } from '@platform/server/content-editor/load-page-templates';
-import type { TTemplateType } from '@shinefold/config/content-model';
 import type { ReactNode } from 'react';
 
 export type TPageTemplateOption = TPageTemplateChoice & {
@@ -9,7 +9,7 @@ export type TPageTemplateOption = TPageTemplateChoice & {
 };
 
 export type TPageTemplates = {
-  type: TTemplateType;
+  type: TTemplateKindType;
   options: readonly TPageTemplateOption[];
   listPath: string;
 };

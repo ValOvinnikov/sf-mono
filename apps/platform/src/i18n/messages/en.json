@@ -3883,6 +3883,10 @@
       "createAction": "Create template",
       "cancel": "Cancel",
       "close": "Close"
+    },
+    "pageTemplateName": {
+      "named": "{title} Template",
+      "untitled": "New page Template"
     }
   },
   "moduleEditor": {

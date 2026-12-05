@@ -3883,6 +3883,10 @@
       "createAction": "Vorlage erstellen",
       "cancel": "Abbrechen",
       "close": "Schließen"
+    },
+    "pageTemplateName": {
+      "named": "Vorlage {title}",
+      "untitled": "Vorlage neue Seite"
     }
   },
   "moduleEditor": {

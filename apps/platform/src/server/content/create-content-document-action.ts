@@ -74,7 +74,7 @@ export const createContentDocumentAction = async (
       }
 
       const document = await buildNewKindDocument(
-        context.tenant,
+        { tenant: context.tenant, userId: context.membership.userId },
         type,
         id,
         await memberAuthorFields(context, type.name),

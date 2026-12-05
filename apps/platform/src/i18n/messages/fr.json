@@ -3883,6 +3883,10 @@
       "createAction": "Créer le modèle",
       "cancel": "Annuler",
       "close": "Fermer"
+    },
+    "pageTemplateName": {
+      "named": "Modèle {title}",
+      "untitled": "Modèle de nouvelle page"
     }
   },
   "moduleEditor": {

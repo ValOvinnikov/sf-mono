@@ -85,6 +85,11 @@ export const createTemplateAction = async (
             ...duplicateContentDocument(source.document, id),
             [TITLE_FIELD]: title,
           }
-        : buildNewKindDocument(tenant, type, id, { [TITLE_FIELD]: title }),
+        : buildNewKindDocument(
+            { tenant, userId: membership.userId },
+            type,
+            id,
+            { [TITLE_FIELD]: title },
+          ),
   });
 };

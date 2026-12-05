@@ -32,7 +32,7 @@ export const publishNewPerson = async (
 
   const id = crypto.randomUUID();
   const [document, context] = await Promise.all([
-    buildNewKindDocument(tenant, type, id, {
+    buildNewKindDocument({ tenant, userId }, type, id, {
       [contentPreviewTitlePath(PERSON_TYPE)]: name,
     }),
     buildContentModelContext(tenant),

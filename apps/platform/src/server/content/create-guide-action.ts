@@ -26,7 +26,7 @@ export const createGuideAction = async (
     userId: membership.userId,
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
     buildDocument: (id) =>
-      buildNewKindDocument(tenant, type, id, {
+      buildNewKindDocument({ tenant, userId: membership.userId }, type, id, {
         ...contentLanguageFields(tenant, language),
         [SECTION_NAVIGATION_FIELD]: true,
       }),

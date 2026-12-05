@@ -14,6 +14,8 @@ export const TEMPLATE_KIND_TYPES = [
   'template_legalIndex',
 ] as const satisfies readonly TTemplateType[];
 
+export type TTemplateKindType = (typeof TEMPLATE_KIND_TYPES)[number];
+
 export const TEMPLATE_CHOICE_ACTION = {
   NEW_TEMPLATE: 'NEW_TEMPLATE',
 } as const;
