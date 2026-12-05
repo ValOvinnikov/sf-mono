@@ -12,7 +12,7 @@ import type { TMaybeUndefined, TReasonValues } from '@shinefold/config/types';
 import { isString } from '@shinefold/utils/primitives';
 import { useFormatter, useTranslations } from 'next-intl';
 
-import { useContentDocumentForm } from './content-document-form-provider';
+import { useContentDocumentForm } from './content-document-form-context';
 import type { TContentFieldState } from './use-content-field';
 
 export type TContentFieldCopy = {

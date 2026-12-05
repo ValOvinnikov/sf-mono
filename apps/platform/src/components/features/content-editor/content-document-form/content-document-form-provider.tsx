@@ -10,7 +10,7 @@ import {
   validateContentDocument,
 } from '@shinefold/config/content-model';
 import type { IWithChildren } from '@shinefold/config/react';
-import { useContext, useMemo } from 'react';
+import { useMemo } from 'react';
 
 import { DraftLeaveProtection } from './components/draft-leave-protection/draft-leave-protection';
 import {
@@ -121,16 +121,4 @@ export const ContentDocumentFormProvider = ({
       </ReturnedProblemsContext>
     </ContentDocumentFormContext>
   );
-};
-
-export const useContentDocumentForm = (): TContentDocumentFormContext => {
-  const value = useContext(ContentDocumentFormContext);
-
-  if (!value) {
-    throw new Error(
-      'useContentDocumentForm must be used within ContentDocumentFormProvider',
-    );
-  }
-
-  return value;
 };

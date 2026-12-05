@@ -1,6 +1,6 @@
 'use client';
 
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-provider';
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-context';
 import { useLanguageFieldHref } from '@platform/components/features/content-editor/content-document-form/use-language-field-href';
 import { Text } from '@platform/components/shared/text';
 import { TextLink } from '@platform/components/shared/text-link';

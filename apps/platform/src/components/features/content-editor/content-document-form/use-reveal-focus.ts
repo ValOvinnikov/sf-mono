@@ -3,7 +3,7 @@ import { revealFirstInvalidControl } from '@platform/utils/reveal-first-invalid-
 import type { TContentPath } from '@shinefold/config/content-model';
 import { useEffect, useEffectEvent, useId } from 'react';
 
-import { useContentDocumentForm } from './content-document-form-provider';
+import { useContentDocumentForm } from './content-document-form-context';
 
 export const useRevealFocus = (path: TContentPath): string => {
   const id = useId();

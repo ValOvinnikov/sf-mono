@@ -1,7 +1,7 @@
 'use client';
 
 import { arrayMove } from '@dnd-kit/sortable';
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-provider';
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-context';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { useContentField } from '@platform/components/features/content-editor/content-document-form/use-content-field';
 import { useContentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';

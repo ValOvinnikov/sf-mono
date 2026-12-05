@@ -13,7 +13,7 @@ import type {
   TContentDocument,
   TMaybeUndefined,
 } from '@shinefold/config/types';
-import { createContext } from 'react';
+import { createContext, useContext } from 'react';
 
 import type { TContentEditorSite } from './content-document-form-types';
 import type { useDraftAutosave } from './use-draft-autosave';
@@ -54,3 +54,15 @@ export type TContentDocumentFormContext = ReturnType<
 
 export const ContentDocumentFormContext =
   createContext<TMaybeUndefined<TContentDocumentFormContext>>(undefined);
+
+export const useContentDocumentForm = (): TContentDocumentFormContext => {
+  const value = useContext(ContentDocumentFormContext);
+
+  if (!value) {
+    throw new Error(
+      'useContentDocumentForm must be used within ContentDocumentFormProvider',
+    );
+  }
+
+  return value;
+};
