@@ -1,4 +1,7 @@
-import { AI_ASSIST_FIELD, type TAiAssistField } from '@shinefold/config';
+import {
+  AI_ASSIST_FIELD,
+  type TAiAssistField,
+} from '@shinefold/config/constants';
 import {
   hasLength,
   isNull,

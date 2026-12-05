@@ -11,28 +11,26 @@ const MOCK_TAG_IDS = [mockSuggestionTerm().id];
 const MOCK_TEXT = mockShortText();
 
 describe(countAssistsToClaim, () => {
-  it('claims one assist for a topic and tags asked together', () => {
-    expect(
-      countAssistsToClaim([AI_ASSIST_FIELD.TOPIC, AI_ASSIST_FIELD.TAGS]),
-    ).toBe(1);
-  });
-
-  it.each([AI_ASSIST_FIELD.TOPIC, AI_ASSIST_FIELD.TAGS])(
-    'claims one assist for %s asked alone',
-    (field) => {
-      expect(countAssistsToClaim([field])).toBe(1);
+  it.each([
+    {
+      case: 'a topic and tags asked together',
+      fields: [AI_ASSIST_FIELD.TOPIC, AI_ASSIST_FIELD.TAGS],
+      assists: 1,
     },
-  );
-
-  it('claims one assist for each other field beside the pair', () => {
-    expect(
-      countAssistsToClaim([
+    { case: 'a topic alone', fields: [AI_ASSIST_FIELD.TOPIC], assists: 1 },
+    { case: 'tags alone', fields: [AI_ASSIST_FIELD.TAGS], assists: 1 },
+    {
+      case: 'the pair beside two other fields',
+      fields: [
         AI_ASSIST_FIELD.META_TITLE,
         AI_ASSIST_FIELD.TOPIC,
         AI_ASSIST_FIELD.TAGS,
         AI_ASSIST_FIELD.IMAGE_ALT,
-      ]),
-    ).toBe(3);
+      ],
+      assists: 3,
+    },
+  ])('claims $assists for $case', ({ fields, assists }) => {
+    expect(countAssistsToClaim(fields)).toBe(assists);
   });
 });
 
@@ -68,45 +66,38 @@ describe(countUnspentAssists, () => {
 
   it.each([
     {
-      case: 'answered as none fitting',
+      case: 'a topic and tags answered as none fitting',
       suggestions: {
         [AI_ASSIST_FIELD.TOPIC]: null,
         [AI_ASSIST_FIELD.TAGS]: [],
       },
       unfilled: [],
+      assists: 1,
     },
     {
-      case: 'left unfilled',
+      case: 'a topic and tags left unfilled',
       suggestions: {},
       unfilled: [AI_ASSIST_FIELD.TOPIC, AI_ASSIST_FIELD.TAGS],
+      assists: 1,
     },
-  ])(
-    'gives back the one assist of a topic and tags $case',
-    ({ suggestions, unfilled }) => {
-      expect(countUnspentAssists({ suggestions, unfilled })).toBe(1);
+    {
+      case: 'a topic asked alone that fits none',
+      suggestions: { [AI_ASSIST_FIELD.TOPIC]: null },
+      unfilled: [],
+      assists: 1,
     },
-  );
-
-  it('gives back the assist of a topic asked alone that fits none', () => {
-    expect(
-      countUnspentAssists({
-        suggestions: { [AI_ASSIST_FIELD.TOPIC]: null },
-        unfilled: [],
-      }),
-    ).toBe(1);
-  });
-
-  it('gives back the assist of each other unfilled field beside a filled pair', () => {
-    expect(
-      countUnspentAssists({
-        suggestions: {
-          [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
-          [AI_ASSIST_FIELD.TAGS]: [],
-          [AI_ASSIST_FIELD.META_TITLE]: MOCK_TEXT,
-          [AI_ASSIST_FIELD.IMAGE_ALT]: null,
-        },
-        unfilled: [AI_ASSIST_FIELD.META_DESCRIPTION],
-      }),
-    ).toBe(2);
+    {
+      case: 'each other unfilled field beside a filled pair',
+      suggestions: {
+        [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
+        [AI_ASSIST_FIELD.TAGS]: [],
+        [AI_ASSIST_FIELD.META_TITLE]: MOCK_TEXT,
+        [AI_ASSIST_FIELD.IMAGE_ALT]: null,
+      },
+      unfilled: [AI_ASSIST_FIELD.META_DESCRIPTION],
+      assists: 2,
+    },
+  ])('gives back $assists for $case', ({ suggestions, unfilled, assists }) => {
+    expect(countUnspentAssists({ suggestions, unfilled })).toBe(assists);
   });
 });

@@ -54,7 +54,6 @@ const {
 
 const MOCK_REQUEST = mockSuggestionRequest();
 const MOCK_SOURCE = mockSuggestionSource();
-const [MOCK_TOPIC] = MOCK_SOURCE.topics;
 const MOCK_ORGANISE_REQUEST = mockSuggestionRequest({
   fields: [AI_ASSIST_FIELD.TOPIC, AI_ASSIST_FIELD.TAGS],
 });
@@ -148,18 +147,6 @@ describe(suggestPostFields, () => {
       ...MOCK_CLAIM,
       assists: 1,
     });
-  });
-
-  it('keeps one assist for a topic and tags when either is filled', async () => {
-    vi.mocked(writeFieldSuggestions).mockResolvedValue({
-      [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC?.id,
-      [AI_ASSIST_FIELD.TAGS]: [],
-    });
-
-    await suggest(MOCK_ORGANISE_REQUEST);
-
-    expect(claimAiAssistsMock).toHaveBeenCalledWith(MOCK_TENANT_ID, 1);
-    expect(releaseAiAssistsMock).not.toHaveBeenCalled();
   });
 
   it('makes no model call and reads no post when the site has AI assistance off', async () => {
