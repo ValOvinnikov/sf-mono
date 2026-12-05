@@ -64,11 +64,6 @@ const DUPLICATE_ADDRESS_PROBLEM = tModel('rules.SLUG_UNIQUE_IN_LANGUAGE', {
   ...contentTypeNames(tModel, POST_PAGE_TYPE),
 });
 
-const REDIRECT_ON_PUBLISH_PENDING = {
-  type: 'issue',
-  description: 'Needs the redirect on publish from #8525 (PR #8973) on dev',
-};
-
 const buildQaRulesPage = (runId: number, name: string): TQaPage => ({
   title: `QA rules ${name} ${runId}`,
   address: `qa-rules-${name}-${runId}`,
@@ -224,33 +219,32 @@ test('a page the menu links to cannot be deleted until its link is gone', async 
   }
 });
 
-test.fixme(
-  'a moved published landing page leaves a read-only automatic redirect',
-  { annotation: REDIRECT_ON_PUBLISH_PENDING },
-  async ({ page, openOwnerDashboard }) => {
-    test.slow();
-    const qaPage = buildQaRulesPage(Date.now(), 'moved');
-    const movedAddress = `${qaPage.address}-moved`;
-    const oldPath = routes.landingPage(qaPage.address);
-    await openOwnerDashboard(qaPostgresOwner());
+test('a moved published landing page leaves a read-only automatic redirect', async ({
+  page,
+  openOwnerDashboard,
+}) => {
+  test.slow();
+  const qaPage = buildQaRulesPage(Date.now(), 'moved');
+  const movedAddress = `${qaPage.address}-moved`;
+  const oldPath = routes.landingPage(qaPage.address);
+  await openOwnerDashboard(qaPostgresOwner());
 
-    try {
-      await createLandingPage(page, qaPage);
-      await publishDocument(page);
-      await fieldByLabel(page, tLandingFields(SLUG_LABEL)).fill(movedAddress);
-      await expectDraftSaved(page);
-      await publishDocument(page);
+  try {
+    await createLandingPage(page, qaPage);
+    await publishDocument(page);
+    await fieldByLabel(page, tLandingFields(SLUG_LABEL)).fill(movedAddress);
+    await expectDraftSaved(page);
+    await publishDocument(page);
 
-      await openMoreSection(page, tEditor('sections.redirects.name'));
-      const redirect = contentRow(page, oldPath);
-      await expect(redirect).toContainText(tList('automatic'));
-      await expect(redirect).toContainText(tList('readOnly'));
-      await openDocumentFromList(page, oldPath);
-      await expect(
-        page.getByText(tEditor('automaticRedirectNotice')),
-      ).toBeVisible();
-    } finally {
-      await removePageForGood(page, qaPage.title, EN);
-    }
-  },
-);
+    await openMoreSection(page, tEditor('sections.redirects.name'));
+    const redirect = contentRow(page, oldPath);
+    await expect(redirect).toContainText(tList('automatic'));
+    await expect(redirect).toContainText(tList('readOnly'));
+    await openDocumentFromList(page, oldPath);
+    await expect(
+      page.getByText(tEditor('automaticRedirectNotice')),
+    ).toBeVisible();
+  } finally {
+    await removePageForGood(page, qaPage.title, EN);
+  }
+});

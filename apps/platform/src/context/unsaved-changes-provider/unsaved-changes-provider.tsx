@@ -6,13 +6,19 @@ import {
   formatLanguageChanges,
   type TLanguageChangeCount,
 } from '@platform/utils/format-language-changes/format-language-changes';
-import { loadDocument } from '@platform/utils/load-document/load-document';
 import { navigateTo } from '@platform/utils/navigate-to/navigate-to';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { isNull } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { createContext, useContext, useEffect, useRef, useState } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  useTransition,
+} from 'react';
 
 import { LeavePageDialog } from './components/leave-page-dialog/leave-page-dialog';
 
@@ -35,6 +41,8 @@ type TUnsavedChangesContext = {
 const UnsavedChangesContext =
   createContext<TMaybeUndefined<TUnsavedChangesContext>>(undefined);
 
+const NavigatingInPlaceContext = createContext(false);
+
 export const UnsavedChangesProvider = ({ children }: IWithChildren) => {
   const t = useTranslations('leavePageDialog');
   const router = useRouter();
@@ -43,15 +51,22 @@ export const UnsavedChangesProvider = ({ children }: IWithChildren) => {
   const [blocked, setBlocked] =
     useState<TMaybeNull<{ href: string; guard: TUnsavedChangesGuard }>>(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [isNavigatingInPlace, startNavigation] = useTransition();
 
   useEffect(() => {
     routerRef.current = router;
   });
 
+  const go = (href: string) =>
+    navigateTo(
+      { push: (to) => startNavigation(() => routerRef.current.push(to)) },
+      href,
+    );
+
   const leave = (href: string) => {
     guardRef.current = null;
     setBlocked(null);
-    navigateTo(routerRef.current, href);
+    go(href);
   };
 
   const [context] = useState<TUnsavedChangesContext>(() => ({
@@ -63,7 +78,7 @@ export const UnsavedChangesProvider = ({ children }: IWithChildren) => {
       if (!guard && !isFramingRoute(href)) return;
       event.preventDefault();
       if (!guard) {
-        loadDocument(href);
+        go(href);
         return;
       }
       if (!guard.saveBeforeLeaving) {
@@ -107,7 +122,9 @@ export const UnsavedChangesProvider = ({ children }: IWithChildren) => {
 
   return (
     <UnsavedChangesContext.Provider value={context}>
-      {children}
+      <NavigatingInPlaceContext value={isNavigatingInPlace}>
+        {children}
+      </NavigatingInPlaceContext>
       <LeavePageDialog
         isOpen={!isNull(blocked)}
         description={description}
@@ -144,3 +161,6 @@ export const useUnsavedChangesGuard = (
 
 export const useInterceptNavigation = () =>
   useUnsavedChangesContext('useInterceptNavigation').interceptNavigation;
+
+export const useIsNavigatingInPlace = () =>
+  useContext(NavigatingInPlaceContext);

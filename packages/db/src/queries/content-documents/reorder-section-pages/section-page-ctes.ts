@@ -2,6 +2,7 @@ import type { TMaybeNull } from '@shinefold/config';
 import {
   LANDING_PARENT_FIELD,
   LANGUAGE_FIELD,
+  sectionPageOrderRank,
 } from '@shinefold/config/content-model/fields';
 import type { TDb } from '@shinefold/db/client';
 import { currentCopy } from '@shinefold/db/queries/content-documents/content-document-copy';
@@ -9,8 +10,6 @@ import { REFERENCE_ID_KEY } from '@shinefold/db/queries/content-documents/conten
 import { contentDocuments } from '@shinefold/db/schema/content-documents';
 import { and, eq, isNull, type SQL, sql } from 'drizzle-orm';
 import type { PgColumn } from 'drizzle-orm/pg-core';
-
-import { sectionPageOrderRank } from './section-page-order-rank';
 
 const SECTION_PAGE_TYPE = 'page_landing';
 

@@ -20,6 +20,7 @@ function buildDeepGuides(locale: TLocaleIsoCode): TQaDocumentUnion[] {
       locale,
       pageId: `${QA_DOCUMENT_IDS.DOCS_DEEP_PAGE_PREFIX}${index + 1}`,
       parentId: `${STARTER_DOCUMENT_IDS.DOCS_GUIDE_PREFIX}1`,
+      position: index,
       page: {
         title,
         slug: QA_DOCS_DEEP_PAGE_SLUGS[index]!,

@@ -1,14 +1,11 @@
-import {
-  AI_ASSISTANCE_MODE,
-  HTTP_STATUS,
-  type TMaybeUndefined,
-} from '@shinefold/config';
+import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
 import { AI_SUGGESTION_LOG } from '@web/constants/ai-suggestion';
-import type { TSuggestionSource } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
+import { readPostOrRefusal } from '@web/server/ai-assistance/read-post-or-refusal/read-post-or-refusal';
+import { refuseUnlessAssistanceOn } from '@web/server/ai-assistance/refuse-unless-assistance-on/refuse-unless-assistance-on';
 import {
-  readAssistanceMode,
-  readSourceOrRefusal,
-} from '@web/server/ai-suggestion/suggest-post-fields/read-suggestion-inputs';
+  readSuggestionSource,
+  type TSuggestionSource,
+} from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
 import type { TSuggestionRequest } from '@web/server/ai-suggestion/suggestion-request/suggestion-request';
 import {
   countUnspentAssists,
@@ -63,22 +60,18 @@ export const suggestPostFields = async (
   writeContext: TTenantWriteContext,
 ): Promise<TSuggestPostFieldsResult> => {
   const { tenantId, postId, fields } = request;
-  const mode = await readAssistanceMode(tenantId, postId);
-  if (!mode) {
-    return refuse(
-      'Failed to read the AI assistance setting.',
-      HTTP_STATUS.SERVICE_UNAVAILABLE,
-    );
-  }
-  if (mode === AI_ASSISTANCE_MODE.OFF) {
-    return refuse('AI assistance is off for this site.', HTTP_STATUS.FORBIDDEN);
-  }
+  const modeRefusal = await refuseUnlessAssistanceOn(tenantId, postId);
+  if (modeRefusal) return { isSuggested: false, ...modeRefusal };
 
   const gate = await gateSkimWrite(postId, writeContext, fields.length);
   if (!gate.isAllowed) return { isSuggested: false, ...gate.refusal };
   const { claim } = gate;
 
-  const read = await readSourceOrRefusal(request);
+  const read = await readPostOrRefusal(
+    () => readSuggestionSource(request),
+    AI_SUGGESTION_LOG.SOURCE_READ_FAILED,
+    request,
+  );
   if (!read.ok) {
     await releaseSkimGeneration(claim, postId);
     return { isSuggested: false, ...read.error };

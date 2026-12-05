@@ -1,7 +1,7 @@
 import { buildQaFixtureDocuments } from '@shinefold/config';
 import { QA_FIXTURE, QA_SEED_DATASET } from '@shinefold/config/constants';
 import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-images';
-import { MOCK_SEEDED_AT } from '@shinefold/studio/testing/validate-seeded-document';
+import { MOCK_SEEDED_AT } from '@shinefold/studio/testing/seeded-schema';
 import { toDraftId } from '@shinefold/utils/sanity-document-id';
 
 import { seedQaTenant } from './seed-qa-tenant';

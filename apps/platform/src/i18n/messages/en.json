@@ -1978,7 +1978,8 @@
     "postTab": "Post",
     "detailsTab": "Details",
     "moduleTab": "New module",
-    "libraryTab": "From the library"
+    "libraryTab": "From the library",
+    "editLoading": "Loading the page…"
   },
   "languageNames": {
     "EN": "English",
@@ -3702,6 +3703,8 @@
     "columnItem": "Item",
     "columnKind": "Kind",
     "kindImage": "Image",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Images in Trash use {size} of your storage.",
     "columnDeleted": "Deleted",
     "columnKeptFor": "Kept for",
     "columnActions": "Actions",

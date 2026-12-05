@@ -1978,7 +1978,8 @@
     "postTab": "Beitrag",
     "detailsTab": "Details",
     "moduleTab": "Neues Modul",
-    "libraryTab": "Aus der Bibliothek"
+    "libraryTab": "Aus der Bibliothek",
+    "editLoading": "Seite wird geladen…"
   },
   "languageNames": {
     "EN": "Englisch",
@@ -3702,6 +3703,8 @@
     "columnItem": "Eintrag",
     "columnKind": "Art",
     "kindImage": "Bild",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Bilder im Papierkorb belegen {size} deines Speichers.",
     "columnDeleted": "Gelöscht",
     "columnKeptFor": "Aufbewahrt für",
     "columnActions": "Aktionen",

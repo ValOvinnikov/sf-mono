@@ -21,6 +21,7 @@ import {
   moduleHeadingBlock,
   reference,
 } from './starter-fields';
+import { ABOUT_THE_AUTHOR_MODULE_TITLE } from './starter-module-titles';
 import { buildCalloutCta, buildPostListModule } from './starter-modules';
 
 const LATEST_POSTS_LIMIT = 6;
@@ -61,7 +62,7 @@ export function buildBlogModules(
     } satisfies TStarterModule<Module_taxonomyList>,
     buildCalloutCta({
       id: STARTER_DOCUMENT_IDS.BLOG_CTA,
-      title: 'About the Author',
+      title: ABOUT_THE_AUTHOR_MODULE_TITLE,
       locale,
       heading: blog.cta.heading,
       supportingText: blog.cta.supportingText,

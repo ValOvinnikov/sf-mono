@@ -29,6 +29,7 @@ import type {
   Template_home,
   Template_landing,
   Template_legalIndex,
+  Template_post,
   Template_postIndex,
   Template_privacyIndex,
   Template_tagIndex,
@@ -39,6 +40,7 @@ import type {
 import type { TGrowthDocumentUnion } from './growth-document';
 import type {
   TStarterDocument,
+  TStarterModuleList,
   TStarterTemplate,
 } from './starter-document-shape';
 
@@ -52,7 +54,7 @@ export type TStarterPage<
     | Page_topic
     | Page_privacyIndex
     | Page_legalIndex,
-> = TStarterDocument<TPage, 'title' | 'headingBlock' | 'template' | 'seo'>;
+> = TStarterModuleList<TPage, 'title' | 'headingBlock' | 'template' | 'seo'>;
 
 export type TStarterModule<
   TModule extends {
@@ -63,11 +65,12 @@ export type TStarterModule<
   },
 > = TStarterDocument<TModule, 'title' | 'brandVariant'>;
 
-export type TStarterPost = TStarterDocument<
+export type TStarterPost = TStarterModuleList<
   Page_post,
   | 'title'
   | 'slug'
   | 'headingBlock'
+  | 'template'
   | 'author'
   | 'publishedAt'
   | 'sendToSubscribers'
@@ -80,6 +83,7 @@ export type TStarterDocumentUnion =
   | TStarterDocument<Settings_site, 'title'>
   | TStarterTemplate<Template_home>
   | TStarterPage<Page_home>
+  | TStarterTemplate<Template_post>
   | TStarterTemplate<Template_postIndex>
   | TStarterPage<Page_postIndex>
   | TStarterDocument<

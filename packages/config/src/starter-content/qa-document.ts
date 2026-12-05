@@ -5,27 +5,14 @@ import type {
   Module_newsletter,
   Module_postFeatured,
   Module_postRelated,
-  Page_post,
   TranslationMetadata,
 } from '@shinefold/config/content-model/generated/content-types';
 
-import type {
-  TStarterDocumentUnion,
-  TStarterModule,
-  TStarterPost,
-} from './starter-document';
-import type {
-  TStarterDocument,
-  TStarterModuleSlot,
-} from './starter-document-shape';
-
-export type TQaPost = Omit<TStarterPost, 'modules'> & {
-  modules?: TStarterModuleSlot<Page_post>[];
-};
+import type { TStarterDocumentUnion, TStarterModule } from './starter-document';
+import type { TStarterDocument } from './starter-document-shape';
 
 export type TQaDocumentUnion =
   | TStarterDocumentUnion
-  | TQaPost
   | TStarterModule<Module_contactForm>
   | TStarterModule<Module_cookieSettings>
   | TStarterModule<Module_embed>

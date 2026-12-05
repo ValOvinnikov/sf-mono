@@ -312,7 +312,11 @@ rest of epic #8390.
 - `ContentTrashView` lists deleted documents and images in one table, most
   recently deleted first (`loadContentTrash`; each row carries its
   `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
-  `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
+  `contentTrash.kindImage`, "Image", with its size below
+  (`formatByteSize`; "Image, 9 MB" on a phone row). When the trash holds
+  images, a line under the header says how much storage they use, "Images in
+  Trash use {size} of your storage.", summed over every trashed image, not only
+  the shown page. The table shows Item, Kind, Deleted
   ("By {name}", the account's email address when it has no name, over how long
   ago it was deleted, "2 days ago") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer.
@@ -526,8 +530,9 @@ page's own language).
   each switch also writes its value to every translation's draft
   (`matchGuideSettingAction`), so `SETTING_MATCHES_DEFAULT_LANGUAGE` holds; a
   failure there shows a toast to switch it again.
-- The guide routes are framing routes like the page editor, so every link
-  loads one as a whole document.
+- The guide routes are framing routes like the page editor, so a link from a
+  screen without that policy loads one as a whole document, and a link from
+  another editor moves in place.
 - A landing page that is a guide's top page or sits inside one shows a Guide
   card first in its editor: "This page is the top of {title}." or "This page
   is part of {title}.", with "Open guide".
@@ -959,15 +964,29 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   where it and Publish are equal halves (`ContentEditorView`'s
   `hasPreviewPane`). Its button, `content-editor/open-preview-button/`, and
   its label are the post editor's too.
-- The page editor and guide routes, dashboard and operator, are in
+- The page, guide and template editor routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the
   site-wide one. That policy comes from a response header, so it applies only
-  to a full page load: every way into a page editor loads the whole
-  document — the app's `Link` (`GuardedLink`) and every navigation the
-  unsaved-changes guard or a new or duplicated page makes go through
-  `navigateTo`, which loads a route `isFramingRoute` matches with
-  `loadDocument`, never `router.push`, after the guard has saved. Each refresh signs a token and makes one uncached draft
+  to a full page load, and a client-side navigation keeps the policy of the
+  page it starts on. The app's `Link` (`GuardedLink`) and every navigation
+  the unsaved-changes guard or a new or duplicated page makes go through
+  `navigateTo`, after the guard has saved: `needsNewDocument(from, to)` loads
+  the whole document (`loadDocument`) only when the target frames the site
+  and the current page does not, as from the Pages or Templates list.
+  Between two editors it is a `router.push` inside the unsaved-changes
+  provider's transition: the sidebar, header and preview stay on screen, and
+  `ViewSplit` dims its edit column, makes it `inert` and `aria-busy`, and announces
+  "Loading the page…" until the next editor arrives. The editors sit under no `loading.tsx`
+  of their own section: the Pages and Templates lists keep their
+  `PageSkeleton` inside a `(list)` route group, and the page editor has its
+  own `content/pages/<documentId>` route beside the section editors'
+  `[section]/[documentId]`, whose skeleton stays for posts and the other
+  sections. So page → page, guide → page and template → template keep the
+  header and cards on screen; a move across sections (page ↔ template)
+  crosses `content/loading.tsx` and still shows `PageSkeleton` while the next
+  editor loads. The preview reloads in the new editor when it arrives.
+  Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
 
@@ -2376,10 +2395,15 @@ Page with a title, an address and an English heading unique to the run until
 "Draft saved", then Publish. Choosing Dutch shows "There's no Dutch version
 yet."; "Create Dutch version" opens the copy still carrying the English
 heading, which takes a Dutch title and heading that a reload still shows, and
-is published. The site, reloaded for up to a minute, shows the Dutch heading at
-`/nl/{address}` and the English one at `/{address}`. It moves both versions to
-the trash and deletes them for good when it ends, so runs repeat. Its steps are
-in `e2e/helpers/pages.ts` and `e2e/helpers/content-language.ts`.
+is published. In Modules with Dutch chosen it opens "About the Author", the
+call to action the Dutch Home uses, notes its Dutch heading, types one unique to
+the run until "Draft saved", and publishes it, choosing "Publish everywhere" when asked. The site, reloaded for
+up to a minute, shows the page's Dutch heading at `/nl/{address}`, the module's
+at `/nl` and the page's English one at `/{address}`. When it ends it puts the
+module's Dutch heading back and moves both versions of the page to the trash
+and deletes them for good, so runs repeat. Its steps are in
+`e2e/helpers/pages.ts`, `e2e/helpers/content-language.ts` and
+`e2e/helpers/modules.ts`.
 
 ## Related
 
