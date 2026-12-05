@@ -1,6 +1,7 @@
 'use client';
 
 import type { TContentEditorViewProps } from '@platform/components/features/content-editor/content-editor-view';
+import { DocumentProblemAlert } from '@platform/components/features/content-editor/document-problem-alert';
 import { EditorDocumentProvider } from '@platform/components/features/content-editor/editor-document-provider';
 import {
   ModuleSectionsProvider,
@@ -99,6 +100,7 @@ export const PostEditorView = ({
             )}
             <PostEditorHeader links={links} actions={postActions} />
             <KeptLanguageNotice />
+            <DocumentProblemAlert />
             {archivedAt && (
               <ArchivedTenantNotice
                 id={archivedNoticeId}

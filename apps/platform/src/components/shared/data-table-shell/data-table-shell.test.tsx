@@ -1,7 +1,10 @@
 import { faker } from '@faker-js/faker';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
-import { DATA_TABLE_SHELL_ROWS_TEST_ID } from '@platform/constants/data-table';
+import {
+  DATA_TABLE_SHELL_ROWS_TEST_ID,
+  DATA_TABLE_STACKING,
+} from '@platform/constants/data-table';
 import { act, renderWithIntl, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { holdNavigation } from '@platform/testing/held-navigation';
@@ -81,16 +84,16 @@ const renderTable = (
   items: TItem[],
   {
     sort,
-    isStacked,
+    stacking,
     children,
-  }: Pick<TColumn, 'sort'> & Pick<TShellProps, 'isStacked' | 'children'> = {},
+  }: Pick<TColumn, 'sort'> & Pick<TShellProps, 'stacking' | 'children'> = {},
 ) =>
   renderWithIntl(
     <DataTableShell
       items={items}
       emptyMessage={MOCK_EMPTY_MESSAGE}
       ariaLabel={MOCK_ARIA_LABEL}
-      isStacked={isStacked}
+      stacking={stacking}
       columns={[
         { key: MOCK_NAME_COLUMN, label: MOCK_COLUMN_LABEL, sort },
         { key: MOCK_STATUS_COLUMN, label: MOCK_STATUS_LABEL },
@@ -161,7 +164,7 @@ describe(`<${DataTableShell.name}/>`, () => {
 
   describe('stacked', () => {
     beforeEach(() => {
-      renderTable(MOCK_ITEMS, { isStacked: true });
+      renderTable(MOCK_ITEMS, { stacking: DATA_TABLE_STACKING.ROWS });
     });
 
     it.each([MOCK_FIRST_ITEM, MOCK_SECOND_ITEM])(
@@ -198,16 +201,16 @@ describe(`<${DataTableShell.name}/>`, () => {
   });
 
   describe.each([
-    { layout: 'in a table', isStacked: false },
-    { layout: 'stacked', isStacked: true },
-  ])('with a group row $layout', ({ isStacked }) => {
+    { layout: 'in a table', stacking: undefined },
+    { layout: 'stacked', stacking: DATA_TABLE_STACKING.ROWS },
+  ])('with a group row $layout', ({ stacking }) => {
     beforeEach(() => {
       renderWithIntl(
         <DataTableShell
           items={MOCK_ITEMS}
           emptyMessage={MOCK_EMPTY_MESSAGE}
           ariaLabel={MOCK_ARIA_LABEL}
-          isStacked={isStacked}
+          stacking={stacking}
           columns={[
             { key: MOCK_NAME_COLUMN, label: MOCK_COLUMN_LABEL },
             { key: MOCK_STATUS_COLUMN, label: MOCK_STATUS_LABEL },

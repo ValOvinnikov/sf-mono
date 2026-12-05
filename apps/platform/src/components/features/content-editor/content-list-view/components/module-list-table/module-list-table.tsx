@@ -5,6 +5,7 @@ import { ModuleRowCells } from '@platform/components/features/content-editor/con
 import { ModuleTypeGlyph } from '@platform/components/features/content-editor/module-type-glyph/module-type-glyph';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { DATA_TABLE_STACKING } from '@platform/constants/data-table';
 import { MODULE_USAGE } from '@platform/constants/module-list';
 import { MODULE_TYPE_GLYPH_SIZE } from '@platform/constants/module-type-glyph';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
@@ -64,7 +65,7 @@ export const ModuleListTable = ({
         sectionTotal,
         translationLanguageName: undefined,
       })}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.LINKED_ROWS}
       columns={columns}
       renderRow={({ kind, row }) => {
         if (!row) {

@@ -63,11 +63,7 @@ export const ContentListRow = ({
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TITLE}>
         <span className={titleClass()}>
           {titleStart}
-          <ContentLanguageLink
-            href={href}
-            hasPhoneTapArea={true}
-            isPlain={true}
-          >
+          <ContentLanguageLink href={href} isPlain={true}>
             {title ?? <span className={muted()}>{shownTitle}</span>}
           </ContentLanguageLink>
           {isLinked && (

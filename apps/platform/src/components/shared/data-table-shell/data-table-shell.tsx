@@ -14,6 +14,7 @@ import { DataTableShellGroupRow } from './components/group-row/data-table-shell-
 import { DataTableShellLoadingProvider } from './components/loading-provider/data-table-shell-loading-provider';
 import { DataTableShellNote } from './components/note/data-table-shell-note';
 import { DataTableShellRow } from './components/row/data-table-shell-row';
+import { DataTableShellRowLink } from './components/row-link/data-table-shell-row-link';
 import { DataTableShellRows } from './components/rows/data-table-shell-rows';
 import {
   DataTableShellTable,
@@ -38,21 +39,17 @@ const DataTableShellParts = {
   Row: DataTableShellRow,
   GroupRow: DataTableShellGroupRow,
   Cell: DataTableShellCell,
+  RowLink: DataTableShellRowLink,
 } satisfies Record<string, ElementType>;
 
-type TDataTableShellProps<TItem> = Omit<
-  TDataTableShellTableProps<TItem>,
-  'isStacked'
-> & {
+type TDataTableShellProps<TItem> = TDataTableShellTableProps<TItem> & {
   emptyMessage: string;
-  isStacked?: boolean;
   children?: TCompoundChildren<typeof DataTableShellSlots>;
 };
 
 const DataTableShellRoot = <TItem,>({
   items,
   emptyMessage,
-  isStacked = false,
   children,
   ...table
 }: TDataTableShellProps<TItem>) => {
@@ -68,11 +65,7 @@ const DataTableShellRoot = <TItem,>({
         {title}
         <DataTableShellRows>
           {hasLength(items) ? (
-            <DataTableShellTable
-              items={items}
-              isStacked={isStacked}
-              {...table}
-            />
+            <DataTableShellTable items={items} {...table} />
           ) : (
             <p className={empty()}>{emptyMessage}</p>
           )}

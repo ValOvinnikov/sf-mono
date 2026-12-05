@@ -6,6 +6,7 @@ import { BADGE_TONE } from '@platform/constants/badge-tone';
 import {
   DATA_TABLE_COLUMN,
   DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
 } from '@platform/constants/data-table';
 import {
   ADMIN_INVITES_COLUMN,
@@ -32,7 +33,7 @@ export const AdminInvitesTable = ({ invites }: TAdminInvitesTableProps) => {
       items={invites}
       emptyMessage={t('empty')}
       ariaLabel={t('title')}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.ROWS}
       columns={[
         {
           key: ADMIN_INVITES_COLUMN.EMAIL,
@@ -93,7 +94,8 @@ export const AdminInvitesTable = ({ invites }: TAdminInvitesTableProps) => {
       <DataTableShell.Title
         id={ADMIN_INVITES_HEADING_ID}
         count={t('count', { count: invites.length })}
-        // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a catalogue key, not POST_FIELD.SUPPORTING_TEXT
+
+        // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not POST_FIELD
         supportingText={t('supportingText')}
       >
         {t('title')}

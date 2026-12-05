@@ -6,6 +6,7 @@ import { BADGE_TONE } from '@platform/constants/badge-tone';
 import {
   DATA_TABLE_COLUMN,
   DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
 } from '@platform/constants/data-table';
 import { BLOCKED_SIGNUPS_COLUMN } from '@platform/constants/signup-block';
 import type { TBlockedSignupEntry } from '@platform/server/signup-block/load-blocked-signup-entries';
@@ -29,7 +30,7 @@ export const BlockedSignupsTable = ({ entries }: TBlockedSignupsTableProps) => {
       items={entries}
       emptyMessage={t('empty')}
       ariaLabel={t('regionLabel')}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.ROWS}
       columns={[
         {
           key: BLOCKED_SIGNUPS_COLUMN.KIND,

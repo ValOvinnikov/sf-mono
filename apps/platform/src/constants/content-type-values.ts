@@ -12,6 +12,7 @@ import type { TContentListValue } from '@shinefold/db/queries/content-documents/
 export const CONTENT_LIST_VALUE = {
   PUBLISHED_AT: 'PUBLISHED_AT',
   TOPIC_ID: 'TOPIC_ID',
+  SLUG: 'SLUG',
 } as const;
 
 export const CONTENT_LIST_VALUES_BY_TYPE: Readonly<

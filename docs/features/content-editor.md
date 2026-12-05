@@ -284,8 +284,10 @@ rest of epic #8390.
   when it has rows, and on the right "Trash ({count})", counting deleted
   documents and images, then Previous and Next when there is more than one
   page.
-- Below 768px a row's title link and the "Trash ({count})" link take a 44px
-  tap area (`TextLink`'s `hasPhoneTapArea`) without changing how they look.
+- Below 768px the whole row is its title link (`DataTableShell`'s
+  `DATA_TABLE_STACKING.LINKED_ROWS`): a tap anywhere but ⋮ opens the document,
+  and ⋮ still opens its menu. The "Trash ({count})" link takes a 44px tap area
+  (`TextLink`'s `hasPhoneTapArea`) without changing how it looks.
 
 ## Trash
 
@@ -559,8 +561,46 @@ page's own language).
   check the move against the pages in the language of the page they act on
   (`loadAddedPageForest`), so a guide shown in another language builds and
   moves the same way.
-- Not built yet: Publish for the whole
-  guide, and the "no version yet" state for a language the guide has no
+- The header's actions end with "Publish {count} changes", a primary `LG`
+  button counting the guide's pages in the shown language that have a draft:
+  Draft or Changed in the Sidebar card, or saved or edited on this screen
+  (the top page and the chosen page alike, through `GuidePublishProvider`,
+  which `useGuidePageDraft` tells of each edit and save). At none it is
+  `isAriaDisabled` and described by `PublishReason`, "Nothing to publish",
+  before the language switcher. An archived site shows no button.
+- Pressing it flushes every open page draft's save, then calls
+  `publishGuideAction` (`server/content/publish-guide-action.ts`,
+  `requireContentEditor`, refusing an archived site with `ARCHIVED`) with the
+  revision of each counted page as the editor last saw or saved it. Of the
+  guide's changed pages (`changedGuidePages`, sidebar order) it takes those
+  sent; with none it refuses `NOTHING_TO_PUBLISH`. It gathers each page's
+  publish set as the page editor's Publish does (the page and each of its own
+  sections with a draft, `gatherPublishSets`), refuses `OWNER_ONLY` unless the
+  viewer may publish every document in them (`isPublishSetPermitted`), and
+  refuses `CHANGED_ELSEWHERE`, writing nothing, when a page moved past the
+  revision sent. Each set is then checked (`holdGuideSets`): one failing the
+  page publish's checks (`checkDocumentSet`: validation, the plan gate and
+  lookup rules), or with a changed section other pages use
+  (`findSharedChanges`), is held back. A check that cannot run answers the
+  check-failure server error and publishes nothing. The rest are published
+  together in one statement (`publishListedDocuments`), and the site is told
+  once per published document. The refusal log and failure catch are the page
+  publish's (`publish-set/publish-set-shell.ts`).
+- Success shows `toast.success` "{count} pages published." (none when every
+  page was held back) and refreshes the screen. Each held-back page stays a
+  draft and is listed under the header in a warning `Alert`, "{count} pages
+  were not published", as a link to its editor, keeping `?language=`:
+  "{title}: fix {count} things" for problems, "{title}: also changes {count}
+  other pages" for a shared section, which its own editor publishes through
+  the shared-change dialog. Two pages of the same guide sharing a changed
+  section hold each other back too: the dialog is where a shared change is
+  confirmed, never the guide's button. The list lives in
+  `GuidePublishProvider`, outside the view's key, so it survives the refresh,
+  and clears on the next publish. A publish also reloads the chosen page, so
+  its next save starts from the published revision.
+  A refusal of `NOTHING_TO_PUBLISH` shows `toast.info` "Nothing to publish";
+  anything else "Couldn't publish. Try again."
+- Not built yet: the "no version yet" state for a language the guide has no
   version in.
 
 ## Modules
@@ -992,10 +1032,20 @@ publishes a document together with others can pass its own.
 - The action re-checks the editor (`requireContentEditor`), refuses an
   archived site, refuses (`READ_ONLY`) an automatic redirect as the save
   does, reads the stored draft alone (`getContentDocumentDraft`, never the
-  published copy) and runs `validateContentDocument` with the tenant's
-  context; a document with no draft is refused `NOTHING_TO_PUBLISH` before
-  anything is validated. Errors return `INVALID` with the problems;
-  warnings never block. Otherwise it publishes at the revision the editor
+  published copy) and runs the publish checks
+  (`server/content/publish-checks/`); a document with no draft is refused
+  `NOTHING_TO_PUBLISH` before anything is checked. The checks are
+  `validateContentDocument` with the tenant's context, then every rule that
+  looks at other documents (`listContentLookupRules`, each through
+  `@shinefold/db`'s `contentRules`), at its own level. The plan gate raises
+  `MODULES_ENTITLED` to an error for a module whose `_key` is not in the
+  published copy, so a module already live stays a warning; the error
+  names the plan the module belongs to (`planNames`). Any error
+  returns `INVALID` with every problem; warnings never block and come back
+  with the success. A check that throws is logged as
+  `content_editor.publish_check_failed` and returns `SERVER_ERROR` with
+  `hasCheckFailed`, shown as "Couldn’t check this {type} before publishing.
+  Try again." Otherwise it publishes at the revision the editor
   read and calls `revalidateContent` with `operation` `create` when there was
   no published copy before, else `update`. A failed revalidation is logged
   and never changes the result.
@@ -1033,6 +1083,16 @@ publishes a document together with others can pass its own.
   lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
+- Problems only publish finds — a lookup rule's, and the plan gate's
+  error — are kept by the form (`use-returned-problems.ts`) and shown at
+  their field alongside the form's own, as warnings after a success too;
+  each clears when its field, or a field under or above it, changes, and
+  all clear on the next publish. A section edited in place sees its own,
+  scoped by its place on the page. A problem with no field shows in an
+  alert under the header (`content-editor/document-problem-alert/`), an
+  error as an error and a warning as a warning, and choosing it in the
+  dialog focuses that alert. The form reveals returned problems only when
+  there are some, so a clean publish opens nothing.
 
 ### Navigation
 
@@ -1095,8 +1155,8 @@ sections publish with it.
   `publishDocumentSet` validates it and writes it, taking the checks to run
   before the write; both actions call them through `runPagePublishSet`, which
   logs each refusal it makes before the write as `PUBLISH_REFUSED`.
-- Each document still at the revision the editor sent is validated with
-  `validateContentDocument` (a stale one is left to the write to refuse); a
+- Each document still at the revision the editor sent runs the publish
+  checks (`checkDocumentSet`; a stale one is left to the write to refuse); a
   section's
   problem path is prefixed with the section's place on the page, so
   `PublishProblemsDialog` names it "{section title} · {field}", and choosing
@@ -1540,7 +1600,13 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   segmented control. Page or post searches the `link` type's
   `internalReference` targets with the reference pickers' candidate action;
   Saved link lists the site's published `link` documents
-  (`list-saved-links-action.ts`) and reuses the one picked. Saving a page or
+  (`list-saved-links-action.ts`) and reuses the one picked. Each result in
+  either list shows its title and, under it, the site path (`/about`) or a
+  saved web address in the mono style, cut in the middle as the link card
+  cuts it. A page or post result then shows its kind and status ("Landing
+  page · Published"); a saved link shows its kind alone. A page's path comes
+  from its draft slug, which the candidate action reads for every target type
+  in the one request the list makes on open. Saving a page or
   a web address calls `save-rich-text-link-action.ts`, which reuses a
   published link to the same page, or with the same default-language address
   and new-tab choice, and otherwise creates a `link` document named after the

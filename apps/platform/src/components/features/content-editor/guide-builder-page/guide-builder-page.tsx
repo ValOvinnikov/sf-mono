@@ -1,4 +1,7 @@
-import { GuideBuilderView } from '@platform/components/features/content-editor/guide-builder-view';
+import {
+  GuideBuilderView,
+  GuidePublishProvider,
+} from '@platform/components/features/content-editor/guide-builder-view';
 import { TranslationMissing } from '@platform/components/features/content-editor/translation-missing';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { TRANSLATION_STATE } from '@platform/constants/content-language';
@@ -98,25 +101,27 @@ export const GuideBuilderPage = async ({
 
   return (
     <ContentLanguageProvider value={languageState}>
-      <GuideBuilderView
-        key={`${guide.id}:${top.loaded.revision}`}
-        target={{
-          tenantId,
-          listPath: pagesPath,
-          isArchived,
-        }}
-        guide={guide}
-        top={top}
-        chosenPageId={firstSearchParam(search[GUIDE_SEARCH_PARAM.PAGE])}
-        siteColorMode={siteColorMode}
-        languages={{
-          defaultLanguage: locale,
-          shown:
-            hasArrayGotItems(additionalLocales) && isLocaleIsoCode(language)
-              ? language
-              : undefined,
-        }}
-      />
+      <GuidePublishProvider>
+        <GuideBuilderView
+          key={`${guide.id}:${top.loaded.revision}`}
+          target={{
+            tenantId,
+            listPath: pagesPath,
+            isArchived,
+          }}
+          guide={guide}
+          top={top}
+          chosenPageId={firstSearchParam(search[GUIDE_SEARCH_PARAM.PAGE])}
+          siteColorMode={siteColorMode}
+          languages={{
+            defaultLanguage: locale,
+            shown:
+              hasArrayGotItems(additionalLocales) && isLocaleIsoCode(language)
+                ? language
+                : undefined,
+          }}
+        />
+      </GuidePublishProvider>
     </ContentLanguageProvider>
   );
 };

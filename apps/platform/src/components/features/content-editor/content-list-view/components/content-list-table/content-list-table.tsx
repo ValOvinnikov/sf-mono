@@ -11,6 +11,7 @@ import {
   CONTENT_LIST_SECTION_FILTER_STATUSES,
   CONTENT_LIST_STATUS,
 } from '@platform/constants/content-list';
+import { DATA_TABLE_STACKING } from '@platform/constants/data-table';
 import type { TPersonLink } from '@platform/server/content/load-person-link';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
 import { contentListEmptyMessage } from '@platform/utils/content-list-empty-message/content-list-empty-message';
@@ -86,7 +87,7 @@ export const ContentListTable = ({
         translationLanguageName:
           translationLanguage && tLanguage(translationLanguage),
       })}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.LINKED_ROWS}
       columns={columns}
       renderRow={(row) =>
         isRedirects ? (

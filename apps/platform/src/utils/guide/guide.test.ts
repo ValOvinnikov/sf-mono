@@ -9,6 +9,7 @@ import {
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import {
   asGuideRow,
+  changedGuidePages,
   findGuideOf,
   guidePages,
   guideStatus,
@@ -88,6 +89,27 @@ describe('guide', () => {
     ['the parent of a guide', MOCK_PARENT.id],
   ])('finds no guide for %s', (_, pageId) => {
     expect(findGuideOf([MOCK_PARENT, MOCK_OUTSIDE], pageId)).toBeUndefined();
+  });
+
+  it('lists the top page and every page with unpublished changes, in sidebar order', () => {
+    const draftPage = mockPageTreeRow({
+      status: CONTENT_DOCUMENT_STATUS.DRAFT,
+    });
+    const changedChapter = mockPageTreeRow({
+      status: CONTENT_DOCUMENT_STATUS.CHANGED,
+      children: [MOCK_PAGE, draftPage],
+    });
+    const guide = mockPageTreeRow({
+      isGuide: true,
+      status: CONTENT_DOCUMENT_STATUS.DRAFT,
+      children: [changedChapter, MOCK_EMPTY_CHAPTER],
+    });
+
+    expect(changedGuidePages(guide).map(({ id }) => id)).toEqual([
+      guide.id,
+      changedChapter.id,
+      draftPage.id,
+    ]);
   });
 
   it('finds the outermost guide, as the site does', () => {

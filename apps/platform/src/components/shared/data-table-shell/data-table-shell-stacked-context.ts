@@ -13,6 +13,7 @@ export type TDataTableShellStacked = {
   columns: TMaybeUndefined<TDataTableShellStackedColumns>;
   hasPhoneTitle: boolean;
   columnCount: number;
+  hasPhoneRowLink: boolean;
 };
 
 export const DataTableShellStackedContext =

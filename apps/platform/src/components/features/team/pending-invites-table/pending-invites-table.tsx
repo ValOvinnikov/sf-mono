@@ -2,6 +2,7 @@ import { CancelInviteControl } from '@platform/components/features/team/cancel-i
 import { TeamPerson } from '@platform/components/features/team/team-person';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { AVATAR_VARIANT } from '@platform/constants/avatar';
+import { DATA_TABLE_STACKING } from '@platform/constants/data-table';
 import {
   TEAM_COLUMN,
   TEAM_INVITES_HEADING_ID,
@@ -41,7 +42,7 @@ export const PendingInvitesTable = ({
       ariaLabel={t('title')}
       emptyMessage={t('title')}
       columns={columns}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.ROWS}
       renderRow={({ inviteId, email, role, invitedAt, isInvitedToday }) => (
         <DataTableShell.Row key={inviteId}>
           <DataTableShell.Cell column={TEAM_COLUMN.PERSON}>
@@ -76,7 +77,8 @@ export const PendingInvitesTable = ({
       <DataTableShell.Title
         id={TEAM_INVITES_HEADING_ID}
         count={t('count', { count: invites.length })}
-        // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a catalogue key, not POST_FIELD.SUPPORTING_TEXT
+
+        // eslint-disable-next-line shinefold-touched/prefer-shared-constant -- a message key, not POST_FIELD
         supportingText={t('supportingText')}
       >
         {t('title')}

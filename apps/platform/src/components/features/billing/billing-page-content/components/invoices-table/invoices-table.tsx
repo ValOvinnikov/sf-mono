@@ -5,6 +5,7 @@ import { BUTTON_VARIANT } from '@platform/constants/button';
 import {
   DATA_TABLE_COLUMN,
   DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
 } from '@platform/constants/data-table';
 import { INVOICES_COLUMN } from '@platform/constants/invoices';
 import type { TBillingInvoice } from '@platform/server/billing/fetch-stripe-billing';
@@ -29,7 +30,7 @@ export const InvoicesTable = ({ invoices }: TInvoicesTableProps) => {
       items={invoices}
       ariaLabel={t('invoicesTitle')}
       emptyMessage={t('invoicesEmpty')}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.ROWS}
       columns={[
         {
           key: INVOICES_COLUMN.DATE,

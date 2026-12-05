@@ -7,7 +7,9 @@ import { dataTableShellVariants } from '@platform/components/shared/data-table-s
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import {
   DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
   type TDataTablePhoneRole,
+  type TDataTableStacking,
 } from '@platform/constants/data-table';
 import type { TValueOf } from '@shinefold/config/utils';
 import type { ReactNode } from 'react';
@@ -27,7 +29,7 @@ export type TDataTableShellTableProps<TItem> = {
   ariaLabel: string;
   columns: TDataTableShellColumn[];
   renderRow: (item: TItem) => ReactNode;
-  isStacked: boolean;
+  stacking?: TDataTableStacking;
 };
 
 export const DataTableShellTable = <TItem,>({
@@ -35,8 +37,10 @@ export const DataTableShellTable = <TItem,>({
   ariaLabel,
   columns,
   renderRow,
-  isStacked,
+  stacking,
 }: TDataTableShellTableProps<TItem>) => {
+  const isStacked = Boolean(stacking);
+  const hasPhoneRowLink = stacking === DATA_TABLE_STACKING.LINKED_ROWS;
   const hasWidths = columns.some(({ width }) => width);
   const { scrollRegion, table, thead, tbody, visuallyHidden } =
     dataTableShellVariants({ isStacked, hasWidths });
@@ -94,6 +98,7 @@ export const DataTableShellTable = <TItem,>({
               columns: stackedColumns,
               hasPhoneTitle,
               columnCount: columns.length,
+              hasPhoneRowLink,
             }}
           >
             {items.map(renderRow)}

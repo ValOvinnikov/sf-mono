@@ -82,7 +82,7 @@ describe(moveContentDocumentToTrashAction, () => {
       mockStoredContentDocument({ document: MOCK_LINK }),
     );
     moveContentDocumentToTrash.mockResolvedValue(
-      okResult({ published: undefined }),
+      okResult({ type: MOCK_LINK._type, published: undefined }),
     );
     vi.mocked(findDocumentInUse).mockResolvedValue([]);
   });
@@ -106,7 +106,7 @@ describe(moveContentDocumentToTrashAction, () => {
 
   it('takes a published document off the site at once', async () => {
     moveContentDocumentToTrash.mockResolvedValueOnce(
-      okResult({ published: MOCK_LINK }),
+      okResult({ type: MOCK_LINK._type, published: MOCK_LINK }),
     );
 
     await moveToTrash();
