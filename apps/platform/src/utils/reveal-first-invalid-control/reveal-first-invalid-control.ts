@@ -1,3 +1,4 @@
+import { FIELD_ENTRY } from '@platform/utils/focus-field-entry/focus-field-entry';
 import { isUndefined } from '@shinefold/utils/primitives';
 import { flushSync } from 'react-dom';
 
@@ -18,9 +19,10 @@ export const revealFirstInvalidControl = ({
   const target = document.getElementById(firstId);
   target?.focus({ preventScroll: true });
   if (target && !target.contains(document.activeElement)) {
-    target
-      .querySelector<HTMLElement>(FIELD_CONTROL)
-      ?.focus({ preventScroll: true });
+    (
+      target.querySelector<HTMLElement>(FIELD_ENTRY) ??
+      target.querySelector<HTMLElement>(FIELD_CONTROL)
+    )?.focus({ preventScroll: true });
   }
   target?.scrollIntoView({ block: 'center' });
 };

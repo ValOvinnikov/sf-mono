@@ -1,7 +1,4 @@
-import {
-  PARITY_BOARD,
-  PARITY_BOARD_PATH,
-} from '@platform/constants/parity-board';
+import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
 import {

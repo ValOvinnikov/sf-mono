@@ -3,11 +3,11 @@ import {
   CONTENT_SECTION,
   TEMPLATE_USED_BY_TEST_ID,
 } from '@platform/constants/content-editor';
-import { PARITY_GEOMETRY_PROPERTIES } from '@platform/constants/parity';
 import {
   PARITY_BOARD,
   PARITY_BOARD_PATH,
-} from '@platform/constants/parity-board';
+  PARITY_GEOMETRY_PROPERTIES,
+} from '@platform/constants/parity';
 import {
   PREVIEW_DEVICE,
   type TPreviewDevice,

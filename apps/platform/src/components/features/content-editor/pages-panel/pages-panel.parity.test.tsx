@@ -1,14 +1,12 @@
 import { PAGES_PANEL_PUBLISH_ROW_TEST_ID } from '@platform/constants/pages-panel';
 import {
+  PARITY_BOARD,
+  PARITY_BOARD_PATH,
   PARITY_GEOMETRY_PROPERTIES,
   PARITY_INLINE_PADDING_PROPERTIES,
   PARITY_POSITION_PROPERTIES,
   PARITY_WIDTH_PROPERTIES,
 } from '@platform/constants/parity';
-import {
-  PARITY_BOARD,
-  PARITY_BOARD_PATH,
-} from '@platform/constants/parity-board';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import {
   SECTION_BUILDER_BOARD_PANEL_ANCHOR,

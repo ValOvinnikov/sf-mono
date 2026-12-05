@@ -3,12 +3,10 @@ import { FOCAL_POINT_PREVIEWS_TEST_ID } from '@platform/constants/focal-point';
 import {
   MEDIA_BOARD_GRID_ANCHOR,
   MEDIA_BOARD_PARITY_NAME as NAME,
-  PARITY_WIDTH_PROPERTIES,
-} from '@platform/constants/parity';
-import {
   PARITY_BOARD,
   PARITY_BOARD_PATH,
-} from '@platform/constants/parity-board';
+  PARITY_WIDTH_PROPERTIES,
+} from '@platform/constants/parity';
 import {
   PREVIEW_DEVICE,
   type TPreviewDevice,

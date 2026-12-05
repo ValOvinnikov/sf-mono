@@ -1,7 +1,7 @@
 import { mkdir, readdir, rm, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-import { PARITY_BOARD_PATH } from '@platform/constants/parity-board';
+import { PARITY_BOARD_PATH } from '@platform/constants/parity';
 import { values } from 'remeda';
 
 import { buildParityReport, listBoardParityNames } from './build-parity-report';

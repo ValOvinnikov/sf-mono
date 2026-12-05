@@ -1,6 +1,10 @@
 'use client';
 
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import {
+  useContentDocumentForm,
+  useContentFieldAssist,
+} from '@platform/components/features/content-editor/content-document-form';
+import { withAssistBadge } from '@platform/components/features/content-editor/content-document-form/field-kinds/form-field-props';
 import {
   readText,
   toStoredText,
@@ -11,6 +15,7 @@ import { useRevealFocus } from '@platform/components/features/content-editor/con
 import { FormField } from '@platform/components/shared/form-field';
 import { TextInput } from '@platform/components/shared/text-input';
 import { Textarea } from '@platform/components/shared/textarea';
+import { FIELD_TINT } from '@platform/constants/field-tint';
 import { POST_FIELD } from '@platform/constants/post-editor';
 
 import { headingTextFieldVariants } from './heading-text-field-variants';
@@ -38,7 +43,12 @@ export const HeadingTextField = ({
   const titleRevealId = useRevealFocus([POST_FIELD.TITLE]);
   const blockRevealId = useRevealFocus([POST_FIELD.HEADING_BLOCK]);
   const { readOnlyNoticeId } = useContentDocumentForm();
-  const control = headingTextFieldVariants({ isTitle });
+  const assist = useContentFieldAssist(path);
+  const tint = assist?.control.tint;
+  const control = headingTextFieldVariants({
+    isTitle,
+    isWriting: tint === FIELD_TINT.WRITING,
+  });
 
   if (!state) {
     return null;
@@ -49,6 +59,7 @@ export const HeadingTextField = ({
   const changeText = (text: string) => {
     setValue(toStoredText(text));
     if (isTitle) titleState?.setValue(toStoredText(text));
+    assist?.onType();
   };
 
   return (
@@ -56,8 +67,10 @@ export const HeadingTextField = ({
       <div id={isTitle ? titleRevealId : undefined}>
         <div id={isTitle ? blockRevealId : undefined}>
           <FormField
-            label={label}
+            label={withAssistBadge(label, assist)}
             error={problem}
+            actions={assist?.actions}
+            footer={assist?.footer}
             control={{ describedBy: readOnlyNoticeId }}
           >
             {isTitle ? (
@@ -65,6 +78,7 @@ export const HeadingTextField = ({
                 value={readText(value)}
                 onChange={changeText}
                 isReadOnly={isReadOnly}
+                tint={tint}
                 className={control}
               />
             ) : (
@@ -73,7 +87,8 @@ export const HeadingTextField = ({
                 onChange={changeText}
                 placeholder={placeholder}
                 rows={1}
-                isReadOnly={isReadOnly}
+                isReadOnly={isReadOnly || assist?.control.isReadOnly}
+                tint={tint}
                 className={control}
               />
             )}

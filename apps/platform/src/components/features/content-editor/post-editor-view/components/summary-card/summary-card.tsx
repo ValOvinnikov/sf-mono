@@ -1,12 +1,12 @@
 'use client';
 
+import { AiAssistsLeft } from '@platform/components/features/content-editor/post-editor-view/components/ai-assists-left/ai-assists-left';
 import { SummaryDialog } from '@platform/components/features/content-editor/post-editor-view/components/summary-dialog/summary-dialog';
 import type { TPostSummaryControl } from '@platform/components/features/content-editor/post-editor-view/use-post-summary';
 import { Button } from '@platform/components/shared/button';
 import { Card } from '@platform/components/shared/card';
 import { Spinner } from '@platform/components/shared/spinner';
 import { StatusBadge } from '@platform/components/shared/status-badge';
-import { Text } from '@platform/components/shared/text';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
 import {
   POST_SUMMARY_STATE,
@@ -79,9 +79,7 @@ export const SummaryCard = ({ summary, isArchived }: TSummaryCardProps) => {
             <WriteSummaryControl summary={summary} />
           )}
           {!isAiOff && (
-            <Text as="span" variant="meta" className={allowanceSlot()}>
-              {t('allowance', allowance)}
-            </Text>
+            <AiAssistsLeft allowance={allowance} className={allowanceSlot()} />
           )}
         </Card.Body>
       </Card>

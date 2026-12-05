@@ -1,14 +1,12 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
+  PARITY_BOARD,
+  PARITY_BOARD_PATH,
   PARITY_GEOMETRY_PROPERTIES,
   PARITY_INLINE_PADDING_PROPERTIES,
   PARITY_POSITION_PROPERTIES,
   PARITY_WIDTH_PROPERTIES,
 } from '@platform/constants/parity';
-import {
-  PARITY_BOARD,
-  PARITY_BOARD_PATH,
-} from '@platform/constants/parity-board';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { TEMPLATES_BOARD_PARITY_NAME as NAME } from '@platform/constants/template-parity';
 import { rowMenuName } from '@platform/testing/content-editor/row-menu-name';

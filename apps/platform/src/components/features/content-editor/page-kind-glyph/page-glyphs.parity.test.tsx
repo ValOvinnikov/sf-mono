@@ -10,12 +10,10 @@ import {
 } from '@platform/constants/content-glyph';
 import {
   PAGE_GLYPHS_BOARD_PARITY_NAME as NAME,
-  PARITY_POSITION_PROPERTIES,
-} from '@platform/constants/parity';
-import {
   PARITY_BOARD,
   PARITY_BOARD_PATH,
-} from '@platform/constants/parity-board';
+  PARITY_POSITION_PROPERTIES,
+} from '@platform/constants/parity';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { mockContentTrashLink } from '@platform/testing/content-editor/list-fixtures';
 import {

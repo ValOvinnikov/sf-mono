@@ -5606,8 +5606,8 @@
       {
         "ref": "PARITY_BOARD.MORE",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "UNDERLINE": [
@@ -9740,6 +9740,12 @@
         "file": "apps/platform/src/constants/accordion.ts"
       },
       {
+        "ref": "AI_SUGGEST_PLACEMENT.ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-assistance",
+        "file": "apps/platform/src/constants/ai-assistance.ts"
+      },
+      {
         "ref": "CONTENT_GLYPH_SIZE.ROW",
         "scope": "app:platform",
         "from": "@platform/constants/content-glyph",
@@ -9888,6 +9894,396 @@
         "scope": "app:platform",
         "from": "@platform/constants/activity",
         "file": "apps/platform/src/constants/activity.ts"
+      }
+    ],
+    "ai_suggest.skipped": [
+      {
+        "ref": "AI_SUGGEST_LOG.SKIPPED",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-assistance",
+        "file": "apps/platform/src/constants/ai-assistance.ts"
+      }
+    ],
+    "ai_suggest.failed": [
+      {
+        "ref": "AI_SUGGEST_LOG.FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-assistance",
+        "file": "apps/platform/src/constants/ai-assistance.ts"
+      }
+    ],
+    "HEADER": [
+      {
+        "ref": "AI_SUGGEST_PLACEMENT.HEADER",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-assistance",
+        "file": "apps/platform/src/constants/ai-assistance.ts"
+      },
+      {
+        "ref": "LOOK_ROW.HEADER",
+        "scope": "app:platform",
+        "from": "@platform/constants/look-row",
+        "file": "apps/platform/src/constants/look-row.ts"
+      }
+    ],
+    "suggest-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGEST_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "field-rest": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_REST",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "writing-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.WRITING_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "field-writing": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_WRITING",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "suggested-badge": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGESTED_BADGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "suggest-again-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGEST_AGAIN_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "field-suggested": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_SUGGESTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "keep-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.KEEP_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "clear-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.CLEAR_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "field-failed": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "failed-message": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FAILED_MESSAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "used-up-button": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.USED_UP_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "field-used-up": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_USED_UP",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "used-up-message": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.USED_UP_MESSAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "field-off": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.FIELD_OFF",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "seo-to-review": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SEO_TO_REVIEW",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "seo-footer-action": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SEO_FOOTER_ACTION",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "seo-footer-count": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SEO_FOOTER_COUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "introduction-suggest": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.INTRODUCTION_SUGGEST",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "introduction-field": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.INTRODUCTION_FIELD",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "summary-count": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUMMARY_COUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "phone-field-suggested": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.FIELD_SUGGESTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "phone-keep-button": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.KEEP_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "phone-clear-button": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.CLEAR_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "phone-suggest-again": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.SUGGEST_AGAIN",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "phone-field-rest": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.FIELD_REST",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "phone-suggest-button": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.SUGGEST_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "phone-field-writing": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.FIELD_WRITING",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "phone-writing-button": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.WRITING_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "phone-count": [
+      {
+        "ref": "AI_PHONE_BOARD_PARITY_NAME.COUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mark-text": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_TEXT",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mark-brand": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_BRAND",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mark-on-dark": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_ON_DARK",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mark-14": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_14",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mark-16": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_16",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mark-20": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_20",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mark-24": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_24",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mark-48": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_48",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "spinner-14": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.SPINNER_14",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "spinner-18": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.SPINNER_18",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "spinner-24": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.SPINNER_24",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mode-automatic": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.MODE_AUTOMATIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mode-on-request": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.MODE_ON_REQUEST",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "mode-off": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.MODE_OFF",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "assist-count": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.ASSIST_COUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
       }
     ],
     "aria-activedescendant": [
@@ -10182,6 +10578,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "alert": [
+      {
+        "ref": "ARIA_ROLE.ALERT",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-role",
+        "file": "apps/platform/src/constants/aria-role.ts"
       }
     ],
     "list": [
@@ -12010,8 +12414,8 @@
       {
         "ref": "PARITY_BOARD.TEMPLATES",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "NAVIGATION": [
@@ -13354,6 +13758,28 @@
         "file": "apps/platform/src/constants/field-appearance.ts"
       }
     ],
+    "SUGGESTED": [
+      {
+        "ref": "FIELD_TINT.SUGGESTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/field-tint",
+        "file": "apps/platform/src/constants/field-tint.ts"
+      }
+    ],
+    "WRITING": [
+      {
+        "ref": "FIELD_TINT.WRITING",
+        "scope": "app:platform",
+        "from": "@platform/constants/field-tint",
+        "file": "apps/platform/src/constants/field-tint.ts"
+      },
+      {
+        "ref": "POST_SUMMARY_STATE.WRITING",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-summary",
+        "file": "apps/platform/src/constants/post-summary.ts"
+      }
+    ],
     "SOURCE": [
       {
         "ref": "FINDINGS_COLUMN.SOURCE",
@@ -14090,14 +14516,6 @@
         "file": "apps/platform/src/constants/look-row.ts"
       }
     ],
-    "HEADER": [
-      {
-        "ref": "LOOK_ROW.HEADER",
-        "scope": "app:platform",
-        "from": "@platform/constants/look-row",
-        "file": "apps/platform/src/constants/look-row.ts"
-      }
-    ],
     "SECOND": [
       {
         "ref": "LOOK_SAMPLE_FAQ_ITEM.SECOND",
@@ -14686,108 +15104,124 @@
         "file": "apps/platform/src/constants/page-kind.ts"
       }
     ],
+    "AI_FIELD": [
+      {
+        "ref": "PARITY_BOARD.AI_FIELD",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
     "AI_MARK": [
       {
         "ref": "PARITY_BOARD.AI_MARK",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "AI_PHONE": [
+      {
+        "ref": "PARITY_BOARD.AI_PHONE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "AI_PUBLISH": [
       {
         "ref": "PARITY_BOARD.AI_PUBLISH",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "MAIN": [
       {
         "ref": "PARITY_BOARD.MAIN",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "MEDIA": [
       {
         "ref": "PARITY_BOARD.MEDIA",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "MODULES": [
       {
         "ref": "PARITY_BOARD.MODULES",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "PAGE_EDITOR": [
       {
         "ref": "PARITY_BOARD.PAGE_EDITOR",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "PAGE_GLYPHS": [
       {
         "ref": "PARITY_BOARD.PAGE_GLYPHS",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "PAGE_PHONE": [
       {
         "ref": "PARITY_BOARD.PAGE_PHONE",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "PAGES": [
       {
         "ref": "PARITY_BOARD.PAGES",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "POST_EDITOR": [
       {
         "ref": "PARITY_BOARD.POST_EDITOR",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "SECTION_BUILDER": [
       {
         "ref": "PARITY_BOARD.SECTION_BUILDER",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "TEMPLATE_EDITOR": [
       {
         "ref": "PARITY_BOARD.TEMPLATE_EDITOR",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "TEMPLATE_FLOWS": [
       {
         "ref": "PARITY_BOARD.TEMPLATE_FLOWS",
         "scope": "app:platform",
-        "from": "@platform/constants/parity-board",
-        "file": "apps/platform/src/constants/parity-board.ts"
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "page-title": [
@@ -14889,126 +15323,6 @@
     "alt-text": [
       {
         "ref": "MEDIA_BOARD_PARITY_NAME.ALT_TEXT",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mark-text": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_TEXT",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mark-brand": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_BRAND",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mark-on-dark": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_ON_DARK",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mark-14": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_14",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mark-16": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_16",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mark-20": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_20",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mark-24": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_24",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mark-48": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_48",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "spinner-14": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.SPINNER_14",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "spinner-18": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.SPINNER_18",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "spinner-24": [
-      {
-        "ref": "AI_MARK_BOARD_PARITY_NAME.SPINNER_24",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mode-automatic": [
-      {
-        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.MODE_AUTOMATIC",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mode-on-request": [
-      {
-        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.MODE_ON_REQUEST",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "mode-off": [
-      {
-        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.MODE_OFF",
-        "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
-      }
-    ],
-    "assist-count": [
-      {
-        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.ASSIST_COUNT",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"
@@ -15342,6 +15656,46 @@
         "file": "apps/platform/src/constants/post-editor.ts"
       }
     ],
+    "metaTitle": [
+      {
+        "ref": "SEO_FIELD_NAME.META_TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "metaDescription": [
+      {
+        "ref": "SEO_FIELD_NAME.META_DESCRIPTION",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "openGraph": [
+      {
+        "ref": "SEO_FIELD_NAME.OPEN_GRAPH",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "ogTitle": [
+      {
+        "ref": "SEO_FIELD_NAME.OG_TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
+    "ogDescription": [
+      {
+        "ref": "SEO_FIELD_NAME.OG_DESCRIPTION",
+        "scope": "app:platform",
+        "from": "@platform/constants/post-editor",
+        "file": "apps/platform/src/constants/post-editor.ts"
+      }
+    ],
     "UNPUBLISHED": [
       {
         "ref": "POST_PUBLICATION.UNPUBLISHED",
@@ -15375,14 +15729,6 @@
     "WAITING_TO_GO_LIVE": [
       {
         "ref": "POST_SUMMARY_STATE.WAITING_TO_GO_LIVE",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-summary",
-        "file": "apps/platform/src/constants/post-summary.ts"
-      }
-    ],
-    "WRITING": [
-      {
-        "ref": "POST_SUMMARY_STATE.WRITING",
         "scope": "app:platform",
         "from": "@platform/constants/post-summary",
         "file": "apps/platform/src/constants/post-summary.ts"

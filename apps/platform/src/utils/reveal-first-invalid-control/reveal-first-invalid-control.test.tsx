@@ -8,6 +8,7 @@ faker.seed(6424);
 
 const MOCK_FIELD_ID = faker.string.alpha(10);
 const MOCK_FIELD_LABEL = faker.lorem.word();
+const MOCK_ACTION_LABEL = faker.lorem.words(2);
 
 describe(revealFirstInvalidControl, () => {
   it.each<{ fieldKind: string; field: ReactNode }>([
@@ -19,6 +20,15 @@ describe(revealFirstInvalidControl, () => {
       fieldKind: 'the control inside a field that cannot take focus',
       field: (
         <div id={MOCK_FIELD_ID}>
+          <input aria-label={MOCK_FIELD_LABEL} />
+        </div>
+      ),
+    },
+    {
+      fieldKind: 'the text entry rather than an action ahead of it',
+      field: (
+        <div id={MOCK_FIELD_ID}>
+          <button type="button">{MOCK_ACTION_LABEL}</button>
           <input aria-label={MOCK_FIELD_LABEL} />
         </div>
       ),

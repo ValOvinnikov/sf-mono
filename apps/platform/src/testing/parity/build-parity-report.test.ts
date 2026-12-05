@@ -1,8 +1,8 @@
-import { MEDIA_BOARD_PARITY_NAME } from '@platform/constants/parity';
 import {
+  MEDIA_BOARD_PARITY_NAME,
   PARITY_BOARD,
   PARITY_BOARD_PATH,
-} from '@platform/constants/parity-board';
+} from '@platform/constants/parity';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 
 import { buildParityReport, listBoardParityNames } from './build-parity-report';

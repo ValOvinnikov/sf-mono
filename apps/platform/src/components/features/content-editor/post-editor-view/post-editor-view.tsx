@@ -8,6 +8,10 @@ import {
   type TModuleSectionsSetup,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
 import { KeptLanguageNotice } from '@platform/components/features/content-editor/kept-language-notice';
+import {
+  PostAiAssistProvider,
+  type TPostAiAssistSetup,
+} from '@platform/components/features/content-editor/post-ai-assist-provider';
 import type { TPostNewsletterSetup } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import { PostEditorColumns } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-columns/post-editor-columns';
 import { PostEditorHeader } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-header/post-editor-header';
@@ -30,7 +34,11 @@ export type TPostEditorViewProps = Omit<
   TContentEditorViewProps,
   'children' | 'hasPreviewPane'
 > & {
-  post: { summary: TPostSummarySetup; newsletter: TPostNewsletterSetup };
+  post: {
+    summary: TPostSummarySetup;
+    newsletter: TPostNewsletterSetup;
+    aiAssist: TPostAiAssistSetup;
+  };
   sections: TModuleSectionsSetup & { template: ReactNode };
 };
 
@@ -40,7 +48,7 @@ export const PostEditorView = ({
   setup,
   archivedAt,
   links,
-  post: { summary, newsletter },
+  post: { summary, newsletter, aiAssist },
   sections: { template, ...sectionsSetup },
 }: TPostEditorViewProps) => {
   const archivedNoticeId = useId();
@@ -93,33 +101,35 @@ export const PostEditorView = ({
       listHref={links.list}
     >
       <PublishSetContext value={postActions.publishSet}>
-        <ModuleSectionsProvider {...sectionsSetup}>
-          <PageStack className={postEditorViewVariants()}>
-            {links.back && (
-              <BackLink href={links.back.href}>{links.back.label}</BackLink>
-            )}
-            <PostEditorHeader links={links} actions={postActions} />
-            <KeptLanguageNotice />
-            <DocumentProblemAlert />
-            {archivedAt && (
-              <ArchivedTenantNotice
-                id={archivedNoticeId}
-                archivedAt={archivedAt}
-              />
-            )}
-            <PostEditorColumns
-              summaryCard={
-                <SummaryCard
-                  summary={postSummary}
-                  isArchived={Boolean(archivedAt)}
+        <PostAiAssistProvider summary={postSummary} setup={aiAssist}>
+          <ModuleSectionsProvider {...sectionsSetup}>
+            <PageStack className={postEditorViewVariants()}>
+              {links.back && (
+                <BackLink href={links.back.href}>{links.back.label}</BackLink>
+              )}
+              <PostEditorHeader links={links} actions={postActions} />
+              <KeptLanguageNotice />
+              <DocumentProblemAlert />
+              {archivedAt && (
+                <ArchivedTenantNotice
+                  id={archivedNoticeId}
+                  archivedAt={archivedAt}
                 />
-              }
-              newsletter={newsletter}
-              sectionsCard={<SectionsCard templateSections={template} />}
-            />
-            <PublishBar previewHref={links.preview} />
-          </PageStack>
-        </ModuleSectionsProvider>
+              )}
+              <PostEditorColumns
+                summaryCard={
+                  <SummaryCard
+                    summary={postSummary}
+                    isArchived={Boolean(archivedAt)}
+                  />
+                }
+                newsletter={newsletter}
+                sectionsCard={<SectionsCard templateSections={template} />}
+              />
+              <PublishBar previewHref={links.preview} />
+            </PageStack>
+          </ModuleSectionsProvider>
+        </PostAiAssistProvider>
       </PublishSetContext>
     </EditorDocumentProvider>
   );
