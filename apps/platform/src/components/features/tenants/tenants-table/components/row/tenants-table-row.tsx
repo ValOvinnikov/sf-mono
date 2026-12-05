@@ -1,16 +1,14 @@
 import { Avatar } from '@platform/components/shared/avatar';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
-import { LinkButton } from '@platform/components/shared/link-button';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { AVATAR_VARIANT } from '@platform/constants/avatar';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
-import { BUTTON_VARIANT } from '@platform/constants/button';
 import { DATA_TABLE_COLUMN } from '@platform/constants/data-table';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { isArchivedTenant } from '@platform/utils/pinned-tenants/pinned-tenants';
 import { tenantStatusTone } from '@platform/utils/status-tone/status-tone';
 import { tenantManageHref } from '@platform/utils/tenant-manage-href/tenant-manage-href';
-import { SIZE, TENANT_SORT_COLUMN } from '@shinefold/config';
+import { TENANT_SORT_COLUMN } from '@shinefold/config';
 import type { TTenantsPageRow } from '@shinefold/db/queries/tenants/tenants-page-row';
 import { useLocale, useTranslations } from 'next-intl';
 
@@ -82,15 +80,12 @@ export const TenantsTableRow = ({ tenant }: TTenantsTableRowProps) => {
       <DataTableShell.Cell column={DATA_TABLE_COLUMN.ACTIONS}>
         <div className={actions()}>
           {!isArchivedTenant(tenant) && <PinTenantToggle tenant={tenant} />}
-          <LinkButton
+          <DataTableShell.RowLink
             href={tenantManageHref(tenant)}
-            buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY, size: SIZE.SM }}
-
             ariaLabel={t('manageAriaLabel', { tenantName })}
-            hasArrow={true}
           >
             {t('manage')}
-          </LinkButton>
+          </DataTableShell.RowLink>
         </div>
       </DataTableShell.Cell>
     </DataTableShell.Row>

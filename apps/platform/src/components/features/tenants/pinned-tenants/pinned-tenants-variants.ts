@@ -1,3 +1,4 @@
+import { HIDDEN_SCROLLBAR_CLASSES } from '@platform/utils/scrollbar-classes/scrollbar-classes';
 import { tv } from '@platform/utils/tv/tv';
 
 export const pinnedTenantsVariants = tv({
@@ -8,6 +9,7 @@ export const pinnedTenantsVariants = tv({
     list: [
       'm-0 flex list-none gap-3 overflow-x-auto p-0',
       'snap-x snap-mandatory overscroll-x-contain',
+      HIDDEN_SCROLLBAR_CLASSES,
       'md:grid md:snap-none md:grid-cols-[repeat(auto-fill,minmax(15rem,1fr))] md:overflow-hidden',
     ],
   },

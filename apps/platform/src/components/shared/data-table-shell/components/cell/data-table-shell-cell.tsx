@@ -15,12 +15,14 @@ export const DataTableShellCell = ({
   column,
   children,
 }: TDataTableShellCellProps) => {
-  const { columns: stackedColumns } = useDataTableShellStacked();
+  const { columns: stackedColumns, hasPhoneRowLink } =
+    useDataTableShellStacked();
   const stackedColumn = column ? stackedColumns?.[column] : undefined;
   const phoneRole = stackedColumn?.phoneRole;
   const { cell, stackedCellLabel } = dataTableShellVariants({
     phoneRole,
     hasPhoneRole: Boolean(phoneRole),
+    hasPhoneRowLink,
   });
 
   if (!stackedColumns) {

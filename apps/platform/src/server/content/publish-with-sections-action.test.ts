@@ -4,7 +4,9 @@ import {
 } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
+import { recordAuditEvent } from '@platform/server/audit/record-audit-event';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { recordedAuditEvents } from '@platform/testing/audit-events/recorded-audit-event';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
@@ -46,7 +48,7 @@ import {
 } from '@platform/testing/tenants/fixtures';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { logger } from '@platform/utils/logger/logger';
-import { ACTION_OUTCOME } from '@shinefold/config';
+import { ACTION_OUTCOME, AUDIT_ACTION } from '@shinefold/config';
 import {
   MODULES_FIELD,
   TEMPLATE_FIELD,
@@ -61,18 +63,13 @@ import { lookupProblems } from './publish-checks/lookup-problems';
 import { publishWithSectionsAction } from './publish-with-sections-action';
 import { revalidateContent } from './revalidate-content';
 
+vi.mock('@platform/server/audit/record-audit-event');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
 vi.mock('./publish-checks/lookup-problems');
-vi.mock(
-  '@platform/utils/content-permissions/content-permissions',
-  async (importOriginal) => ({
-    ...(await importOriginal()),
-    canTakeContentAction: vi.fn(),
-  }),
-);
+vi.mock('@platform/utils/content-permissions/content-permissions');
 vi.mock('@shinefold/config/content-model');
 vi.mock('@shinefold/db');
 
@@ -139,10 +136,18 @@ describe(publishWithSectionsAction, () => {
     });
   });
 
-  it('tells the site once for each published document', async () => {
+  it('tells the site and records a published event once for each document', async () => {
     await publish();
 
     expect(revalidateContent).toHaveBeenCalledTimes(2);
+    expect(
+      recordedAuditEvents(vi.mocked(recordAuditEvent)).map(
+        ({ action, details }) => [action, details?.['documentId']],
+      ),
+    ).toEqual([
+      [AUDIT_ACTION.CONTENT_PUBLISHED, MOCK_CONTENT_DOCUMENT_ID],
+      [AUDIT_ACTION.CONTENT_PUBLISHED, MOCK_SECTION_ID],
+    ]);
   });
 
   it('publishes a post and its changed section together', async () => {
@@ -341,6 +346,7 @@ describe(publishWithSectionsAction, () => {
       expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY }),
     );
     expect(publishContentDocuments).not.toHaveBeenCalled();
+    expect(recordAuditEvent).not.toHaveBeenCalled();
   });
 
   it('leaves a section that changed elsewhere to the write to refuse', async () => {

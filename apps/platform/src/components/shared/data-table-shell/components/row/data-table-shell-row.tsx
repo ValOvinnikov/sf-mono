@@ -10,8 +10,9 @@ export type TDataTableShellRowProps = {
 };
 
 export const DataTableShellRow = ({ children }: TDataTableShellRowProps) => {
-  const { columns, hasPhoneTitle } = useDataTableShellStacked();
-  const { row } = dataTableShellVariants({ hasPhoneTitle });
+  const { columns, hasPhoneTitle, hasPhoneRowLink } =
+    useDataTableShellStacked();
+  const { row } = dataTableShellVariants({ hasPhoneTitle, hasPhoneRowLink });
 
   return (
     <tr className={row()} role={columns && ARIA_ROLE.ROW}>

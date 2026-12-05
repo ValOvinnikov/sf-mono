@@ -3426,7 +3426,6 @@
         "findSavedLink": "Trouver un lien enregistré",
         "noPageMatch": "Aucune page ni aucun article ne correspond à « {search} ».",
         "noSavedLinkMatch": "Aucun lien enregistré ne correspond à « {search} ».",
-        "savedLinkMeta": "{kind} · {destination}",
         "addressHint": "Incluez https://",
         "openInNewTab": "Ouvrir dans un nouvel onglet",
         "cookieInstead": "Lier plutôt aux réglages des cookies",
@@ -7272,7 +7271,12 @@
     "tooManyPages": "Vous pouvez ajouter jusqu’à {count} pages à la fois.",
     "moveToChapter": "Déplacer vers le chapitre…",
     "moveToChapterLabel": "Chapitres où déplacer {title}",
-    "noOtherChapter": "Ajoutez un autre chapitre pour déplacer des pages entre eux."
+    "noOtherChapter": "Ajoutez un autre chapitre pour déplacer des pages entre eux.",
+    "publishChanges": "Publier {count, plural, one {# modification} other {# modifications}}",
+    "publishedPages": "{count, plural, one {# page publiée} other {# pages publiées}}.",
+    "unpublishedTitle": "{count, plural, one {# page n’a pas été publiée} other {# pages n’ont pas été publiées}}",
+    "unpublishedPage": "{title} : {count, plural, one {# point à corriger} other {# points à corriger}}",
+    "unpublishedShared": "{title} : modifie aussi {count, plural, one {# autre page} other {# autres pages}}"
   },
   "postEditor": {
     "editPost": "Modifier l’article",

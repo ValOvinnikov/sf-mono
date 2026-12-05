@@ -12,6 +12,7 @@ import {
 } from '@platform/testing/content-editor/document-in-use-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_LINK_TYPE_NAME,
   mockLinkDocument,
   mockPersonDocument,
   mockStoredContentDocument,
@@ -33,6 +34,7 @@ import {
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
+import { AUDIT_ACTION } from '@shinefold/config';
 import {
   SANITY_WEBHOOK_OPERATION,
   ERROR_CODE,
@@ -43,11 +45,13 @@ import { errorResult, okResult } from '@shinefold/utils';
 
 import { findDocumentInUse } from './document-in-use/find-document-in-use';
 import { moveContentDocumentToTrashAction } from './move-content-document-to-trash-action';
+import { recordContentAuditEvent } from './record-content-audit-event';
 import { revalidateContent } from './revalidate-content';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@platform/utils/env/env');
+vi.mock('./record-content-audit-event');
 vi.mock('./revalidate-content');
 vi.mock('./document-in-use/find-document-in-use');
 vi.mock('@shinefold/db', () => ({
@@ -82,7 +86,7 @@ describe(moveContentDocumentToTrashAction, () => {
       mockStoredContentDocument({ document: MOCK_LINK }),
     );
     moveContentDocumentToTrash.mockResolvedValue(
-      okResult({ published: undefined }),
+      okResult({ type: MOCK_LINK_TYPE_NAME, published: undefined }),
     );
     vi.mocked(findDocumentInUse).mockResolvedValue([]);
   });
@@ -104,9 +108,33 @@ describe(moveContentDocumentToTrashAction, () => {
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
   });
 
+  it.each([
+    { case: 'a draft', published: undefined, wasPublished: false },
+    { case: 'a published document', published: MOCK_LINK, wasPublished: true },
+  ])(
+    'records moving $case to the trash in the audit log',
+    async ({ published, wasPublished }) => {
+      moveContentDocumentToTrash.mockResolvedValueOnce(
+        okResult({ type: MOCK_LINK_TYPE_NAME, published }),
+      );
+
+      await moveToTrash();
+
+      expect(recordContentAuditEvent).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        AUDIT_ACTION.CONTENT_TRASHED,
+        {
+          documentId: MOCK_CONTENT_DOCUMENT_ID,
+          documentType: MOCK_LINK_TYPE_NAME,
+          wasPublished,
+        },
+      );
+    },
+  );
+
   it('takes a published document off the site at once', async () => {
     moveContentDocumentToTrash.mockResolvedValueOnce(
-      okResult({ published: MOCK_LINK }),
+      okResult({ type: MOCK_LINK_TYPE_NAME, published: MOCK_LINK }),
     );
 
     await moveToTrash();
@@ -186,6 +214,7 @@ describe(moveContentDocumentToTrashAction, () => {
     );
 
     await expect(moveToTrash()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
   });
 
   it('refuses on an archived site without reading', async () => {
@@ -205,6 +234,7 @@ describe(moveContentDocumentToTrashAction, () => {
     moveContentDocumentToTrash.mockRejectedValueOnce(new Error());
 
     await expect(moveToTrash()).resolves.toEqual(MOCK_TRASH_SERVER_ERROR);
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
     expect(logger.error).toHaveBeenCalledOnce();
     expect(vi.mocked(logger.error).mock.calls[0]?.[0]).toBe(
       CONTENT_TRASH_LOG.MOVE_FAILED,

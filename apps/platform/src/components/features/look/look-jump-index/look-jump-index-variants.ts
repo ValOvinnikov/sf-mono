@@ -1,3 +1,4 @@
+import { HIDDEN_SCROLLBAR_CLASSES } from '@platform/utils/scrollbar-classes/scrollbar-classes';
 import { tv } from '@platform/utils/tv/tv';
 
 // Matches the fades' w-10, so a scrolled-to link clears the fade on its side.
@@ -16,7 +17,7 @@ export const lookJumpIndexVariants = tv({
     scroller: ['relative flex min-w-0 flex-1'],
     list: [
       'm-0 flex min-w-0 flex-1 list-none items-center overflow-x-auto p-0',
-      '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
+      HIDDEN_SCROLLBAR_CLASSES,
     ],
     divider: ['mx-1 h-5 w-px shrink-0 bg-platform-line'],
     fade: ['pointer-events-none absolute inset-y-0 w-10'],

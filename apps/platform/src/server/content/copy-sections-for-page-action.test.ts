@@ -1,6 +1,8 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
+import { recordAuditEvent } from '@platform/server/audit/record-audit-event';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { recordedAuditEvents } from '@platform/testing/audit-events/recorded-audit-event';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
@@ -29,7 +31,7 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
-import { ACTION_OUTCOME } from '@shinefold/config';
+import { ACTION_OUTCOME, AUDIT_ACTION } from '@shinefold/config';
 import { RULE_LEVEL } from '@shinefold/config/constants';
 import {
   MODULES_FIELD,
@@ -46,6 +48,7 @@ import { okResult } from '@shinefold/utils';
 import { copySectionsForPageAction } from './copy-sections-for-page-action';
 import { lookupProblems } from './publish-checks/lookup-problems';
 
+vi.mock('@platform/server/audit/record-audit-event');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
@@ -153,6 +156,14 @@ describe(copySectionsForPageAction, () => {
       ],
       MOCK_CONTEXT.membership.userId,
     );
+    expect(
+      recordedAuditEvents(vi.mocked(recordAuditEvent)).map(
+        ({ action, details }) => [action, details?.['documentId']],
+      ),
+    ).toEqual([
+      [AUDIT_ACTION.CONTENT_PUBLISHED, MOCK_CONTENT_DOCUMENT_ID],
+      [AUDIT_ACTION.CONTENT_PUBLISHED, copiedModule()?._id],
+    ]);
   });
 
   it('returns the warnings found before the copy', async () => {

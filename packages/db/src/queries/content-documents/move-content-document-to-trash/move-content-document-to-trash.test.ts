@@ -6,6 +6,7 @@ import {
   buildTestContentDocument,
   insertTestContentDocument,
   MOCK_CONTENT_DOCUMENT_ID,
+  MOCK_CONTENT_DOCUMENT_TYPE,
   MOCK_DELETED_AT,
   readTestContentDocuments,
 } from '@shinefold/db/testing/content-documents/fixtures';
@@ -50,7 +51,9 @@ describe(moveContentDocumentToTrash, () => {
 
     const [stored] = await readTestContentDocuments(db(), tenant().id);
     const { contentVersion } = await readTestTenant(db(), tenant().id);
-    expect(result).toEqual(okResult({ published }));
+    expect(result).toEqual(
+      okResult({ type: MOCK_CONTENT_DOCUMENT_TYPE, published }),
+    );
     expect(stored?.deletedBy).toBe(userId);
     expect(stored?.deletedAt).toBeInstanceOf(Date);
     expect(stored?.revision).toBe(2);
@@ -70,7 +73,9 @@ describe(moveContentDocumentToTrash, () => {
     );
 
     const { contentVersion } = await readTestTenant(db(), tenant().id);
-    expect(result).toEqual(okResult({ published: undefined }));
+    expect(result).toEqual(
+      okResult({ type: MOCK_CONTENT_DOCUMENT_TYPE, published: undefined }),
+    );
     expect(contentVersion).toBe(tenant().contentVersion);
   });
 

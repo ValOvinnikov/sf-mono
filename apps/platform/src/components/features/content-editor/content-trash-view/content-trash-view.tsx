@@ -8,7 +8,10 @@ import {
   CONTENT_TRASH_COLUMN,
   CONTENT_TRASH_HEADING_ID,
 } from '@platform/constants/content-trash';
-import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
+import {
+  DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
+} from '@platform/constants/data-table';
 import type { TContentTrashRow } from '@platform/server/content-editor/load-content-trash';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
@@ -42,7 +45,7 @@ export const ContentTrashView = ({
         items={rows}
         ariaLabel={t('title')}
         emptyMessage={t('empty')}
-        isStacked={true}
+        stacking={DATA_TABLE_STACKING.ROWS}
         columns={[
           {
             key: CONTENT_TRASH_COLUMN.ITEM,

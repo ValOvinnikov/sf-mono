@@ -3426,7 +3426,6 @@
         "findSavedLink": "Zoek een opgeslagen link",
         "noPageMatch": "Geen pagina of bericht komt overeen met ‘{search}’.",
         "noSavedLinkMatch": "Geen opgeslagen link komt overeen met ‘{search}’.",
-        "savedLinkMeta": "{kind} · {destination}",
         "addressHint": "Begin met https://",
         "openInNewTab": "Openen in een nieuw tabblad",
         "cookieInstead": "Liever naar de cookie-instellingen linken",
@@ -7272,7 +7271,12 @@
     "tooManyPages": "Je kunt tot {count} pagina’s tegelijk toevoegen.",
     "moveToChapter": "Naar hoofdstuk verplaatsen…",
     "moveToChapterLabel": "Hoofdstukken waarnaar je {title} kunt verplaatsen",
-    "noOtherChapter": "Voeg nog een hoofdstuk toe om pagina’s tussen hoofdstukken te verplaatsen."
+    "noOtherChapter": "Voeg nog een hoofdstuk toe om pagina’s tussen hoofdstukken te verplaatsen.",
+    "publishChanges": "{count, plural, one {# wijziging} other {# wijzigingen}} publiceren",
+    "publishedPages": "{count, plural, one {# pagina} other {# pagina’s}} gepubliceerd.",
+    "unpublishedTitle": "{count, plural, one {# pagina is} other {# pagina’s zijn}} niet gepubliceerd",
+    "unpublishedPage": "{title}: los {count, plural, one {# punt} other {# punten}} op",
+    "unpublishedShared": "{title}: wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}"
   },
   "postEditor": {
     "editPost": "Bericht bewerken",

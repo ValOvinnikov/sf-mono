@@ -6,6 +6,7 @@ import {
   CONTENT_TRASH_REFUSAL,
   type TContentTrashItemKind,
 } from '@platform/constants/content-trash';
+import { AUDIT_ACTION } from '@shinefold/config';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 
@@ -17,6 +18,7 @@ import {
   runContentTrashWrite,
   type TContentTrashResult,
 } from './content-trash-access';
+import { recordContentAuditEvent } from './record-content-audit-event';
 import { revalidateContent } from './revalidate-content';
 
 const restoreDocument = async (
@@ -29,7 +31,7 @@ const restoreDocument = async (
   );
   if (!restored.ok) return contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
 
-  const { published } = restored.data;
+  const { type, published } = restored.data;
   if (published) {
     await revalidateContent({
       tenantId,
@@ -38,6 +40,10 @@ const restoreDocument = async (
       after: published,
     });
   }
+  await recordContentAuditEvent(tenantId, AUDIT_ACTION.CONTENT_RESTORED, {
+    documentId,
+    documentType: type,
+  });
 
   return contentTrashSuccess();
 };

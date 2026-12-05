@@ -3,6 +3,7 @@ import { RemoveMemberControl } from '@platform/components/features/team/remove-m
 import { TeamPerson } from '@platform/components/features/team/team-person';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { AVATAR_VARIANT } from '@platform/constants/avatar';
+import { DATA_TABLE_STACKING } from '@platform/constants/data-table';
 import {
   TEAM_COLUMN,
   TEAM_MEMBERS_HEADING_ID,
@@ -34,7 +35,7 @@ export const MembersTable = ({ tenantId, team }: TMembersTableProps) => {
       ariaLabel={t('title')}
       emptyMessage={t('empty')}
       columns={columns}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.ROWS}
       renderRow={(member) => {
         const { membershipId, email, role, joinedAt, isJoinedToday } = member;
 
