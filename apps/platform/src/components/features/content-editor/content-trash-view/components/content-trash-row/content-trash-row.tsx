@@ -7,6 +7,7 @@ import {
 } from '@platform/constants/content-trash';
 import type { TContentTrashRow } from '@platform/server/content-editor/load-content-trash';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
+import { isUndefined } from '@shinefold/utils/primitives';
 import { useFormatter, useLocale, useNow, useTranslations } from 'next-intl';
 
 import { contentTrashRowVariants } from './content-trash-row-variants';
@@ -38,17 +39,14 @@ export const ContentTrashRow = ({
     deletedByName,
     daysLeft,
   } = row;
-  const size = sizeBytes === undefined ? undefined : formatByteSize(sizeBytes, locale);
+  const size = isUndefined(sizeBytes)
+    ? undefined
+    : formatByteSize(sizeBytes, locale);
   const time = format.relativeTime(deletedAt, now);
-  const {
-    deleter,
-    phoneDeleter,
-    deletedAt: deletedAtSlot,
-    keptFor,
-    size: sizeSlot,
-  } = contentTrashRowVariants({
-    isEndingSoon: daysLeft <= CONTENT_TRASH_WARNING_DAYS,
-  });
+  const { firstLine, phoneDeleter, secondLine, keptFor } =
+    contentTrashRowVariants({
+      isEndingSoon: daysLeft <= CONTENT_TRASH_WARNING_DAYS,
+    });
   const phoneDeleted = deletedByName
     ? t.rich('phoneDeletedBy', {
         name: deletedByName,
@@ -65,8 +63,8 @@ export const ContentTrashRow = ({
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.KIND}>
         {size ? (
           <TrashRowDetail phoneText={t('kindWithSize', { kind, size })}>
-            <span className={deleter()}>{kind}</span>
-            <span className={sizeSlot()}>{size}</span>
+            <span className={firstLine()}>{kind}</span>
+            <span className={secondLine()}>{size}</span>
           </TrashRowDetail>
         ) : (
           kind
@@ -76,11 +74,11 @@ export const ContentTrashRow = ({
         <time dateTime={deletedAt.toISOString()}>
           <TrashRowDetail phoneText={phoneDeleted}>
             {deletedByName && (
-              <span className={deleter()}>
+              <span className={firstLine()}>
                 {t('deletedBy', { name: deletedByName })}
               </span>
             )}
-            <span className={deletedAtSlot()}>{time}</span>
+            <span className={secondLine()}>{time}</span>
           </TrashRowDetail>
         </time>
       </DataTableShell.Cell>
