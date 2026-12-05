@@ -12,9 +12,7 @@ import { queries } from '@shinefold/db';
 import { loadTemplateKinds } from './load-template-kinds';
 
 vi.mock('@platform/server/content-editor/list-content-rows');
-vi.mock('@shinefold/db', () => ({
-  queries: { contentDocuments: { listContentDocumentUses: vi.fn() } },
-}));
+vi.mock('@shinefold/db');
 
 const kindsFaker = createMockFaker(8487);
 
