@@ -14,7 +14,7 @@ export type TSectionDocumentDetail = {
   type: TSectionDocumentType;
   title: string;
   slug: string;
-  kind: TLegalPageKind;
+  kind: TMaybeUndefined<TLegalPageKind>;
   headingBlock: TMaybeUndefined<THeadingBlock>;
   headingAlignment: THeadingAlignment;
   body: TPortableTextBody;

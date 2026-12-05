@@ -14,7 +14,10 @@ import {
   mockRawHeadingBlock,
   mockRawSeo,
 } from '@shinefold/service/testing/shared/fixtures';
-import { MOCK_TENANT } from '@shinefold/service/testing/tenant';
+import {
+  MOCK_DRAFT_TENANT,
+  MOCK_TENANT,
+} from '@shinefold/service/testing/tenant';
 
 import { getSectionDocument } from './loader';
 import { sectionDocumentPageQuery } from './query';
@@ -30,7 +33,64 @@ const MOCK_META_TITLE = faker.lorem.words(4);
 const MOCK_HEADING = faker.lorem.words(3);
 const MOCK_SUPPORTING_TEXT = faker.lorem.sentence();
 
+function loadDocument(
+  overrides: Parameters<typeof mockRawSectionDocumentDetail>[0],
+  tenant = MOCK_TENANT,
+) {
+  mockRun.mockResolvedValueOnce(mockRawSectionDocumentDetail(overrides));
+
+  return getSectionDocument('page_legalDocument', MOCK_SLUG, tenant);
+}
+
 describe(getSectionDocument, () => {
+  it('titles a draft with no SEO after the document title', async () => {
+    const result = await loadDocument(
+      { title: MOCK_TITLE, seo: null },
+      MOCK_DRAFT_TENANT,
+    );
+
+    expect(result?.seo.title).toBe(MOCK_TITLE);
+  });
+
+  it('maps a brand-new draft to an empty title and body and no kind', async () => {
+    const result = await loadDocument(
+      { title: null, kind: null, body: null, seo: null },
+      MOCK_DRAFT_TENANT,
+    );
+
+    expect(result).toMatchObject({
+      title: '',
+      kind: undefined,
+      body: [],
+      seo: { title: '' },
+    });
+  });
+
+  it.each([
+    ['title', { title: null }],
+    ['kind', { kind: null }],
+    ['body', { body: null }],
+    ['SEO', { seo: null }],
+    [
+      'heading in its heading block',
+      { headingBlock: { heading: null, supportingText: MOCK_SUPPORTING_TEXT } },
+    ],
+  ])('rejects a published document with no %s', async (_, overrides) => {
+    await expect(loadDocument(overrides)).rejects.toThrow();
+  });
+
+  it('maps a draft heading block with no heading to an empty heading', async () => {
+    const result = await loadDocument(
+      { headingBlock: { heading: null, supportingText: MOCK_SUPPORTING_TEXT } },
+      MOCK_DRAFT_TENANT,
+    );
+
+    expect(result?.headingBlock).toEqual({
+      heading: '',
+      supportingText: MOCK_SUPPORTING_TEXT,
+    });
+  });
+
   it('maps the raw page into a document detail', async () => {
     mockRun.mockResolvedValueOnce(
       mockRawSectionDocumentDetail({

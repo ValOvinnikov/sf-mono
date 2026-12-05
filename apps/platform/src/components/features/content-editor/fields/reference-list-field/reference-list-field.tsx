@@ -5,6 +5,7 @@ import type { TFieldKindProps } from '@platform/components/features/content-edit
 import { toFormFieldProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/form-field-props';
 import { ReferenceCombobox } from '@platform/components/features/content-editor/fields/reference-combobox';
 import { FormField } from '@platform/components/shared/form-field';
+import { pageTypeKind } from '@platform/utils/page-kind/page-kind';
 import {
   type TReferenceCandidate,
   type TReferenceSource,
@@ -75,6 +76,7 @@ export const ReferenceListField = ({
                         ? titleOf(document)
                         : t('deleted', { type: name })
                     }
+                    pageKind={document && pageTypeKind(document.type)}
                     isDeleted={!document}
                     isRemovable={isRemovable}
                     onRemove={() => onRemove(key)}

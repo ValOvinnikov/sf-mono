@@ -18,6 +18,7 @@ export const PARITY_BOARD = {
   MODULES: 'MODULES',
   MORE: 'MORE',
   PAGE_EDITOR: 'PAGE_EDITOR',
+  PAGE_GLYPHS: 'PAGE_GLYPHS',
   PAGE_PHONE: 'PAGE_PHONE',
   PAGES: 'PAGES',
   POST_EDITOR: 'POST_EDITOR',
@@ -46,31 +47,14 @@ export const MEDIA_BOARD_PARITY_NAME = {
 
 export const MEDIA_BOARD_GRID_ANCHOR = 'image-grid';
 
-export const AI_MARK_BOARD_PARITY_NAME = {
-  MARK_TEXT: 'mark-text',
-  MARK_BRAND: 'mark-brand',
-  MARK_ON_DARK: 'mark-on-dark',
-  MARK_14: 'mark-14',
-  MARK_16: 'mark-16',
-  MARK_20: 'mark-20',
-  MARK_24: 'mark-24',
-  MARK_48: 'mark-48',
-  SPINNER_14: 'spinner-14',
-  SPINNER_18: 'spinner-18',
-  SPINNER_24: 'spinner-24',
-} as const;
-
-export const AI_PUBLISH_BOARD_PARITY_NAME = {
-  MODE_AUTOMATIC: 'mode-automatic',
-  MODE_ON_REQUEST: 'mode-on-request',
-  MODE_OFF: 'mode-off',
-  ASSIST_COUNT: 'assist-count',
-} as const;
-
-export const AI_PUBLISH_BOARD_SETTING_ANCHOR = 'setting-card';
-
 export const PAGE_EDITOR_BOARD_PARITY_NAME = {
   MISSING_TRANSLATION_NOTE: 'missing-translation-note',
+} as const;
+
+export const PAGE_GLYPHS_BOARD_PARITY_NAME = {
+  PAGE_ICON: 'page-icon',
+  SECTION_ROW_ICON: 'section-row-icon',
+  PAGE_OPTION_ICON: 'page-option-icon',
 } as const;
 
 export const PAGE_EDITOR_BOARD_FIELD_ANCHOR = 'button-label';
@@ -87,6 +71,7 @@ export const PARITY_BOARD_PATH = {
   [PARITY_BOARD.MODULES]: `${PARITY_BOARD_DIRECTORY}/Modules.html`,
   [PARITY_BOARD.MORE]: `${PARITY_BOARD_DIRECTORY}/More.html`,
   [PARITY_BOARD.PAGE_EDITOR]: `${PARITY_BOARD_DIRECTORY}/PageEditor.html`,
+  [PARITY_BOARD.PAGE_GLYPHS]: `${PARITY_BOARD_DIRECTORY}/PageGlyphs.html`,
   [PARITY_BOARD.PAGE_PHONE]: `${PARITY_BOARD_DIRECTORY}/PagePhone.html`,
   [PARITY_BOARD.PAGES]: `${PARITY_BOARD_DIRECTORY}/Pages.html`,
   [PARITY_BOARD.POST_EDITOR]: `${PARITY_BOARD_DIRECTORY}/PostEditor.html`,

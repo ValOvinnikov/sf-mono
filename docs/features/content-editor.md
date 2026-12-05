@@ -143,9 +143,11 @@ rest of epic #8390.
   as a status: "{language} isn't live on your plan", with See plans for the
   Owner.
 - A content list follows the chosen language ("The list"); so does the Pages
-  tree, which shows that language's pages and, for a page that exists once per
-  language and has no version in it, the default language's, opening in the
-  chosen language; on a site with one language it shows no Languages column.
+  tree, which shows that language's pages and, for each page with no version
+  in it, the default language's in its place (under its parent's version in
+  the chosen language), reading "{language} missing" in its Languages and
+  opening in the chosen language, where the editor offers to create that
+  version; on a site with one language it shows no Languages column.
   New, a new guide and a new sub-page start in the chosen language, and every
   new document, a duplicate included, opens with `?language=`.
 - An editor of a page that exists once per language (`TRANSLATED_PAGES`)
@@ -431,6 +433,7 @@ as a row across the card (an `h2` that names the group for screen readers):
 
 Each row links to the page's editor and shows its address, its child count,
 its languages and its status;
+its title is led by the page's icon (below);
 each value carries its column's name for screen readers. A row with children
 has a show/hide toggle, and a row without keeps the toggle's empty slot; from
 `md` a row with no grip keeps the grip's slot too, so titles at one depth line
@@ -448,6 +451,21 @@ edge. When a deep title leaves too little room, the actions drop to their own
 line under it rather than overlap it. The row menu offers Duplicate, and on
 an added page with no sub-pages, below the depth limit, "Add a sub-page".
 
+With a language other than the default chosen, on a site with more than one
+language, a status filter above the card offers All {count} and "Not
+translated {count}" (`?status=UNTRANSLATED`, the content lists' parameter and
+copy). Not translated narrows the tree to the pages with no version in the
+chosen language, a once-per-language page included, keeping each one's parent
+pages for context, keeping a guide that holds any as its one row, and leaving
+out a group with none; its count, and the footer's while narrowed, is those
+pages, a guide's included. An empty result says "Everything is translated
+into {language}." In the default language the filter is absent and the
+parameter reads as All: `resolveTranslationFilter`
+(`utils/translation-filter/`) decides this for Pages and the content lists
+alike, and both render the shared `ContentListFilter`
+(`components/features/content-editor/content-list-filter/`), the lists beside
+their search.
+
 Sub-pages reorder within their sibling group with the shared
 `SortableRows`: drag the grip, Space or Enter then Up and Down, or the Move up
 and Move down buttons (no grip below `md`). A top-level row, a guide included,
@@ -459,7 +477,10 @@ arrow or a drag to the left; moved out to the top level, it lands at its place
 by title. Dragging never moves a page under a different top-level page, and a
 top-level row is not a drop target: any other placement is set with the page's
 "Parent page" field. The tree updates at once and the change is announced; a refused
-save puts it back and shows a toast.
+save puts it back and shows a toast. A page shown in the default language
+because the chosen one has no version of it has no grip, no moves and no "Add
+a sub-page", is never a drop target, and is left out of its siblings' saved
+order; nothing reorders while the tree is narrowed to Not translated.
 
 - `reorderSectionPagesAction` ranks the sub-pages of one parent through
   `@shinefold/db`'s `reorderSectionPages`, which refuses a list that is not
@@ -486,6 +507,21 @@ save puts it back and shows a toast.
   published pages use (`server/content/kind-template.ts`).
 - An archived site shows the tree with no grip, moves, menu or New page.
 
+Every page row carries an icon of its kind (`page-kind-glyph/`, drawings in
+`assets/page-glyphs/`, the `PageGlyphs` board), 40 × 20 and drawn in the
+module icons' four colours, so it follows light and dark. `utils/page-kind/`
+picks it: each page type has a kind in a map type-checked against every
+`page_*` type (Home, Blog, Topics, Topic, Tags, Tag, Post, Cookies; Legal and
+Privacy each share one icon between the list and its documents), and an added
+page is Guide with its sidebar on, Page with pages under it when it has
+sub-pages, and Page otherwise, so its icon follows what the page is now. In
+Pages it sits in the row's leading column after the show/hide toggle, so the
+title and the row's second line stay aligned; in a guide's Sidebar card it
+leads each row, the top page, a chapter and a page alike, read from the
+row the same way, so a chapter with no pages under it yet shows Page. A reference picker
+shows it too (below). The icon is decorative (`aria-hidden`): the title is
+always beside it.
+
 ### Guides
 
 `/content/pages/guides/<id>` (dashboard and operator, `requireContentEditor`)
@@ -509,7 +545,10 @@ page's own language).
   not-live warning under it. With no `?language=` the screen shows the
   opened guide in its own language; one naming another language shows the
   guide's version in it, found through its translation group, and its sidebar lists
-  that language's pages; a guide with no version in that language shows the
+  that language's pages, plus each page with no version in it, in the default
+  language, marked "{language} missing" and opening its editor in the chosen
+  language instead of the preview; such a page has no grip, moves, menu or add
+  row, and is never counted, shown as changed or published with the guide; a guide with no version in that language shows the
   no-version state, whose "Create {language} version" creates the guide's
   version. "Edit page" and the editor's "Open guide" keep `?language=`.
 - The Sidebar card starts with "Sidebar title" (`sectionNavigationTitle` on
@@ -633,7 +672,11 @@ whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
 - The toolbar holds the list search and a usage filter, "All", "On several
   pages", "On one page" and "Not used", each with its count over the searched
   rows; the filter is the URL's `usage` (`parseModuleListQuery`,
-  `moduleListHref`). `ContentListToolbar` takes either list's filter — its
+  `moduleListHref`). With a language other than the default chosen on a
+  multilingual site, the strip ends with "Not translated {count}", the
+  modules missing values in that language, written as `?status=UNTRANSLATED`
+  like the other lists (`resolveTranslationFilter` and `filteredRows` in
+  `utils/translation-filter/` serve both). `ContentListToolbar` takes either list's filter — its
   query parameter, options and value — and `listHref` writes both addresses.
   The list is not paged.
 - Rows sit under a heading row per kind — Heroes, Explainers, Proof,
@@ -899,7 +942,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   optional edit link, so the post editor shows the same card), with "Edit
   template" in its header on both editors opening the template in the
   Templates section: a fixed row for the hero ("Hero · {type}") and one per
-  template section, on `platform-surface-2` in `platform-muted` with a
+  template section, each led by its module's icon (`ModuleTypeGlyph`,
+  decorative), on `platform-surface-2` in `platform-muted` with a
   neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
   module has a draft, then the placement line ("Shared by every page that
   uses this template."). A template with neither reads "This page's template
@@ -916,7 +960,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   `modules` field, which the form engine shows as `ARRAY_OF_MODULES`
   (an array whose members are `ENTITLED_MODULE` references) through
   `fields/module-sections-field/`, on the sortable list. Each row shows the
-  module's title and, on the right, its type name, or "Used on {count}
+  module's icon (`ModuleTypeGlyph`, the one its type has in "Add a section",
+  decorative), its title and, on the right, its type name, or "Used on {count}
   pages" in `brand` when other pages or posts use it, draft-or-published,
   through templates too, leaving out this page and its translations and
   counting a page in several languages once (`load-module-section-uses.ts`,
@@ -1013,7 +1058,7 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   where it and Publish are equal halves (`ContentEditorView`'s
   `hasPreviewPane`). Its button, `content-editor/open-preview-button/`, and
   its label are the post editor's too.
-- The page, guide and template editor routes, dashboard and operator, are in
+- The page, guide, module and template editor routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the
   site-wide one. That policy comes from a response header, so it applies only
@@ -1022,7 +1067,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   the unsaved-changes guard or a new or duplicated page makes go through
   `navigateTo`, after the guard has saved: `needsNewDocument(from, to)` loads
   the whole document (`loadDocument`) only when the target frames the site
-  and the current page does not, as from the Pages or Templates list.
+  and the current page does not, as from the Pages, Modules or Templates
+  list, so a new module's editor opens with a full page load.
   Between two editors it is a `router.push` inside the unsaved-changes
   provider's transition: the sidebar, header and preview stay on screen, and
   `ViewSplit` dims its edit column, makes it `inert` and `aria-busy`, and announces
@@ -1923,7 +1969,10 @@ for an array whose every member type is an object.
   type's `contentDocumentForm.reference.addOne.<type>` copy where one exists
   ("Add a tag"), and "Add {type}" otherwise. Both share `fields/reference-combobox/`,
   and each option is `fields/reference-candidate-option/`: title over kind and
-  status.
+  status, led by the page's icon when the option is a page or post. The
+  closed face and each chip keep the chosen page's icon. A picker reads the
+  icon from the document's type alone, so an added page there shows Page
+  whether or not it is a guide or has sub-pages.
 - Candidates load each time the list opens, through
   `listReferenceCandidatesAction` (`server/content/`), so a document created
   since the editor opened is offered without a reload; the spinner shows

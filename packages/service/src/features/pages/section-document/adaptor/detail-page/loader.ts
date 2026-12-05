@@ -5,6 +5,7 @@ import {
   type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
 import { LINK_TARGET_CACHE_TAGS } from '@shinefold/service/shared/cache-tags/link/link-target-cache-tags';
+import { isDraftRead } from '@shinefold/service/shared/perspective/is-draft-read/is-draft-read';
 import type { TSectionDocumentType } from '@shinefold/service/shared/types/page/section-document-type';
 
 import { sectionDocumentPageQuery } from './query';
@@ -23,5 +24,5 @@ export async function getSectionDocument(
   });
   if (!raw) return undefined;
 
-  return toSectionDocumentDetail(raw);
+  return toSectionDocumentDetail(raw, isDraftRead(tenant));
 }

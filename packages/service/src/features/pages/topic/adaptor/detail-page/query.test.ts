@@ -54,11 +54,10 @@ describe('topicPageQuery', () => {
     expect(() => topicPageQuery.parse(raw)).not.toThrow();
   });
 
-  it.each([
-    ['authored SEO', { ...mockRawTopicPage(), seo: null }],
-    ['heading block', { ...mockRawTopicPage(), headingBlock: null }],
-  ])('rejects a topic page with no %s', (_, raw) => {
-    expect(() => topicPageQuery.parse(raw)).toThrow();
+  it('parses a new draft with no heading block or SEO', () => {
+    const raw = mockRawTopicPage({ headingBlock: null, seo: null });
+
+    expect(() => topicPageQuery.parse(raw)).not.toThrow();
   });
 
   it('parses null as no matching page_topic document', () => {

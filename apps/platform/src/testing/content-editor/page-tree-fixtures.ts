@@ -49,6 +49,7 @@ export const mockPageTreeViewTarget = (
 ): TPageTreeViewTarget => ({
   ...mockPageTreeTarget(),
   hasLanguages: true,
+  isFiltered: false,
   ...overrides,
 });
 
@@ -86,6 +87,7 @@ export const mockPageTreeRow = (
     address: undefined,
     status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
     languages: [LOCALE_ISO_CODES.EN],
+    missingLanguages: [],
     language: LOCALE_ISO_CODES.EN,
     revision: MOCK_PAGE_REVISION,
     parentId: null,

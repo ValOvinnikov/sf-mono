@@ -50,6 +50,8 @@ vi.mock('@platform/server/content/save-content-draft-action');
 
 const t = makeEnTranslator('guide');
 const tRows = makeEnTranslator('sortableRows');
+const tList = makeEnTranslator('contentList');
+const tLanguage = makeEnTranslator('languageNames');
 
 const openMoveToChapter = async (user: UserEvent, title: string) => {
   const moveToChapter = await openRowMenu(user, title);
@@ -286,6 +288,53 @@ describe(`<${GuideBuilderView.name}/>`, () => {
       await user.keyboard(USER_EVENT_KEY.ARROW_LEFT);
 
       expect(movePageAction).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('with a chapter not yet in the shown language', () => {
+    const MOCK_ENGLISH_CHAPTER = {
+      ...MOCK_SECOND_CHAPTER,
+      languages: [LOCALE_ISO_CODES.EN, LOCALE_ISO_CODES.NL],
+      missingLanguages: [LOCALE_ISO_CODES.NL],
+    };
+
+    beforeEach(async () => {
+      await setupGuideBuilder({
+        guide: {
+          ...MOCK_GUIDE,
+          children: [MOCK_CHAPTER, MOCK_ENGLISH_CHAPTER],
+        },
+      });
+    });
+
+    it('marks it missing and links to its editor', () => {
+      const link = guideSidebar().getByRole('link', {
+        name: new RegExp(MOCK_SECOND_CHAPTER_TITLE),
+      });
+      const missing = guideSidebar().getByText(
+        tList('languageMissing', {
+          language: tLanguage(LOCALE_ISO_CODES.NL),
+        }),
+      );
+
+      expect(link).toHaveAttribute('href', MOCK_ENGLISH_CHAPTER.href);
+      expect(missing).toBeVisible();
+    });
+
+    it('offers no grip, no moves and no add row on it', () => {
+      const grip = guideSidebar().queryByRole('button', {
+        name: tRows('reorder', { title: MOCK_SECOND_CHAPTER_TITLE }),
+      });
+      const moveUp = guideSidebar().queryByRole('button', {
+        name: tRows('moveUp', { title: MOCK_SECOND_CHAPTER_TITLE }),
+      });
+      const addPage = guideSidebar().queryByRole('button', {
+        name: t('addPageTo', { title: MOCK_SECOND_CHAPTER_TITLE }),
+      });
+
+      expect(grip).not.toBeInTheDocument();
+      expect(moveUp).not.toBeInTheDocument();
+      expect(addPage).not.toBeInTheDocument();
     });
   });
 });

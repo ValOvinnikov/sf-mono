@@ -7,3 +7,9 @@ export const seoFragment = q.fragmentForType<'seo'>().project((sub) => ({
   metaDescription: sub.field('metaDescription').nullable(true),
   openGraph: sub.field('openGraph').project(openGraphFragment).nullable(true),
 }));
+
+export const seoDraftFragment = q.fragmentForType<'seo'>().project((sub) => ({
+  metaTitle: sub.field('metaTitle').nullable(true),
+  metaDescription: sub.field('metaDescription').nullable(true),
+  openGraph: sub.field('openGraph').project(openGraphFragment).nullable(true),
+}));

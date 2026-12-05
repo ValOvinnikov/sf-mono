@@ -33,3 +33,26 @@ export const AI_PHONE_BOARD_PARITY_NAME = {
   WRITING_BUTTON: 'phone-writing-button',
   COUNT: 'phone-count',
 } as const;
+
+export const AI_MARK_BOARD_PARITY_NAME = {
+  MARK_TEXT: 'mark-text',
+  MARK_BRAND: 'mark-brand',
+  MARK_ON_DARK: 'mark-on-dark',
+  MARK_14: 'mark-14',
+  MARK_16: 'mark-16',
+  MARK_20: 'mark-20',
+  MARK_24: 'mark-24',
+  MARK_48: 'mark-48',
+  SPINNER_14: 'spinner-14',
+  SPINNER_18: 'spinner-18',
+  SPINNER_24: 'spinner-24',
+} as const;
+
+export const AI_PUBLISH_BOARD_PARITY_NAME = {
+  MODE_AUTOMATIC: 'mode-automatic',
+  MODE_ON_REQUEST: 'mode-on-request',
+  MODE_OFF: 'mode-off',
+  ASSIST_COUNT: 'assist-count',
+} as const;
+
+export const AI_PUBLISH_BOARD_SETTING_ANCHOR = 'setting-card';

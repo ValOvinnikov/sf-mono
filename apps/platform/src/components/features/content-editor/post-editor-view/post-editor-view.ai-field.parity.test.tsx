@@ -2,7 +2,7 @@ import { ContentField } from '@platform/components/features/content-editor/conte
 import { PostAiAssistProvider } from '@platform/components/features/content-editor/post-ai-assist-provider';
 import { Card } from '@platform/components/shared/card';
 import { AI_USED_UP_TEST_ID } from '@platform/constants/ai-assistance';
-import { AI_FIELD_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-field-parity';
+import { AI_FIELD_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-parity';
 import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
 import { POST_FIELD, SEO_FIELD_NAME } from '@platform/constants/post-editor';
 import { POST_PUBLICATION } from '@platform/constants/post-summary';

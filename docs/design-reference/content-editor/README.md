@@ -1,6 +1,6 @@
 # Content editor boards
 
-Static exports of the 20 boards on the content editor canvas,
+Static exports of the 21 boards on the content editor canvas,
 https://claude.ai/artifact/QrRXRvABaRUqUpwTa9psGM. The canvas is where a design
 is agreed; these files are what a session and a script read. Each opens from
 the repo in a browser with no network: styles and the Inter font are inline,
@@ -24,7 +24,8 @@ canvas shows; a 1280 px board is a fluid page and also reflows narrower.
 | [SiteParts](SiteParts.html)           | Navigation, Redirects, Trash, the delete dialogs and locked fields       | 1280px | [#8390], [#8392], [#8393], [#8396]          |
 | [ArticleDialogs](ArticleDialogs.html) | The article editor's link dialog, insert menu and table                  | 1280px | [#8391], [#8392]                            |
 | [SectionNav](SectionNav.html)         | A guide in New page, in the Pages tree and in the page editor            | 1280px | [#8393]                                     |
-| [SectionBuilder](SectionBuilder.html) | The Guide builder                                                        | 1280px | [#8393]                                     |
+| [SectionBuilder](SectionBuilder.html) | A page in a guide: the page editor with the guide beside it              | 1280px | [#8393]                                     |
+| [PageGlyphs](PageGlyphs.html)         | Page and module icons: one drawing per kind of page, and where they show | 1280px | [#8393]                                     |
 | [AiField](AiField.html)               | AI assistance: a post field state by state, the SEO card, topic and tags | 1280px | [#8908], [#8909]                            |
 | [AiPublish](AiPublish.html)           | AI assistance: the setting, the publish dialog, the review and alt text  | 1280px | [#8907], [#8910], [#8911]                   |
 | [AiPhone](AiPhone.html)               | AI assistance: a post field on a phone                                   | 390px  | [#8908]                                     |

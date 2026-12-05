@@ -584,10 +584,12 @@ Every key/value const an agent should reuse before writing a literal. The
 - **AI_SUGGEST_LOG**: `SKIPPED`=`"ai_suggest.skipped"`, `FAILED`=`"ai_suggest.failed"`
 - **AI_SUGGEST_PLACEMENT**: `HEADER`, `ROW`
 
-### `@platform/constants/ai-field-parity` — `apps/platform/src/constants/ai-field-parity.ts`
+### `@platform/constants/ai-parity` — `apps/platform/src/constants/ai-parity.ts`
 
 - **AI_FIELD_BOARD_PARITY_NAME**: `SUGGEST_BUTTON`=`"suggest-button"`, `FIELD_REST`=`"field-rest"`, `WRITING_BUTTON`=`"writing-button"`, `FIELD_WRITING`=`"field-writing"`, `SUGGESTED_BADGE`=`"suggested-badge"`, `SUGGEST_AGAIN_BUTTON`=`"suggest-again-button"`, `FIELD_SUGGESTED`=`"field-suggested"`, `KEEP_BUTTON`=`"keep-button"`, `CLEAR_BUTTON`=`"clear-button"`, `FIELD_FAILED`=`"field-failed"`, `FAILED_MESSAGE`=`"failed-message"`, `USED_UP_BUTTON`=`"used-up-button"`, `FIELD_USED_UP`=`"field-used-up"`, `USED_UP_MESSAGE`=`"used-up-message"`, `FIELD_OFF`=`"field-off"`, `SEO_TO_REVIEW`=`"seo-to-review"`, `SEO_FOOTER_ACTION`=`"seo-footer-action"`, `SEO_FOOTER_COUNT`=`"seo-footer-count"`, `INTRODUCTION_SUGGEST`=`"introduction-suggest"`, `INTRODUCTION_FIELD`=`"introduction-field"`, `SUMMARY_COUNT`=`"summary-count"`
 - **AI_PHONE_BOARD_PARITY_NAME**: `FIELD_SUGGESTED`=`"phone-field-suggested"`, `KEEP_BUTTON`=`"phone-keep-button"`, `CLEAR_BUTTON`=`"phone-clear-button"`, `SUGGEST_AGAIN`=`"phone-suggest-again"`, `FIELD_REST`=`"phone-field-rest"`, `SUGGEST_BUTTON`=`"phone-suggest-button"`, `FIELD_WRITING`=`"phone-field-writing"`, `WRITING_BUTTON`=`"phone-writing-button"`, `COUNT`=`"phone-count"`
+- **AI_MARK_BOARD_PARITY_NAME**: `MARK_TEXT`=`"mark-text"`, `MARK_BRAND`=`"mark-brand"`, `MARK_ON_DARK`=`"mark-on-dark"`, `MARK_14`=`"mark-14"`, `MARK_16`=`"mark-16"`, `MARK_20`=`"mark-20"`, `MARK_24`=`"mark-24"`, `MARK_48`=`"mark-48"`, `SPINNER_14`=`"spinner-14"`, `SPINNER_18`=`"spinner-18"`, `SPINNER_24`=`"spinner-24"`
+- **AI_PUBLISH_BOARD_PARITY_NAME**: `MODE_AUTOMATIC`=`"mode-automatic"`, `MODE_ON_REQUEST`=`"mode-on-request"`, `MODE_OFF`=`"mode-off"`, `ASSIST_COUNT`=`"assist-count"`
 
 ### `@platform/constants/aria-attribute` — `apps/platform/src/constants/aria-attribute.ts`
 
@@ -674,6 +676,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_EXPORT_LOG**: `ARGUMENTS_INVALID`=`"content_export.arguments_invalid"`, `TENANT_NOT_FOUND`=`"content_export.tenant_not_found"`, `TENANT_NOT_ON_POSTGRES`=`"content_export.tenant_not_on_postgres"`, `OPERATOR_NOT_FOUND`=`"content_export.operator_not_found"`, `FILE_UNREADABLE`=`"content_export.file_unreadable"`, `UPLOADS_NOT_CONFIGURED`=`"content_export.uploads_not_configured"`, `DOCUMENT_INVALID`=`"content_export.document_invalid"`, `ASSET_REFUSED`=`"content_export.asset_refused"`, `ASSET_DELETE_FAILED`=`"content_export.asset_delete_failed"`, `PLANNED`=`"content_export.planned"`, `IMPORTED`=`"content_export.imported"`, `IMPORT_FAILED`=`"content_export.import_failed"`
 - **SANITY_EXPORT_ASSET_KIND**: `IMAGE`=`"image"`, `FILE`=`"file"`
 - **SANITY_EXPORT_FILE**: `DATA`=`"data.ndjson"`, `ASSET_MAP`=`"assets.json"`
+
+### `@platform/constants/content-glyph` — `apps/platform/src/constants/content-glyph.ts`
+
+- **CONTENT_GLYPH_SIZE**: `TILE`, `ROW`
 
 ### `@platform/constants/content-language` — `apps/platform/src/constants/content-language.ts`
 
@@ -963,10 +969,6 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **MODULE_PICKER_REFUSAL**: `LOCKED`
 
-### `@platform/constants/module-type-glyph` — `apps/platform/src/constants/module-type-glyph.ts`
-
-- **MODULE_TYPE_GLYPH_SIZE**: `TILE`, `ROW`
-
 ### `@platform/constants/newsletter-pause` — `apps/platform/src/constants/newsletter-pause.ts`
 
 - **NEWSLETTER_PAUSE_REFUSAL**: `NOT_PAUSED`
@@ -994,17 +996,20 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **OWNER_ACCESS_LOG**: `REQUEST_FAILED`=`"owner_access.request_failed"`
 
+### `@platform/constants/page-kind` — `apps/platform/src/constants/page-kind.ts`
+
+- **PAGE_KIND**: `HOME`, `PAGE`, `GUIDE`, `PARENT_PAGE`, `BLOG`, `POST`, `TOPICS`, `TOPIC`, `TAGS`, `TAG`, `LEGAL`, `PRIVACY`, `COOKIES`
+
 ### `@platform/constants/page-tree` — `apps/platform/src/constants/page-tree.ts`
 
 - **PAGE_TREE_GROUP**: `SITE`, `ADDED`, `LEGAL`
 
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
-- **PARITY_BOARD**: `AI_FIELD`, `AI_MARK`, `AI_PHONE`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATE_EDITOR`, `TEMPLATE_FLOWS`, `TEMPLATES`
+- **PARITY_BOARD**: `AI_FIELD`, `AI_MARK`, `AI_PHONE`, `AI_PUBLISH`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_GLYPHS`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATE_EDITOR`, `TEMPLATE_FLOWS`, `TEMPLATES`
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
-- **AI_MARK_BOARD_PARITY_NAME**: `MARK_TEXT`=`"mark-text"`, `MARK_BRAND`=`"mark-brand"`, `MARK_ON_DARK`=`"mark-on-dark"`, `MARK_14`=`"mark-14"`, `MARK_16`=`"mark-16"`, `MARK_20`=`"mark-20"`, `MARK_24`=`"mark-24"`, `MARK_48`=`"mark-48"`, `SPINNER_14`=`"spinner-14"`, `SPINNER_18`=`"spinner-18"`, `SPINNER_24`=`"spinner-24"`
-- **AI_PUBLISH_BOARD_PARITY_NAME**: `MODE_AUTOMATIC`=`"mode-automatic"`, `MODE_ON_REQUEST`=`"mode-on-request"`, `MODE_OFF`=`"mode-off"`, `ASSIST_COUNT`=`"assist-count"`
 - **PAGE_EDITOR_BOARD_PARITY_NAME**: `MISSING_TRANSLATION_NOTE`=`"missing-translation-note"`
+- **PAGE_GLYPHS_BOARD_PARITY_NAME**: `PAGE_ICON`=`"page-icon"`, `SECTION_ROW_ICON`=`"section-row-icon"`, `PAGE_OPTION_ICON`=`"page-option-icon"`
 - **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
 
 ### `@platform/constants/plan-change` — `apps/platform/src/constants/plan-change.ts`

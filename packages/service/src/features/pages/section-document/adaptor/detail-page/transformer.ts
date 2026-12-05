@@ -1,8 +1,9 @@
 import { toPageTranslations } from '@shinefold/service/shared/localization/page-translations/to-page-translations';
+import { requireUnlessDraft } from '@shinefold/service/shared/transformers/draft/require-unless-draft';
+import { resolveDraftHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/resolve-draft-heading-block';
 import { toHeadingAlignment } from '@shinefold/service/shared/transformers/heading-block/to-heading-alignment';
-import { toHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-heading-block';
 import { toPortableTextBody } from '@shinefold/service/shared/transformers/portable-text/to-portable-text-body';
-import { resolveSeo } from '@shinefold/service/shared/transformers/seo/resolve-seo';
+import { resolveDraftSeo } from '@shinefold/service/shared/transformers/seo/resolve-draft-seo';
 import type { InferResultType } from 'groqd';
 
 import type { sectionDocumentPageQuery } from './query';
@@ -14,6 +15,7 @@ export type TRawSectionDocumentDetail = NonNullable<
 
 export function toSectionDocumentDetail(
   raw: TRawSectionDocumentDetail,
+  isDraft: boolean,
 ): TSectionDocumentDetail {
   const {
     _id,
@@ -27,17 +29,21 @@ export function toSectionDocumentDetail(
     seo,
     translations,
   } = raw;
+  const read = { isDraft, documentType: _type };
+  const documentTitle = requireUnlessDraft(title, 'title', '', read);
 
   return {
     id: _id,
     type: _type,
-    title,
+    title: documentTitle,
     slug,
-    kind,
-    headingBlock: toHeadingBlock(headingBlock),
+    kind: requireUnlessDraft(kind ?? undefined, 'kind', undefined, read),
+    headingBlock: headingBlock
+      ? resolveDraftHeadingBlock(headingBlock, read)
+      : undefined,
     headingAlignment: toHeadingAlignment(contentAlignment),
-    body: toPortableTextBody(body),
-    seo: resolveSeo(seo),
+    body: toPortableTextBody(requireUnlessDraft(body, 'body', [], read)),
+    seo: resolveDraftSeo(seo, documentTitle, read),
     translations: toPageTranslations(translations),
   };
 }

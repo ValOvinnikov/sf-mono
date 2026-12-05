@@ -5,6 +5,7 @@ import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import type { TTemplateSections } from '@platform/server/content-editor/load-template-sections';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import { findModuleType } from '@platform/utils/module-kind-groups/module-kind-groups';
 import { SIZE } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
@@ -65,10 +66,11 @@ export const TemplateSectionsCard = async ({
         {hasLength(rows) ? (
           <>
             <ul role={ARIA_ROLE.LIST} className={list()}>
-              {rows.map(({ id, title, detail, isChanged }) => (
+              {rows.map(({ id, type, title, detail, isChanged }) => (
                 <TemplateSectionRow
                   key={id}
                   title={title ?? detail}
+                  moduleType={findModuleType(type)}
                   detail={title && detail}
                   isChanged={isChanged}
                 />

@@ -9,6 +9,7 @@ import {
 } from '@platform/components/shared/sortable-rows';
 import { GUIDE_ROW_KIND, type TGuideRowKind } from '@platform/constants/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { isUntranslatedPage } from '@platform/utils/untranslated-page-tree/untranslated-page-tree';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
@@ -32,13 +33,14 @@ export const GuideSidebarItem = ({
   const { title, isMovingHere, rowRef, rowStyle, classes, grip } =
     usePageSiblingRow(row);
   const { id } = row;
+  const canMove = canEdit && !isUntranslatedPage(row);
   const { item, movingHere } = classes;
   const { line } = guideSidebarItemVariants();
 
   return (
     <li ref={rowRef} style={rowStyle} className={item()}>
       <div className={line()}>
-        {canEdit && <SortableRowGrip {...grip} />}
+        {canMove && <SortableRowGrip {...grip} />}
         <GuideSidebarRow
           page={row}
           kind={kind}
@@ -48,10 +50,10 @@ export const GuideSidebarItem = ({
         {isMovingHere && (
           <span className={movingHere()}>{t('movingHere')}</span>
         )}
-        {canEdit && (
+        {canMove && (
           <SortableRowMoves id={id} title={title} position={position} />
         )}
-        {canEdit && kind === GUIDE_ROW_KIND.PAGE && (
+        {canMove && kind === GUIDE_ROW_KIND.PAGE && (
           <GuidePageMenu id={id} title={title} />
         )}
       </div>

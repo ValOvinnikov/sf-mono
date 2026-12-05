@@ -1,5 +1,5 @@
 import { PostAiAssistProvider } from '@platform/components/features/content-editor/post-ai-assist-provider';
-import { AI_PHONE_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-field-parity';
+import { AI_PHONE_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-parity';
 import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
 import { POST_FIELD, SEO_FIELD_NAME } from '@platform/constants/post-editor';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
