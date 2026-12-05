@@ -49,6 +49,11 @@ const deleteImageForever = async (
   );
   if (!deleted) return contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
 
+  await recordContentAuditEvent(
+    tenantId,
+    AUDIT_ACTION.CONTENT_DELETED_FOREVER,
+    { assetId },
+  );
   const { fileUrl } = deleted;
   if (fileUrl) await deleteTrashedFiles(tenantId, [fileUrl]);
 

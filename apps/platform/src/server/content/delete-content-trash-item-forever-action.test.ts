@@ -131,8 +131,17 @@ describe(deleteContentTrashItemForeverAction, () => {
     expect(deleteTrashedFiles).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, [
       MOCK_MEDIA_BLOB_URL,
     ]);
-    expect(recordContentAuditEvent).not.toHaveBeenCalled();
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
+  });
+
+  it('records deleting an image for good in the audit log', async () => {
+    await deleteImageForever();
+
+    expect(recordContentAuditEvent).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      AUDIT_ACTION.CONTENT_DELETED_FOREVER,
+      { assetId: MOCK_CONTENT_ASSET_ID },
+    );
   });
 
   it('leaves a starter placeholder’s shared file alone', async () => {
@@ -147,5 +156,6 @@ describe(deleteContentTrashItemForeverAction, () => {
 
     await expect(deleteImageForever()).resolves.toEqual(MOCK_TRASH_NOT_FOUND);
     expect(deleteTrashedFiles).not.toHaveBeenCalled();
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
   });
 });
