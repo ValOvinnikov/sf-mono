@@ -1,5 +1,6 @@
 import type { TMaybeNull } from '@shinefold/config';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { sectionPageOrderRank } from '@shinefold/config/content-model/fields';
 import type { TContentDocument } from '@shinefold/config/types';
 import * as schema from '@shinefold/db/schema';
 import {
@@ -17,7 +18,6 @@ import {
 import { eq } from 'drizzle-orm';
 
 import { reorderSectionPages } from './reorder-section-pages';
-import { sectionPageOrderRank } from './section-page-order-rank';
 
 vi.mock('@shinefold/db/client');
 
