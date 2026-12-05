@@ -3163,7 +3163,11 @@
       },
       "templates": {
         "name": "Modèles",
-        "description": "Les sections que partagent toutes les pages d’un même type."
+        "description": "Un modèle est un hero et des sections que plusieurs pages partagent. Créez-en autant que nécessaire, puis choisissez-en un sur chaque page.",
+        "newAction": "Nouveau modèle",
+        "empty": "Aucun modèle pour l’instant.",
+        "noMatches": "Aucun modèle ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun modèle pour ce type de page."
       },
       "pages": {
         "name": "Pages",
@@ -3818,6 +3822,38 @@
     "usedOnTemplate": "Modèle : {title}",
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "notUsed": "Non utilisé"
+  },
+  "templateList": {
+    "columnTemplate": "Modèle",
+    "columnUsedFor": "Utilisé pour",
+    "columnUsedBy": "Utilisé par",
+    "allKinds": "Tous les types de page",
+    "searchPlaceholder": "Rechercher des modèles",
+    "notUsed": "Pas encore utilisé",
+    "count": "{count, plural, one {# modèle} other {# modèles}}",
+    "onlyOfKind": "Le seul modèle pour les {kindPlural}.",
+    "rename": {
+      "action": "Renommer",
+      "title": "Renommer le modèle",
+      "nameLabel": "Nom",
+      "save": "Enregistrer",
+      "saving": "Enregistrement",
+      "cancel": "Annuler",
+      "failed": "Impossible de le renommer. Réessayez."
+    },
+    "new": {
+      "title": "Nouveau modèle",
+      "nameLabel": "Nom",
+      "usedForLabel": "Utilisé pour",
+      "startLabel": "Partir de",
+      "blank": "Vide",
+      "blankDetail": "Pas encore de hero ni de sections.",
+      "copyOf": "Une copie de {title}",
+      "copyDetail": "Son hero et ses sections, à modifier librement.",
+      "createAction": "Créer le modèle",
+      "cancel": "Annuler",
+      "close": "Fermer"
+    }
   },
   "moduleEditor": {
     "notUsedYet": "Utilisé sur aucune page pour l’instant.",

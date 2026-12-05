@@ -1,9 +1,15 @@
 'use client';
 
 import { useDataTableShellLoading } from '@platform/components/shared/data-table-shell/data-table-shell-loading-context';
+import { FormField } from '@platform/components/shared/form-field';
 import { ListSearch } from '@platform/components/shared/list-search';
+import { OptionSelect } from '@platform/components/shared/option-select';
 import { SegmentedControl } from '@platform/components/shared/segmented-control';
-import { CONTENT_LIST_SEARCH_INPUT_ID } from '@platform/constants/content-list';
+import {
+  CONTENT_LIST_FILTER_CONTROL,
+  CONTENT_LIST_SEARCH_INPUT_ID,
+  type TContentListFilterControl,
+} from '@platform/constants/content-list';
 import { SEGMENTED_LAYOUT } from '@platform/constants/segmented-control';
 import {
   listHref,
@@ -20,6 +26,7 @@ type TContentListFilter<TValue extends string> = TListFilterParam & {
   label: string;
   value: TValue;
   options: { value: TValue; label: string }[];
+  control?: TContentListFilterControl;
 };
 
 export type TContentListToolbarProps<TValue extends string> = {
@@ -43,25 +50,49 @@ export const ContentListToolbar = <TValue extends string>({
     startTransition,
   );
   const [value, setOptimisticValue] = useOptimistic(filter.value);
-  const { filter: filterClass } = contentListToolbarVariants();
+  const {
+    filter: filterClass,
+    select,
+    search: searchClass,
+  } = contentListToolbarVariants();
+  const choose = (next: TValue) =>
+    navigate({ filter: next }, () => setOptimisticValue(next));
+  const search = (
+    <ListSearch
+      inputId={CONTENT_LIST_SEARCH_INPUT_ID}
+      label={t('searchLabel')}
+      placeholder={searchPlaceholder}
+      search={location.search}
+      onSearch={(next) => navigateInPlace({ search: next })}
+    />
+  );
+
+  if (filter.control === CONTENT_LIST_FILTER_CONTROL.SELECT) {
+    return (
+      <>
+        <div className={select()}>
+          <FormField label={filter.label}>
+            <OptionSelect<TValue>
+              options={filter.options}
+              value={value}
+              onChange={choose}
+            />
+          </FormField>
+        </div>
+        <div className={searchClass()}>{search}</div>
+      </>
+    );
+  }
 
   return (
     <>
-      <ListSearch
-        inputId={CONTENT_LIST_SEARCH_INPUT_ID}
-        label={t('searchLabel')}
-        placeholder={searchPlaceholder}
-        search={location.search}
-        onSearch={(search) => navigateInPlace({ search })}
-      />
+      {search}
       <div className={filterClass()}>
         <SegmentedControl<TValue>
           aria={{ label: filter.label }}
           options={filter.options}
           value={value}
-          onChange={(next) =>
-            navigate({ filter: next }, () => setOptimisticValue(next))
-          }
+          onChange={choose}
           layout={SEGMENTED_LAYOUT.STRIP}
         />
       </div>

@@ -10,21 +10,27 @@ import { moveContentDocumentToTrashAction } from '@platform/server/content/move-
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
-export type TContentRowMenuProps = Partial<IWithChildren> & {
-  target: TContentListTarget;
-  documentId: string;
+export type TContentRowDocument = {
+  id: string;
   type: string;
   title: string;
   status: TContentDocumentStatus;
 };
 
+export type TContentRowMenuProps = Partial<IWithChildren> & {
+  target: TContentListTarget;
+  document: TContentRowDocument;
+  leading?: ReactNode;
+  deleteLockedReason?: string;
+};
+
 export const ContentRowMenu = ({
   target,
-  documentId,
-  type,
-  title,
-  status,
+  document: { id, type, title, status },
+  leading,
+  deleteLockedReason,
   children,
 }: TContentRowMenuProps) => {
   const { tenantId, section, listPath } = target;
@@ -34,16 +40,17 @@ export const ContentRowMenu = ({
   const canDuplicate = can(type, CONTENT_ACTION.DUPLICATE);
   const canMoveToTrash = can(type, CONTENT_ACTION.MOVE_TO_TRASH);
 
-  if (!canDuplicate && !canMoveToTrash && !children) return null;
+  if (!canDuplicate && !canMoveToTrash && !children && !leading) return null;
 
   return (
     <ContentActionsMenu
       label={t('rowActionsLabel', { title })}
+      leading={leading}
       duplicate={
         canDuplicate
           ? {
               request: () =>
-                duplicateContentDocumentAction(tenantId, section, documentId),
+                duplicateContentDocumentAction(tenantId, section, id),
               listPath,
             }
           : undefined
@@ -53,8 +60,9 @@ export const ContentRowMenu = ({
           ? {
               title,
               status,
+              lockedReason: deleteLockedReason,
               moveToTrash: () =>
-                moveContentDocumentToTrashAction(tenantId, section, documentId),
+                moveContentDocumentToTrashAction(tenantId, section, id),
               onDeleted: () => router.refresh(),
             }
           : undefined

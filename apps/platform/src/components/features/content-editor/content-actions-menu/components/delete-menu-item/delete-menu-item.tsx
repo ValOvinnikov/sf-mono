@@ -5,7 +5,11 @@ import { IconMenuItem } from '@platform/components/shared/icon-menu-item';
 import { ICONS } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
-export const DeleteMenuItem = () => {
+type TDeleteMenuItemProps = {
+  lockedReason?: string;
+};
+
+export const DeleteMenuItem = ({ lockedReason }: TDeleteMenuItemProps) => {
   const t = useTranslations('contentEditor.trash');
   const { requestOpenChange } = useConfirmDialogContext();
 
@@ -13,6 +17,7 @@ export const DeleteMenuItem = () => {
     <IconMenuItem
       icon={ICONS.TRASH}
       isDanger={true}
+      lockedReason={lockedReason}
       onClick={() => requestOpenChange(true)}
     >
       {t('deleteButton')}

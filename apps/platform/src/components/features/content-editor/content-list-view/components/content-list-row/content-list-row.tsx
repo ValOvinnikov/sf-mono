@@ -106,10 +106,7 @@ export const ContentListRow = ({
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.ACTIONS}>
         <ContentRowMenu
           target={target}
-          documentId={id}
-          type={type}
-          title={shownTitle}
-          status={status}
+          document={{ id, type, title: shownTitle, status }}
         >
           {personLink && (
             <PersonLinkMenuItem

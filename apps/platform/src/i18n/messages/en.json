@@ -3163,7 +3163,11 @@
       },
       "templates": {
         "name": "Templates",
-        "description": "The sections every page of one kind shares."
+        "description": "A template is a hero and sections that several pages share. Make as many as you need, then choose one on a page.",
+        "newAction": "New template",
+        "empty": "No templates yet.",
+        "noMatches": "No template matches “{search}”.",
+        "noFilterMatches": "No templates for this kind of page."
       },
       "pages": {
         "name": "Pages",
@@ -3818,6 +3822,38 @@
     "usedOnTemplate": "Template: {title}",
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "notUsed": "Not used"
+  },
+  "templateList": {
+    "columnTemplate": "Template",
+    "columnUsedFor": "Used for",
+    "columnUsedBy": "Used by",
+    "allKinds": "All kinds of page",
+    "searchPlaceholder": "Search templates",
+    "notUsed": "Not used yet",
+    "count": "{count, plural, one {# template} other {# templates}}",
+    "onlyOfKind": "The only template for {kindPlural}.",
+    "rename": {
+      "action": "Rename",
+      "title": "Rename template",
+      "nameLabel": "Name",
+      "save": "Save",
+      "saving": "Saving",
+      "cancel": "Cancel",
+      "failed": "Couldn’t rename it. Try again."
+    },
+    "new": {
+      "title": "New template",
+      "nameLabel": "Name",
+      "usedForLabel": "Used for",
+      "startLabel": "Start from",
+      "blank": "Blank",
+      "blankDetail": "No hero and no sections yet.",
+      "copyOf": "A copy of {title}",
+      "copyDetail": "Its hero and sections, yours to change.",
+      "createAction": "Create template",
+      "cancel": "Cancel",
+      "close": "Close"
+    }
   },
   "moduleEditor": {
     "notUsedYet": "Not used on any page yet.",

@@ -3163,7 +3163,11 @@
       },
       "templates": {
         "name": "Vorlagen",
-        "description": "Die Abschnitte, die alle Seiten einer Art teilen."
+        "description": "Eine Vorlage ist ein Hero mit Abschnitten, den mehrere Seiten teilen. Lege so viele an, wie du brauchst, und wähle dann auf einer Seite eine aus.",
+        "newAction": "Neue Vorlage",
+        "empty": "Noch keine Vorlagen.",
+        "noMatches": "Keine Vorlage passt zu „{search}“.",
+        "noFilterMatches": "Keine Vorlagen für diese Art von Seite."
       },
       "pages": {
         "name": "Seiten",
@@ -3818,6 +3822,38 @@
     "usedOnTemplate": "Vorlage: {title}",
     "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
     "notUsed": "Nicht verwendet"
+  },
+  "templateList": {
+    "columnTemplate": "Vorlage",
+    "columnUsedFor": "Verwendet für",
+    "columnUsedBy": "Verwendet von",
+    "allKinds": "Alle Arten von Seiten",
+    "searchPlaceholder": "Vorlagen durchsuchen",
+    "notUsed": "Noch nicht verwendet",
+    "count": "{count, plural, one {# Vorlage} other {# Vorlagen}}",
+    "onlyOfKind": "Die einzige Vorlage für {kindPlural}.",
+    "rename": {
+      "action": "Umbenennen",
+      "title": "Vorlage umbenennen",
+      "nameLabel": "Name",
+      "save": "Speichern",
+      "saving": "Wird gespeichert",
+      "cancel": "Abbrechen",
+      "failed": "Umbenennen fehlgeschlagen. Versuch es noch einmal."
+    },
+    "new": {
+      "title": "Neue Vorlage",
+      "nameLabel": "Name",
+      "usedForLabel": "Verwendet für",
+      "startLabel": "Beginnen mit",
+      "blank": "Leer",
+      "blankDetail": "Noch kein Hero und keine Abschnitte.",
+      "copyOf": "Eine Kopie von {title}",
+      "copyDetail": "Ihr Hero und ihre Abschnitte, frei änderbar.",
+      "createAction": "Vorlage erstellen",
+      "cancel": "Abbrechen",
+      "close": "Schließen"
+    }
   },
   "moduleEditor": {
     "notUsedYet": "Noch auf keiner Seite verwendet.",
