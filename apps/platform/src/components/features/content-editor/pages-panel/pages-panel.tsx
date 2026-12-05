@@ -85,8 +85,7 @@ export const PagesPanel = ({
                       ref={hideRef}
                       icon={ICONS.SIDEBAR}
                       ariaLabel={t('hide')}
-                      isPressed={true}
-                      onPressedChange={hide}
+                      pressed={{ isPressed: true, onPressedChange: hide }}
                     />
                   }
                 />
@@ -100,8 +99,7 @@ export const PagesPanel = ({
                 ref={showRef}
                 icon={ICONS.SIDEBAR}
                 ariaLabel={t('show')}
-                isPressed={isSheetOpen}
-                onPressedChange={show}
+                pressed={{ isPressed: isSheetOpen, onPressedChange: show }}
               />
               <PagesPanelPath top={treeTop} openId={openId} />
             </div>

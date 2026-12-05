@@ -18,8 +18,7 @@ export const LookFollowToggle = ({
     <IconSoloToggle
       ariaLabel={t('followToggle')}
       icon={ICONS.CROSSHAIR}
-      isPressed={isOn && !isPaused}
-      onPressedChange={onPressedChange}
+      pressed={{ isPressed: isOn && !isPaused, onPressedChange }}
       tooltip={{ isEndAligned: true }}
     />
   );

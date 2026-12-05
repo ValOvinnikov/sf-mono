@@ -22,8 +22,7 @@ export type TListSearchProps = {
   placeholder?: string;
   search: string;
   onSearch: (search: string) => void;
-  isLabelHidden?: boolean;
-  hasSearchIcon?: boolean;
+  isCompact?: boolean;
 };
 
 export const ListSearch = ({
@@ -33,14 +32,13 @@ export const ListSearch = ({
   placeholder,
   search,
   onSearch,
-  isLabelHidden,
-  hasSearchIcon = false,
+  isCompact = false,
 }: TListSearchProps) => {
   const t = useTranslations('listSearch');
   const { value, change, submit, clear } = useListSearch(search, onSearch);
   const inputRef = useRef<HTMLInputElement>(null);
   const { root, control, icon, input, clearButton } = listSearchVariants({
-    hasSearchIcon,
+    isCompact,
   });
   const clearLabel = t('clearLabel');
 
@@ -59,10 +57,10 @@ export const ListSearch = ({
       <FormField
         label={label}
         hint={hint}
-        control={{ id: inputId, isLabelHidden }}
+        control={{ id: inputId, isLabelHidden: isCompact }}
       >
         <div className={control()}>
-          {hasSearchIcon && (
+          {isCompact && (
             <Icon name={ICONS.SEARCH} size={ICON_SIZE.SM} className={icon()} />
           )}
           <TextInput

@@ -28,8 +28,7 @@ export const PagesPanelFind = ({
         placeholder={t('findPlaceholder')}
         search={query}
         onSearch={onQueryChange}
-        isLabelHidden={true}
-        hasSearchIcon={true}
+        isCompact={true}
       />
     </div>
   );

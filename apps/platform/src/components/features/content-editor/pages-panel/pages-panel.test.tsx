@@ -27,11 +27,11 @@ import { inContentDocumentForm } from '@platform/testing/content-editor/render-i
 import {
   renderWithIntl,
   screen,
-  waitFor,
   within,
 } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
+import { waitOutSearchDebounce } from '@platform/testing/list-search/fixtures';
 import { stubLgUpWindow } from '@platform/testing/match-media';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
@@ -295,18 +295,28 @@ describe(`<${PagesPanel.name}/>`, () => {
     });
   });
 
-  it('narrows the tree to the pages whose titles match as the owner types', async () => {
-    setup(MOCK_LONG_GUIDE, MOCK_LONG_GUIDE.id);
-    const find = panel().getByRole('searchbox', {
-      name: t('findLabel', { title: MOCK_GUIDE_PAGE_TITLE }),
+  describe('with Find a page', () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
     });
 
-    await user.type(find, MOCK_FOUND_TITLE);
+    afterEach(() => {
+      vi.useRealTimers();
+    });
 
-    await waitFor(() => {
+    it('narrows the tree to the pages whose titles match as the owner types', async () => {
+      setup(MOCK_LONG_GUIDE, MOCK_LONG_GUIDE.id);
+      const find = panel().getByRole('searchbox', {
+        name: t('findLabel', { title: MOCK_GUIDE_PAGE_TITLE }),
+      });
+
+      await user.type(find, MOCK_FOUND_TITLE);
+      await waitOutSearchDebounce();
+
+      expect(pageLink(MOCK_FOUND_TITLE)).toBeInTheDocument();
       expect(panel().getAllByRole('link')).toHaveLength(3);
     });
-    expect(pageLink(MOCK_FOUND_TITLE)).toBeInTheDocument();
   });
 
   it('offers no Publish all while only the open page has changes', () => {

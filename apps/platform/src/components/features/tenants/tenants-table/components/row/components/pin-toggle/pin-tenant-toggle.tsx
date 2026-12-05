@@ -26,11 +26,12 @@ export const PinTenantToggle = ({ tenant }: TPinTenantToggleProps) => {
     <IconSoloToggle
       ariaLabel={label}
       icon={ICONS.PIN}
-      isPressed={isPinned}
       look={ICON_SOLO_LOOK.PLAIN_IN_STACKED_ROW}
-      onPressedChange={(shouldPin) =>
-        setPinned(toPinnedTenant(tenant), shouldPin)
-      }
+      pressed={{
+        isPressed: isPinned,
+        onPressedChange: (shouldPin) =>
+          setPinned(toPinnedTenant(tenant), shouldPin),
+      }}
       className={pinTenantToggleVariants()}
     />
   );

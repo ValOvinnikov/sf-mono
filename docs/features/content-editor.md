@@ -1068,8 +1068,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   `content/pages/layout.tsx` remounts, but `PagesPanelMemoryProvider` in that
   layout keeps each tree's folds, scroll and search, so only the open page's
   chapter starts unfolded the first time. "Find a page" shows from 10 pages
-  (`PAGES_PANEL_FIND_FROM_PAGE_COUNT`, a `ListSearch` with its label hidden
-  and a search icon) and narrows the tree to the matching
+  (`PAGES_PANEL_FIND_FROM_PAGE_COUNT`, a `ListSearch` in its compact look:
+  hidden label, search icon) and narrows the tree to the matching
   titles and their chapters, with moves off while it does.
 - Its hide button stores `platform-pages-panel-hidden`
   (`PAGES_PANEL_HIDDEN_COOKIE`), read by both route trees' layout
