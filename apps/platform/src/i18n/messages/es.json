@@ -1323,6 +1323,7 @@
     "emailLogoTypeUnsupported": "Elige una imagen PNG, JPEG o GIF.",
     "mediaTypeUnsupported": "Elige una imagen JPEG, PNG, WebP, AVIF, GIF o SVG.",
     "storageFull": "Tu almacenamiento está lleno. Elimina las imágenes que no uses o cambia a un plan mayor.",
+    "notEnoughStorage": "Solo quedan {left} de almacenamiento, que no bastan para este archivo. Elimina las imágenes que no uses o cambia a un plan mayor.",
     "uploadNotOurs": "No se encontró esa subida. Inténtalo de nuevo.",
     "uploadFailed": "No se pudo subir {kind, select, favicon {el favicon} logoDark {el logotipo para el modo oscuro} other {el logotipo}}. Vuelve a intentarlo.",
     "removeFailed": "No se pudo quitar {kind, select, favicon {el favicon} logoDark {el logotipo para el modo oscuro} other {el logotipo}}. Vuelve a intentarlo."
@@ -3308,6 +3309,7 @@
       "nothingToPublish": "Nada que publicar",
       "problemsTitle": "Corrige {count, plural, one {# cosa} other {# cosas}} antes de publicar",
       "problemLink": "{card} · {field}",
+      "fieldInLanguage": "{field} · {language}",
       "backToEditing": "Volver a editar",
       "publishedToast": "Publicado.",
       "scheduledToast": "Programada para el {date}.",

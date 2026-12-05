@@ -63,6 +63,7 @@ export const TableCell = ({
                 id: editorId,
                 isLabelHidden: true,
                 insetFocusRingGround: FOCUS_RING_GROUND.SURFACE,
+                hasAutoFocus: table.isSelectedFocused,
               },
             }}
             shape={TABLE_CELL_SHAPE}

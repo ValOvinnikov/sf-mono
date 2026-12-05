@@ -118,22 +118,45 @@ describe(`<${NewsletterCard.name}/>`, () => {
     },
   );
 
-  it('locks the switch behind Growth on a plan without Newsletter', async () => {
-    renderCard(
-      mockNewsletterPostSendStatus(undefined, {
-        sendingOffCause: NEWSLETTER_SKIP_REASON.NOT_IN_PLAN,
-      }),
-    );
+  describe('on a plan without Newsletter', () => {
+    let toggle: HTMLElement;
 
-    const toggle = await screen.findByRole('switch', SWITCH_NAME);
-    const [reason] = screen.getAllByText(COPY.lock.NOT_IN_PLAN);
-    const badge = screen.getByText(messages.growthBadge.label);
-    const plans = screen.getByRole('link', { name: COPY.seePlans });
+    beforeEach(async () => {
+      renderCard(
+        mockNewsletterPostSendStatus(undefined, {
+          sendingOffCause: NEWSLETTER_SKIP_REASON.NOT_IN_PLAN,
+        }),
+        {
+          document: mockPostDocument({
+            [POST_FIELD.SEND_TO_SUBSCRIBERS]: true,
+          }),
+          setup: { isNewsletterInPlan: false },
+        },
+      );
+      await statusRegion();
+      toggle = screen.getByRole('switch', SWITCH_NAME);
+    });
 
-    expect(toggle).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
-    expect(reason).toBeVisible();
-    expect(badge).toBeVisible();
-    expect(plans).toHaveAttribute('href', adminRoutes.dashboardUpgrade());
+    it('locks the switch behind Growth', () => {
+      const badge = screen.getByText(messages.growthBadge.label);
+      const plans = screen.getByRole('link', { name: COPY.seePlans });
+
+      expect(toggle).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+      expect(badge).toBeVisible();
+      expect(plans).toHaveAttribute('href', adminRoutes.dashboardUpgrade());
+    });
+
+    it('shows the switch off, since nothing is emailed', () => {
+      expect(toggle).not.toBeChecked();
+    });
+
+    it('says why once, for the switch and the test send alike', () => {
+      const reason = screen.getByText(COPY.lock.NOT_IN_PLAN);
+      const sendTest = screen.getByRole('button', SEND_TEST);
+
+      expect(reason).toBeVisible();
+      expect(sendTest).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+    });
   });
 
   it.each([

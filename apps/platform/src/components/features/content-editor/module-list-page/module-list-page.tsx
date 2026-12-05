@@ -46,7 +46,9 @@ export const ModuleListPage = async ({
 
   return (
     <ContentLanguageProvider value={languageState}>
-      <ContentViewerProvider value={{ canManage }}>
+      <ContentViewerProvider
+        value={{ canManage, isArchived: tenant.isArchived }}
+      >
         <ContentListView
           target={{
             tenantId: tenant.id,

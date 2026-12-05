@@ -33,6 +33,7 @@ const REFUSAL_MESSAGE_KEY = {
   [UPLOAD_REFUSAL.EMAIL_LOGO_TYPE_UNSUPPORTED]: 'emailLogoTypeUnsupported',
   [UPLOAD_REFUSAL.MEDIA_TYPE_UNSUPPORTED]: 'mediaTypeUnsupported',
   [UPLOAD_REFUSAL.STORAGE_FULL]: 'storageFull',
+  [UPLOAD_REFUSAL.NOT_ENOUGH_STORAGE]: 'notEnoughStorage',
   [UPLOAD_REFUSAL.UPLOAD_NOT_OURS]: 'uploadNotOurs',
 } satisfies Record<TUploadRefusal, string>;
 
