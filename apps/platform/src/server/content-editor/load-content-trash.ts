@@ -61,7 +61,13 @@ export const loadContentTrash = async (
     }),
   );
   const imageRows = images.map(
-    ({ id, filename, sizeBytes, deletedAt, deletedByName }): TContentTrashRow => ({
+    ({
+      id,
+      filename,
+      sizeBytes,
+      deletedAt,
+      deletedByName,
+    }): TContentTrashRow => ({
       id,
       itemKind: CONTENT_TRASH_ITEM_KIND.IMAGE,
       title: filename,
