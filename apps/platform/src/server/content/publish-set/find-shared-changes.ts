@@ -29,7 +29,7 @@ type TSharedChangeLookup = {
   set: TPublishDocumentSet;
 };
 
-const toPage = (
+export const representativePage = (
   rows: readonly TContentDocumentListRow[],
   { locale }: TSharedChangeLookup['tenant'],
 ): TSharedChangePage[] => {
@@ -86,7 +86,7 @@ export const findSharedChanges = async (
     const use = uses[id];
     const pages = use
       ? otherPageGroups(use, ownIds, holderTypes).flatMap((group) =>
-          toPage(group, tenant),
+          representativePage(group, tenant),
         )
       : [];
 

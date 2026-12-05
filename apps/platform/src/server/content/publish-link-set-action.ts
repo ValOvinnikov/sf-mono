@@ -1,9 +1,7 @@
 'use server';
 
-import {
-  type TLinkSetSection,
-  SINGLETON_EDITORS,
-} from '@platform/constants/content-section-editors';
+import { SINGLETON_EDITORS } from '@platform/constants/content-section-editors';
+import type { TLinkSetSection } from '@platform/constants/link-set-sections';
 
 import { sharedLinkChangesCheck } from './publish-set/find-shared-changes';
 import type {

@@ -103,8 +103,7 @@ export const LinkGroupList = ({
                     label: tList('remove'),
                     onRemove: () => void remove(key),
                   }}
-                  isReadOnly={isReadOnly}
-                  isPanelKeptMounted={true}
+                  mode={{ isReadOnly, isPanelKeptMounted: true }}
                 >
                   {hasOpened(key) && (
                     <div className={panel.root()}>

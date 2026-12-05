@@ -11,13 +11,16 @@ export const loadEditorBack = async (
   const backSection = backListSection(section);
   if (!backSection) return undefined;
 
-  if (backSection === CONTENT_SECTION.MORE) {
-    const tNavSections = await getTranslations('navSections');
+  const [tNavSections, tContentEditor] = await Promise.all([
+    getTranslations('navSections'),
+    getTranslations('contentEditor'),
+  ]);
 
-    return { href, label: tNavSections('contentMore') };
-  }
-
-  const tContentEditor = await getTranslations('contentEditor');
-
-  return { href, label: contentSectionName(tContentEditor, backSection) };
+  return {
+    href,
+    label:
+      backSection === CONTENT_SECTION.MORE
+        ? tNavSections('contentMore')
+        : contentSectionName(tContentEditor, backSection),
+  };
 };

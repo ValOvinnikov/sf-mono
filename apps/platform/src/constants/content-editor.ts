@@ -19,6 +19,7 @@ export const LINK_SET_TYPES = [NAVIGATION_TYPE, FOOTER_TYPE] as const;
 export const CONTENT_SECTION = {
   PAGES: 'pages',
   POSTS: 'posts',
+  TEMPLATES: 'templates',
   MEDIA: 'media',
   MORE: 'more',
   TOPICS: 'topics',

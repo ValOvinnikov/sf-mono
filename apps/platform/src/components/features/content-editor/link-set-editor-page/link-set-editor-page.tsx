@@ -6,7 +6,7 @@ import { FooterEditorCards } from '@platform/components/features/content-editor/
 import { LinkSetEditorView } from '@platform/components/features/content-editor/link-set-editor-view';
 import { NavigationEditorCards } from '@platform/components/features/content-editor/navigation-editor-cards';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import type { TLinkSetSection } from '@platform/constants/content-section-editors';
+import type { TLinkSetSection } from '@platform/constants/link-set-sections';
 import { createLinkAction } from '@platform/server/content/create-link-action';
 import { publishLinkSetAction } from '@platform/server/content/publish-link-set-action';
 import { bindInPlaceDocumentActions } from '@platform/server/content-editor/bind-in-place-document-actions';

@@ -1,1 +1,1 @@
-export { ContentPreviewPane } from './content-preview-pane';
+export { ContentPreviewPane, type TPreviewFocus } from './content-preview-pane';

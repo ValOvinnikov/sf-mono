@@ -10,3 +10,4 @@ export {
   toLocalizedSuffix,
   toLocalizedValueTypeValue,
 } from './generate/type-name';
+export type { TTemplateType } from './templates/template-sections';

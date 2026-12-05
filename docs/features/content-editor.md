@@ -72,13 +72,14 @@ rest of epic #8390.
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
+| `/dashboard/content/templates`              | The first kind's template, in the template editor       |
 | `/dashboard/content/trash`                  | Trash: deleted documents and images, kept for 30 days   |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
 - The sidebar's Content section on a Postgres site holds Pages (`BOOK`), Posts
-  (`PEN`), Media (`CAMERA`), Navigation (`MENU`) and then More, in the
-  expanded sidebar, the collapsed rail and the phone drawer alike; Media keeps
-  its place after Templates as those arrive. The sections with their own
+  (`PEN`), Templates (`GRID`), Media (`CAMERA`), Navigation (`MENU`) and then
+  More, in the expanded sidebar, the collapsed rail and the phone drawer
+  alike. The sections with their own
   sidebar row are `CONTENT_NAV_SECTIONS` (`constants/content-nav.ts`), in
   sidebar order. A Sanity site keeps its Studio item there instead, and has
   none of them.
@@ -782,9 +783,10 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   no hero. The lines reach the fields through `ContentDocumentCard`'s and
   `ContentField`'s `notes`, keyed by field name and passed down into a group.
 - "From the template" (`template-sections-card/`, a server component taking
-  the template's sections, a placement line and an optional empty note, so
-  the post editor shows the same card; the link to edit the template arrives
-  with the Templates section): a fixed row for the hero ("Hero · {type}") and one per
+  the template's sections, a placement line, an optional empty note and an
+  optional edit link, so the post editor shows the same card), with "Edit
+  template" in its header on both editors opening the template in the
+  Templates section: a fixed row for the hero ("Hero · {type}") and one per
   template section, on `platform-surface-2` in `platform-muted` with a
   neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
   module has a draft, then the placement line ("Shared by every page that
@@ -910,6 +912,41 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   `loadDocument`, never `router.push`, after the guard has saved. Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
+
+### The template editor
+
+- Templates (`/dashboard/content/templates`) opens the first kind that has a
+  template (`redirect-to-first-template.ts`); `templates/<documentId>` is the
+  editor, `CONTENT_EDITOR_VIEW.TEMPLATE` on `ContentEditorPage`, loaded by
+  `load-template-editor.ts`. Its header reads "Templates" with "The sections
+  every page of one kind shares. Change them here and every such page
+  follows." and the breadcrumb ends at the kind's name.
+- `TemplateEditorView` (`template-editor-view/`) leads with a row of kind tabs
+  in `TEMPLATE_KIND_TYPES` order — Home, Blog post, Blog index, Topic, Topics
+  index, Tag, Tags index, Page, Privacy, Legal — each linking to its kind's
+  most-used template and leaving out a kind with none, the open one marked
+  `aria-current="page"`; below `md` the row scrolls sideways. A kind with several templates adds a "Template" select
+  above the cards, each option with its "Used by" count.
+- The first card names the kind with "Used by {count} {kindPlural}" and the
+  placement line. "Hero" holds one row that opens in place, with Remove; a
+  kind with none reads "No hero on {kindPlural}." with "Choose one", which
+  opens "Add a section" offering only the template's hero types. The hero is
+  a one-row `ModuleSectionsField` with no reordering, its add control
+  replaced by that line. "Sections on
+  every {kind}" holds the `modules` field on the sortable list, as on a page.
+- Counts and sample pages come from `load-template-kinds.ts`: a template's
+  pages are those that use it, a page in several languages once.
+- The preview, "Preview · a sample {kind}", shows one of those pages, chosen
+  in a select, and dims everything but the template's hero and sections
+  (`keptModuleIds`, posted as `DIM_REST`), with "The {kind}'s own content is
+  dimmed. The template adds what follows it." A kind no page uses yet reads
+  "No {kindPlural} use this template yet, so there is nothing to preview." On
+  a phone it is the Preview tab.
+- Publish uses `publishWithSectionsAction` with the template's section, so the
+  hero and sections publish with it and every page of the kind changes. The
+  shared-change dialog lists the pages outside this template that use a
+  changed section — a page reached only through this template is left out
+  (`otherPageGroups`) — and offers no copy.
 
 ### Saving
 
@@ -1125,7 +1162,9 @@ A page's or post's sections are their own module documents, so the page and
 post editors hand `PublishAction` a publish set (`actions.publishSet`, read
 through `PublishSetContext`): `publishWithSectionsAction` and
 `copySectionsForPageAction` (`server/content/`), bound to the editor's
-section, which admits only that section's document types. The post editor
+section, which admits only that section's document types
+(`bindModuleSectionActions`). The template editor takes only the publish,
+since a template has no "copy for this page". The post editor
 wraps both so a successful publish reads the post's summary again, and keeps
 its publish-date stamping and scheduling: a scheduled post's changed
 sections publish with it.
@@ -2060,8 +2099,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   (Redirects) an Editor gets no New and no row menu, and on its document (a
   redirect, Site details) every control in its read-only look, with no Publish,
   phone publish bar, More actions, save status or "Add section", and no
-  autosave; Navigation and Footer show the same way. Templates and the
-  template page have no editor screen yet; they follow on the same provider. Both carry an info `Alert` under
+  autosave; Navigation and Footer show the same way. The template page has no
+  editor screen yet; it follows on the same provider. Both carry an info `Alert` under
   the header: "Only the site owner can change {section}." On a page's editor
   and in the page tree's row menu an Editor gets no Delete or Unpublish, and
   More actions ends with "Only the site owner can delete or unpublish pages."

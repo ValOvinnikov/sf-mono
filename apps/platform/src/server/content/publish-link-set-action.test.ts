@@ -6,7 +6,7 @@ import {
   NAVIGATION_TYPE,
 } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
-import type { TLinkSetSection } from '@platform/constants/content-section-editors';
+import type { TLinkSetSection } from '@platform/constants/link-set-sections';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_REVISION,

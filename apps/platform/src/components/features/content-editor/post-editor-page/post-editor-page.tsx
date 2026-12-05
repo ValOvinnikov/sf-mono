@@ -8,6 +8,10 @@ import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
 import { loadModuleSectionUses } from '@platform/server/content-editor/load-module-section-uses';
 import { loadTemplateSections } from '@platform/server/content-editor/load-template-sections';
+import {
+  contentDocumentHref,
+  contentSectionPathOf,
+} from '@platform/utils/content-editor-routes/content-editor-routes';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import { TEMPLATE_FIELD } from '@shinefold/config/content-model';
@@ -15,12 +19,14 @@ import { getTranslations } from 'next-intl/server';
 
 type TPostEditorPageProps = {
   tenant: TPlatformTenant;
+  listPath: string;
   viewProps: TContentEditorViewProps;
   post: TPostEditorViewProps['post'];
 };
 
 export const PostEditorPage = async ({
   tenant,
+  listPath,
   viewProps,
   post,
 }: TPostEditorPageProps) => {
@@ -48,6 +54,13 @@ export const PostEditorPage = async ({
             sections={templateSections}
             placement={t('templatePlacement')}
             emptyNote={templateId ? undefined : t('noTemplate')}
+            editHref={
+              templateId &&
+              contentDocumentHref(
+                contentSectionPathOf(listPath)(CONTENT_SECTION.TEMPLATES),
+                templateId,
+              )
+            }
           />
         ),
       }}

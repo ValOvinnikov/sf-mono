@@ -5,10 +5,15 @@ import {
 import { GuideCard } from '@platform/components/features/content-editor/guide-card';
 import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
-import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
+import {
+  contentDocumentHref,
+  contentSectionPathOf,
+  guideHref,
+} from '@platform/utils/content-editor-routes/content-editor-routes';
 import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
@@ -40,7 +45,7 @@ export const PageEditorPage = async ({
       moduleUses,
       pageSite,
       guide,
-      hasTemplate,
+      templateId,
       templateSections,
       siteColorMode,
     },
@@ -79,10 +84,14 @@ export const PageEditorPage = async ({
         inPlaceActions={inPlaceActions}
         pickerActions={pickerActions}
         templateSections={
-          hasTemplate && (
+          templateId && (
             <TemplateSectionsCard
               sections={templateSections}
               placement={t('templatePlacement')}
+              editHref={contentDocumentHref(
+                contentSectionPathOf(listPath)(CONTENT_SECTION.TEMPLATES),
+                templateId,
+              )}
             />
           )
         }

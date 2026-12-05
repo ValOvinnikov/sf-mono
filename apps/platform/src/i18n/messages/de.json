@@ -42,6 +42,7 @@
     "contentList": "Inhalte",
     "contentSiteDetails": "Website-Details",
     "contentPages": "Seiten",
+    "contentTemplates": "Vorlagen",
     "contentMedia": "Medien",
     "contentTrash": "Papierkorb",
     "contentNavigation": "Navigation",
@@ -285,6 +286,7 @@
     "contentSections": {
       "pages": "Seiten",
       "posts": "Beiträge",
+      "templates": "Vorlagen",
       "media": "Medien",
       "navigation": "Navigation"
     },
@@ -3157,6 +3159,10 @@
         "noFilterMatches": "Keine Beiträge passen zu diesem Filter.",
         "emptyInLanguage": "Noch keine Beiträge auf {language}."
       },
+      "templates": {
+        "name": "Vorlagen",
+        "description": "Die Abschnitte, die alle Seiten einer Art teilen."
+      },
       "pages": {
         "name": "Seiten",
         "description": "Die festen Seiten deiner Website und die Seiten, die du hinzufügst.",
@@ -3803,10 +3809,83 @@
   },
   "templateSectionsCard": {
     "title": "Aus der Vorlage",
+    "editTemplate": "Vorlage bearbeiten",
     "hero": "Hero · {type}",
     "fixed": "Fest",
     "changed": "In der Vorlage geändert",
     "empty": "Die Vorlage dieser Seite fügt noch nichts hinzu."
+  },
+  "templateEditor": {
+    "title": "Vorlagen",
+    "description": "Die Abschnitte, die alle Seiten einer Art teilen. Ändere sie hier, und jede dieser Seiten folgt.",
+    "tabsLabel": "Seitenarten",
+    "kinds": {
+      "template_home": {
+        "name": "Startseite",
+        "one": "Startseite",
+        "other": "Startseiten"
+      },
+      "template_post": {
+        "name": "Blogbeitrag",
+        "one": "Beitrag",
+        "other": "Beiträge"
+      },
+      "template_postIndex": {
+        "name": "Blogübersicht",
+        "one": "Blogübersicht",
+        "other": "Blogübersichten"
+      },
+      "template_topic": {
+        "name": "Thema",
+        "one": "Themenseite",
+        "other": "Themenseiten"
+      },
+      "template_topicIndex": {
+        "name": "Themenübersicht",
+        "one": "Themenübersicht",
+        "other": "Themenübersichten"
+      },
+      "template_tag": {
+        "name": "Schlagwort",
+        "one": "Schlagwortseite",
+        "other": "Schlagwortseiten"
+      },
+      "template_tagIndex": {
+        "name": "Schlagwortübersicht",
+        "one": "Schlagwortübersicht",
+        "other": "Schlagwortübersichten"
+      },
+      "template_landing": {
+        "name": "Seite",
+        "one": "Seite",
+        "other": "Seiten"
+      },
+      "template_privacyIndex": {
+        "name": "Datenschutz",
+        "one": "Datenschutzseite",
+        "other": "Datenschutzseiten"
+      },
+      "template_legalIndex": {
+        "name": "Rechtliches",
+        "one": "Rechtsseite",
+        "other": "Rechtsseiten"
+      }
+    },
+    "usedBy": "Verwendet von {count, plural, one {# {kind}} other {# {kindPlural}}}",
+    "postPlacement": "Titel und Text jedes Beitrags stehen immer zuerst. Diese Abschnitte folgen in jedem Beitrag darauf.",
+    "pagePlacement": "Diese Abschnitte stehen vor den eigenen Abschnitten jeder Seite.",
+    "hero": "Hero",
+    "noHero": "Kein Hero auf {kindPlural}.",
+    "chooseHero": "Einen auswählen",
+    "removeHero": "Entfernen",
+    "sections": "Abschnitte auf allen {kindPlural}",
+    "sectionCount": "{count, plural, =0 {Keine Abschnitte} one {# Abschnitt} other {# Abschnitte}}",
+    "template": "Vorlage",
+    "templateOption": "{title} · {usedBy}",
+    "previewHeading": "Vorschau · Beispiel: {kind}",
+    "samplePage": "Beispielseite",
+    "dimmedNote": "Der eigene Inhalt ({kind}) ist abgeblendet. Die Vorlage fügt hinzu, was danach folgt.",
+    "noSamplePage": "Noch keine {kindPlural} verwenden diese Vorlage, daher gibt es nichts zu zeigen."
   },
   "contentModel": {
     "blog_topic": {
@@ -5296,7 +5375,18 @@
       }
     },
     "template_post": {
-      "title": "Beitragsvorlage"
+      "title": "Beitragsvorlage",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Abschnitte"
+        }
+      }
     },
     "module_cta": {
       "title": "Handlungsaufforderung",
@@ -5672,7 +5762,18 @@
       }
     },
     "template_home": {
-      "title": "Vorlage für die Startseite"
+      "title": "Vorlage für die Startseite",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Abschnitte"
+        }
+      }
     },
     "module_content": {
       "title": "Inhalt",
@@ -6273,7 +6374,18 @@
       }
     },
     "template_landing": {
-      "title": "Vorlage für Landingpages"
+      "title": "Vorlage für Landingpages",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Abschnitte"
+        }
+      }
     },
     "module_sectionPages": {
       "title": "Bereichsseiten",
@@ -6344,7 +6456,18 @@
       }
     },
     "template_postIndex": {
-      "title": "Vorlage für die Beitragsübersicht"
+      "title": "Vorlage für die Beitragsübersicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Abschnitte"
+        }
+      }
     },
     "module_postList": {
       "title": "Beitragsliste",
@@ -6421,22 +6544,88 @@
       }
     },
     "template_topic": {
-      "title": "Vorlage für Themen"
+      "title": "Vorlage für Themen",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Abschnitte"
+        }
+      }
     },
     "template_topicIndex": {
-      "title": "Vorlage für die Themenübersicht"
+      "title": "Vorlage für die Themenübersicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Abschnitte"
+        }
+      }
     },
     "template_tag": {
-      "title": "Vorlage für Schlagwörter"
+      "title": "Vorlage für Schlagwörter",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Abschnitte"
+        }
+      }
     },
     "template_tagIndex": {
-      "title": "Vorlage für die Schlagwortübersicht"
+      "title": "Vorlage für die Schlagwortübersicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Abschnitte"
+        }
+      }
     },
     "template_privacyIndex": {
-      "title": "Vorlage für die Datenschutzübersicht"
+      "title": "Vorlage für die Datenschutzübersicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Abschnitte"
+        }
+      }
     },
     "template_legalIndex": {
-      "title": "Vorlage für die Rechtsübersicht"
+      "title": "Vorlage für die Rechtsübersicht",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Abschnitte"
+        }
+      }
     },
     "module_heroBlog": {
       "title": "Blog-Hero",

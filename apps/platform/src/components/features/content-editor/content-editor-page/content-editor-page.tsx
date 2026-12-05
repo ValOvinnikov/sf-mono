@@ -3,6 +3,7 @@ import { LinkDocumentForm } from '@platform/components/features/content-editor/l
 import { LinkSetEditorPage } from '@platform/components/features/content-editor/link-set-editor-page';
 import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
 import { PostEditorPage } from '@platform/components/features/content-editor/post-editor-page';
+import { TemplateEditorPage } from '@platform/components/features/content-editor/template-editor-page';
 import {
   CONTENT_EDITOR_VIEW,
   CONTENT_SECTION_EDITORS,
@@ -35,7 +36,7 @@ export type TContentEditorPageProps = {
   documentId: string;
   listPath: string;
   listHref: string;
-  previewHref: string;
+  previewHrefOf: (documentId: string) => string;
   language: TSearchParam;
 };
 
@@ -45,7 +46,7 @@ export const ContentEditorPage = async ({
   documentId,
   listPath,
   listHref,
-  previewHref,
+  previewHrefOf,
   language,
 }: TContentEditorPageProps) => {
   const {
@@ -87,7 +88,7 @@ export const ContentEditorPage = async ({
     actions: bindContentEditorActions(id, section, documentId, listHref),
     setup,
     archivedAt,
-    links: { list, back, preview: previewHref },
+    links: { list, back, preview: previewHrefOf(documentId) },
   };
   const inLanguage = (editor: ReactNode) => (
     <ContentLanguageProvider value={languageState}>
@@ -110,7 +111,12 @@ export const ContentEditorPage = async ({
 
   if (post) {
     return inLanguage(
-      <PostEditorPage tenant={tenant} viewProps={viewProps} post={post} />,
+      <PostEditorPage
+        tenant={tenant}
+        listPath={listPath}
+        viewProps={viewProps}
+        post={post}
+      />,
     );
   }
 
@@ -134,14 +140,20 @@ export const ContentEditorPage = async ({
     );
   }
 
+  const sectionsPage = {
+    tenant,
+    section,
+    documentId,
+    listPath,
+    languageTag,
+    viewProps,
+  };
+
   return inLanguage(
-    <PageEditorPage
-      tenant={tenant}
-      section={section}
-      documentId={documentId}
-      listPath={listPath}
-      languageTag={languageTag}
-      viewProps={viewProps}
-    />,
+    view === CONTENT_EDITOR_VIEW.TEMPLATE ? (
+      <TemplateEditorPage {...sectionsPage} previewHrefOf={previewHrefOf} />
+    ) : (
+      <PageEditorPage {...sectionsPage} />
+    ),
   );
 };
