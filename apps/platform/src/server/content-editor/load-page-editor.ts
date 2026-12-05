@@ -61,7 +61,7 @@ export const loadPageEditor = async (
   return {
     moduleUses,
     ...place,
-    hasTemplate: Boolean(templateId),
+    templateId,
     templateSections,
     siteColorMode,
   };

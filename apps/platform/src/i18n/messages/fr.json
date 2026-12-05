@@ -42,6 +42,8 @@
     "contentList": "Contenu",
     "contentSiteDetails": "Détails du site",
     "contentPages": "Pages",
+    "contentModules": "Modules",
+    "contentTemplates": "Modèles",
     "contentMedia": "Médias",
     "contentTrash": "Corbeille",
     "contentNavigation": "Navigation"
@@ -284,6 +286,8 @@
     "contentSections": {
       "pages": "Pages",
       "posts": "Articles",
+      "modules": "Modules",
+      "templates": "Modèles",
       "media": "Médias",
       "navigation": "Navigation"
     },
@@ -2135,10 +2139,10 @@
       "SANITY_MIGRATION": "Migrations Sanity",
       "ENV": "Variables d'environnement"
     },
-    "dbMigrations": "{count, plural, one {# migration à appliquer} other {# migrations à appliquer}}",
-    "dbMigrationsMinimum": "Au moins {count, plural, one {# migration à appliquer} other {# migrations à appliquer}}",
-    "sanityMigrations": "{count, plural, one {# migration} other {# migrations}} sur {tenants, plural, one {# projet} other {# projets}}",
-    "sanityMigrationsMinimum": "Au moins {count, plural, one {# migration} other {# migrations}} sur {tenants, plural, one {# projet} other {# projets}}"
+    "dbMigrations": "{count, plural, =0 {Aucune migration de base de données à appliquer} one {# migration à appliquer} other {# migrations à appliquer}}",
+    "dbMigrationsMinimum": "{count, plural, =0 {Aucune migration de base de données à appliquer} one {Au moins # migration à appliquer} other {Au moins # migrations à appliquer}}",
+    "sanityMigrations": "{count, plural, =0 {Aucune migration de contenu à appliquer} one {# migration sur {tenants, plural, one {# projet} other {# projets}}} other {# migrations sur {tenants, plural, one {# projet} other {# projets}}}}",
+    "sanityMigrationsMinimum": "{count, plural, =0 {Aucune migration de contenu à appliquer} one {Au moins # migration sur {tenants, plural, one {# projet} other {# projets}}} other {Au moins # migrations sur {tenants, plural, one {# projet} other {# projets}}}}"
   },
   "releaseContrastCard": {
     "title": "Vérification du contraste",
@@ -3156,10 +3160,22 @@
         "noFilterMatches": "Aucun article ne correspond à ce filtre.",
         "emptyInLanguage": "Aucun article en {language} pour l’instant."
       },
+      "templates": {
+        "name": "Modèles",
+        "description": "Les sections que partagent toutes les pages d’un même type."
+      },
       "pages": {
         "name": "Pages",
         "description": "Les pages fixes de votre site, et les pages que vous ajoutez.",
         "newAction": "Nouvelle page"
+      },
+      "modules": {
+        "name": "Modules",
+        "description": "Rédigez une section une fois, traduisez-la une fois et ajoutez-la à n’importe quelle page.",
+        "newAction": "Nouveau module",
+        "empty": "Aucun module pour l’instant.",
+        "noMatches": "Aucun module ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun module ne correspond à ce filtre."
       },
       "media": {
         "name": "Médias",
@@ -3263,6 +3279,7 @@
       "failed": "Impossible de publier. Réessayez.",
       "checkFailed": "Impossible de vérifier cet élément « {type} » avant la publication. Réessayez.",
       "sharedTitle": "Cela modifie aussi {count, plural, one {# autre page} other {# autres pages}}",
+      "sharedEverywhereTitle": "Cela modifie {count, plural, one {# page} other {# pages}}",
       "sharedUsedOn": "« {title} » est utilisée sur d’autres pages que celle-ci.",
       "updatesEverywhere": "La publier la met à jour partout.",
       "view": "Voir",
@@ -3284,6 +3301,7 @@
       "things": {
         "pages": "cette page",
         "posts": "cet article",
+        "modules": "cette section",
         "topics": "ce sujet",
         "tags": "ce mot-clé",
         "people": "cette personne",
@@ -3298,6 +3316,7 @@
       "trashed": {
         "pages": "Cette page a été placée dans la corbeille.",
         "posts": "Cet article a été placé dans la corbeille.",
+        "modules": "Cette section a été placée dans la corbeille.",
         "topics": "Ce sujet a été placé dans la corbeille.",
         "tags": "Ce mot-clé a été placé dans la corbeille.",
         "people": "Cette personne a été placée dans la corbeille.",
@@ -3524,6 +3543,7 @@
       },
       "CANCEL_SCHEDULE": {
         "action": "Annuler la planification",
+        "keep": "Garder la planification",
         "pending": "Annulation…",
         "title": "Annuler la planification de « {title} » ?",
         "description": "Il ne sera pas publié le {date}. Il reste ici en brouillon.",
@@ -3739,6 +3759,7 @@
   },
   "modulePicker": {
     "title": "Ajouter une section",
+    "newModuleTitle": "Nouveau module",
     "close": "Fermer",
     "source": "Provenance de la section",
     "libraryTab": "Depuis la bibliothèque · {count}",
@@ -3776,6 +3797,24 @@
       "OWNER_ONLY": "Seul le propriétaire du site peut faire cela."
     }
   },
+  "moduleList": {
+    "usage": {
+      "ALL": "Tous {count}",
+      "SEVERAL": "Sur plusieurs pages {count}",
+      "ONE": "Sur une page {count}",
+      "NONE": "Non utilisé {count}"
+    },
+    "columnName": "Nom",
+    "columnType": "Type",
+    "columnUsedOn": "Utilisé sur",
+    "usedOnTemplate": "Modèle : {title}",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "notUsed": "Non utilisé"
+  },
+  "moduleEditor": {
+    "notUsedYet": "Utilisé sur aucune page pour l’instant.",
+    "previewOn": "Aperçu sur"
+  },
   "pageEditor": {
     "templatePlacement": "Partagé par toutes les pages qui utilisent ce modèle.",
     "pageCard": "Page",
@@ -3796,10 +3835,83 @@
   },
   "templateSectionsCard": {
     "title": "Issu du modèle",
+    "editTemplate": "Modifier le modèle",
     "hero": "Bandeau · {type}",
     "fixed": "Fixe",
     "changed": "Modifié dans le modèle",
     "empty": "Le modèle de cette page n’ajoute encore rien."
+  },
+  "templateEditor": {
+    "title": "Modèles",
+    "description": "Les sections que partagent toutes les pages d’un même type. Modifiez-les ici et toutes ces pages suivent.",
+    "tabsLabel": "Types de page",
+    "kinds": {
+      "template_home": {
+        "name": "Accueil",
+        "one": "page d’accueil",
+        "other": "pages d’accueil"
+      },
+      "template_post": {
+        "name": "Article du blog",
+        "one": "article",
+        "other": "articles"
+      },
+      "template_postIndex": {
+        "name": "Index du blog",
+        "one": "index du blog",
+        "other": "index du blog"
+      },
+      "template_topic": {
+        "name": "Thème",
+        "one": "page de thème",
+        "other": "pages de thème"
+      },
+      "template_topicIndex": {
+        "name": "Index des thèmes",
+        "one": "index des thèmes",
+        "other": "index des thèmes"
+      },
+      "template_tag": {
+        "name": "Étiquette",
+        "one": "page d’étiquette",
+        "other": "pages d’étiquette"
+      },
+      "template_tagIndex": {
+        "name": "Index des étiquettes",
+        "one": "index des étiquettes",
+        "other": "index des étiquettes"
+      },
+      "template_landing": {
+        "name": "Page",
+        "one": "page",
+        "other": "pages"
+      },
+      "template_privacyIndex": {
+        "name": "Confidentialité",
+        "one": "page de confidentialité",
+        "other": "pages de confidentialité"
+      },
+      "template_legalIndex": {
+        "name": "Mentions légales",
+        "one": "page légale",
+        "other": "pages légales"
+      }
+    },
+    "usedBy": "Utilisé par {count, plural, one {# {kind}} other {# {kindPlural}}}",
+    "postPlacement": "Le titre et le corps de chaque article viennent toujours en premier. Ces sections les suivent sur chaque article.",
+    "pagePlacement": "Ces sections précèdent les sections propres à chaque page.",
+    "hero": "Bandeau",
+    "noHero": "Aucun bandeau sur les {kindPlural}.",
+    "chooseHero": "En choisir un",
+    "removeHero": "Retirer",
+    "sections": "Sections sur chaque {kind}",
+    "sectionCount": "{count, plural, =0 {Aucune section} one {# section} other {# sections}}",
+    "template": "Modèle",
+    "templateOption": "{title} · {usedBy}",
+    "previewHeading": "Aperçu · exemple : {kind}",
+    "samplePage": "Page d’exemple",
+    "dimmedNote": "Le contenu propre ({kind}) est estompé. Le modèle ajoute ce qui suit.",
+    "noSamplePage": "Aucun élément de type « {kind} » n’utilise encore ce modèle : rien à prévisualiser."
   },
   "contentModel": {
     "blog_topic": {
@@ -5270,7 +5382,18 @@
       }
     },
     "template_post": {
-      "title": "Modèle d’article"
+      "title": "Modèle d’article",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_cta": {
       "title": "Appel à l’action",
@@ -5646,7 +5769,18 @@
       }
     },
     "template_home": {
-      "title": "Modèle d’accueil"
+      "title": "Modèle d’accueil",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_content": {
       "title": "Contenu",
@@ -6247,7 +6381,18 @@
       }
     },
     "template_landing": {
-      "title": "Modèle d’atterrissage"
+      "title": "Modèle d’atterrissage",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_sectionPages": {
       "title": "Pages de la section",
@@ -6318,7 +6463,18 @@
       }
     },
     "template_postIndex": {
-      "title": "Modèle d’index des articles"
+      "title": "Modèle d’index des articles",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_postList": {
       "title": "Liste d’articles",
@@ -6395,22 +6551,88 @@
       }
     },
     "template_topic": {
-      "title": "Modèle de thème"
+      "title": "Modèle de thème",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_topicIndex": {
-      "title": "Modèle d’index des thèmes"
+      "title": "Modèle d’index des thèmes",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_tag": {
-      "title": "Modèle d’étiquette"
+      "title": "Modèle d’étiquette",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_tagIndex": {
-      "title": "Modèle d’index des étiquettes"
+      "title": "Modèle d’index des étiquettes",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_privacyIndex": {
-      "title": "Modèle d’index de confidentialité"
+      "title": "Modèle d’index de confidentialité",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_legalIndex": {
-      "title": "Modèle d’index juridique"
+      "title": "Modèle d’index juridique",
+      "fields": {
+        "title": {
+          "label": "Titre"
+        },
+        "hero": {
+          "label": "Bandeau"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_heroBlog": {
       "title": "Bandeau de blog",

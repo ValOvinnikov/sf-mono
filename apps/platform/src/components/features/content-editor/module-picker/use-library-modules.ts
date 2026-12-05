@@ -18,7 +18,7 @@ export const useLibraryModules = (
     useState<TMaybeUndefined<TListLibraryModulesResult>>();
 
   useEffect(() => {
-    if (!isOpen || result) return;
+    if (!isOpen || result || !listLibraryModules) return;
 
     let isCurrent = true;
     void listLibraryModules(types)

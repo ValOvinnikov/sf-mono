@@ -204,7 +204,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@shinefold/config/constants` — `packages/config/src/constants/http-headers.ts`
 
 - **REQUEST_HEADER**: `ORIGIN`=`"origin"`, `SEC_FETCH_SITE`=`"sec-fetch-site"`, `CONTENT_TYPE`=`"content-type"`, `VERCEL_PROTECTION_BYPASS`=`"x-vercel-protection-bypass"`, `VERCEL_SET_BYPASS_COOKIE`=`"x-vercel-set-bypass-cookie"`
-- **MEDIA_TYPE**: `JSON`=`"application/json"`, `TEXT`=`"text/plain"`, `SVG`=`"image/svg+xml"`
+- **MEDIA_TYPE**: `JSON`=`"application/json"`, `TEXT`=`"text/plain"`, `HTML`=`"text/html"`, `SVG`=`"image/svg+xml"`
 - **VERCEL_BYPASS_COOKIE**: `SAME_SITE_LAX`=`"true"`
 
 ### `@shinefold/config/constants` — `packages/config/src/constants/http-methods.ts`
@@ -583,9 +583,13 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ARIA_ATTRIBUTE**: `ACTIVEDESCENDANT`=`"aria-activedescendant"`, `BUSY`=`"aria-busy"`, `CHECKED`=`"aria-checked"`, `CONTROLS`=`"aria-controls"`, `CURRENT`=`"aria-current"`, `DESCRIBEDBY`=`"aria-describedby"`, `DISABLED`=`"aria-disabled"`, `EXPANDED`=`"aria-expanded"`, `HASPOPUP`=`"aria-haspopup"`, `HIDDEN`=`"aria-hidden"`, `INVALID`=`"aria-invalid"`, `KEYSHORTCUTS`=`"aria-keyshortcuts"`, `LABEL`=`"aria-label"`, `LABELLEDBY`=`"aria-labelledby"`, `LIVE`=`"aria-live"`, `MODAL`=`"aria-modal"`, `MULTILINE`=`"aria-multiline"`, `POSINSET`=`"aria-posinset"`, `PRESSED`=`"aria-pressed"`, `READONLY`=`"aria-readonly"`, `SELECTED`=`"aria-selected"`, `SETSIZE`=`"aria-setsize"`, `SORT`=`"aria-sort"`, `VALUEMAX`=`"aria-valuemax"`, `VALUENOW`=`"aria-valuenow"`, `VALUETEXT`=`"aria-valuetext"`
 
+### `@platform/constants/aria-current` — `apps/platform/src/constants/aria-current.ts`
+
+- **ARIA_CURRENT**: `PAGE`=`"page"`
+
 ### `@platform/constants/aria-role` — `apps/platform/src/constants/aria-role.ts`
 
-- **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `LIST`=`"list"`, `RADIO`=`"radio"`
+- **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `ROWHEADER`=`"rowheader"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `LIST`=`"list"`, `RADIO`=`"radio"`
 
 ### `@platform/constants/asset-upload` — `apps/platform/src/constants/asset-upload.ts`
 
@@ -647,7 +651,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
 
-- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `NAVIGATION`=`"navigation"`, `TRASH`=`"trash"`
+- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MODULES`=`"modules"`, `TEMPLATES`=`"templates"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `NAVIGATION`=`"navigation"`, `TRASH`=`"trash"`
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `TABLE`, `CODE_LANGUAGE`, `HIGHLIGHTED_LINES`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
@@ -672,7 +676,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_LIST_SEARCH_PARAM**: `STATUS`=`"status"`, `PAGE`=`"page"`
 - **CONTENT_DOCUMENT_REFUSAL**: `PERMANENT`, `AT_CEILING`
 - **CONTENT_DOCUMENT_LOG**: `CREATE_FAILED`=`"content.create_failed"`, `DUPLICATE_FAILED`=`"content.duplicate_failed"`
-- **CONTENT_LIST_COLUMN**: `TITLE`, `FROM`, `TO`, `ADDED`, `STATUS`, `KIND`, `TOPIC`, `LANGUAGES`, `UPDATED`
+- **CONTENT_LIST_COLUMN**: `TITLE`, `FROM`, `TO`, `ADDED`, `STATUS`, `KIND`, `TOPIC`, `USED_ON`, `LANGUAGES`, `UPDATED`
 
 ### `@platform/constants/content-permissions` — `apps/platform/src/constants/content-permissions.ts`
 
@@ -694,7 +698,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
-- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`, `NAVIGATION`
+- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`, `MODULE`, `TEMPLATE`, `NAVIGATION`
 
 ### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
 
@@ -745,6 +749,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **DATA_TABLE_COLUMN**: `ACTIONS`
 - **DATA_TABLE_PHONE_ROLE**: `TITLE`, `DETAIL`, `ACTION`, `HIDDEN`
 - **DATA_TABLE_STACKING**: `ROWS`, `LINKED_ROWS`
+- **TABLE_HEADER_SCOPE**: `ROW`=`"row"`
 
 ### `@platform/constants/device-frame` — `apps/platform/src/constants/device-frame.ts`
 
@@ -825,7 +830,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/focus-ring` — `apps/platform/src/constants/focus-ring.ts`
 
-- **FOCUS_RING_GROUND**: `SIDE`, `BG`, `SURFACE`, `SURFACE_2`, `SURFACE_HEAD`, `POPOVER`, `POPOVER_HOVER`, `HOVER_TINT`, `THEME_TRACK`, `SELECTED_TINT`
+- **FOCUS_RING_GROUND**: `SIDE`, `BG`, `SURFACE`, `SURFACE_2`, `SURFACE_HEAD`, `POPOVER`, `POPOVER_HOVER`, `HOVER_TINT`, `THEME_TRACK`, `SELECTED_TINT`, `PILL_NEUTRAL`
 - **FOCUS_RING_TRIGGER**: `FOCUS_VISIBLE`, `LIST_HIGHLIGHTED`, `INNER_FOCUS_VISIBLE`, `EDITABLE_FOCUS_VISIBLE`
 
 ### `@platform/constants/get-started` — `apps/platform/src/constants/get-started.ts`
@@ -860,7 +865,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **ICON_SIZE**: `XXXS`, `XXS`, `XS`, `SM`, `MD`, `LG`, `XL`, `XXL`, `XXXL`
 - **ICON_STROKE_WIDTH**: `CONTROL`=`1.8`, `STATUS_LINE`=`2.2`, `CHIP_TICK`=`2.4`, `CHIP_ERROR`=`2.5`, `RAIL_BADGE`=`2.6`, `RADIO_TICK`=`3`
 - **PLATFORM_ICONS**: `LIST_BULLET`, `LIST_NUMBERED`
-- **ICON_SOLO_LOOK**: `TILE`, `BAR`, `PLAIN`, `PLAIN_IN_STACKED_ROW`
+- **ICON_SOLO_LOOK**: `TILE`, `BAR`, `PLAIN`, `PLAIN_IN_STACKED_ROW`, `COMPACT`
 
 ### `@platform/constants/input-type` — `apps/platform/src/constants/input-type.ts`
 
@@ -933,6 +938,11 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **METER_TONE**: `BRAND`, `WARN`, `BAD`
 
+### `@platform/constants/module-list` — `apps/platform/src/constants/module-list.ts`
+
+- **MODULE_USAGE**: `SEVERAL`, `ONE`, `NONE`
+- **MODULE_LIST_SEARCH_PARAM**: `USAGE`=`"usage"`
+
 ### `@platform/constants/module-picker` — `apps/platform/src/constants/module-picker.ts`
 
 - **MODULE_PICKER_REFUSAL**: `LOCKED`
@@ -994,7 +1004,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/portable-text` — `apps/platform/src/constants/portable-text.ts`
 
 - **PORTABLE_TEXT_FIELD_TYPE**: `STRING`=`"string"`, `NUMBER`=`"number"`, `BOOLEAN`=`"boolean"`, `OBJECT`=`"object"`, `ARRAY`=`"array"`
-- **PORTABLE_TEXT_EVENT**: `DELETE`=`"delete"`
+- **PORTABLE_TEXT_EVENT**: `DELETE`=`"delete"`, `DESERIALIZATION_SUCCESS`=`"deserialization.success"`
 
 ### `@platform/constants/post-editor` — `apps/platform/src/constants/post-editor.ts`
 

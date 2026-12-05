@@ -48,6 +48,7 @@ const defaultProps: TOwnerHomeViewProps = {
     DOMAIN_VERIFICATION_STATUS.VERIFIED,
   ),
   owner: mockJoinedOwner(),
+  canManage: true,
   usage: { links: { languages: adminRoutes.dashboardLanguages() } },
 };
 

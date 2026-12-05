@@ -11,9 +11,7 @@ import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
 
 import { useContentPreview } from './use-content-preview';
 
-vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
-  resolveContentPreviewAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/resolve-content-preview-action');
 
 const MOCK_PREVIEW = mockReadyDraftPreview();
 const MOCK_UNAVAILABLE = {

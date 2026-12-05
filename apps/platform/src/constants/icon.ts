@@ -33,6 +33,7 @@ export const ICON_SOLO_LOOK = {
   BAR: 'BAR',
   PLAIN: 'PLAIN',
   PLAIN_IN_STACKED_ROW: 'PLAIN_IN_STACKED_ROW',
+  COMPACT: 'COMPACT',
 } as const;
 
 export type TIconSoloLook = TValueOf<typeof ICON_SOLO_LOOK>;

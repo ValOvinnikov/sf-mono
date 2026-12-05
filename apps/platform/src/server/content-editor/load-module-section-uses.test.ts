@@ -12,7 +12,10 @@ import {
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { queries } from '@shinefold/db';
 
-import { loadModuleSectionUses } from './load-module-section-uses';
+import {
+  loadModuleSectionUses,
+  otherPageGroups,
+} from './load-module-section-uses';
 
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -90,5 +93,22 @@ describe(loadModuleSectionUses, () => {
     expect(await loadModuleSectionUses(MOCK_TENANT_ID, MOCK_PAGE)).toEqual({
       [MOCK_MODULE_ID]: 1,
     });
+  });
+});
+
+describe(otherPageGroups, () => {
+  it('leaves out the pages that use a section only through an own template', () => {
+    const ownTemplateId = mockPageId();
+    const outsidePage = mockPageListRow();
+
+    expect(
+      otherPageGroups(
+        {
+          referrers: [outsidePage],
+          templatePages: [{ ...mockPageListRow(), templateId: ownTemplateId }],
+        },
+        new Set([ownTemplateId]),
+      ),
+    ).toEqual([[outsidePage]]);
   });
 });

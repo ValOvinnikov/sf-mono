@@ -42,6 +42,8 @@
     "contentList": "Content",
     "contentSiteDetails": "Site details",
     "contentPages": "Pages",
+    "contentModules": "Modules",
+    "contentTemplates": "Templates",
     "contentMedia": "Media",
     "contentTrash": "Trash",
     "contentNavigation": "Navigation"
@@ -284,6 +286,8 @@
     "contentSections": {
       "pages": "Pages",
       "posts": "Posts",
+      "modules": "Modules",
+      "templates": "Templates",
       "media": "Media",
       "navigation": "Navigation"
     },
@@ -2135,10 +2139,10 @@
       "SANITY_MIGRATION": "Sanity migrations",
       "ENV": "Environment variables"
     },
-    "dbMigrations": "{count, plural, one {# migration to apply} other {# migrations to apply}}",
-    "dbMigrationsMinimum": "At least {count, plural, one {# migration to apply} other {# migrations to apply}}",
-    "sanityMigrations": "{count, plural, one {# migration} other {# migrations}} across {tenants, plural, one {# project} other {# projects}}",
-    "sanityMigrationsMinimum": "At least {count, plural, one {# migration} other {# migrations}} across {tenants, plural, one {# project} other {# projects}}"
+    "dbMigrations": "{count, plural, =0 {No database migrations to apply} one {# migration to apply} other {# migrations to apply}}",
+    "dbMigrationsMinimum": "{count, plural, =0 {No database migrations to apply} one {At least # migration to apply} other {At least # migrations to apply}}",
+    "sanityMigrations": "{count, plural, =0 {No content migrations to apply} one {# migration across {tenants, plural, one {# project} other {# projects}}} other {# migrations across {tenants, plural, one {# project} other {# projects}}}}",
+    "sanityMigrationsMinimum": "{count, plural, =0 {No content migrations to apply} one {At least # migration across {tenants, plural, one {# project} other {# projects}}} other {At least # migrations across {tenants, plural, one {# project} other {# projects}}}}"
   },
   "releaseContrastCard": {
     "title": "Contrast check",
@@ -3156,10 +3160,22 @@
         "noFilterMatches": "No posts match this filter.",
         "emptyInLanguage": "No posts in {language} yet."
       },
+      "templates": {
+        "name": "Templates",
+        "description": "The sections every page of one kind shares."
+      },
       "pages": {
         "name": "Pages",
         "description": "Your site’s fixed pages, and the pages you add.",
         "newAction": "New page"
+      },
+      "modules": {
+        "name": "Modules",
+        "description": "Write a section once, translate it once, and add it to any page.",
+        "newAction": "New module",
+        "empty": "No modules yet.",
+        "noMatches": "No module matches “{search}”.",
+        "noFilterMatches": "No modules match this filter."
       },
       "media": {
         "name": "Media",
@@ -3263,6 +3279,7 @@
       "failed": "Couldn’t publish. Try again.",
       "checkFailed": "Couldn’t check this {typeInSentence} before publishing. Try again.",
       "sharedTitle": "This also changes {count, plural, one {# other page} other {# other pages}}",
+      "sharedEverywhereTitle": "This changes {count, plural, one {# page} other {# pages}}",
       "sharedUsedOn": "“{title}” is used on more than this page.",
       "updatesEverywhere": "Publishing updates it everywhere.",
       "view": "View",
@@ -3284,6 +3301,7 @@
       "things": {
         "pages": "this page",
         "posts": "this post",
+        "modules": "this section",
         "topics": "this topic",
         "tags": "this tag",
         "people": "this person",
@@ -3298,6 +3316,7 @@
       "trashed": {
         "pages": "This page was moved to the trash.",
         "posts": "This post was moved to the trash.",
+        "modules": "This section was moved to the trash.",
         "topics": "This topic was moved to the trash.",
         "tags": "This tag was moved to the trash.",
         "people": "This person was moved to the trash.",
@@ -3524,6 +3543,7 @@
       },
       "CANCEL_SCHEDULE": {
         "action": "Cancel schedule",
+        "keep": "Keep schedule",
         "pending": "Cancelling…",
         "title": "Cancel the schedule for “{title}”?",
         "description": "It won’t go live on {date}. It stays here as a draft.",
@@ -3719,8 +3739,8 @@
       "remove": "Remove {title}",
       "removeDeleted": "Remove the deleted item",
       "clear": "Clear",
-      "noMatch": "No {type} matches “{search}”.",
-      "noCandidates": "There’s no {type} to choose yet.",
+      "noMatch": "No {typeInSentence} matches “{search}”.",
+      "noCandidates": "There’s no {typeInSentence} to choose yet.",
       "loading": "Loading…",
       "loadFailed": "Couldn’t load the list. Close it and try again.",
       "deleted": "The {type} it pointed to was deleted",
@@ -3739,6 +3759,7 @@
   },
   "modulePicker": {
     "title": "Add a section",
+    "newModuleTitle": "New module",
     "close": "Close",
     "source": "Where the section comes from",
     "libraryTab": "From the library · {count}",
@@ -3776,6 +3797,24 @@
       "OWNER_ONLY": "Only the site owner can do this."
     }
   },
+  "moduleList": {
+    "usage": {
+      "ALL": "All {count}",
+      "SEVERAL": "On several pages {count}",
+      "ONE": "On one page {count}",
+      "NONE": "Not used {count}"
+    },
+    "columnName": "Name",
+    "columnType": "Type",
+    "columnUsedOn": "Used on",
+    "usedOnTemplate": "Template: {title}",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "notUsed": "Not used"
+  },
+  "moduleEditor": {
+    "notUsedYet": "Not used on any page yet.",
+    "previewOn": "Preview on"
+  },
   "pageEditor": {
     "templatePlacement": "Shared by every page that uses this template.",
     "pageCard": "Page",
@@ -3796,10 +3835,83 @@
   },
   "templateSectionsCard": {
     "title": "From the template",
+    "editTemplate": "Edit template",
     "hero": "Hero · {type}",
     "fixed": "Fixed",
     "changed": "Changed in the template",
     "empty": "This page’s template adds nothing yet."
+  },
+  "templateEditor": {
+    "title": "Templates",
+    "description": "The sections every page of one kind shares. Change them here and every such page follows.",
+    "tabsLabel": "Kinds of page",
+    "kinds": {
+      "template_home": {
+        "name": "Home",
+        "one": "home page",
+        "other": "home pages"
+      },
+      "template_post": {
+        "name": "Blog post",
+        "one": "post",
+        "other": "posts"
+      },
+      "template_postIndex": {
+        "name": "Blog index",
+        "one": "blog index",
+        "other": "blog indexes"
+      },
+      "template_topic": {
+        "name": "Topic",
+        "one": "topic page",
+        "other": "topic pages"
+      },
+      "template_topicIndex": {
+        "name": "Topics index",
+        "one": "topics index",
+        "other": "topics indexes"
+      },
+      "template_tag": {
+        "name": "Tag",
+        "one": "tag page",
+        "other": "tag pages"
+      },
+      "template_tagIndex": {
+        "name": "Tags index",
+        "one": "tags index",
+        "other": "tags indexes"
+      },
+      "template_landing": {
+        "name": "Page",
+        "one": "page",
+        "other": "pages"
+      },
+      "template_privacyIndex": {
+        "name": "Privacy",
+        "one": "privacy page",
+        "other": "privacy pages"
+      },
+      "template_legalIndex": {
+        "name": "Legal",
+        "one": "legal page",
+        "other": "legal pages"
+      }
+    },
+    "usedBy": "Used by {count, plural, one {# {kind}} other {# {kindPlural}}}",
+    "postPlacement": "Each post’s own title and body always come first. These sections follow them on every post.",
+    "pagePlacement": "These sections come before each page’s own sections.",
+    "hero": "Hero",
+    "noHero": "No hero on {kindPlural}.",
+    "chooseHero": "Choose one",
+    "removeHero": "Remove",
+    "sections": "Sections on every {kind}",
+    "sectionCount": "{count, plural, =0 {No sections} one {# section} other {# sections}}",
+    "template": "Template",
+    "templateOption": "{title} · {usedBy}",
+    "previewHeading": "Preview · a sample {kind}",
+    "samplePage": "Sample page",
+    "dimmedNote": "The {kind}’s own content is dimmed. The template adds what follows it.",
+    "noSamplePage": "No {kindPlural} use this template yet, so there is nothing to preview."
   },
   "contentModel": {
     "blog_topic": {
@@ -5270,7 +5382,18 @@
       }
     },
     "template_post": {
-      "title": "Post template"
+      "title": "Post template",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_cta": {
       "title": "Call to action",
@@ -5646,7 +5769,18 @@
       }
     },
     "template_home": {
-      "title": "Home template"
+      "title": "Home template",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_content": {
       "title": "Content",
@@ -6247,7 +6381,18 @@
       }
     },
     "template_landing": {
-      "title": "Landing template"
+      "title": "Landing template",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_sectionPages": {
       "title": "Section pages",
@@ -6318,7 +6463,18 @@
       }
     },
     "template_postIndex": {
-      "title": "Post index template"
+      "title": "Post index template",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_postList": {
       "title": "Post list",
@@ -6395,22 +6551,88 @@
       }
     },
     "template_topic": {
-      "title": "Topic template"
+      "title": "Topic template",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_topicIndex": {
-      "title": "Topic index template"
+      "title": "Topic index template",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_tag": {
-      "title": "Tag template"
+      "title": "Tag template",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_tagIndex": {
-      "title": "Tag index template"
+      "title": "Tag index template",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_privacyIndex": {
-      "title": "Privacy index template"
+      "title": "Privacy index template",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "template_legalIndex": {
-      "title": "Legal index template"
+      "title": "Legal index template",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "hero": {
+          "label": "Hero"
+        },
+        "modules": {
+          "label": "Sections"
+        }
+      }
     },
     "module_heroBlog": {
       "title": "Blog hero",

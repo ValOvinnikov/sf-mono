@@ -7,12 +7,11 @@ import { useContentField } from '@platform/components/features/content-editor/co
 import { useContentProblemMessage } from '@platform/components/features/content-editor/content-document-form/use-content-field-copy';
 import {
   ModuleSectionsField,
-  ModuleSectionUsesContext,
   type TModuleSection,
+  useModuleSectionOf,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
 import type { TModulePickerChoice } from '@platform/components/features/content-editor/module-picker';
 import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
-import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { placedOncePerPageTypes } from '@platform/utils/placed-once-per-page-types/placed-once-per-page-types';
 import {
   readReferenceMemberFields,
@@ -22,7 +21,7 @@ import {
 } from '@platform/utils/reference-value/reference-value';
 import { isString } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useContext, useMemo } from 'react';
+import { useMemo } from 'react';
 
 export const ArrayOfModulesKind = ({
   path,
@@ -32,14 +31,10 @@ export const ArrayOfModulesKind = ({
   copy,
   access,
 }: TFieldKindProps) => {
-  const t = useTranslations('contentModel');
+  const tSections = useTranslations('moduleSectionsField');
   const problemMessage = useContentProblemMessage();
-  const {
-    document,
-    references: { documents },
-    problems,
-  } = useContentDocumentForm();
-  const uses = useContext(ModuleSectionUsesContext);
+  const { document, problems } = useContentDocumentForm();
+  const sectionOf = useModuleSectionOf();
   const copyKey = useContentField(path)?.at.copyKey ?? '';
   const members = readReferenceMembers(value);
   const memberFields = useMemo(() => readReferenceMemberFields(field), [field]);
@@ -62,7 +57,6 @@ export const ArrayOfModulesKind = ({
         return [];
       }
 
-      const kindName = t(contentModelCopy.typeTitle(type));
       const problem = findContentFieldProblem(
         problems,
         [...path, { _key: key }],
@@ -70,15 +64,12 @@ export const ArrayOfModulesKind = ({
       );
 
       return [
-        {
+        sectionOf({
           key,
           id,
-          title: documents[id]?.title ?? kindName,
-          kindName,
-          useCount: uses[id] ?? 0,
+          type,
           problem: problem && problemMessage(copyKey, problem, document._type),
-          status: documents[id]?.status,
-        },
+        }),
       ];
     },
   );
@@ -89,9 +80,11 @@ export const ArrayOfModulesKind = ({
       label={copy.label}
       sections={sections}
       onMove={(from, to) => onChange(arrayMove(members, from, to))}
-      onRemove={(key) =>
-        onChange(members.filter(({ _key: memberKey }) => memberKey !== key))
-      }
+      remove={{
+        label: tSections('remove'),
+        onRemove: (key) =>
+          onChange(members.filter(({ _key: memberKey }) => memberKey !== key)),
+      }}
       add={{
         types: acceptedTypes,
         placedOnceTypes: placedOncePerPageTypes(memberFields, members),

@@ -7,7 +7,7 @@ import { Button } from '@platform/components/shared/button';
 import { Dialog } from '@platform/components/shared/dialog';
 import { Spinner } from '@platform/components/shared/spinner';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import type { TSavePostSummary } from '@platform/server/content/save-post-summary-action';
+import type { TSavePostSummary } from '@platform/server/content/save-post-summary-result';
 import {
   contentFieldCopyKey,
   contentModelCopy,
@@ -49,7 +49,12 @@ export const SummaryDialog = ({
 }: TSummaryDialogProps) => {
   const t = useTranslations('postEditor.summary');
   const tContentModel = useTranslations('contentModel');
-  const dialog = useSummaryDialog({ stored, save, onSaved });
+  const dialog = useSummaryDialog({
+    stored,
+    save,
+    onSaved,
+    onChangedElsewhere: onClose,
+  });
   const { problem, isPending } = dialog;
 
   return (

@@ -20,9 +20,7 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PageEditorView } from './page-editor-view';
 
-vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
-  resolveContentPreviewAction: vi.fn(),
-}));
+vi.mock('@platform/server/content/resolve-content-preview-action');
 
 const tTabs = makeEnTranslator('viewTabs');
 const tPageEditor = makeEnTranslator('pageEditor');

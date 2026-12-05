@@ -30,3 +30,9 @@ export type TSaveRichTextLinkResult =
       fieldErrors: TFieldErrors<'url', TContentRule>;
     }
   | TOutcome<typeof ACTION_OUTCOME.SERVER_ERROR>;
+
+export type TSavePastedRichTextLinksResult =
+  | { outcome: typeof ACTION_OUTCOME.SUCCESS; linkIds: Record<string, string> }
+  | TOutcome<
+      typeof ACTION_OUTCOME.INVALID | typeof ACTION_OUTCOME.SERVER_ERROR
+    >;

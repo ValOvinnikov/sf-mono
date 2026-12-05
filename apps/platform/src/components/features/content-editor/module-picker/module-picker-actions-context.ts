@@ -5,7 +5,7 @@ import { createContext, useContext } from 'react';
 
 export type TModulePickerActions = {
   createModule: TCreateModule;
-  listLibraryModules: TListLibraryModules;
+  listLibraryModules?: TListLibraryModules;
 };
 
 export const ModulePickerActionsContext =

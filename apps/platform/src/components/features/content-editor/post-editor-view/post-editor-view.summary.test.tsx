@@ -9,8 +9,16 @@ import {
   POST_SUMMARY_REFUSAL,
 } from '@platform/constants/post-summary';
 import messages from '@platform/i18n/messages/en.json';
-import { mockContentEditorDocument } from '@platform/testing/content-editor/editor-view-fixtures';
-import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
+import {
+  mockChangedElsewhere,
+  mockContentEditorDocument,
+  mockContentEditorViewProps,
+} from '@platform/testing/content-editor/editor-view-fixtures';
+import {
+  MOCK_CONTENT_REVISION,
+  MOCK_NEXT_CONTENT_REVISION,
+  mockPostDocument,
+} from '@platform/testing/content-editor/fixtures';
 import { mockPostEditorViewProps } from '@platform/testing/content-editor/post-editor-view-fixtures';
 import {
   MOCK_SUMMARY_ALLOWANCE,
@@ -48,6 +56,7 @@ import { PostEditorView } from './post-editor-view';
 vi.mock('@platform/i18n/base-navigation');
 
 const t = makeEnTranslator('postEditor.summary');
+const SAVED_TOAST = t('dialog.saved');
 const TITLE = t('title');
 const NOT_PUBLISHED_BADGE = t('notPublished');
 const SAVE = t('dialog.save');
@@ -309,24 +318,54 @@ describe(`<${PostEditorView.name}/> summary`, () => {
 
     describe('on a published post', () => {
       const summary = mockPostSummarySetup(MOCK_WRITTEN);
+      const { actions } = mockContentEditorViewProps();
       let dialog: HTMLElement;
 
       beforeEach(async () => {
         summary.save.mockClear();
-        setup(summary, CONTENT_DOCUMENT_STATUS.PUBLISHED);
+        vi.mocked(actions.saveDraft).mockClear();
+        setup(summary, CONTENT_DOCUMENT_STATUS.PUBLISHED, { actions });
         dialog = await openDialog(user, EDIT);
       });
 
-      it('saves the summary and turns the post Changed', async () => {
-        await pressSave(user, dialog);
-        const saved = await screen.findByText(t('dialog.saved'));
-        const changed = screen.getByText(messages.contentEditor.status.CHANGED);
+      describe('once the summary is saved', () => {
+        let saved: HTMLElement;
 
-        expect(summary.save).toHaveBeenCalledExactlyOnceWith({
-          summary: MOCK_SUMMARY,
+        beforeEach(async () => {
+          await pressSave(user, dialog);
+          saved = await screen.findByText(SAVED_TOAST);
         });
-        expect(saved).toBeVisible();
-        expect(changed).toBeInTheDocument();
+
+        it('says so and turns the post Changed', () => {
+          const changed = screen.getByText(
+            messages.contentEditor.status.CHANGED,
+          );
+
+          expect(summary.save).toHaveBeenCalledExactlyOnceWith({
+            summary: MOCK_SUMMARY,
+            revision: MOCK_CONTENT_REVISION,
+          });
+          expect(saved).toBeVisible();
+          expect(changed).toBeInTheDocument();
+        });
+
+        it('publishes from the revision the summary was saved at, with no conflict', async () => {
+          const [publish] = screen.getAllByRole('button', {
+            name: PUBLISH_ACTION,
+          });
+
+          await user.click(publish!);
+
+          await screen.findByText(
+            messages.contentEditor.publish.publishedToast,
+          );
+          const conflict = screen.queryByRole('alertdialog');
+
+          expect(actions.saveDraft).toHaveBeenCalledExactlyOnceWith(
+            expect.objectContaining({ revision: MOCK_NEXT_CONTENT_REVISION }),
+          );
+          expect(conflict).not.toBeInTheDocument();
+        });
       });
 
       it('says a summary could not be saved', async () => {
@@ -338,6 +377,17 @@ describe(`<${PostEditorView.name}/> summary`, () => {
         const failed = await within(dialog).findByText(t('dialog.saveFailed'));
 
         expect(failed).toBeVisible();
+      });
+
+      it('asks what to keep when someone else saved the post first', async () => {
+        summary.save.mockResolvedValueOnce(mockChangedElsewhere());
+
+        await pressSave(user, dialog);
+
+        const changed = await screen.findByRole('alertdialog');
+        expect(changed).toHaveTextContent(
+          messages.contentEditor.changedElsewhere.description,
+        );
       });
     });
 

@@ -1,6 +1,8 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { MODULE_PICKER_REFUSAL } from '@platform/constants/module-picker';
+import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
 import messages from '@platform/i18n/messages/en.json';
+import { EDITOR_CONTENT_VIEWER } from '@platform/testing/content-editor/content-viewers';
 import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CTA_MODULE_TYPE,
@@ -12,9 +14,14 @@ import {
   mockModulePickerActions,
 } from '@platform/testing/content-editor/page-editor-fixtures';
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
-import { screen, within } from '@platform/testing/custom-render';
+import {
+  renderWithIntl,
+  screen,
+  within,
+} from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
+import type { TContentViewer } from '@platform/utils/content-permissions/content-permissions';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
@@ -72,28 +79,39 @@ const MOCK_NARROWED_MODULES = [
 const PICKED_FAQ_NAME = t('add', { name: FAQ_NAME });
 
 let user: UserEvent;
-let actions: TModulePickerActions;
+let actions: Required<TModulePickerActions>;
 let handleAdd: Mock<(choice: TModulePickerChoice) => void>;
 let handleClose: Mock<() => void>;
 
-const renderPicker = (placedOnceTypes: ReadonlySet<string> = new Set()) =>
+const MOCK_PICKER_CONTEXT = {
+  ...MOCK_CONTENT_MODEL_CONTEXT,
+  entitledModulePacks: [MODULE_PACK.CORE],
+};
+
+const renderPicker = (
+  placedOnceTypes: ReadonlySet<string> = new Set(),
+  viewer: TContentViewer = { canManage: true },
+) =>
   renderInContentDocumentForm(
-    <ModulePickerActionsContext value={actions}>
-      <ModulePicker
-        isOpen={true}
-        onClose={handleClose}
-        acceptedTypes={MOCK_ACCEPTED_TYPES}
-        excludedIds={new Set([MOCK_PLACED_MODULE.id])}
-        placedOnceTypes={placedOnceTypes}
-        onAdd={handleAdd}
-      />
-    </ModulePickerActionsContext>,
+    <ContentViewerProvider value={viewer}>
+      <ModulePickerActionsContext value={actions}>
+        <ModulePicker
+          isOpen={true}
+          onClose={handleClose}
+          acceptedTypes={MOCK_ACCEPTED_TYPES}
+          excludedIds={new Set([MOCK_PLACED_MODULE.id])}
+          scope={{
+            context: MOCK_PICKER_CONTEXT,
+            pageTitle: MOCK_PAGE_TITLE,
+            placedOnceTypes,
+          }}
+          onAdd={handleAdd}
+        />
+      </ModulePickerActionsContext>
+    </ContentViewerProvider>,
     {
       document: mockLandingPageDocument({ title: MOCK_PAGE_TITLE }),
-      context: {
-        ...MOCK_CONTENT_MODEL_CONTEXT,
-        entitledModulePacks: [MODULE_PACK.CORE],
-      },
+      context: MOCK_PICKER_CONTEXT,
     },
   );
 
@@ -168,6 +186,19 @@ describe(`<${ModulePicker.name}/>`, () => {
     });
   });
 
+  it('gives an editor no link to Features for a module type whose feature is off', async () => {
+    renderPicker(new Set(), EDITOR_CONTENT_VIEWER);
+    await findLoadedLibraryTab();
+
+    const featureLink = screen.queryByRole('link', {
+      name: t('featureOff', {
+        feature: messages.featuresSettings.toggleLabel[CAPABILITY.NEWSLETTER],
+      }),
+    });
+
+    expect(featureLink).not.toBeInTheDocument();
+  });
+
   describe('adding a new module', () => {
     beforeEach(async () => {
       renderPicker();
@@ -213,6 +244,44 @@ describe(`<${ModulePicker.name}/>`, () => {
       const failure = await screen.findByText(t('addFailed'));
       expect(failure).toBeVisible();
       expect(handleAdd).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('making a module outside a page', () => {
+    beforeEach(async () => {
+      renderWithIntl(
+        <ModulePickerActionsContext value={actions}>
+          <ModulePicker
+            isOpen={true}
+            onClose={handleClose}
+            acceptedTypes={MOCK_ACCEPTED_TYPES}
+            scope={{ context: MOCK_PICKER_CONTEXT }}
+            onAdd={handleAdd}
+          />
+        </ModulePickerActionsContext>,
+      );
+      await user.click(tile(FAQ_NAME));
+    });
+
+    it('opens on the new module tiles alone', () => {
+      const dialog = screen.getByRole('dialog', { name: t('newModuleTitle') });
+      const tab = screen.queryByRole('tab');
+
+      expect(dialog).toBeVisible();
+      expect(tab).not.toBeInTheDocument();
+      expect(actions.listLibraryModules).not.toHaveBeenCalled();
+    });
+
+    it('creates the module without a page title', async () => {
+      await user.click(addButton(PICKED_FAQ_NAME));
+
+      expect(actions.createModule).toHaveBeenCalledWith({
+        type: MOCK_FAQ_MODULE_TYPE,
+      });
+      expect(handleAdd).toHaveBeenCalledWith({
+        id: MOCK_NEW_MODULE_ID,
+        type: MOCK_FAQ_MODULE_TYPE,
+      });
     });
   });
 

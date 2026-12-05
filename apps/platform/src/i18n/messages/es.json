@@ -42,6 +42,8 @@
     "contentList": "Contenido",
     "contentSiteDetails": "Detalles del sitio",
     "contentPages": "Páginas",
+    "contentModules": "Módulos",
+    "contentTemplates": "Plantillas",
     "contentMedia": "Multimedia",
     "contentTrash": "Papelera",
     "contentNavigation": "Navegación"
@@ -284,6 +286,8 @@
     "contentSections": {
       "pages": "Páginas",
       "posts": "Entradas",
+      "modules": "Módulos",
+      "templates": "Plantillas",
       "media": "Multimedia",
       "navigation": "Navegación"
     },
@@ -2135,10 +2139,10 @@
       "SANITY_MIGRATION": "Migraciones de Sanity",
       "ENV": "Variables de entorno"
     },
-    "dbMigrations": "{count, plural, one {# migración por aplicar} other {# migraciones por aplicar}}",
-    "dbMigrationsMinimum": "Al menos {count, plural, one {# migración por aplicar} other {# migraciones por aplicar}}",
-    "sanityMigrations": "{count, plural, one {# migración} other {# migraciones}} en {tenants, plural, one {# proyecto} other {# proyectos}}",
-    "sanityMigrationsMinimum": "Al menos {count, plural, one {# migración} other {# migraciones}} en {tenants, plural, one {# proyecto} other {# proyectos}}"
+    "dbMigrations": "{count, plural, =0 {No hay migraciones de base de datos por aplicar} one {# migración por aplicar} other {# migraciones por aplicar}}",
+    "dbMigrationsMinimum": "{count, plural, =0 {No hay migraciones de base de datos por aplicar} one {Al menos # migración por aplicar} other {Al menos # migraciones por aplicar}}",
+    "sanityMigrations": "{count, plural, =0 {No hay migraciones de contenido por aplicar} one {# migración en {tenants, plural, one {# proyecto} other {# proyectos}}} other {# migraciones en {tenants, plural, one {# proyecto} other {# proyectos}}}}",
+    "sanityMigrationsMinimum": "{count, plural, =0 {No hay migraciones de contenido por aplicar} one {Al menos # migración en {tenants, plural, one {# proyecto} other {# proyectos}}} other {Al menos # migraciones en {tenants, plural, one {# proyecto} other {# proyectos}}}}"
   },
   "releaseContrastCard": {
     "title": "Comprobación de contraste",
@@ -3156,10 +3160,22 @@
         "noFilterMatches": "Ninguna entrada coincide con este filtro.",
         "emptyInLanguage": "Aún no hay entradas en {language}."
       },
+      "templates": {
+        "name": "Plantillas",
+        "description": "Las secciones que comparten todas las páginas de un tipo."
+      },
       "pages": {
         "name": "Páginas",
         "description": "Las páginas fijas de tu sitio y las páginas que añades.",
         "newAction": "Nueva página"
+      },
+      "modules": {
+        "name": "Módulos",
+        "description": "Escribe una sección una vez, tradúcela una vez y añádela a cualquier página.",
+        "newAction": "Nuevo módulo",
+        "empty": "Todavía no hay módulos.",
+        "noMatches": "Ningún módulo coincide con «{search}».",
+        "noFilterMatches": "Ningún módulo coincide con este filtro."
       },
       "media": {
         "name": "Multimedia",
@@ -3263,6 +3279,7 @@
       "failed": "No se pudo publicar. Inténtalo de nuevo.",
       "checkFailed": "No se pudo comprobar este elemento «{type}» antes de publicar. Inténtalo de nuevo.",
       "sharedTitle": "Esto también cambia {count, plural, one {# página más} other {# páginas más}}",
+      "sharedEverywhereTitle": "Esto cambia {count, plural, one {# página} other {# páginas}}",
       "sharedUsedOn": "“{title}” se usa en más páginas además de esta.",
       "updatesEverywhere": "Al publicarla, se actualiza en todas partes.",
       "view": "Ver",
@@ -3284,6 +3301,7 @@
       "things": {
         "pages": "esta página",
         "posts": "esta entrada",
+        "modules": "esta sección",
         "topics": "este tema",
         "tags": "esta etiqueta",
         "people": "esta persona",
@@ -3298,6 +3316,7 @@
       "trashed": {
         "pages": "Esta página se movió a la papelera.",
         "posts": "Esta entrada se movió a la papelera.",
+        "modules": "Esta sección se movió a la papelera.",
         "topics": "Este tema se movió a la papelera.",
         "tags": "Esta etiqueta se movió a la papelera.",
         "people": "Esta persona se movió a la papelera.",
@@ -3524,6 +3543,7 @@
       },
       "CANCEL_SCHEDULE": {
         "action": "Cancelar programación",
+        "keep": "Mantener programación",
         "pending": "Cancelando…",
         "title": "¿Cancelar la programación de «{title}»?",
         "description": "No se publicará el {date}. Se queda aquí como borrador.",
@@ -3719,7 +3739,7 @@
       "remove": "Quitar {title}",
       "removeDeleted": "Quitar el elemento eliminado",
       "clear": "Borrar",
-      "noMatch": "Ningún resultado de {type} coincide con «{search}».",
+      "noMatch": "Ningún resultado de {typeInSentence} coincide con «{search}».",
       "noCandidates": "Todavía no hay nada para elegir ({type}).",
       "loading": "Cargando…",
       "loadFailed": "No se pudo cargar la lista. Ciérrala e inténtalo de nuevo.",
@@ -3739,6 +3759,7 @@
   },
   "modulePicker": {
     "title": "Añadir una sección",
+    "newModuleTitle": "Nuevo módulo",
     "close": "Cerrar",
     "source": "De dónde viene la sección",
     "libraryTab": "De la biblioteca · {count}",
@@ -3776,6 +3797,24 @@
       "OWNER_ONLY": "Solo el propietario del sitio puede hacer esto."
     }
   },
+  "moduleList": {
+    "usage": {
+      "ALL": "Todos {count}",
+      "SEVERAL": "En varias páginas {count}",
+      "ONE": "En una página {count}",
+      "NONE": "Sin usar {count}"
+    },
+    "columnName": "Nombre",
+    "columnType": "Tipo",
+    "columnUsedOn": "Se usa en",
+    "usedOnTemplate": "Plantilla: {title}",
+    "pageCount": "{count, plural, one {# página} other {# páginas}}",
+    "notUsed": "Sin usar"
+  },
+  "moduleEditor": {
+    "notUsedYet": "Todavía no se usa en ninguna página.",
+    "previewOn": "Vista previa en"
+  },
   "pageEditor": {
     "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
     "pageCard": "Página",
@@ -3796,10 +3835,83 @@
   },
   "templateSectionsCard": {
     "title": "De la plantilla",
+    "editTemplate": "Editar plantilla",
     "hero": "Cabecera · {type}",
     "fixed": "Fija",
     "changed": "Cambiada en la plantilla",
     "empty": "La plantilla de esta página aún no añade nada."
+  },
+  "templateEditor": {
+    "title": "Plantillas",
+    "description": "Las secciones que comparten todas las páginas de un tipo. Cámbialas aquí y todas esas páginas se actualizan.",
+    "tabsLabel": "Tipos de página",
+    "kinds": {
+      "template_home": {
+        "name": "Inicio",
+        "one": "página de inicio",
+        "other": "páginas de inicio"
+      },
+      "template_post": {
+        "name": "Entrada del blog",
+        "one": "entrada",
+        "other": "entradas"
+      },
+      "template_postIndex": {
+        "name": "Índice del blog",
+        "one": "índice del blog",
+        "other": "índices del blog"
+      },
+      "template_topic": {
+        "name": "Tema",
+        "one": "página de tema",
+        "other": "páginas de tema"
+      },
+      "template_topicIndex": {
+        "name": "Índice de temas",
+        "one": "índice de temas",
+        "other": "índices de temas"
+      },
+      "template_tag": {
+        "name": "Etiqueta",
+        "one": "página de etiqueta",
+        "other": "páginas de etiqueta"
+      },
+      "template_tagIndex": {
+        "name": "Índice de etiquetas",
+        "one": "índice de etiquetas",
+        "other": "índices de etiquetas"
+      },
+      "template_landing": {
+        "name": "Página",
+        "one": "página",
+        "other": "páginas"
+      },
+      "template_privacyIndex": {
+        "name": "Privacidad",
+        "one": "página de privacidad",
+        "other": "páginas de privacidad"
+      },
+      "template_legalIndex": {
+        "name": "Legal",
+        "one": "página legal",
+        "other": "páginas legales"
+      }
+    },
+    "usedBy": "Usada en {count, plural, one {# {kind}} other {# {kindPlural}}}",
+    "postPlacement": "El título y el cuerpo de cada entrada siempre van primero. Estas secciones los siguen en cada entrada.",
+    "pagePlacement": "Estas secciones van antes de las secciones propias de cada página.",
+    "hero": "Cabecera",
+    "noHero": "Sin cabecera en {kindPlural}.",
+    "chooseHero": "Elegir una",
+    "removeHero": "Quitar",
+    "sections": "Secciones en cada {kind}",
+    "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}",
+    "template": "Plantilla",
+    "templateOption": "{title} · {usedBy}",
+    "previewHeading": "Vista previa · ejemplo de {kind}",
+    "samplePage": "Página de ejemplo",
+    "dimmedNote": "El contenido propio ({kind}) aparece atenuado. La plantilla añade lo que sigue.",
+    "noSamplePage": "Aún no hay {kindPlural} que usen esta plantilla, así que no hay nada que previsualizar."
   },
   "contentModel": {
     "blog_topic": {
@@ -5270,7 +5382,18 @@
       }
     },
     "template_post": {
-      "title": "Plantilla de entrada"
+      "title": "Plantilla de entrada",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "module_cta": {
       "title": "Llamada a la acción",
@@ -5646,7 +5769,18 @@
       }
     },
     "template_home": {
-      "title": "Plantilla de inicio"
+      "title": "Plantilla de inicio",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "module_content": {
       "title": "Contenido",
@@ -6247,7 +6381,18 @@
       }
     },
     "template_landing": {
-      "title": "Plantilla de destino"
+      "title": "Plantilla de destino",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "module_sectionPages": {
       "title": "Páginas de la sección",
@@ -6318,7 +6463,18 @@
       }
     },
     "template_postIndex": {
-      "title": "Plantilla del índice de entradas"
+      "title": "Plantilla del índice de entradas",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "module_postList": {
       "title": "Lista de entradas",
@@ -6395,22 +6551,88 @@
       }
     },
     "template_topic": {
-      "title": "Plantilla de tema"
+      "title": "Plantilla de tema",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "template_topicIndex": {
-      "title": "Plantilla del índice de temas"
+      "title": "Plantilla del índice de temas",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "template_tag": {
-      "title": "Plantilla de etiqueta"
+      "title": "Plantilla de etiqueta",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "template_tagIndex": {
-      "title": "Plantilla del índice de etiquetas"
+      "title": "Plantilla del índice de etiquetas",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "template_privacyIndex": {
-      "title": "Plantilla del índice de privacidad"
+      "title": "Plantilla del índice de privacidad",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "template_legalIndex": {
-      "title": "Plantilla del índice legal"
+      "title": "Plantilla del índice legal",
+      "fields": {
+        "title": {
+          "label": "Título"
+        },
+        "hero": {
+          "label": "Cabecera"
+        },
+        "modules": {
+          "label": "Secciones"
+        }
+      }
     },
     "module_heroBlog": {
       "title": "Cabecera de blog",

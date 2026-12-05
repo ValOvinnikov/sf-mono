@@ -26,6 +26,8 @@ const FOCUS_RING_GROUND_CLASSES: Record<TFocusRingGround, string> = {
     '[--platform-focus-ground:var(--platform-theme-track)]',
   [FOCUS_RING_GROUND.SELECTED_TINT]:
     '[--platform-focus-ground:var(--platform-selected-tint)]',
+  [FOCUS_RING_GROUND.PILL_NEUTRAL]:
+    '[--platform-focus-ground:var(--platform-pill-neutral)]',
 };
 
 const CHECKED_FOCUS_RING_GROUND_CLASSES: Record<

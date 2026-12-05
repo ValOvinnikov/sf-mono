@@ -9,6 +9,7 @@ import {
   type TContentSection,
 } from '@platform/constants/content-editor';
 import { PAGE_TREE_TYPES } from '@platform/constants/page-tree';
+import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
 import { LINK_DOCUMENT_TYPE } from '@platform/utils/link-document-type/link-document-type';
 import { MODULE_PACK_BY_TYPE } from '@shinefold/config';
 import { PERSON_TYPE, POST_PAGE_TYPE } from '@shinefold/config/constants';
@@ -19,6 +20,8 @@ export const CONTENT_EDITOR_VIEW = {
   STANDARD: 'STANDARD',
   PAGE: 'PAGE',
   POST: 'POST',
+  MODULE: 'MODULE',
+  TEMPLATE: 'TEMPLATE',
   NAVIGATION: 'NAVIGATION',
 } as const;
 
@@ -43,6 +46,15 @@ export const CONTENT_SECTION_EDITORS = {
     types: [POST_PAGE_TYPE],
     inPlaceTypes: MODULE_TYPES,
     view: CONTENT_EDITOR_VIEW.POST,
+  },
+  [CONTENT_SECTION.MODULES]: {
+    types: MODULE_TYPES,
+    view: CONTENT_EDITOR_VIEW.MODULE,
+  },
+  [CONTENT_SECTION.TEMPLATES]: {
+    types: TEMPLATE_KIND_TYPES,
+    inPlaceTypes: MODULE_TYPES,
+    view: CONTENT_EDITOR_VIEW.TEMPLATE,
   },
   [CONTENT_SECTION.TOPICS]: {
     types: ['blog_topic'],

@@ -8,11 +8,12 @@ import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-tr
 import { isTranslatedPageType } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
-type TContentListEmptiness = Pick<TContentListQuery, 'status' | 'search'> & {
-  section: TEditableContentSection;
-  sectionTotal: number;
-  translationLanguageName: TMaybeUndefined<string>;
-};
+type TContentListEmptiness = Pick<TContentListQuery, 'search'> &
+  Partial<Pick<TContentListQuery, 'status'>> & {
+    section: TEditableContentSection;
+    sectionTotal: number;
+    translationLanguageName: TMaybeUndefined<string>;
+  };
 
 const isPerLanguageSection = (section: TEditableContentSection) =>
   CONTENT_SECTION_EDITORS[section].types.every(isTranslatedPageType);
