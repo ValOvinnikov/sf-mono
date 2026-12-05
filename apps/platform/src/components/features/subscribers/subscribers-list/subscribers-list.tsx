@@ -4,6 +4,7 @@ import { Pagination } from '@platform/components/shared/pagination';
 import {
   DATA_TABLE_COLUMN,
   DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
 } from '@platform/constants/data-table';
 import { SUBSCRIBERS_COLUMN } from '@platform/constants/subscribers';
 import type { TSubscribersPageData } from '@platform/server/subscribers/load-subscribers-page';
@@ -31,7 +32,7 @@ export const SubscribersList = ({ tenantId, data }: TSubscribersListProps) => {
       items={list.rows}
       ariaLabel={t('title')}
       emptyMessage={t('title')}
-      isStacked={true}
+      stacking={DATA_TABLE_STACKING.ROWS}
       columns={[
         {
           key: SUBSCRIBERS_COLUMN.EMAIL,

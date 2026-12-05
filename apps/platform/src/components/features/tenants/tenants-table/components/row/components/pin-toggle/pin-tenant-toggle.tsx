@@ -1,5 +1,6 @@
 import { usePinnedTenants } from '@platform/components/features/tenants/pinned-tenants-provider';
 import { IconSoloToggle } from '@platform/components/shared/icon-solo-toggle';
+import { ICON_SOLO_LOOK } from '@platform/constants/icon';
 import {
   toPinnedTenant,
   type TPinnedTenant,
@@ -24,9 +25,9 @@ export const PinTenantToggle = ({ tenant }: TPinTenantToggleProps) => {
   return (
     <IconSoloToggle
       ariaLabel={label}
-      tooltip={label}
       icon={ICONS.PIN}
       isPressed={isPinned}
+      look={ICON_SOLO_LOOK.PLAIN_IN_STACKED_ROW}
       onPressedChange={(shouldPin) =>
         setPinned(toPinnedTenant(tenant), shouldPin)
       }

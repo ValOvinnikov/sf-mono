@@ -11,7 +11,7 @@ const MOCK_LABEL = faker.lorem.words(2);
 
 const setup = customRender(IconSoloToggle, {
   ariaLabel: MOCK_LABEL,
-  tooltip: faker.lorem.words(3),
+  tooltip: { label: faker.lorem.words(3) },
   icon: ICONS.SUN,
   isPressed: false,
   onPressedChange: vi.fn(),

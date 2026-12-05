@@ -283,8 +283,8 @@ rest of epic #8390.
   documents and images, then Previous and Next when there is more than one
   page.
 - Below 768px the whole row is its title link (`DataTableShell`'s
-  `hasPhoneRowLink`): a tap anywhere but ⋮ opens the document, and ⋮ still
-  opens its menu. The "Trash ({count})" link takes a 44px tap area
+  `DATA_TABLE_STACKING.LINKED_ROWS`): a tap anywhere but ⋮ opens the document,
+  and ⋮ still opens its menu. The "Trash ({count})" link takes a 44px tap area
   (`TextLink`'s `hasPhoneTapArea`) without changing how it looks.
 
 ## Trash

@@ -3,6 +3,7 @@ import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { AVATAR_VARIANT } from '@platform/constants/avatar';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
+import { ICON_SOLO_LOOK } from '@platform/constants/icon';
 import { Link } from '@platform/i18n/navigation';
 import type { TPinnedTenant } from '@platform/utils/pinned-tenants/pinned-tenants';
 import { tenantStatusTone } from '@platform/utils/status-tone/status-tone';
@@ -59,7 +60,7 @@ export const PinnedTenantTile = ({
         tooltip={{ isEndAligned: true }}
         icon={ICONS.PIN}
         onClick={onUnpin}
-        isPlain={true}
+        look={ICON_SOLO_LOOK.PLAIN}
         className={unpin()}
       />
     </li>

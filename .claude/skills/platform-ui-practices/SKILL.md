@@ -651,22 +651,25 @@ tools you have are `loading.tsx`, `<Suspense>`, `cache`, `use`,
   up `max-w-3xl` and at most 80% of the viewport's height, below it a sheet
   from the top gutter down; the title and footer stay put and the body scrolls
   between them.
-- Tables scroll sideways inside their card, and fact lists stack the term above
-  the value below `md`. A table may opt into stacked rows instead
-  (`DataTableShell`'s `isStacked`: head row hidden, each cell named by its
+- Tables scroll sideways inside their card, and fact lists stack the term
+  above the value below `md`. A table may opt into stacked rows instead
+  (`DataTableShell`'s `stacking`: head row hidden, each cell named by its
   column for screen readers, empty cells not rendered), taken when its own
   card is narrower than 768px, whatever the window. A stacked table passes
   each `Cell` its `column` key and keeps a conditional cell at the `Cell`
   level (`{x && <Cell>}`), since a cell holding a component that renders
   `null` is not empty. Each column declares its `phoneRole`
   (`DATA_TABLE_PHONE_ROLE`): the `TITLE` is line one with the `ACTION` at its
-  right, `DETAIL`s share line two and wrap, an action cell holding two or
-  more controls takes its own line under the details, and `HIDDEN` drops a
-  value the stacked row shows elsewhere. A column with no role keeps a line
-  of its own. A list whose row opens one thing passes `hasPhoneRowLink`:
-  the row's one link covers the stacked row and every button sits above it,
-  and the action cell stays on line one however many controls it holds. Wide
-  rows are never links, so their text stays selectable. A class that must follow the stacked row rather than the
+  right, `DETAIL`s share line two and wrap, an action cell holding two or more
+  controls takes its own line under the details, and `HIDDEN` drops a value
+  the stacked row shows elsewhere. A column with no role keeps a line of its
+  own. A list whose row opens one thing passes
+  `DATA_TABLE_STACKING.LINKED_ROWS`: the link in the `TITLE` cell covers the
+  stacked row, or, when the title holds none, a `DataTableShell.RowLink` in
+  the action cell does (a button at full width, an invisible cover when
+  stacked); every button sits above it, and the action cell stays on line one
+  however many controls it holds. Wide rows are never links, so their text
+  stays selectable. A class that must follow the stacked row rather than the
   window uses the card's container, `@max-3xl/data-table:` /
   `@3xl/data-table:`, never `max-md:`.
 - `DataTableShell.Toolbar` sits above the card on the page background at

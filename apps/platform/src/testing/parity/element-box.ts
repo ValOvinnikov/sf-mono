@@ -6,6 +6,9 @@ export const boxOf = (locator: Locator) =>
 export const boxOfButton = (name: string) =>
   boxOf(page.getByRole('button', { name }));
 
+export const boxOfText = (text: string) =>
+  boxOf(page.getByText(text, { exact: true }));
+
 export const isOnOneLine = (first: DOMRect, second: DOMRect) =>
   first.top < second.bottom && second.top < first.bottom;
 

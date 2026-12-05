@@ -744,6 +744,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **DATA_TABLE_COLUMN**: `ACTIONS`
 - **DATA_TABLE_PHONE_ROLE**: `TITLE`, `DETAIL`, `ACTION`, `HIDDEN`
+- **DATA_TABLE_STACKING**: `ROWS`, `LINKED_ROWS`
 
 ### `@platform/constants/device-frame` — `apps/platform/src/constants/device-frame.ts`
 
@@ -851,13 +852,14 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/html-tag` — `apps/platform/src/constants/html-tag.ts`
 
-- **HTML_TAG**: `BUTTON`=`"button"`
+- **HTML_TAG**: `ANCHOR`=`"a"`, `BUTTON`=`"button"`
 
 ### `@platform/constants/icon` — `apps/platform/src/constants/icon.ts`
 
 - **ICON_SIZE**: `XXXS`, `XXS`, `XS`, `SM`, `MD`, `LG`, `XL`, `XXL`, `XXXL`
 - **ICON_STROKE_WIDTH**: `CONTROL`=`1.8`, `STATUS_LINE`=`2.2`, `CHIP_TICK`=`2.4`, `CHIP_ERROR`=`2.5`, `RAIL_BADGE`=`2.6`, `RADIO_TICK`=`3`
 - **PLATFORM_ICONS**: `LIST_BULLET`, `LIST_NUMBERED`
+- **ICON_SOLO_LOOK**: `TILE`, `BAR`, `PLAIN`, `PLAIN_IN_STACKED_ROW`
 
 ### `@platform/constants/input-type` — `apps/platform/src/constants/input-type.ts`
 

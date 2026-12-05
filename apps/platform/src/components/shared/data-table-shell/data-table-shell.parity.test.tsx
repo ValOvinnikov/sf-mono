@@ -1,5 +1,8 @@
 import { faker } from '@faker-js/faker';
-import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
+import {
+  DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
+} from '@platform/constants/data-table';
 import { HTML_TAG } from '@platform/constants/html-tag';
 import {
   PREVIEW_DEVICE,
@@ -9,6 +12,7 @@ import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
 import {
   boxOf,
   boxOfButton,
+  boxOfText,
   elementAtCentreOf,
   isOnOneLine,
 } from '@platform/testing/parity/element-box';
@@ -46,8 +50,9 @@ const PhoneRowTable = ({ hasTwoActions, hasRowLink }: TPhoneRowTableProps) => (
     items={[faker.string.uuid()]}
     emptyMessage={faker.lorem.sentence()}
     ariaLabel={faker.lorem.word()}
-    isStacked={true}
-    hasPhoneRowLink={hasRowLink}
+    stacking={
+      hasRowLink ? DATA_TABLE_STACKING.LINKED_ROWS : DATA_TABLE_STACKING.ROWS
+    }
     columns={[
       {
         key: MOCK_COLUMN.TITLE,
@@ -125,9 +130,6 @@ const renderTable = (
     device,
   );
 
-const boxOfText = (text: string) =>
-  boxOf(page.getByText(text, { exact: true }));
-
 const expectPhoneRow = () => {
   const title = boxOfText(MOCK_TITLE);
   const firstDetail = boxOfText(MOCK_FIRST_DETAIL);
@@ -176,7 +178,7 @@ describe(`<${DataTableShell.name}/> in a browser`, () => {
       const tapped = elementAtCentreOf(boxOfText(MOCK_SECOND_DETAIL));
       const rowLink = page.getByRole('link', { name: MOCK_TITLE }).element();
 
-      expect(tapped?.closest('a')).toBe(rowLink);
+      expect(tapped?.closest(HTML_TAG.ANCHOR)).toBe(rowLink);
     });
 
     it('leaves each button working on its own', () => {
@@ -200,7 +202,7 @@ describe(`<${DataTableShell.name}/> in a browser`, () => {
 
     const tapped = elementAtCentreOf(boxOfText(MOCK_SECOND_DETAIL));
 
-    expect(tapped?.closest('a')).toBeNull();
+    expect(tapped?.closest(HTML_TAG.ANCHOR)).toBeNull();
   });
 
   it('takes the phone row when its card is narrow in a wide window', async () => {

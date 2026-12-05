@@ -8,6 +8,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   boxOf,
   boxOfButton,
+  boxOfText,
   elementAtCentreOf,
   isOnOneLine,
 } from '@platform/testing/parity/element-box';
@@ -46,9 +47,6 @@ const renderTenantsTable = (device: TPreviewDevice) =>
     device,
   );
 
-const boxOfText = (text: string) =>
-  boxOf(page.getByText(text, { exact: true }));
-
 const manageLink = () =>
   page.getByRole('link', { name: MANAGE_LABEL, exact: true });
 
@@ -71,7 +69,7 @@ describe(`<${TenantsTable.name}/> in a browser`, () => {
     it('opens the tenant from the details of its row', () => {
       const tapped = elementAtCentreOf(boxOfText(PLAN_NAME));
 
-      expect(tapped?.closest('a')).toBe(manageLink().element());
+      expect(tapped?.closest(HTML_TAG.ANCHOR)).toBe(manageLink().element());
     });
 
     it('pins from the pin alone', () => {
@@ -91,7 +89,7 @@ describe(`<${TenantsTable.name}/> in a browser`, () => {
     it('keeps the domain outside the link', async () => {
       const tapped = elementAtCentreOf(boxOfText(MOCK_TENANT_DOMAIN));
 
-      expect(tapped?.closest('a')).toBeNull();
+      expect(tapped?.closest(HTML_TAG.ANCHOR)).toBeNull();
       await page.screenshot();
     });
 
