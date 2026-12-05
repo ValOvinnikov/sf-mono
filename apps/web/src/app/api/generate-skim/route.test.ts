@@ -115,6 +115,9 @@ const MOCK_OVERLONG_SUMMARY_BLOCKS = [
   },
 ];
 const MOCK_ERROR = new Error(faker.lorem.sentence());
+const BODY_READ_FAILS = 'the post body cannot be read';
+const GENERATION_FAILS = 'generation fails';
+
 const MOCK_CLAIM = {
   tenantId: MOCK_TENANT_ID,
   month: '2026-11-01',
@@ -430,23 +433,46 @@ describe(POST, () => {
       expect(releaseAiAssistsMock).not.toHaveBeenCalled();
     });
 
-    it('gives the claim back when the post body cannot be read', async () => {
-      getPublishedPostBodyMock.mockResolvedValue(errorResult(MOCK_ERROR));
+    it.each([
+      [
+        BODY_READ_FAILS,
+        () =>
+          getPublishedPostBodyMock.mockResolvedValue(errorResult(MOCK_ERROR)),
+      ],
+      [
+        GENERATION_FAILS,
+        () => generateTakeawaysMock.mockRejectedValue(MOCK_ERROR),
+      ],
+    ])('gives the claim back when %s', async (_case, fail) => {
+      fail();
 
       await POST(postRequest());
 
       expect(releaseAiAssistsMock).toHaveBeenCalledWith(MOCK_CLAIM);
     });
 
+    it('logs a failed claim release and still answers the failure', async () => {
+      generateTakeawaysMock.mockRejectedValue(MOCK_ERROR);
+      releaseAiAssistsMock.mockRejectedValue(MOCK_ERROR);
+
+      const response = await POST(postRequest());
+
+      expect(response.status).toBe(HTTP_STATUS.UNPROCESSABLE_ENTITY);
+      expect(logger.error).toHaveBeenCalledWith(
+        GENERATE_SKIM_LOG.CLAIM_RELEASE_FAILED,
+        { postId: MOCK_POST_ID, tenantId: MOCK_TENANT_ID, error: MOCK_ERROR },
+      );
+    });
+
     it.each([
       [
-        'the post body cannot be read',
+        BODY_READ_FAILS,
         GENERATE_SKIM_LOG.POST_BODY_FETCH_FAILED,
         () =>
           getPublishedPostBodyMock.mockResolvedValue(errorResult(MOCK_ERROR)),
       ],
       [
-        'generation fails',
+        GENERATION_FAILS,
         GENERATE_SKIM_LOG.GENERATION_FAILED,
         () => generateTakeawaysMock.mockRejectedValue(MOCK_ERROR),
       ],
@@ -481,30 +507,6 @@ describe(POST, () => {
         expect(response.status).toBe(HTTP_STATUS.UNPROCESSABLE_ENTITY);
         expect(saveSkimDraftMock).not.toHaveBeenCalled();
         expect(releaseAiAssistsMock).toHaveBeenCalledWith(MOCK_CLAIM);
-      });
-    });
-
-    describe('when generation fails', () => {
-      beforeEach(() => {
-        generateTakeawaysMock.mockRejectedValue(MOCK_ERROR);
-      });
-
-      it('gives the claim back', async () => {
-        await POST(postRequest());
-
-        expect(releaseAiAssistsMock).toHaveBeenCalledWith(MOCK_CLAIM);
-      });
-
-      it('logs a failed claim release and still answers the failure', async () => {
-        releaseAiAssistsMock.mockRejectedValue(MOCK_ERROR);
-
-        const response = await POST(postRequest());
-
-        expect(response.status).toBe(HTTP_STATUS.UNPROCESSABLE_ENTITY);
-        expect(logger.error).toHaveBeenCalledWith(
-          GENERATE_SKIM_LOG.CLAIM_RELEASE_FAILED,
-          { postId: MOCK_POST_ID, tenantId: MOCK_TENANT_ID, error: MOCK_ERROR },
-        );
       });
     });
   });

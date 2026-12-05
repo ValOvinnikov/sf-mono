@@ -26,6 +26,12 @@ export async function claimAiAssists(
   tenantId: string,
   assists: number,
 ): Promise<TMaybeNull<TAiAssistsClaim>> {
+  if (!Number.isInteger(assists) || assists < 1) {
+    throw new RangeError(
+      `claimAiAssists: assists must be a positive whole number, got ${assists}.`,
+    );
+  }
+
   const db = getDb();
   const month = utcMonthStartDay(new Date());
 

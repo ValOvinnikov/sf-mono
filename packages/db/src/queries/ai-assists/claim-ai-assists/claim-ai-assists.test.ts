@@ -23,6 +23,7 @@ const GROWTH_ALLOWANCE =
   PLAN_ENTITLEMENTS[TENANT_PLAN.GROWTH].aiAssistsPerMonth;
 const DAYS_TO_NEXT_MONTH = 31;
 const MOCK_ASSISTS = 3;
+const MOCK_FRACTIONAL_ASSISTS = 1.5;
 
 const db = useQueryTestDb();
 const tenant = useTestTenant(db, { plan: TENANT_PLAN.FREE });
@@ -61,6 +62,19 @@ describe(claimAiAssists, () => {
     const [row] = await readAiAssistCounts(db());
     expect(row?.count).toBe(1 + MOCK_ASSISTS);
   });
+
+  it.each([-MOCK_ASSISTS, 0, MOCK_FRACTIONAL_ASSISTS])(
+    'refuses a claim of %s assists, leaving the count alone',
+    async (assists) => {
+      await insertTestAiAssistCount(db(), tenantId, MOCK_ASSISTS);
+
+      await expect(claimAiAssists(tenantId, assists)).rejects.toThrow(
+        RangeError,
+      );
+      const [row] = await readAiAssistCounts(db());
+      expect(row?.count).toBe(MOCK_ASSISTS);
+    },
+  );
 
   describe('with one assist left', () => {
     beforeEach(async () => {
