@@ -32,7 +32,7 @@ import { useTranslations } from 'next-intl';
 
 import { pageTreeViewVariants } from './page-tree-view-variants';
 
-export type TPageTreeFilter = {
+type TPageTreeFilter = {
   status: TPageTreeFilterStatus;
   counts: Record<TPageTreeFilterStatus, number>;
 };
