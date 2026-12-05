@@ -1,30 +1,25 @@
 import { isDefined } from 'remeda';
 
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
-import type {
-  Page_landing,
-  Template_landing,
-} from '@shinefold/config/content-model/generated/content-types';
 
 import { buildQaAuthoredModules } from './qa-authored-modules';
 import { buildQaBorrowedModules } from './qa-borrowed-modules';
 import type { TQaDocumentUnion } from './qa-document';
 import { QA_DOCUMENT_IDS } from './qa-document-ids';
 import { qaMetaTitle } from './qa-meta-title';
+import { buildModulePage } from './qa-module-page';
 import {
   QA_GROWTH_MODULE_PAGE,
   QA_MODULE_PAGES,
   type TQaModulePage,
 } from './qa-module-page-list';
 import { QA_POST_IDS } from './qa-posts';
-import type { TStarterPage } from './starter-document';
-import type { TStarterTemplate } from './starter-document-shape';
-import { moduleSlot, reference, slug } from './starter-fields';
-import { pageFields, starterTemplate } from './starter-pages';
 import { buildSectionPages } from './starter-section-pages';
 
 const MODULES_SECTION_TITLE = 'Modules';
 export const MODULES_SECTION_SLUG = 'modules';
+// Follows the Blog About page, the one top-level page the QA blog fixtures seed.
+const QA_MODULES_SECTION_POSITION = 1;
 
 type TQaModuleInput = Omit<
   Parameters<typeof buildQaBorrowedModules>[0],
@@ -34,40 +29,6 @@ type TQaModuleInput = Omit<
 const rootIds = (pages: readonly TQaModulePage[]): string[] =>
   pages.flatMap(({ hero, module }) => [hero, module?.id].filter(isDefined));
 
-function buildModulePage(
-  locale: TLocaleIsoCode,
-  { key, title, hero, module }: TQaModulePage,
-  parentId?: string,
-): TQaDocumentUnion[] {
-  const pageId = `${QA_DOCUMENT_IDS.MODULE_PAGE_PREFIX}${key}`;
-  const templateId = `${QA_DOCUMENT_IDS.MODULE_TEMPLATE_PREFIX}${key}`;
-
-  return [
-    {
-      ...starterTemplate(
-        templateId,
-        'template_landing',
-        `QA ${title} Template`,
-      ),
-      ...(hero && { hero: reference(hero) }),
-      ...(module && { modules: [moduleSlot(module.id, module.type)] }),
-    } satisfies TStarterTemplate<Template_landing>,
-    {
-      _id: pageId,
-      _type: 'page_landing',
-      ...pageFields(locale, templateId, {
-        title,
-        heading: title,
-        supportingText: `The ${title} module, on its own page.`,
-        metaTitle: qaMetaTitle(title),
-        metaDescription: `QA fixture page for the ${title} module.`,
-      }),
-      ...(parentId && { parent: reference(parentId) }),
-      slug: slug(key),
-    } satisfies TStarterPage<Page_landing>,
-  ];
-}
-
 function buildQaModulePages(locale: TLocaleIsoCode): TQaDocumentUnion[] {
   return [
     ...buildSectionPages({
@@ -75,7 +36,6 @@ function buildQaModulePages(locale: TLocaleIsoCode): TQaDocumentUnion[] {
       name: `QA ${MODULES_SECTION_TITLE}`,
       ids: {
         page: QA_DOCUMENT_IDS.MODULES_PAGE,
-        template: QA_DOCUMENT_IDS.MODULES_TEMPLATE,
         list: QA_DOCUMENT_IDS.MODULES_LIST,
         childPrefix: QA_DOCUMENT_IDS.MODULE_PAGE_PREFIX,
       },
@@ -88,11 +48,15 @@ function buildQaModulePages(locale: TLocaleIsoCode): TQaDocumentUnion[] {
         metaTitle: qaMetaTitle(MODULES_SECTION_TITLE),
         metaDescription: 'Every module of the QA fixture.',
       },
+      position: QA_MODULES_SECTION_POSITION,
       pages: [],
       hasSectionNavigation: true,
     }),
-    ...QA_MODULE_PAGES.flatMap((page) =>
-      buildModulePage(locale, page, QA_DOCUMENT_IDS.MODULES_PAGE),
+    ...QA_MODULE_PAGES.flatMap((page, position) =>
+      buildModulePage(locale, page, {
+        parentId: QA_DOCUMENT_IDS.MODULES_PAGE,
+        position,
+      }),
     ),
   ];
 }

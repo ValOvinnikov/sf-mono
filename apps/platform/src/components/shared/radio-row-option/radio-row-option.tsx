@@ -5,13 +5,17 @@ import { type ReactNode, type Ref, useId } from 'react';
 
 import { radioRowOptionVariants } from './radio-row-option-variants';
 
+type TRadioRowDescription = {
+  detail?: ReactNode;
+  lockReason?: string;
+  describedBy?: string;
+};
+
 export type TRadioRowOptionProps = {
   value: string;
   label: string;
-  detail?: ReactNode;
+  description?: TRadioRowDescription;
   glyph?: ReactNode;
-  describedBy?: string;
-  lockReason?: string;
   isSelected: boolean;
   isCompact?: boolean;
   ref?: Ref<TMaybeNull<HTMLButtonElement>>;
@@ -20,14 +24,13 @@ export type TRadioRowOptionProps = {
 export const RadioRowOption = ({
   value,
   label,
-  detail,
+  description = {},
   glyph,
-  describedBy,
-  lockReason,
   isSelected,
   isCompact = false,
   ref,
 }: TRadioRowOptionProps) => {
+  const { detail, lockReason, describedBy } = description;
   const labelId = useId();
   const detailId = useId();
   const {

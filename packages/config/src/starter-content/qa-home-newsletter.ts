@@ -12,8 +12,8 @@ export function withHomeNewsletter(
 ): TQaDocumentUnion[] {
   return [
     ...documents.map((document) =>
-      document._type === 'template_home' &&
-      document._id === STARTER_DOCUMENT_IDS.HOME_TEMPLATE
+      document._type === 'page_home' &&
+      document._id === STARTER_DOCUMENT_IDS.HOME
         ? {
             ...document,
             modules: [

@@ -116,14 +116,14 @@ export const AuthorLinkDialog = ({
             key={id}
             value={id}
             label={personName}
-            detail={role}
+            description={{ detail: role }}
             isSelected={choice === id}
           />
         ))}
         <RadioRowOption
           value={AUTHOR_LINK_ADD_ME}
           label={t('addMe')}
-          describedBy={nameId}
+          description={{ describedBy: nameId }}
           isSelected={choice === AUTHOR_LINK_ADD_ME}
         />
       </RadioGroup>

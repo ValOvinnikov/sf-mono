@@ -66,10 +66,11 @@ describe(upsertSettingsFeatures, () => {
     expect(result.commentsEnabled).toBe(false);
   });
 
-  it('stores the AI assistance mode and keeps it through a later toggle save', async () => {
+  it('stores the AI assistance mode and keeps it when a toggle saves later', async () => {
     await upsertSettingsFeatures(tenantId, {
       aiAssistanceMode: AI_ASSISTANCE_MODE.OFF,
     });
+
     const result = await upsertSettingsFeatures(tenantId, {
       commentsEnabled: true,
     });

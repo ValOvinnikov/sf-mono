@@ -32,25 +32,27 @@ export const LibraryModuleOption = ({
     <RadioRowOption
       ref={ref}
       value={id}
-      lockReason={lockReason}
       label={titleOf(libraryModule)}
+      description={{
+        lockReason,
+        detail: (
+          <>
+            <span>{kindOf(type)}</span>
+            <span>
+              <ContentLanguages
+                languages={languages}
+                missingLanguages={missingLanguages}
+              />
+            </span>
+            <span>
+              {useCount > 0
+                ? tSections('usedOn', { count: useCount })
+                : t('notUsed')}
+            </span>
+          </>
+        ),
+      }}
       glyph={<ModuleTypeGlyph type={type} size={MODULE_TYPE_GLYPH_SIZE.ROW} />}
-      detail={
-        <>
-          <span>{kindOf(type)}</span>
-          <span>
-            <ContentLanguages
-              languages={languages}
-              missingLanguages={missingLanguages}
-            />
-          </span>
-          <span>
-            {useCount > 0
-              ? tSections('usedOn', { count: useCount })
-              : t('notUsed')}
-          </span>
-        </>
-      }
       isSelected={isSelected}
     />
   );

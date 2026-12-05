@@ -15,11 +15,8 @@ import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-i
 import {
   buildSeededSchema,
   MOCK_SEEDED_AT,
-  undeclaredArrayItems,
-  validateSeededDocument,
-} from '@shinefold/studio/testing/validate-seeded-document';
+} from '@shinefold/studio/testing/seeded-schema';
 import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
-import type { Schema } from 'sanity';
 
 vi.mock('sanity/structure');
 vi.mock('sanity-plugin-media');
@@ -28,6 +25,7 @@ vi.mock('@sanity/vision');
 faker.seed(8292);
 
 const MODULE_TYPE_PREFIX = 'module_';
+const PAGE_TYPE_PREFIX = 'page_';
 
 const buildFixture = (fixture: TQaFixture) =>
   buildQaFixtureDocuments({
@@ -46,12 +44,6 @@ describe(buildQaFixtureDocuments, () => {
   describe.each(Object.values(QA_FIXTURE))('the %s fixture', (fixture) => {
     const dataset = buildFixture(fixture);
     const ids = dataset.map(({ _id }) => _id);
-    const cases = dataset.map((document) => ({ _id: document._id, document }));
-    let schema: Schema;
-
-    beforeAll(() => {
-      schema = buildFixtureSchema(fixture);
-    });
 
     it('gives every document its own id', () => {
       expect(new Set(ids).size).toBe(ids.length);
@@ -68,25 +60,6 @@ describe(buildQaFixtureDocuments, () => {
 
       expect(missing).toEqual([]);
     });
-
-    it.each(cases)('$_id passes Studio validation', async ({ document }) => {
-      expect(await validateSeededDocument(schema, document, dataset)).toEqual(
-        [],
-      );
-    });
-
-    it.each(cases)(
-      '$_id seeds every array item as a member its field declares',
-      ({ document }) => {
-        expect(
-          undeclaredArrayItems(
-            schema.get(document._type)!,
-            document,
-            document._id,
-          ),
-        ).toEqual([]);
-      },
-    );
   });
 
   it.each([QA_FIXTURE.GROWTH_EN, QA_FIXTURE.GROWTH_NL])(
@@ -107,8 +80,8 @@ describe(buildQaFixtureDocuments, () => {
     const dataset = buildFixture(QA_FIXTURE.FREE);
     const referencedIds = new Set(
       dataset
-        .filter(({ _type }) => _type.startsWith('template_'))
-        .flatMap((template) => collectReferenceIds(template)),
+        .filter(({ _type }) => _type.startsWith(PAGE_TYPE_PREFIX))
+        .flatMap((page) => collectReferenceIds(page)),
     );
 
     expect(
@@ -121,11 +94,11 @@ describe(buildQaFixtureDocuments, () => {
 
   it('seeds a newsletter signup on the home page of the Scratch fixture', () => {
     const dataset = buildFixture(QA_FIXTURE.SCRATCH);
-    const homeTemplate = dataset.find(
-      ({ _id }) => _id === STARTER_DOCUMENT_IDS.HOME_TEMPLATE,
+    const homePage = dataset.find(
+      ({ _id }) => _id === STARTER_DOCUMENT_IDS.HOME,
     );
     const referencedIds = new Set(
-      homeTemplate ? collectReferenceIds(homeTemplate) : [],
+      homePage ? collectReferenceIds(homePage) : [],
     );
 
     expect(

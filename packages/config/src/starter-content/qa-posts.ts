@@ -4,10 +4,10 @@ import {
 } from '@shinefold/config/constants';
 import type { Module_postRelated } from '@shinefold/config/content-model/generated/content-types';
 
-import type { TQaDocumentUnion, TQaPost } from './qa-document';
+import type { TQaDocumentUnion } from './qa-document';
 import { QA_DOCUMENT_IDS } from './qa-document-ids';
 import { qaMetaTitle } from './qa-meta-title';
-import type { TStarterModule } from './starter-document';
+import type { TStarterModule, TStarterPost } from './starter-document';
 import { STARTER_DOCUMENT_IDS } from './starter-document-ids';
 import {
   moduleHeadingBlock,
@@ -36,7 +36,7 @@ function buildPost(
   locale: TLocaleIsoCode,
   publishedAt: string,
   index: number,
-): TQaPost {
+): TStarterPost {
   const { key, hasRelatedReading } = QA_POSTS[index]!;
   const title = `The ${key} fixture post`;
   const summary = `The ${key} post every QA test reads.`;
@@ -49,6 +49,7 @@ function buildPost(
     slug: slug(QA_POST_SLUGS[index]!),
     headingBlock: pageHeadingBlock(title, summary),
     content: paragraphs([summary]),
+    template: reference(STARTER_DOCUMENT_IDS.POST_TEMPLATE),
     featured: true,
     author: reference(STARTER_DOCUMENT_IDS.BLOG_AUTHOR),
     topic: reference(STARTER_DOCUMENT_IDS.BLOG_TOPIC),

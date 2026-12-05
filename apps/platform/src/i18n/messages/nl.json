@@ -2003,7 +2003,8 @@
     "postTab": "Bericht",
     "detailsTab": "Details",
     "moduleTab": "Nieuwe module",
-    "libraryTab": "Uit de bibliotheek"
+    "libraryTab": "Uit de bibliotheek",
+    "editLoading": "Pagina laden…"
   },
   "languageNames": {
     "EN": "Engels",
@@ -3722,6 +3723,8 @@
     "columnItem": "Item",
     "columnKind": "Soort",
     "kindImage": "Afbeelding",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Afbeeldingen in de prullenbak gebruiken {size} van je opslag.",
     "columnDeleted": "Verwijderd",
     "columnKeptFor": "Bewaard",
     "columnActions": "Acties",

@@ -2003,7 +2003,8 @@
     "postTab": "Entrada",
     "detailsTab": "Detalles",
     "moduleTab": "Módulo nuevo",
-    "libraryTab": "De la biblioteca"
+    "libraryTab": "De la biblioteca",
+    "editLoading": "Cargando la página…"
   },
   "languageNames": {
     "EN": "Inglés",
@@ -3722,6 +3723,8 @@
     "columnItem": "Elemento",
     "columnKind": "Tipo",
     "kindImage": "Imagen",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Las imágenes de la papelera ocupan {size} de tu almacenamiento.",
     "columnDeleted": "Eliminado",
     "columnKeptFor": "Se conserva",
     "columnActions": "Acciones",

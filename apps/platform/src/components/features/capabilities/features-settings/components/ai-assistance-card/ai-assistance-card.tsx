@@ -57,7 +57,7 @@ export const AiAssistanceCard = ({
               key={option}
               value={option}
               label={t(`modeLabel.${option}`)}
-              detail={t(`modeDescription.${option}`)}
+              description={{ detail: t(`modeDescription.${option}`) }}
               isSelected={mode === option}
               isCompact={true}
             />
