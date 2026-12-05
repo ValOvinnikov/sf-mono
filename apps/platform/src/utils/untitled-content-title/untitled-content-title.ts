@@ -2,16 +2,17 @@ import { contentModelCopy } from '@platform/utils/content-model-copy/content-mod
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import { typeInSentence } from '@platform/utils/type-in-sentence/type-in-sentence';
 
-export const untitledContentTitle = (
-  tEditor: TLooseTranslator,
+export const contentTypeNames = (
   tModel: TLooseTranslator,
   typeName: string,
 ) => {
   const type = tModel(contentModelCopy.typeTitle(typeName));
 
-  return tEditor('untitled', {
-    typeName,
-    type,
-    typeInSentence: typeInSentence(type),
-  });
+  return { type, typeInSentence: typeInSentence(type) };
 };
+
+export const untitledContentTitle = (
+  tEditor: TLooseTranslator,
+  tModel: TLooseTranslator,
+  typeName: string,
+) => tEditor('untitled', { typeName, ...contentTypeNames(tModel, typeName) });

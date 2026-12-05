@@ -3,6 +3,7 @@ import 'server-only';
 import { contentDocumentTitle } from '@platform/utils/content-document-title/content-document-title';
 import {
   LINK_DOCUMENT_TYPE,
+  LINK_LABEL_FIELD,
   linkDocumentFields,
   linkPageReferenceField,
 } from '@platform/utils/link-document-type/link-document-type';
@@ -14,10 +15,7 @@ import {
   type TLocaleIsoCode,
 } from '@shinefold/config/constants';
 import { type TField, TITLE_FIELD } from '@shinefold/config/content-model';
-import type {
-  InternationalizedArrayStringValue,
-  Link,
-} from '@shinefold/config/content-model/generated/content-types';
+import type { InternationalizedArrayStringValue } from '@shinefold/config/content-model/generated/content-types';
 import { reference } from '@shinefold/config/starter-content/starter-fields';
 import type {
   TContentDocument,
@@ -30,7 +28,6 @@ import { truncate } from 'remeda';
 
 const LOCALIZED_STRING_ENTRY: InternationalizedArrayStringValue['_type'] =
   'internationalizedArrayStringValue';
-const LABEL_FIELD: keyof Link = 'label';
 
 export type TLinkDestination =
   | { linkType: typeof LINK_TYPE.INTERNAL; pageId: string }
@@ -52,7 +49,9 @@ const fitName = (name: string): string =>
     name,
     Math.min(
       ...linkDocumentFields()
-        .filter(({ name: field }) => isOneOf([TITLE_FIELD, LABEL_FIELD], field))
+        .filter(({ name: field }) =>
+          isOneOf([TITLE_FIELD, LINK_LABEL_FIELD], field),
+        )
         .flatMap(maxLengths),
     ),
   );

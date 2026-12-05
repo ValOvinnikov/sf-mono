@@ -2,7 +2,7 @@ import type { TContentPath } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useState } from 'react';
 
-import { useContentDocumentForm } from './content-document-form-provider';
+import { useContentDocumentForm } from './content-document-form-context';
 import type { TRevealTarget } from './use-reveal-target';
 
 export const useRevealOpen = (

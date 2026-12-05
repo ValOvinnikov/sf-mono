@@ -2,7 +2,7 @@ import {
   findMemberField,
   type TContentModelContext,
   type TContentPath,
-  type TContentProblem,
+  type TRuleProblem,
   type TContentValue,
   type TField,
   type TFindContentType,
@@ -24,14 +24,14 @@ export type TWalkScope = {
   findType: TFindContentType;
 };
 
-type TWalk = (value: unknown, path: TContentPath) => TContentProblem[];
+type TWalk = (value: unknown, path: TContentPath) => TRuleProblem[];
 
 const checkFields = (
   fields: readonly TNamedField[],
   value: unknown,
   path: TContentPath,
   scope: TWalkScope,
-): TContentProblem[] =>
+): TRuleProblem[] =>
   isPlainObject(value)
     ? fields.flatMap((field) =>
         checkField(
@@ -50,7 +50,7 @@ export const checkNamedValue = (
   path: TContentPath,
   parent: TContentValue,
   scope: TWalkScope,
-): TContentProblem[] => {
+): TRuleProblem[] => {
   const type = scope.findType(typeName);
 
   if (!type) {
@@ -115,7 +115,7 @@ const checkField = (
   path: TContentPath,
   parent: TContentValue,
   scope: TWalkScope,
-): TContentProblem[] => [
+): TRuleProblem[] => [
   ...checkRules(
     toRuleField(field, scope.findType),
     { document: scope.document, parent, value, context: scope.context },

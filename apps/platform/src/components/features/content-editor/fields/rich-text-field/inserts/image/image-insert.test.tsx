@@ -21,7 +21,7 @@ import {
   mockTextBlock,
 } from '@platform/testing/portable-text-editor/fixtures';
 import { IMAGE_ALT_FIELD } from '@platform/utils/image-field-value/image-field-value';
-import { toAssetReference } from '@platform/utils/reference-value/reference-value';
+import { toReference } from '@platform/utils/reference-value/reference-value';
 import {
   IMAGE_LAYOUT,
   IMAGE_LAYOUT_FIELD,
@@ -57,7 +57,7 @@ vi.mock('@platform/server/content/media/list-media-action');
 
 const mockBodyImage = (fields: Record<string, unknown> = {}) =>
   mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE, {
-    asset: toAssetReference(MOCK_TILE.id),
+    asset: toReference(MOCK_TILE.id),
     ...fields,
   });
 
@@ -238,7 +238,7 @@ describe('the image insert', () => {
 
         await waitFor(() => {
           expect(storedImageOf(onDocument.mock.lastCall?.[0])).toMatchObject({
-            asset: toAssetReference(MOCK_OTHER_TILE.id),
+            asset: toReference(MOCK_OTHER_TILE.id),
             [IMAGE_ALT_FIELD]: MOCK_ALT,
             [IMAGE_LAYOUT_FIELD]: IMAGE_LAYOUT.FLOAT_LEFT,
           });

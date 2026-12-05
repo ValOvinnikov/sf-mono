@@ -10,6 +10,8 @@ export const REDIRECT_TYPE = 'redirect';
 
 export const SITE_DETAILS_TYPE = 'settings_site';
 
+export const NAVIGATION_TYPE = 'settings_navigation';
+
 export const CONTENT_SECTION = {
   PAGES: 'pages',
   POSTS: 'posts',
@@ -22,6 +24,7 @@ export const CONTENT_SECTION = {
   LINKS: 'links',
   REDIRECTS: 'redirects',
   SITE_DETAILS: 'site-details',
+  NAVIGATION: 'navigation',
   TRASH: 'trash',
 } as const;
 
@@ -77,6 +80,10 @@ export const SANITY_BUILT_IN_TYPE = {
 
 export const SITE_DETAILS_DOCUMENT_ID = STARTER_DOCUMENT_IDS.SITE;
 
+export const NAVIGATION_DOCUMENT_ID = STARTER_DOCUMENT_IDS.NAVIGATION;
+
+export const NAVIGATION_PREVIEW_DOCUMENT_ID = STARTER_DOCUMENT_IDS.HOME;
+
 export const KEPT_DRAFT_FIELDS: Partial<Record<string, readonly string[]>> = {
   [POST_PAGE_TYPE]: [POST_FIELD.SUMMARY],
   [REDIRECT_TYPE]: [REDIRECT_IS_AUTOMATIC_FIELD],
@@ -88,6 +95,7 @@ export const PUBLISH_DATE_FIELD_BY_TYPE: Partial<Record<string, string>> = {
 
 export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
 export const CONTENT_SAVE_STATUS_TEST_ID = 'content-save-status';
+export const DOCUMENT_PROBLEM_ALERT_TEST_ID = 'document-problem-alert';
 export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
 
 export const CONTENT_EDITOR_SEARCH_PARAM = {
@@ -96,6 +104,7 @@ export const CONTENT_EDITOR_SEARCH_PARAM = {
 
 export const CONTENT_EDITOR_LOG = {
   PUBLISH_FAILED: 'content_editor.publish_failed',
+  PUBLISH_CHECK_FAILED: 'content_editor.publish_check_failed',
   PUBLISH_REFUSED: 'content_editor.publish_refused',
   UNPUBLISH_FAILED: 'content_editor.unpublish_failed',
   DISCARD_DRAFT_FAILED: 'content_editor.discard_draft_failed',
