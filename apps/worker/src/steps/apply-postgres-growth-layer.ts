@@ -1,15 +1,11 @@
 import {
   getGrowthLayerBuilder,
-  STARTER_DOCUMENT_IDS,
   type TGrowthHomeSlot,
   type TStarterPlaceholderImageIds,
   type TStarterSiteType,
 } from '@shinefold/config';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
-import type {
-  TContentDocument,
-  TMaybeUndefined,
-} from '@shinefold/config/types';
+import type { TContentDocument } from '@shinefold/config/types';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import {
   listPlaceholderAssets,
@@ -34,12 +30,10 @@ type TPostgresGrowthLayerInput = {
   locale: TLocaleIsoCode;
 };
 
-type TStoredHomeTemplate = TContentDocument & { modules?: THomeModuleSlot[] };
+type TStoredHomePage = TContentDocument & { modules?: THomeModuleSlot[] };
 
-function isHomeTemplate(
-  document: TContentDocument,
-): document is TStoredHomeTemplate {
-  return document._type === 'template_home';
+function isHomePage(document: TContentDocument): document is TStoredHomePage {
+  return document._type === 'page_home';
 }
 
 async function recordPlaceholderAssets(
@@ -54,25 +48,26 @@ async function recordPlaceholderAssets(
 
 async function addHomeSections(
   tenantId: string,
-  homeTemplate: TMaybeUndefined<TContentDocumentEntry>,
+  homePages: readonly TContentDocumentEntry[],
   homeSlots: readonly TGrowthHomeSlot[],
   deps: TApplyPostgresGrowthLayerDeps,
 ): Promise<void> {
-  if (!homeTemplate || !isHomeTemplate(homeTemplate.document)) return;
-  const { document, revision } = homeTemplate;
+  for (const { document, revision } of homePages) {
+    if (!isHomePage(document)) continue;
 
-  const modules = withGrowthHomeSlots(document.modules ?? [], homeSlots);
-  if (!modules) return;
+    const modules = withGrowthHomeSlots(document.modules ?? [], homeSlots);
+    if (!modules) continue;
 
-  const isReplaced = await deps.replaceDocumentAtRevision(
-    tenantId,
-    { ...document, modules },
-    revision,
-  );
-  if (!isReplaced) {
-    throw new Error(
-      `The home template changed after revision ${revision} was read.`,
+    const isReplaced = await deps.replaceDocumentAtRevision(
+      tenantId,
+      { ...document, modules },
+      revision,
     );
+    if (!isReplaced) {
+      throw new Error(
+        `The home page ${document._id} changed after revision ${revision} was read.`,
+      );
+    }
   }
 }
 
@@ -84,12 +79,8 @@ export async function applyPostgresGrowthLayer(
   const builder = getGrowthLayerBuilder(siteType);
   if (!builder) return;
 
-  const [homeTemplate, ledger] = await Promise.all([
-    deps.getDocument(
-      tenantId,
-      STARTER_DOCUMENT_IDS.HOME_TEMPLATE,
-      CONTENT_COPY.PUBLISHED,
-    ),
+  const [homePages, ledger] = await Promise.all([
+    deps.listDocuments(tenantId, CONTENT_COPY.PUBLISHED, 'page_home'),
     deps.getDocument(tenantId, MIGRATION_LEDGER_ID, CONTENT_COPY.PUBLISHED),
   ]);
   if (isGrowthLayerRecorded(ledger)) return;
@@ -106,7 +97,7 @@ export async function applyPostgresGrowthLayer(
     layer.documents,
     deps.createDocumentIfMissing,
   );
-  await addHomeSections(tenantId, homeTemplate, layer.homeSlots, deps);
+  await addHomeSections(tenantId, homePages, layer.homeSlots, deps);
   await deps.raiseContentVersion(tenantId);
   await recordGrowthLayer(tenantId, ledger, deps);
 }
