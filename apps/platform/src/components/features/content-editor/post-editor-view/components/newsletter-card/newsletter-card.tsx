@@ -91,6 +91,7 @@ export const NewsletterCard = ({
               planLockReason={
                 isNewsletterInPlan ? undefined : t('lock.NOT_IN_PLAN')
               }
+              isPlanLockExplained={hasSwitch && isNotInPlan}
             />
           )}
         </div>

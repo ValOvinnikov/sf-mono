@@ -37,22 +37,33 @@ export type TTemplateKinds = {
   pagesOf: (templateId: string) => TSharedChangePage[];
 };
 
+export const loadTemplatePageGroups = async (
+  tenantId: string,
+  templateIds: string[],
+) => {
+  const uses = await queries.contentDocuments.listContentDocumentUses(
+    tenantId,
+    templateIds,
+    CONTENT_COPY.DRAFT,
+    documentTitlePathsByType(SECTION_HOLDER_TYPES),
+  );
+
+  return (templateId: string) => {
+    const use = uses[templateId];
+
+    return use ? otherPageGroups(use, NO_IDS) : [];
+  };
+};
+
 export const loadTemplateKinds = async (
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>,
 ): Promise<TTemplateKinds> => {
   const { id: tenantId, locale } = tenant;
   const rows = await listContentRows(tenantId, TEMPLATE_KIND_TYPES);
-  const uses = await queries.contentDocuments.listContentDocumentUses(
+  const pageGroupsOf = await loadTemplatePageGroups(
     tenantId,
     rows.map(({ id }) => id),
-    CONTENT_COPY.DRAFT,
-    documentTitlePathsByType(SECTION_HOLDER_TYPES),
   );
-  const pageGroupsOf = (templateId: string) => {
-    const use = uses[templateId];
-
-    return use ? otherPageGroups(use, NO_IDS) : [];
-  };
   const kinds = TEMPLATE_KIND_TYPES.map((type) => ({
     type,
     templates: sortBy(

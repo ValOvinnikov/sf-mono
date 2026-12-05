@@ -1323,6 +1323,7 @@
     "emailLogoTypeUnsupported": "Choisissez une image PNG, JPEG ou GIF.",
     "mediaTypeUnsupported": "Choisissez une image JPEG, PNG, WebP, AVIF, GIF ou SVG.",
     "storageFull": "Votre stockage est plein. Supprimez les images que vous n'utilisez pas, ou passez à une offre supérieure.",
+    "notEnoughStorage": "Il ne reste que {left} de stockage, ce qui ne suffit pas pour ce fichier. Supprimez les images que vous n'utilisez pas, ou passez à une offre supérieure.",
     "uploadNotOurs": "Ce téléversement est introuvable. Réessayez.",
     "uploadFailed": "Impossible d'importer {kind, select, favicon {le favicon} logoDark {le logo pour le mode sombre} other {le logo}} — veuillez réessayer.",
     "removeFailed": "Impossible de supprimer {kind, select, favicon {le favicon} logoDark {le logo pour le mode sombre} other {le logo}} — veuillez réessayer."
@@ -3189,7 +3190,11 @@
       },
       "templates": {
         "name": "Modèles",
-        "description": "Les sections que partagent toutes les pages d’un même type."
+        "description": "Un modèle est un hero et des sections que plusieurs pages partagent. Créez-en autant que nécessaire, puis choisissez-en un sur chaque page.",
+        "newAction": "Nouveau modèle",
+        "empty": "Aucun modèle pour l’instant.",
+        "noMatches": "Aucun modèle ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun modèle pour ce type de page."
       },
       "pages": {
         "name": "Pages",
@@ -3304,6 +3309,7 @@
       "nothingToPublish": "Rien à publier",
       "problemsTitle": "Corrigez {count, plural, one {# point} other {# points}} avant de publier",
       "problemLink": "{card} · {field}",
+      "fieldInLanguage": "{field} · {language}",
       "backToEditing": "Retour à l’édition",
       "publishedToast": "Publié.",
       "scheduledToast": "Planifié pour le {date}.",
@@ -3663,6 +3669,7 @@
     "newKindLabel": "Choisir quoi créer",
     "createFailed": "La création a échoué. Réessayez.",
     "duplicateFailed": "La duplication a échoué. Réessayez.",
+    "renameFailed": "Impossible de le renommer. Réessayez.",
     "startPostFailed": "Impossible de commencer l’article. Réessayez.",
     "refusal": {
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
@@ -3846,6 +3853,37 @@
     "usedOnTemplate": "Modèle : {title}",
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "notUsed": "Non utilisé"
+  },
+  "templateList": {
+    "columnTemplate": "Modèle",
+    "columnUsedFor": "Utilisé pour",
+    "columnUsedBy": "Utilisé par",
+    "allKinds": "Tous les types de page",
+    "searchPlaceholder": "Rechercher des modèles",
+    "notUsed": "Pas encore utilisé",
+    "count": "{count, plural, one {# modèle} other {# modèles}}",
+    "onlyOfKind": "Le seul modèle pour les {kindPlural}.",
+    "rename": {
+      "action": "Renommer",
+      "title": "Renommer le modèle",
+      "nameLabel": "Nom",
+      "save": "Enregistrer",
+      "saving": "Enregistrement",
+      "cancel": "Annuler"
+    },
+    "new": {
+      "title": "Nouveau modèle",
+      "nameLabel": "Nom",
+      "usedForLabel": "Utilisé pour",
+      "startLabel": "Partir de",
+      "blank": "Vide",
+      "blankDetail": "Pas encore de hero ni de sections.",
+      "copyOf": "Une copie de {title}",
+      "copyDetail": "Son hero et ses sections, à modifier librement.",
+      "createAction": "Créer le modèle",
+      "cancel": "Annuler",
+      "close": "Fermer"
+    }
   },
   "moduleEditor": {
     "notUsedYet": "Utilisé sur aucune page pour l’instant.",

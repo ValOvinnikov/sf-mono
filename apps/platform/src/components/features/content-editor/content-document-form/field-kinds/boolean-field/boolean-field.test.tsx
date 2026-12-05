@@ -61,4 +61,14 @@ describe(`<${BooleanField.name}/>`, () => {
     expect(onChange).not.toHaveBeenCalled();
     expect(dependent).toBeVisible();
   });
+
+  it('reads off while locked, since a locked switch has no effect', () => {
+    setup({
+      access: { ...MOCK_FIELD_KIND_ACCESS, lockReason: MOCK_LOCK_REASON },
+    });
+
+    const toggle = screen.getByRole('switch', SWITCH_NAME);
+
+    expect(toggle).not.toBeChecked();
+  });
 });
