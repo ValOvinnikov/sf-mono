@@ -56,6 +56,8 @@ const planLandingRedirectWrite = async (
     { from, to, isPrefix: hasLength(livePaths), livePaths },
     redirects,
   );
+  if (!create) return undefined;
+
   const revisionById = new Map(
     redirects.map(({ _id, revision }) => [_id, revision]),
   );
@@ -64,8 +66,6 @@ const planLandingRedirectWrite = async (
 
     return isUndefined(revision) ? [] : [{ id, revision }];
   };
-
-  if (!create) return undefined;
 
   return {
     create: [
@@ -97,15 +97,18 @@ export const planLandingRedirectWrites = async (
   ).filter(isDefined);
   if (!hasArrayGotItems(planned)) return undefined;
 
+  const remove = uniqueBy(
+    planned.flatMap(({ remove }) => remove),
+    ({ id }) => id,
+  );
+  const removedIds = new Set(remove.map(({ id }) => id));
+
   return {
     create: planned.flatMap(({ create }) => create),
     update: uniqueBy(
       planned.flatMap(({ update }) => update),
       ({ id }) => id,
-    ),
-    remove: uniqueBy(
-      planned.flatMap(({ remove }) => remove),
-      ({ id }) => id,
-    ),
+    ).filter(({ id }) => !removedIds.has(id)),
+    remove,
   };
 };

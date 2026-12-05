@@ -12,6 +12,7 @@ import type {
   TPublishSetResult,
   TSharedChange,
 } from '@platform/server/content/publish-set/publish-set-types';
+import { isPublishRedirectFailure } from '@platform/utils/publish-redirect-failure/publish-redirect-failure';
 import { contentTypeNames } from '@platform/utils/untitled-content-title/untitled-content-title';
 import {
   isOutcomeInvalid,
@@ -96,11 +97,7 @@ export const usePublishResult = ({
         toast.error({
           message: t('checkFailed', contentTypeNames(tModel, document._type)),
         });
-      } else if (
-        result &&
-        isOutcomeServerError(result) &&
-        'hasRedirectFailed' in result
-      ) {
+      } else if (result && isPublishRedirectFailure(result)) {
         toast.error({ message: t('redirectFailed') });
       } else if (refusal?.reason === CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES) {
         showSharedChanges(refusal.sharedChanges);

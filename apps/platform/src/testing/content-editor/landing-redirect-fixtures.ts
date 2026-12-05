@@ -12,7 +12,10 @@ import {
 } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
-import type { TWrittenRedirect } from '@shinefold/db/queries/content-documents';
+import type {
+  TRedirectWrites,
+  TWrittenRedirect,
+} from '@shinefold/db/queries/content-documents';
 import type { TLandingPlacement } from '@shinefold/db/queries/content-rules';
 
 const landingRedirectFaker = createMockFaker(8525);
@@ -74,4 +77,14 @@ export const MOCK_CREATED_REDIRECT: TWrittenRedirect = {
     [REDIRECT_SOURCE_FIELD]: MOCK_OLD_LANDING_PATH,
     [REDIRECT_DESTINATION_FIELD]: MOCK_NEW_LANDING_PATH,
   }),
+};
+export const MOCK_REDIRECT_WRITES: TRedirectWrites = {
+  create: [],
+  update: [],
+  remove: [
+    {
+      id: MOCK_EXISTING_REDIRECT_ID,
+      revision: MOCK_EXISTING_REDIRECT_REVISION,
+    },
+  ],
 };

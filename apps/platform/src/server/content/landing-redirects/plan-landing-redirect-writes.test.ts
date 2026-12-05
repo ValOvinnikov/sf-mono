@@ -148,6 +148,39 @@ describe(planLandingRedirectWrites, () => {
     ]);
   });
 
+  it('removes, not updates, a redirect one moved page retargets and another makes live', async () => {
+    readLandingPlacement
+      .mockResolvedValueOnce(
+        mockLandingPlacement({
+          publishedChain: [MOCK_PUBLISHED_LANDING],
+          redirects: [
+            existingRedirect(MOCK_OLD_LANDING_PATH, MOCK_OTHER_REDIRECT_SOURCE),
+          ],
+        }),
+      )
+      .mockResolvedValueOnce(
+        mockLandingPlacement({
+          publishedChain: [MOCK_PARENT_LANDING],
+          redirects: [
+            existingRedirect(MOCK_OLD_LANDING_PATH, MOCK_NEW_LANDING_PATH),
+          ],
+        }),
+      );
+
+    const planned = await planLandingRedirectWrites(MOCK_TENANT_ID, [
+      MOCK_MOVED_LANDING,
+      MOCK_MOVED_LANDING,
+    ]);
+
+    expect(planned?.update).toEqual([]);
+    expect(planned?.remove).toEqual([
+      {
+        id: MOCK_EXISTING_REDIRECT_ID,
+        revision: MOCK_EXISTING_REDIRECT_REVISION,
+      },
+    ]);
+  });
+
   it('plans nothing when the address did not change', async () => {
     await expect(plan(MOCK_PUBLISHED_LANDING)).resolves.toBeUndefined();
   });

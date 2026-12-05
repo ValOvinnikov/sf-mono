@@ -54,7 +54,7 @@ const publishedEntries = ({ root, members }: TPublishDocumentSet) => [
   ...members,
 ];
 
-const publishedDocuments = (set: TPublishDocumentSet) =>
+export const publishedDocuments = (set: TPublishDocumentSet) =>
   publishedEntries(set).map(({ document }) => document);
 
 export const listedDocuments = (set: TPublishDocumentSet) =>

@@ -9,6 +9,7 @@ import {
   MOCK_STORED_AT,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { MOCK_REDIRECT_WRITES } from '@platform/testing/content-editor/landing-redirect-fixtures';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
   mockLandingPageDocument,
@@ -41,6 +42,7 @@ import { queries } from '@shinefold/db';
 import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 
+import { planLandingRedirectWrites } from './landing-redirects/plan-landing-redirect-writes';
 import { lookupProblems } from './publish-checks/lookup-problems';
 import { publishGuideAction } from './publish-guide-action';
 import { revalidateContent } from './revalidate-content';
@@ -52,6 +54,7 @@ vi.mock('@platform/server/content-editor/load-guide');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
 vi.mock('./publish-checks/lookup-problems');
+vi.mock('./landing-redirects/plan-landing-redirect-writes');
 vi.mock('@platform/utils/content-permissions/content-permissions');
 vi.mock('@shinefold/config/content-model');
 vi.mock('@shinefold/db');
@@ -342,6 +345,39 @@ describe(publishGuideAction, () => {
       hasCheckFailed: true,
     });
     expect(contentDocuments.publishContentDocuments).not.toHaveBeenCalled();
+  });
+
+  describe('with redirects planned for its pages', () => {
+    beforeEach(() => {
+      vi.mocked(planLandingRedirectWrites).mockResolvedValue(
+        MOCK_REDIRECT_WRITES,
+      );
+    });
+
+    it('plans them from the pages it publishes and writes them together', async () => {
+      await publish();
+
+      expect(planLandingRedirectWrites).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        [MOCK_TOP, MOCK_PAGE, MOCK_SECTION],
+      );
+      expect(contentDocuments.publishContentDocuments).toHaveBeenCalledWith(
+        MOCK_TENANT_ID,
+        expect.any(Array),
+        MOCK_CONTEXT.membership.userId,
+        MOCK_REDIRECT_WRITES,
+      );
+    });
+
+    it('says the pages were not published when the redirect write fails', async () => {
+      contentDocuments.publishContentDocuments.mockRejectedValue(new Error());
+
+      await expect(publish()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.SERVER_ERROR,
+        hasRedirectFailed: true,
+      });
+      expect(recordAuditEvent).not.toHaveBeenCalled();
+    });
   });
 
   it('answers a server error when loading the guide throws', async () => {

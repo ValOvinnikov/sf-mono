@@ -62,7 +62,9 @@ export const publishListedDocuments = async ({
 
   const { documents, redirects } = published.data;
   await Promise.all(
-    documents.map((document) => revalidatePublished(tenantId, document)),
+    [...documents, ...redirects].map((change) =>
+      revalidatePublished(tenantId, change),
+    ),
   );
   await recordContentPublished(tenantId, { rootId, documents, redirects });
   return okResult(documents.map(({ id, revision }) => ({ id, revision })));

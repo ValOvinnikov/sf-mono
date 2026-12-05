@@ -2,6 +2,7 @@
 
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { planLandingRedirectWrites } from '@platform/server/content/landing-redirects/plan-landing-redirect-writes';
 import { buildContentModelContext } from '@platform/server/content-editor/build-content-model-context';
 import { loadGuide } from '@platform/server/content-editor/load-guide';
 import { changedGuidePages } from '@platform/utils/guide/guide';
@@ -18,6 +19,7 @@ import { holdGuideSets } from './publish-set/hold-guide-sets';
 import { loadGuidePublishSets } from './publish-set/load-guide-publish-sets';
 import {
   listedDocuments,
+  publishedDocuments,
   staleDocumentRefusal,
 } from './publish-set/publish-document-set';
 import { publishListedDocuments } from './publish-set/publish-listed-documents';
@@ -70,6 +72,10 @@ export const publishGuideAction = async (
         userId: membership.userId,
         rootId: guideId,
         listed,
+        redirects: await planLandingRedirectWrites(
+          tenant.id,
+          ready.flatMap(publishedDocuments),
+        ),
       });
       if (!published.ok) return published.error;
     }

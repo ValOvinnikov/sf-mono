@@ -350,6 +350,20 @@ describe(`<${GuideBuilderView.name}/>`, () => {
 
         expect(toast).toBeVisible();
       });
+
+      it('says the pages were not published when a redirect could not be saved', async () => {
+        vi.mocked(publishGuideAction).mockResolvedValue({
+          outcome: ACTION_OUTCOME.SERVER_ERROR,
+          hasRedirectFailed: true,
+        });
+
+        await user.click(publishButton());
+        const toast = await screen.findByText(
+          tEditor('publish.redirectFailed'),
+        );
+
+        expect(toast).toBeVisible();
+      });
     });
   });
 

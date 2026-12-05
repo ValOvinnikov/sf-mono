@@ -401,7 +401,7 @@ describe(publishContentAction, () => {
       );
     });
 
-    it('publishes it with the redirect from its old address and records both', async () => {
+    it('publishes it with the redirect from its old address, records and revalidates both', async () => {
       await publish(CONTENT_SECTION.PAGES);
 
       expect(publishContentDocuments).toHaveBeenCalledExactlyOnceWith(
@@ -421,6 +421,12 @@ describe(publishContentAction, () => {
         MOCK_TENANT_ID,
         expect.objectContaining({ redirects: [MOCK_CREATED_REDIRECT] }),
       );
+      expect(revalidateContent).toHaveBeenCalledWith({
+        tenantId: MOCK_TENANT_ID,
+        operation: SANITY_WEBHOOK_OPERATION.CREATE,
+        before: null,
+        after: MOCK_CREATED_REDIRECT.after,
+      });
     });
 
     it('says the page was not published when the redirect write fails', async () => {
