@@ -16,16 +16,19 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { validateContentDocument } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 
 import { publishModuleAction } from './publish-module-action';
 
+vi.mock('@platform/server/audit/record-audit-event');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
+vi.mock('@platform/utils/content-permissions/content-permissions');
 vi.mock('@shinefold/config/content-model');
 vi.mock('@shinefold/db');
 
@@ -60,6 +63,7 @@ describe(publishModuleAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(validateContentDocument).mockReturnValue([]);
+    vi.mocked(canTakeContentAction).mockReturnValue(true);
     arrangeModuleUsedOn();
   });
 
