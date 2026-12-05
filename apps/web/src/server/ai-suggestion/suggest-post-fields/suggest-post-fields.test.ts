@@ -150,7 +150,7 @@ describe(suggestPostFields, () => {
     });
   });
 
-  it('claims one assist for a topic and tags asked together and keeps it when either is filled', async () => {
+  it('keeps one assist for a topic and tags when either is filled', async () => {
     vi.mocked(writeFieldSuggestions).mockResolvedValue({
       [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC?.id,
       [AI_ASSIST_FIELD.TAGS]: [],
