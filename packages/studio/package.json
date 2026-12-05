@@ -50,7 +50,6 @@
     "@faker-js/faker": "catalog:",
     "@sanity/cli": "^7.7.1",
     "@sanity/client": "^8.17.0",
-    "@sanity/validation": "^6.24.0",
     "@shinefold/eslint-config": "workspace:*",
     "@shinefold/prettier-config": "workspace:*",
     "@shinefold/tsconfig": "workspace:*",

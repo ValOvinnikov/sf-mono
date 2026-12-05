@@ -17,6 +17,17 @@ export type TStarterModuleSlot<
   _type: TModuleKind<TTemplate>;
 };
 
+export type TStarterModuleList<
+  TDocument extends {
+    _id: string;
+    _type: string;
+    modules?: readonly unknown[];
+  },
+  TRequiredField extends keyof TDocument,
+> = Omit<TStarterDocument<TDocument, TRequiredField>, 'modules'> & {
+  modules?: TStarterModuleSlot<TDocument>[];
+};
+
 export type TStarterTemplate<
   TTemplate extends {
     _id: string;
@@ -24,6 +35,4 @@ export type TStarterTemplate<
     title?: string;
     modules?: readonly unknown[];
   },
-> = Omit<TStarterDocument<TTemplate, 'title'>, 'modules'> & {
-  modules?: TStarterModuleSlot<TTemplate>[];
-};
+> = TStarterModuleList<TTemplate, 'title'>;

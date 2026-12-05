@@ -4,8 +4,10 @@ import {
   toAnalyticsDraft,
   withConsentBannerForGoogleAnalytics,
 } from '@platform/utils/analytics-draft/analytics-draft';
+import { env } from '@platform/utils/env/env';
 import { toGrantTarget } from '@platform/utils/grant-target/grant-target';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import { toPricingPageUrl } from '@platform/utils/pricing-page-url/pricing-page-url';
 import {
   clampToEntitlement,
   withComingSoonOff,
@@ -23,13 +25,17 @@ export const FeaturesPageContent = async ({
 }: TFeaturesPageContentProps) => {
   const { id, entitlements, grantedEntitlements, archivedAt } = tenant;
   const entitledCapabilities = entitlements.capabilities;
-  const [{ values, savedAt }, storedAnalytics] = await Promise.all([
-    getSettingsFeaturesOrDefaults(id),
-    queries.tenantAnalytics.getStoredTenantAnalytics(id),
-  ]);
+  const [{ values, savedAt }, storedAnalytics, aiAssistanceMode, assistsUsed] =
+    await Promise.all([
+      getSettingsFeaturesOrDefaults(id),
+      queries.tenantAnalytics.getStoredTenantAnalytics(id),
+      queries.settingsFeatures.getAiAssistanceMode(id),
+      queries.aiAssists.countAiAssistsThisMonth(id),
+    ]);
   const storedValues = {
     ...withComingSoonOff(clampToEntitlement(values, entitledCapabilities)),
     ...toAnalyticsDraft(storedAnalytics),
+    aiAssistanceMode,
   };
   const initialValues = entitlements.hasOwnAnalytics
     ? withConsentBannerForGoogleAnalytics(storedValues)
@@ -38,12 +44,21 @@ export const FeaturesPageContent = async ({
   return (
     <FeaturesSettings
       tenantId={id}
-      entitledCapabilities={entitledCapabilities}
+      entitlements={entitlements}
       grants={{
         target: toGrantTarget(tenant, canGrantEntitlements),
         granted: grantedEntitlements.capabilities,
       }}
-      hasOwnAnalytics={entitlements.hasOwnAnalytics}
+      aiAssistance={{
+        assists: {
+          used: assistsUsed,
+          allowance: entitlements.aiAssistsPerMonth,
+        },
+        plansHref: toPricingPageUrl({
+          marketingSiteUrl: env.MARKETING_SITE_URL,
+          rootDomain: env.TENANT_ROOT_DOMAIN,
+        }),
+      }}
       initialValues={initialValues}
       savedAt={savedAt}
       archivedAt={archivedAt}

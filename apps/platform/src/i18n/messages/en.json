@@ -1323,6 +1323,7 @@
     "emailLogoTypeUnsupported": "Choose a PNG, JPEG, or GIF image.",
     "mediaTypeUnsupported": "Choose a JPEG, PNG, WebP, AVIF, GIF or SVG image.",
     "storageFull": "Your storage is full. Delete images you don't use, or move to a bigger plan.",
+    "notEnoughStorage": "Only {left} of storage is left, which isn't enough for this file. Delete images you don't use, or move to a bigger plan.",
     "uploadNotOurs": "That upload couldn't be found. Try again.",
     "uploadFailed": "Couldn't upload the {kind, select, favicon {favicon} logoDark {logo for dark mode} other {logo}} — try again.",
     "removeFailed": "Couldn't remove the {kind, select, favicon {favicon} logoDark {logo for dark mode} other {logo}} — try again."
@@ -1965,6 +1966,31 @@
     "analyticsIdInvalid": {
       "GOOGLE_ANALYTICS": "Enter a measurement ID: G- followed by capital letters and numbers, like G-A1B2C3D4E5.",
       "PLAUSIBLE": "Enter a domain on its own, without https:// or a path, like example.com."
+    },
+    "aiAssistance": {
+      "title": "AI assistance",
+      "description": "AI can suggest the routine text of a post. Everything it writes is a suggestion you can change, and every field can be filled in by hand.",
+      "modeLabel": {
+        "AUTOMATIC": "Automatic",
+        "ON_REQUEST": "On request",
+        "OFF": "Off"
+      },
+      "modeDescription": {
+        "AUTOMATIC": "Fills the fields you left empty when a post publishes. You see the list first, and can review the result afterwards.",
+        "ON_REQUEST": "A Suggest button sits beside each field AI can fill. Nothing is written until you press it.",
+        "OFF": "No AI buttons anywhere, and none of your content is sent to AI."
+      },
+      "rulesLabel": "What AI assistance does and does not do",
+      "rules": {
+        "fillsEmpty": "Fills empty fields only. It never changes what a person wrote.",
+        "marksSuggested": "Marks what it filled as Suggested until someone keeps or edits it.",
+        "covers": "Covers the introduction, meta and social text, image alt text, topic, tags and the post summary."
+      },
+      "countLabel": "AI assists this month",
+      "countLeft": "{left} of {total} left · more on {date}",
+      "meterLabel": "{used} of {total} AI assists used",
+      "countHint": "One assist is one field filled or one summary written.",
+      "plansLink": "See what each plan includes"
     }
   },
   "languagePicker": {
@@ -1978,7 +2004,8 @@
     "postTab": "Post",
     "detailsTab": "Details",
     "moduleTab": "New module",
-    "libraryTab": "From the library"
+    "libraryTab": "From the library",
+    "editLoading": "Loading the page…"
   },
   "languageNames": {
     "EN": "English",
@@ -3163,7 +3190,11 @@
       },
       "templates": {
         "name": "Templates",
-        "description": "The sections every page of one kind shares."
+        "description": "A template is a hero and sections that several pages share. Make as many as you need, then choose one on a page.",
+        "newAction": "New template",
+        "empty": "No templates yet.",
+        "noMatches": "No template matches “{search}”.",
+        "noFilterMatches": "No templates for this kind of page."
       },
       "pages": {
         "name": "Pages",
@@ -3278,6 +3309,7 @@
       "nothingToPublish": "Nothing to publish",
       "problemsTitle": "Fix {count, plural, one {# thing} other {# things}} before publishing",
       "problemLink": "{card} · {field}",
+      "fieldInLanguage": "{field} · {language}",
       "backToEditing": "Back to editing",
       "publishedToast": "Published.",
       "scheduledToast": "Scheduled for {date}.",
@@ -3637,6 +3669,7 @@
     "newKindLabel": "Choose what to create",
     "createFailed": "It couldn’t be created. Try again.",
     "duplicateFailed": "It couldn’t be duplicated. Try again.",
+    "renameFailed": "Couldn’t rename it. Try again.",
     "startPostFailed": "Couldn’t start a post. Try again.",
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
@@ -3697,6 +3730,8 @@
     "columnItem": "Item",
     "columnKind": "Kind",
     "kindImage": "Image",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Images in Trash use {size} of your storage.",
     "columnDeleted": "Deleted",
     "columnKeptFor": "Kept for",
     "columnActions": "Actions",
@@ -3818,6 +3853,37 @@
     "usedOnTemplate": "Template: {title}",
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "notUsed": "Not used"
+  },
+  "templateList": {
+    "columnTemplate": "Template",
+    "columnUsedFor": "Used for",
+    "columnUsedBy": "Used by",
+    "allKinds": "All kinds of page",
+    "searchPlaceholder": "Search templates",
+    "notUsed": "Not used yet",
+    "count": "{count, plural, one {# template} other {# templates}}",
+    "onlyOfKind": "The only template for {kindPlural}.",
+    "rename": {
+      "action": "Rename",
+      "title": "Rename template",
+      "nameLabel": "Name",
+      "save": "Save",
+      "saving": "Saving",
+      "cancel": "Cancel"
+    },
+    "new": {
+      "title": "New template",
+      "nameLabel": "Name",
+      "usedForLabel": "Used for",
+      "startLabel": "Start from",
+      "blank": "Blank",
+      "blankDetail": "No hero and no sections yet.",
+      "copyOf": "A copy of {title}",
+      "copyDetail": "Its hero and sections, yours to change.",
+      "createAction": "Create template",
+      "cancel": "Cancel",
+      "close": "Close"
+    }
   },
   "moduleEditor": {
     "notUsedYet": "Not used on any page yet.",

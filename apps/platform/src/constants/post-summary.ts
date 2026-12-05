@@ -37,6 +37,7 @@ export const POST_SUMMARY_REFUSAL = {
   ...CONTENT_DOCUMENT_REFUSAL,
   NOT_LIVE: 'NOT_LIVE',
   ALLOWANCE_USED: 'ALLOWANCE_USED',
+  AI_OFF: 'AI_OFF',
 } as const;
 
 export type TPostSummaryRefusal = TValueOf<typeof POST_SUMMARY_REFUSAL>;

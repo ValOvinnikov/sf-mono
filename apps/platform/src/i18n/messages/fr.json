@@ -1323,6 +1323,7 @@
     "emailLogoTypeUnsupported": "Choisissez une image PNG, JPEG ou GIF.",
     "mediaTypeUnsupported": "Choisissez une image JPEG, PNG, WebP, AVIF, GIF ou SVG.",
     "storageFull": "Votre stockage est plein. Supprimez les images que vous n'utilisez pas, ou passez à une offre supérieure.",
+    "notEnoughStorage": "Il ne reste que {left} de stockage, ce qui ne suffit pas pour ce fichier. Supprimez les images que vous n'utilisez pas, ou passez à une offre supérieure.",
     "uploadNotOurs": "Ce téléversement est introuvable. Réessayez.",
     "uploadFailed": "Impossible d'importer {kind, select, favicon {le favicon} logoDark {le logo pour le mode sombre} other {le logo}} — veuillez réessayer.",
     "removeFailed": "Impossible de supprimer {kind, select, favicon {le favicon} logoDark {le logo pour le mode sombre} other {le logo}} — veuillez réessayer."
@@ -1965,6 +1966,31 @@
     "analyticsIdInvalid": {
       "GOOGLE_ANALYTICS": "Saisissez un ID de mesure : G- suivi de majuscules et de chiffres, par exemple G-A1B2C3D4E5.",
       "PLAUSIBLE": "Saisissez un domaine seul, sans https:// ni chemin, par exemple example.com."
+    },
+    "aiAssistance": {
+      "title": "Assistance IA",
+      "description": "L’IA peut suggérer le texte courant d’un article. Tout ce qu’elle écrit est une suggestion que vous pouvez modifier, et chaque champ peut être rempli à la main.",
+      "modeLabel": {
+        "AUTOMATIC": "Automatique",
+        "ON_REQUEST": "Sur demande",
+        "OFF": "Désactivée"
+      },
+      "modeDescription": {
+        "AUTOMATIC": "Remplit les champs laissés vides lors de la publication d’un article. Vous voyez la liste avant, et pouvez vérifier le résultat ensuite.",
+        "ON_REQUEST": "Un bouton Suggérer se trouve à côté de chaque champ que l’IA peut remplir. Rien n’est écrit tant que vous ne l’avez pas actionné.",
+        "OFF": "Aucun bouton IA nulle part, et aucun de vos contenus n’est envoyé à l’IA."
+      },
+      "rulesLabel": "Ce que fait et ne fait pas l’assistance IA",
+      "rules": {
+        "fillsEmpty": "Ne remplit que les champs vides. Elle ne modifie jamais ce qu’une personne a écrit.",
+        "marksSuggested": "Marque ce qu’elle a rempli comme Suggéré jusqu’à ce que quelqu’un le conserve ou le modifie.",
+        "covers": "Couvre l’introduction, les textes méta et réseaux sociaux, le texte alternatif des images, le sujet, les étiquettes et le résumé de l’article."
+      },
+      "countLabel": "Assistances IA ce mois-ci",
+      "countLeft": "{left} sur {total} restantes · d’autres le {date}",
+      "meterLabel": "{used} sur {total} assistances IA utilisées",
+      "countHint": "Une assistance correspond à un champ rempli ou à un résumé rédigé.",
+      "plansLink": "Voir ce que comprend chaque formule"
     }
   },
   "languagePicker": {
@@ -1978,7 +2004,8 @@
     "postTab": "Article",
     "detailsTab": "Détails",
     "moduleTab": "Nouveau module",
-    "libraryTab": "Depuis la bibliothèque"
+    "libraryTab": "Depuis la bibliothèque",
+    "editLoading": "Chargement de la page…"
   },
   "languageNames": {
     "EN": "Anglais",
@@ -3163,7 +3190,11 @@
       },
       "templates": {
         "name": "Modèles",
-        "description": "Les sections que partagent toutes les pages d’un même type."
+        "description": "Un modèle est un hero et des sections que plusieurs pages partagent. Créez-en autant que nécessaire, puis choisissez-en un sur chaque page.",
+        "newAction": "Nouveau modèle",
+        "empty": "Aucun modèle pour l’instant.",
+        "noMatches": "Aucun modèle ne correspond à « {search} ».",
+        "noFilterMatches": "Aucun modèle pour ce type de page."
       },
       "pages": {
         "name": "Pages",
@@ -3278,6 +3309,7 @@
       "nothingToPublish": "Rien à publier",
       "problemsTitle": "Corrigez {count, plural, one {# point} other {# points}} avant de publier",
       "problemLink": "{card} · {field}",
+      "fieldInLanguage": "{field} · {language}",
       "backToEditing": "Retour à l’édition",
       "publishedToast": "Publié.",
       "scheduledToast": "Planifié pour le {date}.",
@@ -3637,6 +3669,7 @@
     "newKindLabel": "Choisir quoi créer",
     "createFailed": "La création a échoué. Réessayez.",
     "duplicateFailed": "La duplication a échoué. Réessayez.",
+    "renameFailed": "Impossible de le renommer. Réessayez.",
     "startPostFailed": "Impossible de commencer l’article. Réessayez.",
     "refusal": {
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
@@ -3697,6 +3730,8 @@
     "columnItem": "Élément",
     "columnKind": "Type",
     "kindImage": "Image",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Les images de la corbeille occupent {size} de votre stockage.",
     "columnDeleted": "Supprimé",
     "columnKeptFor": "Conservé",
     "columnActions": "Actions",
@@ -3818,6 +3853,37 @@
     "usedOnTemplate": "Modèle : {title}",
     "pageCount": "{count, plural, one {# page} other {# pages}}",
     "notUsed": "Non utilisé"
+  },
+  "templateList": {
+    "columnTemplate": "Modèle",
+    "columnUsedFor": "Utilisé pour",
+    "columnUsedBy": "Utilisé par",
+    "allKinds": "Tous les types de page",
+    "searchPlaceholder": "Rechercher des modèles",
+    "notUsed": "Pas encore utilisé",
+    "count": "{count, plural, one {# modèle} other {# modèles}}",
+    "onlyOfKind": "Le seul modèle pour les {kindPlural}.",
+    "rename": {
+      "action": "Renommer",
+      "title": "Renommer le modèle",
+      "nameLabel": "Nom",
+      "save": "Enregistrer",
+      "saving": "Enregistrement",
+      "cancel": "Annuler"
+    },
+    "new": {
+      "title": "Nouveau modèle",
+      "nameLabel": "Nom",
+      "usedForLabel": "Utilisé pour",
+      "startLabel": "Partir de",
+      "blank": "Vide",
+      "blankDetail": "Pas encore de hero ni de sections.",
+      "copyOf": "Une copie de {title}",
+      "copyDetail": "Son hero et ses sections, à modifier librement.",
+      "createAction": "Créer le modèle",
+      "cancel": "Annuler",
+      "close": "Fermer"
+    }
   },
   "moduleEditor": {
     "notUsedYet": "Utilisé sur aucune page pour l’instant.",

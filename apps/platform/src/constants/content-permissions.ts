@@ -40,6 +40,11 @@ export const CONTENT_ACTION = {
 
 export type TContentAction = TValueOf<typeof CONTENT_ACTION>;
 
+export const ARCHIVED_REFUSED_ACTIONS: readonly TContentAction[] = [
+  CONTENT_ACTION.CREATE,
+  CONTENT_ACTION.DUPLICATE,
+];
+
 export const PAGE_OWNER_ONLY_ACTIONS: readonly TContentAction[] = [
   CONTENT_ACTION.UNPUBLISH,
   CONTENT_ACTION.MOVE_TO_TRASH,

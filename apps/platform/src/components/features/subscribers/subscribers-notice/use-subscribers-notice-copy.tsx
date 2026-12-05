@@ -1,11 +1,11 @@
 import { SUBSCRIBERS_NOTICE } from '@platform/constants/subscribers';
 import type { TSubscribersPageData } from '@platform/server/subscribers/load-subscribers-page';
+import { allowanceResetsOn } from '@platform/utils/allowance-resets-on/allowance-resets-on';
 import {
   DAY_MONTH_LONG_UTC,
   DAY_MONTH_SHORT_UTC,
 } from '@platform/utils/date-format-options/date-format-options';
 import type { TMaybeUndefined } from '@shinefold/config';
-import { utcNextMonthStart } from '@shinefold/utils/date';
 import { isUndefined } from '@shinefold/utils/primitives';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
@@ -31,10 +31,7 @@ export const useSubscribersNoticeCopy = ({
   const t = useTranslations('subscribersPage.notices');
   const format = useFormatter();
   const { wide, narrow, lead } = subscribersNoticeVariants();
-  const resetsOn = format.dateTime(
-    utcNextMonthStart(new Date()),
-    DAY_MONTH_LONG_UTC,
-  );
+  const resetsOn = allowanceResetsOn(format);
   const { postTitle, postPublishedAt } = skippedPost ?? {};
   const post =
     postTitle && postPublishedAt

@@ -1323,6 +1323,7 @@
     "emailLogoTypeUnsupported": "Kies een PNG-, JPEG- of GIF-afbeelding.",
     "mediaTypeUnsupported": "Kies een JPEG-, PNG-, WebP-, AVIF-, GIF- of SVG-afbeelding.",
     "storageFull": "Je opslag is vol. Verwijder afbeeldingen die je niet gebruikt, of stap over op een groter abonnement.",
+    "notEnoughStorage": "Er is nog maar {left} opslag over, te weinig voor dit bestand. Verwijder afbeeldingen die je niet gebruikt, of stap over op een groter abonnement.",
     "uploadNotOurs": "Die upload is niet gevonden. Probeer het opnieuw.",
     "uploadFailed": "{kind, select, favicon {Het favicon} logoDark {Het logo voor donkere modus} other {Het logo}} kon niet worden geüpload — probeer het opnieuw.",
     "removeFailed": "{kind, select, favicon {Het favicon} logoDark {Het logo voor donkere modus} other {Het logo}} kon niet worden verwijderd — probeer het opnieuw."
@@ -1965,6 +1966,31 @@
     "analyticsIdInvalid": {
       "GOOGLE_ANALYTICS": "Voer een metings-ID in: G- gevolgd door hoofdletters en cijfers, zoals G-A1B2C3D4E5.",
       "PLAUSIBLE": "Voer alleen een domein in, zonder https:// of pad, zoals example.com."
+    },
+    "aiAssistance": {
+      "title": "AI-hulp",
+      "description": "AI kan de routinetekst van een bericht voorstellen. Alles wat het schrijft is een voorstel dat je kunt aanpassen, en elk veld kun je zelf invullen.",
+      "modeLabel": {
+        "AUTOMATIC": "Automatisch",
+        "ON_REQUEST": "Op verzoek",
+        "OFF": "Uit"
+      },
+      "modeDescription": {
+        "AUTOMATIC": "Vult de velden die je leeg liet wanneer een bericht wordt gepubliceerd. Je ziet de lijst vooraf en kunt het resultaat achteraf nakijken.",
+        "ON_REQUEST": "Naast elk veld dat AI kan invullen staat een knop Voorstellen. Er wordt niets geschreven tot je erop drukt.",
+        "OFF": "Nergens AI-knoppen, en niets van je inhoud wordt naar AI gestuurd."
+      },
+      "rulesLabel": "Wat AI-hulp wel en niet doet",
+      "rules": {
+        "fillsEmpty": "Vult alleen lege velden. Wat iemand heeft geschreven, verandert het nooit.",
+        "marksSuggested": "Markeert wat het heeft ingevuld als Voorgesteld tot iemand het houdt of bewerkt.",
+        "covers": "Omvat de inleiding, meta- en socialeteksten, alt-tekst van afbeeldingen, onderwerp, tags en de samenvatting van het bericht."
+      },
+      "countLabel": "AI-hulp deze maand",
+      "countLeft": "{left} van {total} over · meer op {date}",
+      "meterLabel": "{used} van {total} keer AI-hulp gebruikt",
+      "countHint": "Eén keer hulp is één ingevuld veld of één geschreven samenvatting.",
+      "plansLink": "Bekijk wat elk abonnement bevat"
     }
   },
   "languagePicker": {
@@ -1978,7 +2004,8 @@
     "postTab": "Bericht",
     "detailsTab": "Details",
     "moduleTab": "Nieuwe module",
-    "libraryTab": "Uit de bibliotheek"
+    "libraryTab": "Uit de bibliotheek",
+    "editLoading": "Pagina laden…"
   },
   "languageNames": {
     "EN": "Engels",
@@ -3163,7 +3190,11 @@
       },
       "templates": {
         "name": "Sjablonen",
-        "description": "De secties die alle pagina’s van één soort delen."
+        "description": "Een sjabloon is een hero met secties die meerdere pagina’s delen. Maak er zoveel als je nodig hebt en kies er daarna een op een pagina.",
+        "newAction": "Nieuw sjabloon",
+        "empty": "Nog geen sjablonen.",
+        "noMatches": "Geen sjabloon past bij ‘{search}’.",
+        "noFilterMatches": "Geen sjablonen voor deze soort pagina."
       },
       "pages": {
         "name": "Pagina’s",
@@ -3278,6 +3309,7 @@
       "nothingToPublish": "Niets te publiceren",
       "problemsTitle": "Los {count, plural, one {# punt} other {# punten}} op voor het publiceren",
       "problemLink": "{card} · {field}",
+      "fieldInLanguage": "{field} · {language}",
       "backToEditing": "Terug naar bewerken",
       "publishedToast": "Gepubliceerd.",
       "scheduledToast": "Ingepland voor {date}.",
@@ -3637,6 +3669,7 @@
     "newKindLabel": "Kies wat je wilt maken",
     "createFailed": "Dit kon niet worden gemaakt. Probeer het opnieuw.",
     "duplicateFailed": "Dit kon niet worden gedupliceerd. Probeer het opnieuw.",
+    "renameFailed": "De naam kon niet worden gewijzigd. Probeer het opnieuw.",
     "startPostFailed": "Er kon geen bericht worden gestart. Probeer het opnieuw.",
     "refusal": {
       "NOT_FOUND": "Dit bestaat niet meer. Laad de pagina opnieuw.",
@@ -3697,6 +3730,8 @@
     "columnItem": "Item",
     "columnKind": "Soort",
     "kindImage": "Afbeelding",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Afbeeldingen in de prullenbak gebruiken {size} van je opslag.",
     "columnDeleted": "Verwijderd",
     "columnKeptFor": "Bewaard",
     "columnActions": "Acties",
@@ -3818,6 +3853,37 @@
     "usedOnTemplate": "Sjabloon: {title}",
     "pageCount": "{count, plural, one {# pagina} other {# pagina’s}}",
     "notUsed": "Niet gebruikt"
+  },
+  "templateList": {
+    "columnTemplate": "Sjabloon",
+    "columnUsedFor": "Gebruikt voor",
+    "columnUsedBy": "Gebruikt door",
+    "allKinds": "Alle soorten pagina’s",
+    "searchPlaceholder": "Sjablonen zoeken",
+    "notUsed": "Nog niet gebruikt",
+    "count": "{count, plural, one {# sjabloon} other {# sjablonen}}",
+    "onlyOfKind": "Het enige sjabloon voor {kindPlural}.",
+    "rename": {
+      "action": "Naam wijzigen",
+      "title": "Naam van sjabloon wijzigen",
+      "nameLabel": "Naam",
+      "save": "Opslaan",
+      "saving": "Bezig met opslaan",
+      "cancel": "Annuleren"
+    },
+    "new": {
+      "title": "Nieuw sjabloon",
+      "nameLabel": "Naam",
+      "usedForLabel": "Gebruikt voor",
+      "startLabel": "Beginnen met",
+      "blank": "Leeg",
+      "blankDetail": "Nog geen hero en geen secties.",
+      "copyOf": "Een kopie van {title}",
+      "copyDetail": "De hero en secties ervan, om zelf aan te passen.",
+      "createAction": "Sjabloon maken",
+      "cancel": "Annuleren",
+      "close": "Sluiten"
+    }
   },
   "moduleEditor": {
     "notUsedYet": "Nog op geen enkele pagina gebruikt.",

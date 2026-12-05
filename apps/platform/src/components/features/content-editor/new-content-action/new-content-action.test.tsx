@@ -1,4 +1,5 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
 import { createContentDocumentAction } from '@platform/server/content/create-content-document-action';
 import { createGuideAction } from '@platform/server/content/create-guide-action';
 import { linkAuthorAction } from '@platform/server/content/link-author-action';
@@ -15,7 +16,11 @@ import {
   mockContentListTarget,
 } from '@platform/testing/content-editor/list-fixtures';
 import { MOCK_PAGE_TREE_PATH } from '@platform/testing/content-editor/page-tree-fixtures';
-import { customRender, screen } from '@platform/testing/custom-render';
+import {
+  customRender,
+  renderWithIntl,
+  screen,
+} from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
@@ -82,6 +87,18 @@ describe(`<${NewContentAction.name}/>`, () => {
       POST_PAGE_TYPE,
       { language: undefined },
     );
+  });
+
+  it('offers nothing to create on an archived site', () => {
+    renderWithIntl(
+      <ContentViewerProvider value={{ canManage: true, isArchived: true }}>
+        <NewContentAction target={MOCK_POSTS_LIST_TARGET} />
+      </ContentViewerProvider>,
+    );
+
+    const newPost = screen.queryByRole('button', { name: NEW_POST });
+
+    expect(newPost).not.toBeInTheDocument();
   });
 
   it('says the site holds as many pages and posts as it can, and opens nothing', async () => {

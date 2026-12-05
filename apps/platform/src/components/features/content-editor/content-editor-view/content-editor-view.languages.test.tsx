@@ -42,13 +42,14 @@ vi.mock('@platform/i18n/navigation');
 const PUBLISH = messages.contentEditor.publish.publishAction;
 const { EN, NL } = LOCALE_ISO_CODES;
 const languagesFaker = createMockFaker(8514);
-const LABEL_PROBLEM_LINK = makeEnTranslator('contentEditor.publish')(
-  'problemLink',
-  {
-    card: messages.contentModel.link.title,
+const tPublish = makeEnTranslator('contentEditor.publish');
+const DUTCH_LABEL_PROBLEM_LINK = tPublish('problemLink', {
+  card: messages.contentModel.link.title,
+  field: tPublish('fieldInLanguage', {
     field: messages.contentModel.link.fields.label.label,
-  },
-);
+    language: messages.languageNames.NL,
+  }),
+});
 
 const setup = (state = mockContentLanguageState()) =>
   renderInContentLanguage(
@@ -89,7 +90,7 @@ describe(`<${ContentEditorView.name}/> in a site with more than one language`, (
       user = userEvent.setup();
     });
 
-    it('switches to the language a publish problem is in before revealing its field', async () => {
+    it('names a problem’s language and switches to it before revealing it', async () => {
       const router = mockLocaleRouter();
       const publishContent = mockPublishContent();
       publishContent.mockResolvedValueOnce({
@@ -116,6 +117,10 @@ describe(`<${ContentEditorView.name}/> in a site with more than one language`, (
             }),
           })}
           actions={{ ...props.actions, publishContent }}
+          setup={{
+            ...props.setup,
+            context: { ...props.setup.context, liveLanguages: [EN, NL] },
+          }}
         />,
         mockContentLanguageState(),
       );
@@ -123,7 +128,7 @@ describe(`<${ContentEditorView.name}/> in a site with more than one language`, (
       const [publish] = screen.getAllByRole('button', { name: PUBLISH });
       await user.click(publish!);
       const problemLink = await screen.findByRole('button', {
-        name: LABEL_PROBLEM_LINK,
+        name: DUTCH_LABEL_PROBLEM_LINK,
       });
       await user.click(problemLink);
 

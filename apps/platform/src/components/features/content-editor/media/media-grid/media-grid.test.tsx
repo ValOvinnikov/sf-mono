@@ -36,6 +36,7 @@ const t = makeEnTranslator('contentEditor.media');
 const MOCK_PROGRESS_PERCENT = 62;
 const MOCK_FILES_DRAG = { files: [], types: ['Files'] };
 const MOCK_REFUSAL = makeEnTranslator('uploadErrors')('storageFull');
+const MOCK_OTHER_FILENAME = `other-${MOCK_MEDIA_FILENAME}`;
 const DROP_TILE_NAME = new RegExp(t('dropTitle'));
 const MOCK_LIST_QUERY = mockMediaListQuery();
 const MOCK_TILES = [mockMediaGridTile(), mockMediaGridTile()];
@@ -369,6 +370,42 @@ describe(`<${MediaGrid.name}/>`, () => {
     );
 
     expect(announcement).toBeInTheDocument();
+  });
+
+  it('announces only the upload that settled last', () => {
+    const other = mockUploadItem({
+      id: MOCK_OTHER_FILENAME,
+      name: MOCK_OTHER_FILENAME,
+    });
+    const view = setup({
+      upload: mockUpload({
+        uploads: [
+          { ...other, phase: MEDIA_UPLOAD_PHASE.DONE },
+          mockUploadItem(),
+        ],
+      }),
+    });
+
+    view.rerender(
+      <MediaGrid
+        {...MOCK_GRID_PROPS}
+        upload={mockUpload({
+          uploads: [
+            { ...other, phase: MEDIA_UPLOAD_PHASE.DONE },
+            mockUploadItem({ phase: MEDIA_UPLOAD_PHASE.DONE }),
+          ],
+        })}
+      />,
+    );
+    const latest = screen.getByText(
+      t('uploaded', { filename: MOCK_MEDIA_FILENAME }),
+    );
+    const earlier = screen.queryByText(
+      t('uploaded', { filename: MOCK_OTHER_FILENAME }),
+    );
+
+    expect(latest).toBeInTheDocument();
+    expect(earlier).not.toBeInTheDocument();
   });
 
   it('says the library is empty and keeps the drop tile', () => {

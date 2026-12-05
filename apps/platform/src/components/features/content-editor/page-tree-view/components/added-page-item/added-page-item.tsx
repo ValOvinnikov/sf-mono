@@ -92,10 +92,7 @@ export const AddedPageItem = ({
                     section: CONTENT_SECTION.PAGES,
                     listPath,
                   }}
-                  documentId={id}
-                  type={type}
-                  title={title}
-                  status={status}
+                  document={{ id, type, title, status }}
                 >
                   {isGuide && (
                     <Menu.LinkItem

@@ -207,7 +207,7 @@ describe(useMediaUpload, () => {
       holdUploads();
     });
 
-    it('refuses the files that would pass the storage left', () => {
+    it('refuses the files that would pass the storage left, saying how much is left', () => {
       uploadFiles([
         mockImage(MOCK_UPLOAD_LIMIT_BYTES),
         mockImage(MOCK_UPLOAD_LIMIT_BYTES),
@@ -223,8 +223,12 @@ describe(useMediaUpload, () => {
         { refusal: undefined, refusalReason: undefined },
         { refusal: undefined, refusalReason: undefined },
         {
-          refusal: t('storageFull'),
-          refusalReason: UPLOAD_REFUSAL.STORAGE_FULL,
+          refusal: t('notEnoughStorage', {
+            left: formatByteSize(
+              MOCK_REMAINING_BYTES - 2 * MOCK_UPLOAD_LIMIT_BYTES,
+            ),
+          }),
+          refusalReason: UPLOAD_REFUSAL.NOT_ENOUGH_STORAGE,
         },
       ]);
     });

@@ -34,7 +34,7 @@ export const BooleanField = ({
     >
       <Switch
         aria={{ label, describedBy, controls }}
-        isChecked={isOn}
+        isChecked={isOn && !lockReason}
         onCheckedChange={onChange}
         isLocked={isReadOnly || Boolean(lockReason)}
         labels={{ on: t('switchOn'), off: t('switchOff') }}

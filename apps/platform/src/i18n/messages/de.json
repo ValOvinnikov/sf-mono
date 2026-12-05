@@ -1323,6 +1323,7 @@
     "emailLogoTypeUnsupported": "Wähle ein PNG-, JPEG- oder GIF-Bild.",
     "mediaTypeUnsupported": "Wähle ein JPEG-, PNG-, WebP-, AVIF-, GIF- oder SVG-Bild.",
     "storageFull": "Dein Speicher ist voll. Lösche Bilder, die du nicht verwendest, oder wechsle zu einem größeren Tarif.",
+    "notEnoughStorage": "Es sind nur noch {left} Speicher frei – zu wenig für diese Datei. Lösche Bilder, die du nicht verwendest, oder wechsle zu einem größeren Tarif.",
     "uploadNotOurs": "Dieser Upload wurde nicht gefunden. Versuche es erneut.",
     "uploadFailed": "{kind, select, favicon {Das Favicon} logoDark {Das Logo für den Dunkelmodus} other {Das Logo}} konnte nicht hochgeladen werden — bitte erneut versuchen.",
     "removeFailed": "{kind, select, favicon {Das Favicon} logoDark {Das Logo für den Dunkelmodus} other {Das Logo}} konnte nicht entfernt werden — bitte erneut versuchen."
@@ -1965,6 +1966,31 @@
     "analyticsIdInvalid": {
       "GOOGLE_ANALYTICS": "Gib eine Mess-ID ein: G- gefolgt von Großbuchstaben und Ziffern, zum Beispiel G-A1B2C3D4E5.",
       "PLAUSIBLE": "Gib nur eine Domain ein, ohne https:// oder Pfad, zum Beispiel example.com."
+    },
+    "aiAssistance": {
+      "title": "KI-Unterstützung",
+      "description": "KI kann die Routinetexte eines Beitrags vorschlagen. Alles, was sie schreibt, ist ein Vorschlag, den du ändern kannst, und jedes Feld lässt sich von Hand ausfüllen.",
+      "modeLabel": {
+        "AUTOMATIC": "Automatisch",
+        "ON_REQUEST": "Auf Anfrage",
+        "OFF": "Aus"
+      },
+      "modeDescription": {
+        "AUTOMATIC": "Füllt die Felder, die du leer gelassen hast, wenn ein Beitrag veröffentlicht wird. Du siehst die Liste vorher und kannst das Ergebnis danach prüfen.",
+        "ON_REQUEST": "Neben jedem Feld, das KI ausfüllen kann, steht eine Schaltfläche „Vorschlagen“. Es wird nichts geschrieben, bis du sie drückst.",
+        "OFF": "Nirgends KI-Schaltflächen, und keiner deiner Inhalte wird an KI gesendet."
+      },
+      "rulesLabel": "Was KI-Unterstützung tut und was nicht",
+      "rules": {
+        "fillsEmpty": "Füllt nur leere Felder. Was eine Person geschrieben hat, ändert sie nie.",
+        "marksSuggested": "Markiert, was sie ausgefüllt hat, als Vorgeschlagen, bis jemand es behält oder bearbeitet.",
+        "covers": "Umfasst Einleitung, Meta- und Social-Texte, Alternativtexte für Bilder, Thema, Tags und die Beitragszusammenfassung."
+      },
+      "countLabel": "KI-Hilfen diesen Monat",
+      "countLeft": "{left} von {total} übrig · mehr am {date}",
+      "meterLabel": "{used} von {total} KI-Hilfen verbraucht",
+      "countHint": "Eine Hilfe ist ein ausgefülltes Feld oder eine geschriebene Zusammenfassung.",
+      "plansLink": "Sieh dir an, was jeder Tarif enthält"
     }
   },
   "languagePicker": {
@@ -1978,7 +2004,8 @@
     "postTab": "Beitrag",
     "detailsTab": "Details",
     "moduleTab": "Neues Modul",
-    "libraryTab": "Aus der Bibliothek"
+    "libraryTab": "Aus der Bibliothek",
+    "editLoading": "Seite wird geladen…"
   },
   "languageNames": {
     "EN": "Englisch",
@@ -3163,7 +3190,11 @@
       },
       "templates": {
         "name": "Vorlagen",
-        "description": "Die Abschnitte, die alle Seiten einer Art teilen."
+        "description": "Eine Vorlage ist ein Hero mit Abschnitten, den mehrere Seiten teilen. Lege so viele an, wie du brauchst, und wähle dann auf einer Seite eine aus.",
+        "newAction": "Neue Vorlage",
+        "empty": "Noch keine Vorlagen.",
+        "noMatches": "Keine Vorlage passt zu „{search}“.",
+        "noFilterMatches": "Keine Vorlagen für diese Art von Seite."
       },
       "pages": {
         "name": "Seiten",
@@ -3278,6 +3309,7 @@
       "nothingToPublish": "Nichts zu veröffentlichen",
       "problemsTitle": "Vor dem Veröffentlichen {count, plural, one {# Sache} other {# Sachen}} beheben",
       "problemLink": "{card} · {field}",
+      "fieldInLanguage": "{field} · {language}",
       "backToEditing": "Zurück zum Bearbeiten",
       "publishedToast": "Veröffentlicht.",
       "scheduledToast": "Geplant für {date}.",
@@ -3637,6 +3669,7 @@
     "newKindLabel": "Auswählen, was erstellt wird",
     "createFailed": "Das konnte nicht erstellt werden. Versuche es erneut.",
     "duplicateFailed": "Das konnte nicht dupliziert werden. Versuche es erneut.",
+    "renameFailed": "Umbenennen fehlgeschlagen. Versuch es noch einmal.",
     "startPostFailed": "Der Beitrag konnte nicht angelegt werden. Versuche es erneut.",
     "refusal": {
       "NOT_FOUND": "Das ist nicht mehr vorhanden. Lade die Seite neu.",
@@ -3697,6 +3730,8 @@
     "columnItem": "Eintrag",
     "columnKind": "Art",
     "kindImage": "Bild",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Bilder im Papierkorb belegen {size} deines Speichers.",
     "columnDeleted": "Gelöscht",
     "columnKeptFor": "Aufbewahrt für",
     "columnActions": "Aktionen",
@@ -3818,6 +3853,37 @@
     "usedOnTemplate": "Vorlage: {title}",
     "pageCount": "{count, plural, one {# Seite} other {# Seiten}}",
     "notUsed": "Nicht verwendet"
+  },
+  "templateList": {
+    "columnTemplate": "Vorlage",
+    "columnUsedFor": "Verwendet für",
+    "columnUsedBy": "Verwendet von",
+    "allKinds": "Alle Arten von Seiten",
+    "searchPlaceholder": "Vorlagen durchsuchen",
+    "notUsed": "Noch nicht verwendet",
+    "count": "{count, plural, one {# Vorlage} other {# Vorlagen}}",
+    "onlyOfKind": "Die einzige Vorlage für {kindPlural}.",
+    "rename": {
+      "action": "Umbenennen",
+      "title": "Vorlage umbenennen",
+      "nameLabel": "Name",
+      "save": "Speichern",
+      "saving": "Wird gespeichert",
+      "cancel": "Abbrechen"
+    },
+    "new": {
+      "title": "Neue Vorlage",
+      "nameLabel": "Name",
+      "usedForLabel": "Verwendet für",
+      "startLabel": "Beginnen mit",
+      "blank": "Leer",
+      "blankDetail": "Noch kein Hero und keine Abschnitte.",
+      "copyOf": "Eine Kopie von {title}",
+      "copyDetail": "Ihr Hero und ihre Abschnitte, frei änderbar.",
+      "createAction": "Vorlage erstellen",
+      "cancel": "Abbrechen",
+      "close": "Schließen"
+    }
   },
   "moduleEditor": {
     "notUsedYet": "Noch auf keiner Seite verwendet.",

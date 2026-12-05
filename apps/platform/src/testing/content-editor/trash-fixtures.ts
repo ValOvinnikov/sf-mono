@@ -49,6 +49,7 @@ export const mockContentTrashRow = (
   itemKind: CONTENT_TRASH_ITEM_KIND.DOCUMENT,
   title: MOCK_LINK_TITLE,
   kind: MOCK_TRASH_KIND,
+  sizeBytes: undefined,
   deletedAt: MOCK_TRASH_DELETED_AT,
   deletedByName: MOCK_TRASH_DELETED_BY,
   daysLeft: MOCK_TRASH_DAYS_LEFT,

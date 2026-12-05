@@ -102,6 +102,16 @@ describe(`<${BooleanField.name}/>`, () => {
     expect(toggle).not.toBeChecked();
   });
 
+  it('reads off while locked, since a locked switch has no effect', () => {
+    setup({
+      access: { ...MOCK_FIELD_KIND_ACCESS, lockReason: MOCK_LOCK_REASON },
+    });
+
+    const toggle = screen.getByRole('switch', SWITCH_NAME);
+
+    expect(toggle).not.toBeChecked();
+  });
+
   it('stores off when an unsaved switch that defaults to on is turned off', async () => {
     setup({
       field: field.boolean(MOCK_FIELD_NAME, { default: true }),

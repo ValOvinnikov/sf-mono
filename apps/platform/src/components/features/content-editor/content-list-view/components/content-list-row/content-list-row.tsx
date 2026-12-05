@@ -14,11 +14,16 @@ import type { TPersonLink } from '@platform/server/content/load-person-link';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
 import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
-import { hasLength } from '@shinefold/utils/primitives';
+import { hasLength, isOneOf } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
 import { contentListRowVariants } from './content-list-row-variants';
+
+const SECTIONS_WITHOUT_UPDATED = [
+  CONTENT_SECTION.MODULES,
+  CONTENT_SECTION.TEMPLATES,
+] as const;
 
 export type TContentListRowProps = {
   row: TContentListRow;
@@ -27,6 +32,7 @@ export type TContentListRowProps = {
   personLink?: TPersonLink;
   titleStart?: ReactNode;
   cells?: ReactNode;
+  menu?: ReactNode;
 };
 
 export const ContentListRow = ({
@@ -36,6 +42,7 @@ export const ContentListRow = ({
   personLink,
   titleStart,
   cells,
+  menu,
 }: TContentListRowProps) => {
   const t = useTranslations('contentList');
   const untitled = useUntitledContentTitle();
@@ -54,7 +61,7 @@ export const ContentListRow = ({
   const shownTitle = title ?? untitled(type);
   const hasKind = target.section === CONTENT_SECTION.REUSABLE_BLOCKS;
   const hasTopic = target.section === CONTENT_SECTION.POSTS;
-  const hasUpdated = target.section !== CONTENT_SECTION.MODULES;
+  const hasUpdated = !isOneOf(SECTIONS_WITHOUT_UPDATED, target.section);
   const isLinked = personLink?.linkedPersonId === id;
   const { title: titleClass, muted } = contentListRowVariants();
 
@@ -104,22 +111,21 @@ export const ContentListRow = ({
         </DataTableShell.Cell>
       )}
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.ACTIONS}>
-        <ContentRowMenu
-          target={target}
-          documentId={id}
-          type={type}
-          title={shownTitle}
-          status={status}
-        >
-          {personLink && (
-            <PersonLinkMenuItem
-              tenantId={target.tenantId}
-              personId={id}
-              name={shownTitle}
-              isLinked={isLinked}
-            />
-          )}
-        </ContentRowMenu>
+        {menu ?? (
+          <ContentRowMenu
+            target={target}
+            document={{ id, type, title: shownTitle, status }}
+          >
+            {personLink && (
+              <PersonLinkMenuItem
+                tenantId={target.tenantId}
+                personId={id}
+                name={shownTitle}
+                isLinked={isLinked}
+              />
+            )}
+          </ContentRowMenu>
+        )}
       </DataTableShell.Cell>
     </DataTableShell.Row>
   );

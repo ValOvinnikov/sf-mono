@@ -1,6 +1,6 @@
 # Content editor boards
 
-Static exports of the 18 boards on the content editor canvas,
+Static exports of the 20 boards on the content editor canvas,
 https://claude.ai/artifact/QrRXRvABaRUqUpwTa9psGM. The canvas is where a design
 is agreed; these files are what a session and a script read. Each opens from
 the repo in a browser with no network: styles and the Inter font are inline,
@@ -18,7 +18,9 @@ canvas shows; a 1280 px board is a fluid page and also reflows narrower.
 | [ModulePicker](ModulePicker.html)     | Add section: module glyphs, the picker and the publish dialogs           | 1280px | [#8390], [#8393], [#8396]                   |
 | [PagePhone](PagePhone.html)           | The page editor on a phone                                               | 390px  | [#8390], [#8393], [#8394]                   |
 | [Pages](Pages.html)                   | The Pages tree                                                           | 1280px | [#8393], [#8395]                            |
-| [Templates](Templates.html)           | The template editor                                                      | 1280px | [#8393], [#8396]                            |
+| [Templates](Templates.html)           | The Templates list                                                       | 1280px | [#8993]                                     |
+| [TemplateEditor](TemplateEditor.html) | The template editor                                                      | 1280px | [#8393], [#8396]                            |
+| [TemplateFlows](TemplateFlows.html)   | New template, the refused delete and a page's template field             | 1280px | [#8993]                                     |
 | [SiteParts](SiteParts.html)           | Navigation, Redirects, Trash, the delete dialogs and locked fields       | 1280px | [#8390], [#8392], [#8393], [#8396]          |
 | [ArticleDialogs](ArticleDialogs.html) | The article editor's link dialog, insert menu and table                  | 1280px | [#8391], [#8392]                            |
 | [SectionNav](SectionNav.html)         | A guide in New page, in the Pages tree and in the page editor            | 1280px | [#8393]                                     |
@@ -66,3 +68,4 @@ To re-export one:
 [#8909]: https://github.com/ValOvinnikov/sf-mono/issues/8909
 [#8910]: https://github.com/ValOvinnikov/sf-mono/issues/8910
 [#8911]: https://github.com/ValOvinnikov/sf-mono/issues/8911
+[#8993]: https://github.com/ValOvinnikov/sf-mono/issues/8993

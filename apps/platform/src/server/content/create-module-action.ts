@@ -10,6 +10,7 @@ import { buildContentModelContext } from '@platform/server/content-editor/build-
 import { moduleTypeLock } from '@platform/utils/content-field-lock/content-field-lock';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
+import { contentTitleSchema } from '@platform/utils/content-title-schema/content-title-schema';
 import { findModuleType } from '@platform/utils/module-kind-groups/module-kind-groups';
 import { ACTION_OUTCOME, type TOutcome } from '@shinefold/config';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
@@ -21,16 +22,9 @@ import { buildNewKindDocument } from './build-new-kind-document';
 import { admitContentDocumentAction } from './content-document-action-input';
 import { saveNewContentDocument } from './save-new-content-document';
 
-const MAX_PAGE_TITLE_LENGTH = 200;
-
 const createModuleInputSchema = z.object({
   type: z.string().min(1),
-  pageTitle: z
-    .string()
-    .trim()
-    .min(1)
-    .transform((title) => title.slice(0, MAX_PAGE_TITLE_LENGTH))
-    .optional(),
+  pageTitle: contentTitleSchema.optional(),
 });
 
 type TCreateModuleInput = z.input<typeof createModuleInputSchema>;

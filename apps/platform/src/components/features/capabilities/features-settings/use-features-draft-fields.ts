@@ -33,5 +33,11 @@ export const useFeaturesDraftFields =
         label: t('analyticsIdDraftLabel'),
         display: ({ analyticsId }) => analyticsId || t('analyticsIdEmpty'),
       },
+      {
+        id: 'aiAssistanceMode',
+        label: t('aiAssistance.title'),
+        display: ({ aiAssistanceMode }) =>
+          t(`aiAssistance.modeLabel.${aiAssistanceMode}`),
+      },
     ];
   };

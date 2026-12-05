@@ -8,7 +8,7 @@ import { queries } from '@shinefold/db';
 import { isStoredAssetFileUrl } from '@shinefold/db/queries/content-assets/stored-asset-file';
 import { isOneOf } from '@shinefold/utils/primitives';
 import { CLAUDE_IMAGE_MEDIA_TYPE } from '@web/constants/ai-suggestion';
-import type { TStorePost } from '@web/server/ai-suggestion/read-suggestion-source/store-post';
+import type { TStorePost } from '@web/server/ai-assistance/store-post/store-post';
 import { bodyToPlainText } from '@web/server/skim/body-to-plain-text/body-to-plain-text';
 import { values } from 'remeda';
 

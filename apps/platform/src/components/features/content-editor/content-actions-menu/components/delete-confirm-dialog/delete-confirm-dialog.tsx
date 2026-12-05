@@ -20,6 +20,7 @@ import { type JSX, useState } from 'react';
 export type TContentDeletion = {
   title: string;
   status: TContentDocumentStatus;
+  lockedReason?: string;
   moveToTrash: () => Promise<TContentTrashResult>;
   onDeleted: () => void;
 };

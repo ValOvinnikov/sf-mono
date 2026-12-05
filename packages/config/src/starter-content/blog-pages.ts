@@ -1,8 +1,9 @@
+import { sectionPageOrderRank } from '@shinefold/config/content-model/fields';
+
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type {
   Page_landing,
   Page_topic,
-  Template_landing,
   Template_topic,
 } from '@shinefold/config/content-model/generated/content-types';
 
@@ -37,15 +38,11 @@ export function buildBlogPages(
       slug: slug(topic.slug),
       topic: reference(ids.BLOG_TOPIC),
     } satisfies TStarterPage<Page_topic>,
-    starterTemplate(
-      ids.BLOG_ABOUT_TEMPLATE,
-      'template_landing',
-      'About Template',
-    ) satisfies TStarterTemplate<Template_landing>,
     {
       _id: ids.BLOG_ABOUT,
       _type: 'page_landing',
-      ...pageFields(locale, ids.BLOG_ABOUT_TEMPLATE, about),
+      orderRank: sectionPageOrderRank(0),
+      ...pageFields(locale, ids.LANDING_TEMPLATE, about),
       slug: slug(about.slug),
     } satisfies TStarterPage<Page_landing>,
   ];

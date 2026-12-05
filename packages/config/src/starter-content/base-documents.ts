@@ -15,11 +15,13 @@ import type {
 import { SITE_MESSAGES_BY_LOCALE } from '@shinefold/config/voice';
 
 import type { TStarterCopy } from './copy/starter-copy';
+import { buildKindTemplates } from './kind-templates';
 import { buildLegalPages } from './legal-pages';
 import type { TStarterDocumentUnion, TStarterPage } from './starter-document';
 import { STARTER_DOCUMENT_IDS } from './starter-document-ids';
 import type {
   TStarterDocument,
+  TStarterModuleSlot,
   TStarterTemplate,
 } from './starter-document-shape';
 import { localizedString } from './starter-fields';
@@ -40,10 +42,9 @@ function pricePeriodWording(locale: TLocaleIsoCode) {
   };
 }
 
-type TStarterHomeLayout = Pick<
-  TStarterTemplate<Template_home>,
-  'hero' | 'modules'
->;
+type TStarterHomeLayout = Pick<TStarterTemplate<Template_home>, 'hero'> & {
+  modules?: TStarterModuleSlot<Page_home>[];
+};
 
 export type TBaseDocumentsInput = {
   locale: TLocaleIsoCode;
@@ -61,6 +62,7 @@ export function buildBaseDocuments({
   postIndexModules,
 }: TBaseDocumentsInput): TStarterDocumentUnion[] {
   const { home, postIndex } = copy;
+  const { modules: homeModules, ...homeTemplateLayout } = homeLayout ?? {};
 
   return [
     {
@@ -87,13 +89,15 @@ export function buildBaseDocuments({
         'template_home',
         'Home Template',
       ),
-      ...homeLayout,
+      ...homeTemplateLayout,
     } satisfies TStarterTemplate<Template_home>,
     {
       _id: STARTER_DOCUMENT_IDS.HOME,
       _type: 'page_home',
       ...pageFields(locale, STARTER_DOCUMENT_IDS.HOME_TEMPLATE, home),
+      ...(homeModules && { modules: homeModules }),
     } satisfies TStarterPage<Page_home>,
+    ...buildKindTemplates(),
     {
       ...starterTemplate(
         STARTER_DOCUMENT_IDS.POST_INDEX_TEMPLATE,
