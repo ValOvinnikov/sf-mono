@@ -28,8 +28,11 @@ type TContentListShownLanguage = {
   shownLanguage: TLocaleIsoCode;
 };
 
-type TContentListSearchScope = TContentListShownLanguage & {
+export type TContentListLanguages = TContentListShownLanguage & {
   isMultilingual: boolean;
+};
+
+type TContentListSearchScope = TContentListLanguages & {
   locale: TLocaleIsoCode;
   untitledTitle: (type: string) => string;
 };
@@ -37,28 +40,29 @@ type TContentListSearchScope = TContentListShownLanguage & {
 const hasStatus = (status: TContentListStatus) => (row: TContentListRow) =>
   status === CONTENT_LIST_STATUS.ALL || row.status === status;
 
-const isUntranslated =
+export const isUntranslated =
   ({ defaultLanguage, shownLanguage }: TContentListShownLanguage) =>
   ({ language, languages, missingLanguages }: TContentListRow) =>
     language
       ? language === defaultLanguage && !languages.includes(shownLanguage)
       : missingLanguages.includes(shownLanguage);
 
+export const contentTranslationLanguage = ({
+  isMultilingual,
+  defaultLanguage,
+  shownLanguage,
+}: TContentListLanguages): TMaybeUndefined<TLocaleIsoCode> =>
+  isMultilingual && shownLanguage !== defaultLanguage
+    ? shownLanguage
+    : undefined;
+
 export const toContentListPage = (
   rows: readonly TContentListRow[],
   query: TContentListQuery,
-  {
-    locale,
-    untitledTitle,
-    isMultilingual,
-    ...languages
-  }: TContentListSearchScope,
+  { locale, untitledTitle, ...languages }: TContentListSearchScope,
 ): TContentListPage => {
-  const { defaultLanguage, shownLanguage } = languages;
-  const translationLanguage =
-    isMultilingual && shownLanguage !== defaultLanguage
-      ? shownLanguage
-      : undefined;
+  const { shownLanguage, isMultilingual } = languages;
+  const translationLanguage = contentTranslationLanguage(languages);
   const status =
     !translationLanguage && query.status === CONTENT_LIST_STATUS.UNTRANSLATED
       ? CONTENT_LIST_STATUS.ALL

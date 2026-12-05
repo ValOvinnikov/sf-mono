@@ -1,7 +1,10 @@
-import { CONTENT_LIST_SEARCH_PARAM } from '@platform/constants/content-list';
 import {
+  CONTENT_LIST_SEARCH_PARAM,
+  CONTENT_LIST_STATUS,
+} from '@platform/constants/content-list';
+import {
+  MODULE_LIST_FILTER,
   MODULE_LIST_SEARCH_PARAM,
-  MODULE_USAGE,
 } from '@platform/constants/module-list';
 import { DUTCH_QUERY } from '@platform/testing/content-editor/content-language-fixtures';
 import {
@@ -22,24 +25,33 @@ describe(parseModuleListQuery, () => {
 
   it('reads the usage and search from the URL', () => {
     const query = parseModuleListQuery({
-      [MODULE_LIST_SEARCH_PARAM.USAGE]: MODULE_USAGE.SEVERAL,
+      [MODULE_LIST_SEARCH_PARAM.USAGE]: MODULE_LIST_FILTER.SEVERAL,
       [CONTENT_LIST_SEARCH_PARAM.SEARCH]: ` ${MOCK_MODULE_TITLE} `,
     });
 
     expect(query).toEqual(
       mockModuleListQuery({
-        usage: MODULE_USAGE.SEVERAL,
+        filter: MODULE_LIST_FILTER.SEVERAL,
         search: MOCK_MODULE_TITLE,
       }),
     );
+  });
+
+  it('reads the not-translated filter from the status', () => {
+    const query = parseModuleListQuery({
+      [MODULE_LIST_SEARCH_PARAM.USAGE]: MODULE_LIST_FILTER.ONE,
+      [CONTENT_LIST_SEARCH_PARAM.STATUS]: CONTENT_LIST_STATUS.UNTRANSLATED,
+    });
+
+    expect(query.filter).toBe(MODULE_LIST_FILTER.UNTRANSLATED);
   });
 
   it('falls back to every module for an unknown usage', () => {
     expect(
       parseModuleListQuery({
         [MODULE_LIST_SEARCH_PARAM.USAGE]: MOCK_UNKNOWN_USAGE,
-      }).usage,
-    ).toBe(MODULE_USAGE.ALL);
+      }).filter,
+    ).toBe(MODULE_LIST_FILTER.ALL);
   });
 });
 
@@ -50,20 +62,20 @@ describe(moduleListHref, () => {
     );
   });
 
-  it('round-trips a filtered, searched list through the address', () => {
-    const query = mockModuleListQuery({
-      usage: MODULE_USAGE.NONE,
-      search: MOCK_MODULE_TITLE,
-    });
-    const url = new URL(
-      moduleListHref(MOCK_MODULE_LIST_PATH, query),
-      'https://platform.test',
-    );
+  it.each([MODULE_LIST_FILTER.NONE, MODULE_LIST_FILTER.UNTRANSLATED])(
+    'round-trips a %s-filtered, searched list through the address',
+    (filter) => {
+      const query = mockModuleListQuery({ filter, search: MOCK_MODULE_TITLE });
+      const url = new URL(
+        moduleListHref(MOCK_MODULE_LIST_PATH, query),
+        'https://platform.test',
+      );
 
-    expect(parseModuleListQuery(Object.fromEntries(url.searchParams))).toEqual(
-      query,
-    );
-  });
+      expect(
+        parseModuleListQuery(Object.fromEntries(url.searchParams)),
+      ).toEqual(query);
+    },
+  );
 
   it('keeps the chosen content language', () => {
     expect(

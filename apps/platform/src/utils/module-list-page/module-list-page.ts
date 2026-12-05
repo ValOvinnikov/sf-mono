@@ -1,9 +1,15 @@
 import type { TContentFieldLock } from '@platform/constants/content-editor';
 import {
+  MODULE_LIST_FILTER,
   MODULE_USAGE,
-  type TModuleUsage,
+  type TModuleListFilter,
 } from '@platform/constants/module-list';
 import type { TModuleUses } from '@platform/server/content-editor/module-uses';
+import {
+  contentTranslationLanguage,
+  isUntranslated,
+  type TContentListLanguages,
+} from '@platform/utils/content-list-page/content-list-page';
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
 import { groupModuleTypesByKind } from '@platform/utils/module-kind-groups/module-kind-groups';
 import type { TModuleListQuery } from '@platform/utils/module-list-query/module-list-query';
@@ -32,16 +38,16 @@ type TModuleListGroup = {
 
 export type TModuleListPage = {
   groups: TModuleListGroup[];
-  usage: TModuleUsage;
-  counts: Record<TModuleUsage, number>;
+  filter: TModuleListFilter;
+  counts: Record<TModuleListFilter, number>;
   sectionTotal: number;
+  translationLanguage: TMaybeUndefined<TLocaleIsoCode>;
   isMultilingual: boolean;
 };
 
-type TModuleListScope = {
+type TModuleListScope = TContentListLanguages & {
   locale: TLocaleIsoCode;
   untitledTitle: (type: string) => string;
-  isMultilingual: boolean;
 };
 
 export const moduleUsage = ({ pages, templates }: TModuleUses) => {
@@ -51,18 +57,31 @@ export const moduleUsage = ({ pages, templates }: TModuleUses) => {
   return hasArrayGotItems(places) ? MODULE_USAGE.ONE : MODULE_USAGE.NONE;
 };
 
-const hasUsage = (usage: TModuleUsage) => (row: TModuleListRow) =>
-  usage === MODULE_USAGE.ALL || moduleUsage(row.uses) === usage;
-
 export const toModuleListPage = (
   rows: readonly TModuleListRow[],
-  { usage, search }: TModuleListQuery,
-  { locale, untitledTitle, isMultilingual }: TModuleListScope,
+  query: TModuleListQuery,
+  { locale, untitledTitle, ...languages }: TModuleListScope,
 ): TModuleListPage => {
+  const translationLanguage = contentTranslationLanguage(languages);
+  const filter =
+    !translationLanguage && query.filter === MODULE_LIST_FILTER.UNTRANSLATED
+      ? MODULE_LIST_FILTER.ALL
+      : query.filter;
   const searched = rows.filter(({ title, type }) =>
-    matchesTitleSearch(title ?? untitledTitle(type), search, locale),
+    matchesTitleSearch(title ?? untitledTitle(type), query.search, locale),
   );
-  const shown = searched.filter(hasUsage(usage));
+  const untranslated = translationLanguage
+    ? searched.filter(isUntranslated(languages))
+    : [];
+  const rowsWith = (listFilter: TModuleListFilter) =>
+    listFilter === MODULE_LIST_FILTER.UNTRANSLATED
+      ? untranslated
+      : searched.filter(
+          (row) =>
+            listFilter === MODULE_LIST_FILTER.ALL ||
+            moduleUsage(row.uses) === listFilter,
+        );
+  const shown = rowsWith(filter);
 
   return {
     groups: groupModuleTypesByKind(shown.map(({ type }) => type)).map(
@@ -71,12 +90,13 @@ export const toModuleListPage = (
         rows: shown.filter(({ type }) => isOneOf(types, type)),
       }),
     ),
-    usage,
-    counts: mapToObj(values(MODULE_USAGE), (filterUsage) => [
-      filterUsage,
-      searched.filter(hasUsage(filterUsage)).length,
+    filter,
+    counts: mapToObj(values(MODULE_LIST_FILTER), (listFilter) => [
+      listFilter,
+      rowsWith(listFilter).length,
     ]),
     sectionTotal: rows.length,
-    isMultilingual,
+    translationLanguage,
+    isMultilingual: languages.isMultilingual,
   };
 };
