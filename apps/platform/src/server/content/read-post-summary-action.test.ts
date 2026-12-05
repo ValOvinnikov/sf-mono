@@ -34,7 +34,7 @@ vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: { getContentDocument: vi.fn() },
-    takeawayGenerations: { countTakeawayGenerationsThisMonth: vi.fn() },
+    aiAssists: { countAiAssistsThisMonth: vi.fn() },
   },
 }));
 
@@ -43,15 +43,13 @@ const MOCK_USED = 3;
 const MOCK_CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),
 );
-const { takeawaysPerMonth } = MOCK_CONTEXT.tenant.entitlements;
+const { aiAssistsPerMonth } = MOCK_CONTEXT.tenant.entitlements;
 const MOCK_TAKEAWAYS = buildTestPostTakeaways();
 const MOCK_GENERATED = mockGeneratedPostTakeaways();
 const MOCK_PAST = readFaker.date.past().toISOString();
 const MOCK_FUTURE = readFaker.date.future().toISOString();
 const { getContentDocument } = vi.mocked(queries.contentDocuments);
-const { countTakeawayGenerationsThisMonth } = vi.mocked(
-  queries.takeawayGenerations,
-);
+const { countAiAssistsThisMonth } = vi.mocked(queries.aiAssists);
 
 const post = (fields: Partial<TContentDocument> = {}) =>
   mockStoredContentDocument({ document: { ...mockPostDocument(), ...fields } });
@@ -80,7 +78,7 @@ const readStored = (
 describe(readPostSummaryAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
-    countTakeawayGenerationsThisMonth.mockResolvedValue(MOCK_USED);
+    countAiAssistsThisMonth.mockResolvedValue(MOCK_USED);
     storeCopies({ [CONTENT_COPY.DRAFT]: mockPostDocument() });
   });
 
@@ -93,8 +91,8 @@ describe(readPostSummaryAction, () => {
       isToReview: false,
       publication: POST_PUBLICATION.UNPUBLISHED,
       allowance: {
-        left: takeawaysPerMonth - MOCK_USED,
-        total: takeawaysPerMonth,
+        left: aiAssistsPerMonth - MOCK_USED,
+        total: aiAssistsPerMonth,
       },
     });
   });
@@ -151,9 +149,7 @@ describe(readPostSummaryAction, () => {
   );
 
   it('never counts fewer than none left', async () => {
-    countTakeawayGenerationsThisMonth.mockResolvedValueOnce(
-      takeawaysPerMonth + 1,
-    );
+    countAiAssistsThisMonth.mockResolvedValueOnce(aiAssistsPerMonth + 1);
 
     const result = await read();
 
