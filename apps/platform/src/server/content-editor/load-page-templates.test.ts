@@ -80,7 +80,7 @@ describe(loadPageTemplates, () => {
     ]);
   });
 
-  it('pairs each template with its sections and the other pages using it, most used first', async () => {
+  it('pairs each template with its sections and other pages, most used first', async () => {
     vi.mocked(listContentRows).mockResolvedValueOnce([
       mockContentListRow({
         id: MOCK_UNUSED_ID,
