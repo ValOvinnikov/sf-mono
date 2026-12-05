@@ -87,7 +87,9 @@ describe('Page and module icons against the PageGlyphs board', () => {
                   disclosure={{ isOpen: false, onOpenChange: vi.fn() }}
                   remove={{ label: MOCK_REMOVE_LABEL, onRemove: vi.fn() }}
                   mode={{ isReadOnly: false }}
-                />
+                >
+                  {null}
+                </ListRow>
               </ul>
             </SortableRows>
           </LiveRegionProvider>
