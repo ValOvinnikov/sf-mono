@@ -10,6 +10,7 @@ import type { TQaDocumentUnion } from './qa-document';
 import { QA_DOCUMENT_IDS } from './qa-document-ids';
 import { QA_FIXTURE_SETTINGS } from './qa-fixture-settings';
 import { withHomeNewsletter } from './qa-home-newsletter';
+import { withHomeTranslation } from './qa-home-translation';
 import { buildQaEveryModule, buildQaGrowthModulePage } from './qa-module-pages';
 import { buildQaPosts } from './qa-posts';
 import { buildStarterDocuments } from './starter-content';
@@ -57,6 +58,7 @@ export function buildQaFixtureDocuments({
     hasEveryModule,
     hasGrowthModulePage,
     hasHomeNewsletter,
+    homeTranslationLocale,
   } = QA_FIXTURE_SETTINGS[fixture];
   const starter = { siteName: QA_SITE_NAME, locale, publishedAt };
   const starterDocuments = buildStarterDocuments({ ...starter, siteType });
@@ -65,10 +67,17 @@ export function buildQaFixtureDocuments({
     return withQaDeepGuides(starterDocuments, locale);
   }
 
-  const blogDocuments = [
+  const postDocuments = [
     ...starterDocuments,
     ...buildQaPosts(locale, publishedAt),
   ];
+  const blogDocuments = homeTranslationLocale
+    ? withHomeTranslation(
+        postDocuments,
+        { ...starter, siteType },
+        homeTranslationLocale,
+      )
+    : postDocuments;
   const moduleInput = {
     starter,
     placeholderImages,

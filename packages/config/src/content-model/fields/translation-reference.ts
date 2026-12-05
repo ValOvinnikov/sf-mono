@@ -8,10 +8,10 @@ export const buildTranslationReference = (
   schemaType: string,
 ) => ({
   _key: crypto.randomUUID(),
-  _type: 'internationalizedArrayReferenceValue',
+  _type: 'internationalizedArrayReferenceValue' as const,
   [LANGUAGE_FIELD]: language,
   value: {
-    _type: 'reference',
+    _type: 'reference' as const,
     _ref: documentId,
     _weak: true,
     _strengthenOnPublish: { type: schemaType },
