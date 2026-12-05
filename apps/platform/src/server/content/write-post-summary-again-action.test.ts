@@ -23,7 +23,11 @@ import {
 import { stubWebRevalidateFetch } from '@platform/testing/web-revalidate/stub-web-revalidate-fetch';
 import { logger } from '@platform/utils/logger/logger';
 import { ACTION_OUTCOME, NEXT_NAVIGATION_ERROR } from '@shinefold/config';
-import { HTTP_METHOD, HTTP_STATUS } from '@shinefold/config/constants';
+import {
+  AI_ASSISTANCE_MODE,
+  HTTP_METHOD,
+  HTTP_STATUS,
+} from '@shinefold/config/constants';
 import { POST_PUBLISHED_AT_FIELD } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
@@ -38,6 +42,7 @@ vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: { getContentDocument: vi.fn() },
     aiAssists: { countAiAssistsThisMonth: vi.fn() },
+    settingsFeatures: { getAiAssistanceMode: vi.fn() },
   },
 }));
 
@@ -51,6 +56,7 @@ const MOCK_FAILURE = new Error(writeFaker.lorem.words(3));
 const REGENERATE_URL = new URL(POST_SUMMARY_REGENERATE_PATH, MOCK_WEB_APP_URL);
 const { getContentDocument } = vi.mocked(queries.contentDocuments);
 const { countAiAssistsThisMonth } = vi.mocked(queries.aiAssists);
+const { getAiAssistanceMode } = vi.mocked(queries.settingsFeatures);
 const fetchMock = vi.fn<typeof fetch>();
 
 const storePublished = (published = mockPostDocument()) =>
@@ -69,6 +75,7 @@ const writeAgain = (tenantId = MOCK_TENANT_ID) =>
 describe(writePostSummaryAgainAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    getAiAssistanceMode.mockResolvedValue(AI_ASSISTANCE_MODE.ON_REQUEST);
     countAiAssistsThisMonth.mockResolvedValue(0);
     storePublished();
     stubWebRevalidateFetch(fetchMock);
@@ -116,6 +123,16 @@ describe(writePostSummaryAgainAction, () => {
     await expect(writeAgain()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
       reason: POST_SUMMARY_REFUSAL.NOT_LIVE,
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('refuses while AI assistance is off, without calling the web app', async () => {
+    getAiAssistanceMode.mockResolvedValue(AI_ASSISTANCE_MODE.OFF);
+
+    await expect(writeAgain()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.REFUSED,
+      reason: POST_SUMMARY_REFUSAL.AI_OFF,
     });
     expect(fetchMock).not.toHaveBeenCalled();
   });

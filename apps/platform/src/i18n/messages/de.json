@@ -1965,6 +1965,31 @@
     "analyticsIdInvalid": {
       "GOOGLE_ANALYTICS": "Gib eine Mess-ID ein: G- gefolgt von Großbuchstaben und Ziffern, zum Beispiel G-A1B2C3D4E5.",
       "PLAUSIBLE": "Gib nur eine Domain ein, ohne https:// oder Pfad, zum Beispiel example.com."
+    },
+    "aiAssistance": {
+      "title": "KI-Unterstützung",
+      "description": "KI kann die Routinetexte eines Beitrags vorschlagen. Alles, was sie schreibt, ist ein Vorschlag, den du ändern kannst, und jedes Feld lässt sich von Hand ausfüllen.",
+      "modeLabel": {
+        "AUTOMATIC": "Automatisch",
+        "ON_REQUEST": "Auf Anfrage",
+        "OFF": "Aus"
+      },
+      "modeDescription": {
+        "AUTOMATIC": "Füllt die Felder, die du leer gelassen hast, wenn ein Beitrag veröffentlicht wird. Du siehst die Liste vorher und kannst das Ergebnis danach prüfen.",
+        "ON_REQUEST": "Neben jedem Feld, das KI ausfüllen kann, steht eine Schaltfläche „Vorschlagen“. Es wird nichts geschrieben, bis du sie drückst.",
+        "OFF": "Nirgends KI-Schaltflächen, und keiner deiner Inhalte wird an KI gesendet."
+      },
+      "rulesLabel": "Was KI-Unterstützung tut und was nicht",
+      "rules": {
+        "fillsEmpty": "Füllt nur leere Felder. Was eine Person geschrieben hat, ändert sie nie.",
+        "marksSuggested": "Markiert, was sie ausgefüllt hat, als Vorgeschlagen, bis jemand es behält oder bearbeitet.",
+        "covers": "Umfasst Einleitung, Meta- und Social-Texte, Alternativtexte für Bilder, Thema, Tags und die Beitragszusammenfassung."
+      },
+      "countLabel": "KI-Hilfen diesen Monat",
+      "countLeft": "{left} von {total} übrig · mehr am {date}",
+      "meterLabel": "{used} von {total} KI-Hilfen verbraucht",
+      "countHint": "Eine Hilfe ist ein ausgefülltes Feld oder eine geschriebene Zusammenfassung.",
+      "plansLink": "Sieh dir an, was jeder Tarif enthält"
     }
   },
   "languagePicker": {
