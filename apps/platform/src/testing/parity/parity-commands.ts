@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
+import type {} from '@vitest/browser-playwright';
 import type { BrowserCommand } from 'vitest/node';
 
 import { PARITY_RESULTS_PATH, readRepoFile } from './parity-paths';
@@ -12,6 +13,7 @@ declare module 'vitest/browser' {
   interface BrowserCommands {
     readParityBoard: (repoPath: string) => Promise<string>;
     writeParityResult: (result: TParityResult) => Promise<void>;
+    emulateReducedMotion: (isReduced: boolean) => Promise<void>;
   }
 }
 
@@ -29,4 +31,14 @@ const writeParityResult: BrowserCommand<[TParityResult], Promise<void>> = (
     JSON.stringify(result),
   );
 
-export const parityCommands = { readParityBoard, writeParityResult };
+const emulateReducedMotion: BrowserCommand<[boolean], Promise<void>> = (
+  { page },
+  isReduced,
+) =>
+  page.emulateMedia({ reducedMotion: isReduced ? 'reduce' : 'no-preference' });
+
+export const parityCommands = {
+  readParityBoard,
+  writeParityResult,
+  emulateReducedMotion,
+};

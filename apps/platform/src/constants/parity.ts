@@ -9,6 +9,7 @@ export const PARITY_ANCHOR_ATTRIBUTE = 'data-parity-anchor';
 export const PARITY_LENGTH_TOLERANCE_PX = 1;
 
 export const PARITY_BOARD = {
+  AI_MARK: 'AI_MARK',
   MAIN: 'MAIN',
   MEDIA: 'MEDIA',
   MODULES: 'MODULES',
@@ -40,6 +41,20 @@ export const MEDIA_BOARD_PARITY_NAME = {
 
 export const MEDIA_BOARD_GRID_ANCHOR = 'image-grid';
 
+export const AI_MARK_BOARD_PARITY_NAME = {
+  MARK_TEXT: 'mark-text',
+  MARK_BRAND: 'mark-brand',
+  MARK_ON_DARK: 'mark-on-dark',
+  MARK_14: 'mark-14',
+  MARK_16: 'mark-16',
+  MARK_20: 'mark-20',
+  MARK_24: 'mark-24',
+  MARK_48: 'mark-48',
+  SPINNER_14: 'spinner-14',
+  SPINNER_18: 'spinner-18',
+  SPINNER_24: 'spinner-24',
+} as const;
+
 export const PAGE_EDITOR_BOARD_PARITY_NAME = {
   MISSING_TRANSLATION_NOTE: 'missing-translation-note',
 } as const;
@@ -49,6 +64,7 @@ export const PAGE_EDITOR_BOARD_FIELD_ANCHOR = 'button-label';
 const PARITY_BOARD_DIRECTORY = 'docs/design-reference/content-editor';
 
 export const PARITY_BOARD_PATH = {
+  [PARITY_BOARD.AI_MARK]: `${PARITY_BOARD_DIRECTORY}/AiMark.html`,
   [PARITY_BOARD.MAIN]: `${PARITY_BOARD_DIRECTORY}/Main.html`,
   [PARITY_BOARD.MEDIA]: `${PARITY_BOARD_DIRECTORY}/Media.html`,
   [PARITY_BOARD.MODULES]: `${PARITY_BOARD_DIRECTORY}/Modules.html`,

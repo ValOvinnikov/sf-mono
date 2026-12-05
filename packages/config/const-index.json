@@ -14386,6 +14386,14 @@
         "file": "apps/platform/src/constants/page-tree.ts"
       }
     ],
+    "AI_MARK": [
+      {
+        "ref": "PARITY_BOARD.AI_MARK",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
     "MAIN": [
       {
         "ref": "PARITY_BOARD.MAIN",
@@ -14541,6 +14549,94 @@
     "alt-text": [
       {
         "ref": "MEDIA_BOARD_PARITY_NAME.ALT_TEXT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mark-text": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_TEXT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mark-brand": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_BRAND",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mark-on-dark": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_ON_DARK",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mark-14": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_14",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mark-16": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_16",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mark-20": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_20",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mark-24": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_24",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "mark-48": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.MARK_48",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "spinner-14": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.SPINNER_14",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "spinner-18": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.SPINNER_18",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "spinner-24": [
+      {
+        "ref": "AI_MARK_BOARD_PARITY_NAME.SPINNER_24",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"
