@@ -1,7 +1,5 @@
-import {
-  PARITY_PRESENCE,
-  PARITY_STYLE_PROPERTIES,
-} from '@platform/constants/parity';
+import { PARITY_PRESENCE } from '@platform/constants/parity';
+import { PARITY_STYLE_PROPERTIES } from '@platform/constants/parity-properties';
 import type { TMaybeNull } from '@shinefold/config';
 import { fromKeys } from 'remeda';
 

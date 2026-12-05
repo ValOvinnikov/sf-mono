@@ -3893,6 +3893,8 @@
     "templatePlacement": "Gedeeld door elke pagina die deze sjabloon gebruikt.",
     "pageCard": "Pagina",
     "titleHint": "De naam van deze pagina in je lijst met pagina’s. Lezers zien hem nooit.",
+    "templateHint": "De hero en secties ervan staan vóór de eigen secties van deze pagina.",
+    "editThisTemplate": "Deze sjabloon bewerken",
     "headingCoveredByHero": "De sjabloon van deze pagina heeft een hero, dus lezers zien die in plaats van deze kop.",
     "sections": "Secties op deze pagina",
     "sectionsOptional": "Optioneel. Alleen deze pagina toont ze, na die van de sjabloon.",

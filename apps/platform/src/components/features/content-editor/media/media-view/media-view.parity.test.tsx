@@ -5,8 +5,8 @@ import {
   MEDIA_BOARD_PARITY_NAME as NAME,
   PARITY_BOARD,
   PARITY_BOARD_PATH,
-  PARITY_WIDTH_PROPERTIES,
 } from '@platform/constants/parity';
+import { PARITY_WIDTH_PROPERTIES } from '@platform/constants/parity-properties';
 import {
   PREVIEW_DEVICE,
   type TPreviewDevice,

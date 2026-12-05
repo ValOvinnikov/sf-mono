@@ -29,7 +29,7 @@ export const selectVariants = tv({
     ],
     item: [
       'flex min-h-11 cursor-pointer items-center gap-2 rounded-platform-control px-2 py-2',
-      'outline-none',
+      'outline-none [&+&]:mt-0.5',
       'data-[selected]:bg-platform-popover-hover data-[highlighted]:bg-platform-popover-hover',
       ...DISABLED_AFFORDANCE_CLASSES,
       'data-[disabled]:text-platform-muted',

@@ -19,11 +19,15 @@ export const TEMPLATE_FLOWS_BOARD_PARITY_NAME = {
   NEW_TEMPLATE_KIND: 'new-template-kind',
   NEW_TEMPLATE_START: 'new-template-start',
   DELETE_REFUSED_PAGES: 'delete-refused-pages',
+  TEMPLATE_SELECT: 'template-select',
+  TEMPLATE_OPTIONS: 'template-options',
+  EDIT_TEMPLATE_LINK: 'edit-template-link',
 } as const;
 
 export const TEMPLATE_FLOWS_BOARD_ANCHOR = {
   NEW_TEMPLATE: 'new-template',
   DELETE_REFUSED: 'delete-refused',
+  PAGE_TEMPLATE: 'page-template',
 } as const;
 
 export const TEMPLATE_EDITOR_BOARD_PARITY_NAME = {

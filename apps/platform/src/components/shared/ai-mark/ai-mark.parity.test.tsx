@@ -3,11 +3,8 @@ import { Spinner } from '@platform/components/shared/spinner';
 import type { TSpinnerVariants } from '@platform/components/shared/spinner/spinner-variants';
 import { AI_MARK_TEST_ID } from '@platform/constants/ai-mark';
 import { AI_MARK_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-parity';
-import {
-  PARITY_BOARD,
-  PARITY_BOARD_PATH,
-  PARITY_POSITION_PROPERTIES,
-} from '@platform/constants/parity';
+import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
+import { PARITY_POSITION_PROPERTIES } from '@platform/constants/parity-properties';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { SPINNER_TONE } from '@platform/constants/spinner';
 import { boxOfText } from '@platform/testing/parity/element-box';

@@ -28,7 +28,12 @@ import {
   mockInPlaceActions,
   mockLandingPageDocument,
   mockModuleMember,
+  mockReference,
 } from '@platform/testing/content-editor/page-editor-fixtures';
+import {
+  mockPageTemplateOption,
+  mockPageTemplates,
+} from '@platform/testing/content-editor/page-template-fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import {
   mockContentReferences,
@@ -43,6 +48,7 @@ import {
   MODULE_PACK,
   RULE_LEVEL,
 } from '@shinefold/config/constants';
+import { TEMPLATE_FIELD } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
@@ -53,6 +59,14 @@ vi.mock('@platform/i18n/base-navigation');
 const cardsFaker = createMockFaker(8481);
 
 const MOCK_TEMPLATE_CARD = cardsFaker.lorem.words(3);
+const MOCK_HERO_TEMPLATE_CARD = cardsFaker.lorem.words(3);
+const MOCK_TEMPLATE = mockPageTemplateOption({
+  sectionsCard: <p>{MOCK_TEMPLATE_CARD}</p>,
+});
+const MOCK_HERO_TEMPLATE = mockPageTemplateOption({
+  hasHero: true,
+  sectionsCard: <p>{MOCK_HERO_TEMPLATE_CARD}</p>,
+});
 const MOCK_USE_COUNT = 3;
 const MOCK_CTA_TITLE = cardsFaker.lorem.words(2);
 const MOCK_CTA = mockReferenceCandidate({
@@ -65,6 +79,7 @@ const MOCK_FAQ = mockReferenceCandidate({
 });
 const MOCK_PRICING_ID = mockPageId();
 const pageEditorCopy = makeEnTranslator('pageEditor');
+const templateEditorCopy = makeEnTranslator('templateEditor');
 const sectionCountCopy = makeEnTranslator('moduleSectionsCard');
 const sectionsCopy = makeEnTranslator('moduleSectionsField');
 const listCopy = makeEnTranslator('sortableListField');
@@ -100,7 +115,7 @@ let savePage: ReturnType<typeof mockSaveContentDraft>;
 let focusModule: (moduleId?: string) => void;
 
 const renderCards = ({
-  hasTemplateHero = false,
+  templateId = MOCK_TEMPLATE.id,
   modules = MOCK_MODULES,
 } = {}) =>
   renderInContentDocumentForm(
@@ -109,15 +124,17 @@ const renderCards = ({
         <ModuleSectionUsesContext value={{ [MOCK_CTA.id]: MOCK_USE_COUNT }}>
           <DraftSaveStatus />
           <PageEditorCards
-            templateSections={<p>{MOCK_TEMPLATE_CARD}</p>}
-            hasTemplateHero={hasTemplateHero}
+            templates={mockPageTemplates([MOCK_TEMPLATE, MOCK_HERO_TEMPLATE])}
           />
         </ModuleSectionUsesContext>
       </ModuleSectionFocusContext>
     </InPlaceDocumentsContext>,
     {
       saveDraft: savePage,
-      document: mockLandingPageDocument({ modules }),
+      document: mockLandingPageDocument({
+        modules,
+        [TEMPLATE_FIELD]: mockReference(templateId),
+      }),
       context: {
         ...MOCK_CONTENT_MODEL_CONTEXT,
         entitledModulePacks: [MODULE_PACK.CORE],
@@ -484,7 +501,7 @@ describe(`<${PageEditorCards.name}/>`, () => {
 
   describe('on a page whose template has a hero', () => {
     beforeEach(() => {
-      renderCards({ hasTemplateHero: true });
+      renderCards({ templateId: MOCK_HERO_TEMPLATE.id });
     });
 
     it('says under Heading that readers see the hero instead', () => {
@@ -492,6 +509,27 @@ describe(`<${PageEditorCards.name}/>`, () => {
         expect.stringContaining(pageEditorCopy('headingCoveredByHero')),
       );
     });
+  });
+
+  it('follows another template chosen in the Page card', async () => {
+    renderCards();
+    const templateSelect = screen.getByRole('combobox', {
+      name: templateEditorCopy('template'),
+    });
+
+    await user.click(templateSelect);
+    const heroTemplate = await screen.findByRole('option', {
+      name: new RegExp(MOCK_HERO_TEMPLATE.title!),
+    });
+    await user.click(heroTemplate);
+    const heroCard = screen.getByText(MOCK_HERO_TEMPLATE_CARD);
+    const previousCard = screen.queryByText(MOCK_TEMPLATE_CARD);
+
+    expect(heroCard).toBeInTheDocument();
+    expect(previousCard).not.toBeInTheDocument();
+    expect(headingField()).toHaveAccessibleDescription(
+      expect.stringContaining(pageEditorCopy('headingCoveredByHero')),
+    );
   });
 
   describe('on a page with no sections of its own', () => {

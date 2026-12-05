@@ -3893,6 +3893,8 @@
     "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
     "pageCard": "Página",
     "titleHint": "El nombre de esta página en tu lista de páginas. Los lectores nunca lo ven.",
+    "templateHint": "Su cabecera y sus secciones van antes de las propias de esta página.",
+    "editThisTemplate": "Editar esta plantilla",
     "headingCoveredByHero": "La plantilla de esta página tiene una cabecera, así que los lectores ven eso en lugar de este encabezado.",
     "sections": "Secciones de esta página",
     "sectionsOptional": "Opcional. Solo esta página las muestra, después de las de la plantilla.",

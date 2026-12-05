@@ -3,11 +3,8 @@ import {
   CONTENT_SECTION,
   TEMPLATE_USED_BY_TEST_ID,
 } from '@platform/constants/content-editor';
-import {
-  PARITY_BOARD,
-  PARITY_BOARD_PATH,
-  PARITY_GEOMETRY_PROPERTIES,
-} from '@platform/constants/parity';
+import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
+import { PARITY_GEOMETRY_PROPERTIES } from '@platform/constants/parity-properties';
 import {
   PREVIEW_DEVICE,
   type TPreviewDevice,
@@ -37,7 +34,9 @@ import { page } from 'vitest/browser';
 
 import { TemplateEditorView } from './template-editor-view';
 
-vi.mock('@platform/server/content/resolve-content-preview-action');
+vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
+  resolveContentPreviewAction: vi.fn(),
+}));
 
 const t = makeEnTranslator('templateEditor');
 const tTabs = makeEnTranslator('viewTabs');

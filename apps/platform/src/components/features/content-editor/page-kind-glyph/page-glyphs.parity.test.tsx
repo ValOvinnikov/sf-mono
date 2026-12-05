@@ -12,8 +12,8 @@ import {
   PAGE_GLYPHS_BOARD_PARITY_NAME as NAME,
   PARITY_BOARD,
   PARITY_BOARD_PATH,
-  PARITY_POSITION_PROPERTIES,
 } from '@platform/constants/parity';
+import { PARITY_POSITION_PROPERTIES } from '@platform/constants/parity-properties';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { mockContentTrashLink } from '@platform/testing/content-editor/list-fixtures';
 import {
