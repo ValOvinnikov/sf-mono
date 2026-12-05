@@ -56,7 +56,7 @@ export const ReferenceCombobox = ({
   const [query, setQuery] = useState('');
   const isLocked = Boolean(lockReason);
   const isInert = isLocked || isReadOnly;
-  const chosenKind = chosen && !isOpen && pageTypeKind(chosen.type);
+  const chosenKind = chosen && !isOpen ? pageTypeKind(chosen.type) : undefined;
   const items = (candidates ?? (chosen ? [chosen] : [])).filter(
     ({ id }) => !hiddenIds?.has(id),
   );

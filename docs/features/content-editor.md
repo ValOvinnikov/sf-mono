@@ -494,7 +494,8 @@ page is Guide with its sidebar on, Page with pages under it when it has
 sub-pages, and Page otherwise, so its icon follows what the page is now. In
 Pages it sits in the row's leading column after the show/hide toggle, so the
 title and the row's second line stay aligned; in a guide's Sidebar card it
-leads each row, the top page, a chapter and a page alike. A reference picker
+leads each row, the top page, a chapter and a page alike, read from the
+row the same way, so a chapter with no pages under it yet shows Page. A reference picker
 shows it too (below). The icon is decorative (`aria-hidden`): the title is
 always beside it.
 

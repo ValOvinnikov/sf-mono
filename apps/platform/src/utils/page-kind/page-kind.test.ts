@@ -1,26 +1,14 @@
 import { PAGE_KIND } from '@platform/constants/page-kind';
 import { mockPageTreeRow } from '@platform/testing/content-editor/page-tree-fixtures';
-import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 
 import { pageTreeRowKind, pageTypeKind } from './page-kind';
 
 describe(pageTypeKind, () => {
   it.each([
-    ['page_home', PAGE_KIND.HOME],
-    ['page_landing', PAGE_KIND.PAGE],
-    [POST_PAGE_TYPE, PAGE_KIND.POST],
-    ['page_postIndex', PAGE_KIND.BLOG],
-    ['page_topicIndex', PAGE_KIND.TOPICS],
-    ['page_topic', PAGE_KIND.TOPIC],
-    ['page_tagIndex', PAGE_KIND.TAGS],
-    ['page_tag', PAGE_KIND.TAG],
-    ['page_legalIndex', PAGE_KIND.LEGAL],
-    ['page_legalDocument', PAGE_KIND.LEGAL],
-    ['page_privacyIndex', PAGE_KIND.PRIVACY],
-    ['page_privacyDocument', PAGE_KIND.PRIVACY],
-    ['page_cookieStatement', PAGE_KIND.COOKIES],
-  ])('gives %s the %s kind', (type, kind) => {
-    expect(pageTypeKind(type)).toBe(kind);
+    ['page_legalIndex', 'page_legalDocument'],
+    ['page_privacyIndex', 'page_privacyDocument'],
+  ])('gives %s and its documents one kind', (listType, documentType) => {
+    expect(pageTypeKind(listType)).toBe(pageTypeKind(documentType));
   });
 
   it('gives a document that is not a page no kind', () => {

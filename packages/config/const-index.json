@@ -14682,6 +14682,14 @@
         "file": "apps/platform/src/constants/parity.ts"
       }
     ],
+    "PAGE_GLYPHS": [
+      {
+        "ref": "PARITY_BOARD.PAGE_GLYPHS",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
     "PAGE_PHONE": [
       {
         "ref": "PARITY_BOARD.PAGE_PHONE",
@@ -14933,6 +14941,30 @@
     "missing-translation-note": [
       {
         "ref": "PAGE_EDITOR_BOARD_PARITY_NAME.MISSING_TRANSLATION_NOTE",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "page-icon": [
+      {
+        "ref": "PAGE_GLYPHS_BOARD_PARITY_NAME.PAGE_ICON",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "section-row-icon": [
+      {
+        "ref": "PAGE_GLYPHS_BOARD_PARITY_NAME.SECTION_ROW_ICON",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "page-option-icon": [
+      {
+        "ref": "PAGE_GLYPHS_BOARD_PARITY_NAME.PAGE_OPTION_ICON",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"

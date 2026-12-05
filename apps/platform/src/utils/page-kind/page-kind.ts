@@ -10,7 +10,7 @@ import { hasLength } from '@shinefold/utils/primitives';
 
 const PAGE_KIND_BY_TYPE = {
   page_home: PAGE_KIND.HOME,
-  page_landing: PAGE_KIND.PAGE,
+  [ADDED_PAGE_TYPE]: PAGE_KIND.PAGE,
   page_post: PAGE_KIND.POST,
   page_postIndex: PAGE_KIND.BLOG,
   page_topic: PAGE_KIND.TOPIC,

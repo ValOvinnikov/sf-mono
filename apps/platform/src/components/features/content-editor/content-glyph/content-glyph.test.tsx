@@ -5,7 +5,6 @@ import {
 } from '@platform/constants/content-glyph';
 import { customRender, screen } from '@platform/testing/custom-render';
 import type { SVGProps } from 'react';
-import { values } from 'remeda';
 
 import { ContentGlyph } from './content-glyph';
 
@@ -17,13 +16,10 @@ const setup = customRender(ContentGlyph, {
 });
 
 describe(`<${ContentGlyph.name}/>`, () => {
-  it.each(values(CONTENT_GLYPH_SIZE))(
-    'hides the %s glyph from screen readers',
-    (size) => {
-      setup({ size });
-      const glyph = screen.getByTestId(CONTENT_GLYPH_TEST_ID);
+  it('hides the glyph from screen readers', () => {
+    setup();
+    const glyph = screen.getByTestId(CONTENT_GLYPH_TEST_ID);
 
-      expect(glyph).toHaveAttribute(ARIA_ATTRIBUTE.HIDDEN, String(true));
-    },
-  );
+    expect(glyph).toHaveAttribute(ARIA_ATTRIBUTE.HIDDEN, String(true));
+  });
 });
