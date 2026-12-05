@@ -8,7 +8,6 @@ interface ISidebarNavHeadingProps {
   label: string;
   href: TMaybeUndefined<string>;
   ariaCurrent: TMaybeUndefined<TSidebarNavAriaCurrent>;
-  onNavigate?: () => void;
 }
 
 const s = sidebarNavHeadingVariants();
@@ -17,7 +16,6 @@ export const SidebarNavHeading = ({
   label,
   href,
   ariaCurrent,
-  onNavigate,
 }: ISidebarNavHeadingProps) => (
   <h2 className={s.heading()}>
     {href ? (
@@ -25,7 +23,6 @@ export const SidebarNavHeading = ({
         href={href}
         className={s.link({ isActive: Boolean(ariaCurrent) })}
         aria-current={ariaCurrent}
-        onClick={onNavigate}
       >
         {label}
       </SmartLink>
