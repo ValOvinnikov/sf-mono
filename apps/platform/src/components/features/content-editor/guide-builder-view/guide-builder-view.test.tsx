@@ -4,12 +4,16 @@ import {
   CONTENT_DOCUMENT_STATUS,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
-import { GUIDE_SEARCH_PARAM } from '@platform/constants/guide';
+import {
+  GUIDE_PUBLISH_HOLD,
+  GUIDE_SEARCH_PARAM,
+} from '@platform/constants/guide';
 import { SUB_PAGE_BATCH_MAX } from '@platform/constants/page-tree';
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import { loadGuidePageAction } from '@platform/server/content/load-guide-page-action';
 import { matchGuideSettingAction } from '@platform/server/content/match-guide-setting-action';
 import { movePageAction } from '@platform/server/content/move-page-action';
+import { publishGuideAction } from '@platform/server/content/publish-guide-action';
 import { reorderSectionPagesAction } from '@platform/server/content/reorder-section-pages-action';
 import { resolveContentPreviewAction } from '@platform/server/content/resolve-content-preview-action';
 import { saveContentDraftAction } from '@platform/server/content/save-content-draft-action';
@@ -26,6 +30,7 @@ import {
 } from '@platform/testing/content-editor/content-language-fixtures';
 import { MOCK_CONTENT_REVISION } from '@platform/testing/content-editor/fixtures';
 import { mockGuidePage } from '@platform/testing/content-editor/guide-fixtures';
+import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
 import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
   MOCK_GUIDE_PAGE_TITLE,
@@ -68,10 +73,14 @@ import {
   GuideBuilderView,
   type TGuideBuilderViewProps,
 } from './guide-builder-view';
+import { GuidePublishProvider } from './guide-publish-context';
 
 vi.mock('@platform/i18n/navigation');
 vi.mock('@platform/server/content/create-sub-page-action');
 vi.mock('@platform/server/content/move-page-action');
+vi.mock('@platform/server/content/publish-guide-action', () => ({
+  publishGuideAction: vi.fn(),
+}));
 vi.mock('@platform/server/content/reorder-section-pages-action');
 vi.mock('@platform/server/content/resolve-content-preview-action', () => ({
   resolveContentPreviewAction: vi.fn(),
@@ -133,6 +142,10 @@ const MOCK_TOP_DOCUMENT = mockLandingPageDocument({
   [SECTION_NAVIGATION_FIELD]: true,
 });
 const MOCK_PAGE_DOCUMENT = mockLandingPageDocument({ _id: MOCK_PAGE.id });
+const MOCK_SECOND_GUIDE_PAGE = mockGuidePage(
+  mockLandingPageDocument({ _id: MOCK_SECOND_PAGE.id }),
+);
+const MOCK_PUBLISHED_REVISION = MOCK_CONTENT_REVISION + 5;
 
 const MOCK_ENGLISH_ONLY = {
   defaultLanguage: LOCALE_ISO_CODES.EN,
@@ -156,7 +169,16 @@ const MOCK_VIEW_PROPS: TGuideBuilderViewProps = {
   languages: MOCK_ENGLISH_ONLY,
 };
 
-const render = customRender(GuideBuilderView, MOCK_VIEW_PROPS);
+const GuideInPublishProvider = (props: TGuideBuilderViewProps) => (
+  <GuidePublishProvider>
+    <GuideBuilderView {...props} />
+  </GuidePublishProvider>
+);
+
+const render = customRender(GuideInPublishProvider, MOCK_VIEW_PROPS);
+
+const publishButton = (count = 1) =>
+  screen.getByRole('button', { name: t('publishChanges', { count }) });
 
 const findFrame = (title: string) =>
   screen.findByTitle(tPreview('frameTitle', { title }));
@@ -211,6 +233,9 @@ const openMoveToChapter = async (user: UserEvent, title: string) => {
     name: t('moveToChapterLabel', { title }),
   });
 };
+
+const readersCard = () =>
+  within(screen.getByRole('region', { name: t('readersTitle') }));
 
 const previewCard = (title: string) =>
   within(screen.getByRole('region', { name: title }));
@@ -345,9 +370,6 @@ describe(`<${GuideBuilderView.name}/>`, () => {
 
     const waitForSave = () =>
       act(() => vi.advanceTimersByTimeAsync(CONTENT_DRAFT_SAVE_DELAY_MS));
-
-    const readersCard = () =>
-      within(screen.getByRole('region', { name: t('readersTitle') }));
 
     const switchNamed = (name: string) =>
       readersCard().getByRole('switch', { name });
@@ -582,9 +604,11 @@ describe(`<${GuideBuilderView.name}/>`, () => {
       });
 
       it('keeps a list pasted while the last add is saving in the input', async () => {
-        vi.mocked(createSubPageAction).mockReturnValueOnce(
-          new Promise(() => undefined),
-        );
+        const adding =
+          Promise.withResolvers<
+            Awaited<ReturnType<typeof createSubPageAction>>
+          >();
+        vi.mocked(createSubPageAction).mockReturnValueOnce(adding.promise);
 
         await user.type(
           input,
@@ -594,6 +618,12 @@ describe(`<${GuideBuilderView.name}/>`, () => {
 
         expect(createSubPageAction).toHaveBeenCalledOnce();
         expect(input).toHaveValue(MOCK_PASTED_TITLES.join(''));
+        await act(async () =>
+          adding.resolve({
+            outcome: ACTION_OUTCOME.SUCCESS,
+            id: MOCK_NEW_DOCUMENT_ID,
+          }),
+        );
       });
 
       it('adds none and says why when more lines are pasted than allowed', async () => {
@@ -753,7 +783,174 @@ describe(`<${GuideBuilderView.name}/>`, () => {
     });
   });
 
-  it('offers no adding or moving on an archived site', async () => {
+  describe('publishing the guide', () => {
+    let user: UserEvent;
+
+    beforeEach(() => {
+      user = userEvent.setup();
+      vi.mocked(publishGuideAction).mockResolvedValue({
+        outcome: ACTION_OUTCOME.SUCCESS,
+        publishedCount: 1,
+        unpublished: [],
+      });
+    });
+
+    it('is unavailable with nothing to publish, saying why', async () => {
+      await setup({
+        guide: {
+          ...MOCK_GUIDE,
+          children: [{ ...MOCK_CHAPTER, children: [MOCK_SECOND_PAGE] }],
+        },
+      });
+
+      const button = publishButton(0);
+
+      expect(button).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED);
+      expect(button).toHaveAccessibleDescription(
+        tEditor('publish.nothingToPublish'),
+      );
+    });
+
+    describe('with a change to the chosen page', () => {
+      const fullWidth = () =>
+        readersCard().findByRole('switch', {
+          name: t('fullWidth', { title: MOCK_SECOND_PAGE_TITLE }),
+        });
+
+      beforeEach(async () => {
+        vi.mocked(loadGuidePageAction)
+          .mockResolvedValue({
+            outcome: ACTION_OUTCOME.SUCCESS,
+            ...MOCK_SECOND_GUIDE_PAGE,
+            loaded: {
+              ...MOCK_SECOND_GUIDE_PAGE.loaded,
+              revision: MOCK_PUBLISHED_REVISION,
+            },
+          })
+          .mockResolvedValueOnce({
+            outcome: ACTION_OUTCOME.SUCCESS,
+            ...MOCK_SECOND_GUIDE_PAGE,
+          });
+        await setup(
+          { chosenPageId: MOCK_SECOND_PAGE.id },
+          MOCK_SECOND_PAGE_TITLE,
+        );
+        await user.click(await fullWidth());
+        await user.click(publishButton(2));
+      });
+
+      it('counts and saves it before publishing it', async () => {
+        await vi.waitFor(() => {
+          expect(publishGuideAction).toHaveBeenCalledWith(
+            MOCK_TENANT_ID,
+            MOCK_GUIDE_ID,
+            {
+              revisions: {
+                [MOCK_PAGE.id]: MOCK_PAGE.revision,
+                [MOCK_SECOND_PAGE.id]: MOCK_CONTENT_REVISION + 1,
+              },
+            },
+          );
+        });
+        expect(saveContentDraftAction).toHaveBeenCalledBefore(
+          vi.mocked(publishGuideAction),
+        );
+      });
+
+      it('reloads it, so the next change saves on the published revision', async () => {
+        await screen.findByText(t('publishedPages', { count: 1 }));
+        await vi.waitFor(async () => {
+          expect(await fullWidth()).not.toBeChecked();
+        });
+
+        await user.click(await fullWidth());
+        await user.click(publishButton(2));
+
+        await vi.waitFor(() => {
+          expect(publishGuideAction).toHaveBeenLastCalledWith(
+            MOCK_TENANT_ID,
+            MOCK_GUIDE_ID,
+            {
+              revisions: {
+                [MOCK_PAGE.id]: MOCK_PAGE.revision,
+                [MOCK_SECOND_PAGE.id]: MOCK_PUBLISHED_REVISION + 1,
+              },
+            },
+          );
+        });
+      });
+    });
+
+    describe('with a changed page', () => {
+      beforeEach(async () => {
+        await setup();
+      });
+
+      it('names how many pages have unpublished changes', () => {
+        expect(publishButton()).toBeVisible();
+      });
+
+      it('publishes the guide and says how many pages went live', async () => {
+        await user.click(publishButton());
+        const toast = await screen.findByText(
+          t('publishedPages', { count: 1 }),
+        );
+
+        expect(publishGuideAction).toHaveBeenCalledExactlyOnceWith(
+          MOCK_TENANT_ID,
+          MOCK_GUIDE_ID,
+          { revisions: { [MOCK_PAGE.id]: MOCK_PAGE.revision } },
+        );
+        expect(toast).toBeVisible();
+      });
+
+      it('lists each page left as a draft, linking to its editor', async () => {
+        vi.mocked(publishGuideAction).mockResolvedValue({
+          outcome: ACTION_OUTCOME.SUCCESS,
+          publishedCount: 0,
+          unpublished: [
+            { id: MOCK_PAGE.id, hold: GUIDE_PUBLISH_HOLD.PROBLEMS, count: 2 },
+            {
+              id: MOCK_SECOND_PAGE.id,
+              hold: GUIDE_PUBLISH_HOLD.SHARED_CHANGES,
+              count: 3,
+            },
+          ],
+        });
+
+        await user.click(publishButton());
+        const notice = await screen.findByText(
+          t('unpublishedTitle', { count: 2 }),
+        );
+        const problems = screen.getByRole('link', {
+          name: t('unpublishedPage', { title: MOCK_SUB_PAGE_TITLE, count: 2 }),
+        });
+        const shared = screen.getByRole('link', {
+          name: t('unpublishedShared', {
+            title: MOCK_SECOND_PAGE_TITLE,
+            count: 3,
+          }),
+        });
+
+        expect(notice).toBeVisible();
+        expect(problems).toHaveAttribute('href', MOCK_PAGE.href);
+        expect(shared).toHaveAttribute('href', MOCK_SECOND_PAGE.href);
+      });
+
+      it('says so when the publish fails', async () => {
+        vi.mocked(publishGuideAction).mockResolvedValue({
+          outcome: ACTION_OUTCOME.SERVER_ERROR,
+        });
+
+        await user.click(publishButton());
+        const toast = await screen.findByText(tEditor('publish.failed'));
+
+        expect(toast).toBeVisible();
+      });
+    });
+  });
+
+  it('offers no adding, moving or publishing on an archived site', async () => {
     await setup({ target: mockPageTreeTarget({ isArchived: true }) });
 
     const grip = sidebar().queryByRole('button', {
@@ -765,7 +962,12 @@ describe(`<${GuideBuilderView.name}/>`, () => {
 
     expect(grip).not.toBeInTheDocument();
     expect(addChapter).not.toBeInTheDocument();
+    const publish = screen.queryByRole('button', {
+      name: t('publishChanges', { count: 1 }),
+    });
+
     expect(rowMenuButton(MOCK_SUB_PAGE_TITLE)).not.toBeInTheDocument();
+    expect(publish).not.toBeInTheDocument();
   });
 
   describe('in a guide with one chapter', () => {
