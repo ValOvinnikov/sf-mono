@@ -11,4 +11,7 @@ export const queries = {
     publishContentDocuments: vi.fn(),
     copyModulesForPage: vi.fn(),
   },
+  contentAssets: {
+    listContentAssetUses: vi.fn(),
+  },
 };

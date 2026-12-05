@@ -8,6 +8,7 @@ import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { MODULE_USAGE } from '@platform/constants/module-list';
 import { MODULE_TYPE_GLYPH_SIZE } from '@platform/constants/module-type-glyph';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
+import { contentListEmptyMessage } from '@platform/utils/content-list-empty-message/content-list-empty-message';
 import type { TContentListTarget } from '@platform/utils/content-list-query/content-list-query';
 import { findModuleType } from '@platform/utils/module-kind-groups/module-kind-groups';
 import type {
@@ -47,24 +48,22 @@ export const ModuleListTable = ({
   const tList = useTranslations('contentList');
   const tEditor = useTranslations('contentEditor');
   const tPicker = useTranslations('modulePicker');
-  const { search } = location;
   const columns = useModuleListColumns(isMultilingual);
   const entries: TModuleListEntry[] = groups.flatMap(({ kind, rows }) => [
     { kind },
     ...rows.map((row) => ({ row })),
   ]);
-  const emptyMessage =
-    sectionTotal === 0
-      ? tEditor(`sections.${MODULES}.empty`)
-      : search
-        ? tEditor(`sections.${MODULES}.noMatches`, { search })
-        : tEditor(`sections.${MODULES}.noFilterMatches`);
 
   return (
     <DataTableShell
       items={entries}
       ariaLabel={tEditor(`sections.${MODULES}.name`)}
-      emptyMessage={emptyMessage}
+      emptyMessage={contentListEmptyMessage(tEditor, {
+        section: MODULES,
+        search: location.search,
+        sectionTotal,
+        translationLanguageName: undefined,
+      })}
       isStacked={true}
       columns={columns}
       renderRow={({ kind, row }) => {

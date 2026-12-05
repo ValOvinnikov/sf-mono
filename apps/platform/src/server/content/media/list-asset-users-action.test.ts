@@ -15,9 +15,7 @@ import { listAssetUsersAction } from './list-asset-users-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
-vi.mock('@shinefold/db', () => ({
-  queries: { contentAssets: { listContentAssetUses: vi.fn() } },
-}));
+vi.mock('@shinefold/db');
 
 const CONTEXT = mockContentEditorContext();
 const MOCK_POST_USE = mockContentAssetUse();

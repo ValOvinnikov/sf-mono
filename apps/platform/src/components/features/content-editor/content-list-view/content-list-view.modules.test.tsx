@@ -1,3 +1,4 @@
+import { NewModuleAction } from '@platform/components/features/content-editor/module-list-page/components/new-module-action/new-module-action';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import {
   CONTENT_FIELD_LOCK,
@@ -37,7 +38,6 @@ import { MODULE_KIND, MODULE_PACK } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
 
-import { NewModuleAction } from './components/new-module-action/new-module-action';
 import { ContentListView } from './content-list-view';
 
 vi.mock('@platform/i18n/navigation');

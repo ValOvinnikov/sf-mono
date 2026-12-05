@@ -1,5 +1,4 @@
 import { ContentListView } from '@platform/components/features/content-editor/content-list-view';
-import { NewModuleAction } from '@platform/components/features/content-editor/content-list-view/components/new-module-action/new-module-action';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { ContentLanguageProvider } from '@platform/context/content-language-provider';
 import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
@@ -11,6 +10,8 @@ import { loadModuleList } from '@platform/server/content-editor/load-module-list
 import { contentLanguageTag } from '@platform/utils/content-language-param/content-language-param';
 import type { TModuleListQuery } from '@platform/utils/module-list-query/module-list-query';
 import type { TSearchParam } from '@shinefold/config/types';
+
+import { NewModuleAction } from './components/new-module-action/new-module-action';
 
 type TModuleListPageProps = {
   context: TTenantMembershipContext;
