@@ -1,5 +1,6 @@
 import { Text } from '@platform/components/shared/text';
 import { TextLink } from '@platform/components/shared/text-link';
+import { useCanManage } from '@platform/context/content-viewer-provider';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import {
@@ -28,6 +29,7 @@ const strong = (chunks: ReactNode) => <strong>{chunks}</strong>;
 const skippedLink = (
   { skipReason, sendingOffCause }: TSkippedStatus,
   t: TStatusCopy,
+  canManage: boolean,
 ): TMaybeUndefined<TStatusLink> => {
   const subscribers = adminRoutes.dashboardSubscribers();
 
@@ -36,7 +38,7 @@ const skippedLink = (
     case NEWSLETTER_SKIP_REASON.OVER_MONTHLY_ALLOWANCE:
       return { href: subscribers, label: t('link.openSubscribers') };
     case NEWSLETTER_SKIP_REASON.NEWSLETTER_OFF:
-      return sendingOffCause === skipReason
+      return canManage && sendingOffCause === skipReason
         ? {
             href: adminRoutes.dashboardFeatures(),
             label: t('link.openFeatures'),
@@ -51,7 +53,11 @@ const skippedLink = (
   }
 };
 
-const skippedLine = (status: TSkippedStatus, t: TStatusCopy): TStatusLine => ({
+const skippedLine = (
+  status: TSkippedStatus,
+  t: TStatusCopy,
+  canManage: boolean,
+): TStatusLine => ({
   message: t.rich(`status.skipped.${status.skipReason}`, {
     strong,
     bandCeiling:
@@ -59,13 +65,14 @@ const skippedLine = (status: TSkippedStatus, t: TStatusCopy): TStatusLine => ({
         ? status.bandCeiling
         : 0,
   }),
-  link: skippedLink(status, t),
+  link: skippedLink(status, t, canManage),
 });
 
 const statusLine = (
   status: TNewsletterPostSendStatus,
   t: TStatusCopy,
   day: (iso: string) => string,
+  canManage: boolean,
 ): TMaybeUndefined<TStatusLine> => {
   switch (status.status) {
     case NEWSLETTER_SEND_STATUS.NONE:
@@ -102,7 +109,7 @@ const statusLine = (
       };
     }
     case NEWSLETTER_SEND_STATUS.SKIPPED:
-      return skippedLine(status, t);
+      return skippedLine(status, t, canManage);
   }
 };
 
@@ -111,8 +118,12 @@ type TPostSendStatusLineProps = { status: TNewsletterPostSendStatus };
 export const PostSendStatusLine = ({ status }: TPostSendStatusLineProps) => {
   const t = useTranslations('postNewsletter');
   const locale = useLocale();
-  const line = statusLine(status, t, (iso) =>
-    formatDate(new Date(iso), locale),
+  const canManage = useCanManage();
+  const line = statusLine(
+    status,
+    t,
+    (iso) => formatDate(new Date(iso), locale),
+    canManage,
   );
 
   if (!line) return null;

@@ -25,6 +25,9 @@ const { navSections: NAV } = messages;
 const SIGNED_IN_ONLY_PATHS = [adminRoutes.dashboard(), adminRoutes.tenants()];
 
 const EDITOR_REFUSED_PAGES = [
+  { page: ownerPages.look, navLabel: NAV.look },
+  { page: ownerPages.voice, navLabel: NAV.voice },
+  { page: ownerPages.features, navLabel: NAV.features },
   { page: ownerPages.team, navLabel: NAV.team },
   { page: ownerPages.billing, navLabel: NAV.billing },
 ];
@@ -64,7 +67,7 @@ test("a site reader's session is treated as signed out", async ({
   await expectEverySentToSignIn(page);
 });
 
-test("an editor is refused the site's Team and Billing pages and the sidebar lists neither", async ({
+test("an editor is refused the site's Look, Voice, Features, Team and Billing pages and the sidebar lists none of them", async ({
   page,
   openOwnerDashboard,
 }) => {

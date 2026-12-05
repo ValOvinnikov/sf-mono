@@ -43,6 +43,7 @@ export type TOwnerHomeViewProps = {
   owner: TMaybeUndefined<TTenantOwnerMembership>;
   firstRun?: TOwnerFirstRun;
   canUpgrade?: boolean;
+  canManage: boolean;
   usage: Omit<TUsageSectionProps, 'tenant'>;
 };
 
@@ -52,6 +53,7 @@ export const OwnerHomeView = ({
   owner,
   firstRun: { siteSetup, getStarted, firstPostStart, sampleContent } = {},
   canUpgrade = false,
+  canManage,
   usage,
 }: TOwnerHomeViewProps) => {
   const tOwnerHome = useTranslations('ownerHomePage');
@@ -102,7 +104,7 @@ export const OwnerHomeView = ({
         <OwnerCard owner={owner} isStackedToLg={true} />
       </div>
 
-      <MakeItYoursCard />
+      {canManage && <MakeItYoursCard />}
 
       {sampleContent && <SampleContentCard sampleContent={sampleContent} />}
     </div>

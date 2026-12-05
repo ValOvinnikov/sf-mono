@@ -7,6 +7,7 @@ import {
 import { TextLink } from '@platform/components/shared/text-link';
 import { UpgradeLinkButton } from '@platform/components/shared/upgrade-link-button';
 import { CONTENT_FIELD_LOCK } from '@platform/constants/content-editor';
+import { useCanManage } from '@platform/context/content-viewer-provider';
 import { moduleTypeLock } from '@platform/utils/content-field-lock/content-field-lock';
 import { groupModuleTypesByKind } from '@platform/utils/module-kind-groups/module-kind-groups';
 import { adminRoutes } from '@platform/utils/routes/routes';
@@ -39,6 +40,7 @@ export const NewModulePanel = ({
 }: TNewModulePanelProps) => {
   const t = useTranslations('modulePicker');
   const tFeature = useTranslations('featuresSettings.toggleLabel');
+  const canManage = useCanManage();
   const groups = groupModuleTypesByKind(acceptedTypes);
   const types = groups.flatMap((group) => group.types);
   const locks: TModuleTileLocks = mapToObj(types, (type) => [
@@ -49,7 +51,7 @@ export const NewModulePanel = ({
     (type) => locks[type] === CONTENT_FIELD_LOCK.NOT_ON_PLAN,
   );
   const offCapabilities = unique(
-    types
+    (canManage ? types : [])
       .filter((type) => locks[type] === CONTENT_FIELD_LOCK.FEATURE_OFF)
       .map(getModuleCapability)
       .filter(isDefined),

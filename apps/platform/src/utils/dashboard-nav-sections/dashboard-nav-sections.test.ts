@@ -115,28 +115,33 @@ describe(dashboardNavSections, () => {
     );
   });
 
-  it('keeps only the always-available pages when the plan gates the rest', () => {
+  it('keeps only the always-available pages when access closes the rest', () => {
     expect(labelsOf(configurationOfDashboard(NO_PLAN_PAGE))).toEqual(
       translated(ALWAYS_AVAILABLE_KEYS),
     );
   });
 
-  it.each(['languages', 'email', 'leads', 'subscribers'] as const)(
-    'shows %s only when the plan can use it',
-    (page) => {
-      const withPage = configurationOfDashboard({
-        ...NO_PLAN_PAGE,
-        [page]: true,
-      });
-      const withoutPage = configurationOfDashboard({
-        ...EVERY_PLAN_PAGE,
-        [page]: false,
-      });
+  it.each([
+    'look',
+    'voice',
+    'features',
+    'languages',
+    'email',
+    'leads',
+    'subscribers',
+  ] as const)('shows %s only when access opens it', (page) => {
+    const withPage = configurationOfDashboard({
+      ...NO_PLAN_PAGE,
+      [page]: true,
+    });
+    const withoutPage = configurationOfDashboard({
+      ...EVERY_PLAN_PAGE,
+      [page]: false,
+    });
 
-      expect(labelsOf(withPage)).toContain(t(page));
-      expect(labelsOf(withoutPage)).not.toContain(t(page));
-    },
-  );
+    expect(labelsOf(withPage)).toContain(t(page));
+    expect(labelsOf(withoutPage)).not.toContain(t(page));
+  });
 
   it.each([
     ['look', adminRoutes.dashboardLook()],

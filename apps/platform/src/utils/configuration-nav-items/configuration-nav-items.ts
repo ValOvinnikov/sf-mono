@@ -30,9 +30,21 @@ export const configurationNavItems = (
     access[page] ? [item] : [];
 
   return [
-    { label: t('look'), icon: ICONS.PALETTE, href: hrefs.look },
-    { label: t('voice'), icon: ICONS.QUOTE, href: hrefs.voice },
-    { label: t('features'), icon: ICONS.SETTINGS, href: hrefs.features },
+    ...ifAccessible('look', {
+      label: t('look'),
+      icon: ICONS.PALETTE,
+      href: hrefs.look,
+    }),
+    ...ifAccessible('voice', {
+      label: t('voice'),
+      icon: ICONS.QUOTE,
+      href: hrefs.voice,
+    }),
+    ...ifAccessible('features', {
+      label: t('features'),
+      icon: ICONS.SETTINGS,
+      href: hrefs.features,
+    }),
     ...(hrefs.leads
       ? ifAccessible('leads', {
           label: t('leads'),
