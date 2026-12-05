@@ -1017,7 +1017,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/post-editor` — `apps/platform/src/constants/post-editor.ts`
 
-- **POST_FIELD**: `HEADING`=`"heading"`, `SUPPORTING_TEXT`=`"supportingText"`, `CONTENT`=`"content"`, `AUTHOR`=`"author"`, `TAGS`=`"tags"`, `SEND_TO_SUBSCRIBERS`=`"sendToSubscribers"`, `SEO`=`"seo"`, `CONTENT_ALIGNMENT`=`"contentAlignment"`
+- **POST_FIELD**: `HEADING`=`"heading"`, `SUPPORTING_TEXT`=`"supportingText"`, `CONTENT`=`"content"`, `AUTHOR`=`"author"`, `TAGS`=`"tags"`, `SEO`=`"seo"`, `CONTENT_ALIGNMENT`=`"contentAlignment"`
 
 ### `@platform/constants/post-summary` — `apps/platform/src/constants/post-summary.ts`
 

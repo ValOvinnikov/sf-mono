@@ -15310,14 +15310,6 @@
         "file": "apps/platform/src/constants/post-editor.ts"
       }
     ],
-    "sendToSubscribers": [
-      {
-        "ref": "POST_FIELD.SEND_TO_SUBSCRIBERS",
-        "scope": "app:platform",
-        "from": "@platform/constants/post-editor",
-        "file": "apps/platform/src/constants/post-editor.ts"
-      }
-    ],
     "seo": [
       {
         "ref": "POST_FIELD.SEO",
