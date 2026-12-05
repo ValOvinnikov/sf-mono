@@ -7,16 +7,17 @@ const inSentence = (title: string) =>
     .map((word) => (word === word.toUpperCase() ? word : word.toLowerCase()))
     .join(' ');
 
-export const untitledContentTitle = (
-  tEditor: TLooseTranslator,
+export const contentTypeNames = (
   tModel: TLooseTranslator,
   typeName: string,
 ) => {
   const type = tModel(contentModelCopy.typeTitle(typeName));
 
-  return tEditor('untitled', {
-    typeName,
-    type,
-    typeInSentence: inSentence(type),
-  });
+  return { type, typeInSentence: inSentence(type) };
 };
+
+export const untitledContentTitle = (
+  tEditor: TLooseTranslator,
+  tModel: TLooseTranslator,
+  typeName: string,
+) => tEditor('untitled', { typeName, ...contentTypeNames(tModel, typeName) });

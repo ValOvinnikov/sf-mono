@@ -947,10 +947,20 @@ publishes a document together with others can pass its own.
 - The action re-checks the editor (`requireContentEditor`), refuses an
   archived site, refuses (`READ_ONLY`) an automatic redirect as the save
   does, reads the stored draft alone (`getContentDocumentDraft`, never the
-  published copy) and runs `validateContentDocument` with the tenant's
-  context; a document with no draft is refused `NOTHING_TO_PUBLISH` before
-  anything is validated. Errors return `INVALID` with the problems;
-  warnings never block. Otherwise it publishes at the revision the editor
+  published copy) and runs the publish checks
+  (`server/content/publish-checks/`); a document with no draft is refused
+  `NOTHING_TO_PUBLISH` before anything is checked. The checks are
+  `validateContentDocument` with the tenant's context, then every rule that
+  looks at other documents (`listContentLookupRules`, each through
+  `@shinefold/db`'s `contentRules`), at its own level. The plan gate raises
+  `MODULES_ENTITLED` to an error for a module whose `_key` is not in the
+  published copy, so a module already live stays a warning; the error
+  names the plan the module belongs to (`planNames`). Any error
+  returns `INVALID` with every problem; warnings never block and come back
+  with the success. A check that throws is logged as
+  `content_editor.publish_check_failed` and returns `SERVER_ERROR` with
+  `hasCheckFailed`, shown as "Couldn’t check this {type} before publishing.
+  Try again." Otherwise it publishes at the revision the editor
   read and calls `revalidateContent` with `operation` `create` when there was
   no published copy before, else `update`. A failed revalidation is logged
   and never changes the result.
@@ -988,6 +998,16 @@ publishes a document together with others can pass its own.
   lies under it (`useRevealOpen`): the group tabs, a collapsed card, a list
   row and a rich-text block's form. The field then takes focus
   (`useRevealFocus`).
+- Problems only publish finds — a lookup rule's, and the plan gate's
+  error — are kept by the form (`use-returned-problems.ts`) and shown at
+  their field alongside the form's own, as warnings after a success too;
+  each clears when its field, or a field under or above it, changes, and
+  all clear on the next publish. A section edited in place sees its own,
+  scoped by its place on the page. A problem with no field shows in an
+  alert under the header (`content-editor/document-problem-alert/`), an
+  error as an error and a warning as a warning, and choosing it in the
+  dialog focuses that alert. The form reveals returned problems only when
+  there are some, so a clean publish opens nothing.
 
 ### Navigation
 
@@ -1050,8 +1070,8 @@ sections publish with it.
   `publishDocumentSet` validates it and writes it, taking the checks to run
   before the write; both actions call them through `runPagePublishSet`, which
   logs each refusal it makes before the write as `PUBLISH_REFUSED`.
-- Each document still at the revision the editor sent is validated with
-  `validateContentDocument` (a stale one is left to the write to refuse); a
+- Each document still at the revision the editor sent runs the publish
+  checks (`checkDocumentSet`; a stale one is left to the write to refuse); a
   section's
   problem path is prefixed with the section's place on the page, so
   `PublishProblemsDialog` names it "{section title} · {field}", and choosing

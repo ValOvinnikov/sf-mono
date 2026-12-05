@@ -1,7 +1,7 @@
 import {
   readObject,
   type TContentModelContext,
-  type TContentProblem,
+  type TRuleProblem,
   type TContentValue,
   type TFindContentType,
 } from '@shinefold/config/content-model/format';
@@ -14,7 +14,7 @@ export const validateContentValue = (
   value: unknown,
   context: TContentModelContext,
   findType: TFindContentType = findContentType,
-): TContentProblem[] => {
+): TRuleProblem[] => {
   if (!findType(typeName)) {
     throw new Error(`No content type describes "${typeName}".`);
   }
@@ -32,5 +32,5 @@ export const validateContentDocument = (
   document: TContentValue & { _type: string },
   context: TContentModelContext,
   findType: TFindContentType = findContentType,
-): TContentProblem[] =>
+): TRuleProblem[] =>
   validateContentValue(document._type, document, context, findType);

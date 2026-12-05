@@ -3261,6 +3261,7 @@
       "publishedToast": "Veröffentlicht.",
       "scheduledToast": "Geplant für {date}.",
       "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen.",
+      "checkFailed": "Dieses Element „{type}“ konnte vor dem Veröffentlichen nicht geprüft werden. Versuche es noch einmal.",
       "sharedTitle": "Das ändert auch {count, plural, one {# andere Seite} other {# andere Seiten}}",
       "sharedUsedOn": "„{title}“ wird nicht nur auf dieser Seite verwendet.",
       "updatesEverywhere": "Beim Veröffentlichen ändert es sich überall.",
@@ -3816,6 +3817,9 @@
           "label": "Beschreibung",
           "help": "Eine kurze Erklärung, worum es in diesem Thema geht, angezeigt auf der Themenseite."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "Noch keine Themenseite zeigt dieses Thema."
       }
     },
     "blog_tag": {
@@ -3832,6 +3836,9 @@
           "label": "Beschreibung",
           "help": "Eine kurze Zusammenfassung, angezeigt auf der Schlagwortseite und als deren Suchbeschreibung genutzt."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "Noch keine Tag-Seite zeigt diesen Tag."
       }
     },
     "person": {
@@ -4476,7 +4483,10 @@
           "label": "Adresse"
         },
         "topic": {
-          "label": "Thema"
+          "label": "Thema",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Eine andere Themenseite in dieser Sprache zeigt dieses Thema bereits. Jedes Thema hat eine Seite pro Sprache."
+          }
         },
         "headingBlock": {
           "label": "Überschrift"
@@ -4545,7 +4555,10 @@
           "label": "Adresse"
         },
         "tag": {
-          "label": "Schlagwort"
+          "label": "Schlagwort",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Eine andere Tag-Seite in dieser Sprache zeigt diesen Tag bereits. Jeder Tag hat eine Seite pro Sprache."
+          }
         },
         "headingBlock": {
           "label": "Überschrift"
@@ -4850,7 +4863,7 @@
       "LANDING_SLUG": "Verwende nur Kleinbuchstaben, Ziffern und Bindestriche.",
       "LEGAL_DOCUMENT_SLUG": "Verwende nur Kleinbuchstaben, Ziffern und Bindestriche.",
       "MAX_WORDS": "Höchstens {limit} Wörter.",
-      "MODULES_ENTITLED": "Einer dieser Abschnitte ist in deinem Tarif nicht enthalten.",
+      "MODULES_ENTITLED": "{level, select, ERROR {{module} gehört zum Tarif {plan}. Entferne es oder führe ein Upgrade durch, um es zu veröffentlichen.} other {Einer dieser Abschnitte ist in deinem Tarif nicht enthalten.}}",
       "PRICING_COMPARE_AT_ABOVE_AMOUNT": "Der frühere Preis muss höher sein als der Preis.",
       "PRICING_PRICE_PERIODS_UNIQUE": "Verwende jeden Abrechnungszeitraum nur einmal.",
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Hebe höchstens einen Tarif hervor.",
@@ -4877,7 +4890,24 @@
       "LINK_INTERNAL_PAGE_REQUIRED": "Wähle eine Seite.",
       "REDIRECT_SOURCE_NOT_HOME": "Die Startseite kann nicht umgeleitet werden.",
       "REDIRECT_SITE_PATH": "Gib eine Adresse auf dieser Website ein, beginnend mit /.",
-      "REDIRECT_DESTINATION_DIFFERS": "Leite Besucher an eine andere Adresse als die Ausgangsadresse."
+      "REDIRECT_DESTINATION_DIFFERS": "Leite Besucher an eine andere Adresse als die Ausgangsadresse.",
+      "ONE_PER_LANGUAGE": "Es gibt bereits ein Element „{type}“ auf {language}.",
+      "SLUG_UNIQUE_IN_LANGUAGE": "Ein anderes Element „{type}“ in dieser Sprache verwendet diese Adresse bereits.",
+      "LANDING_SLUG_UNIQUE_AMONG_SIBLINGS": "Eine andere Seite unter derselben übergeordneten Seite verwendet diese Adresse bereits.",
+      "LANDING_PARENT": "{case, select, CYCLE {Eine Seite kann nicht unter sich selbst oder einer ihrer Unterseiten liegen. Wähle eine andere übergeordnete Seite.} LANGUAGE {Die übergeordnete Seite muss dieselbe Sprache haben wie diese Seite.} other {Seiten lassen sich höchstens {max} Ebenen tief verschachteln, diese Seite und alle Seiten darunter mitgezählt. Wähle eine höhere übergeordnete Seite.}}",
+      "SETTING_MATCHES_DEFAULT_LANGUAGE": "„{field}“ ist anders eingestellt als auf der Seite auf {language}.",
+      "TEMPLATE_MATCHES_DEFAULT_LANGUAGE": "Diese Seite verwendet eine andere Vorlage als ihre Seite auf {language}.",
+      "UNIQUE_LEGAL_PAGE_KIND": "Es gibt bereits eine veröffentlichte Seite der Art {kind} auf {language}. Nur Seiten der Art Sonstiges können sich eine Art teilen.",
+      "UNIQUE_TAXONOMY_REFERENCE": "Ein anderes Element „{type}“ in dieser Sprache zeigt dies bereits. Jedes hat eine Seite pro Sprache.",
+      "TERM_HAS_PAGE": "Noch keine Seite zeigt dieses Element „{type}“.",
+      "REDIRECT_SOURCE_NOT_CHAINED": "{case, select, DUPLICATE {Eine andere Weiterleitung beginnt bereits bei dieser Adresse. Bearbeite stattdessen diese.} SENT_HERE {Eine andere Weiterleitung schickt Besucher an diese Adresse. Lass sie direkt auf die neue Adresse zeigen, statt zwei Weiterleitungen hintereinanderzuschalten.} other {Damit würde {destination} zu {source} und wieder zurück führen. Ändere eine der beiden.}}",
+      "REDIRECT_DESTINATION_NOT_CHAINED": "Diese Adresse wird selbst weitergeleitet. Schicke Besucher an die endgültige Adresse, statt zwei Weiterleitungen hintereinanderzuschalten.",
+      "REDIRECT_DESTINATION_PUBLISHED": "Unter dieser Adresse ist in dieser Sprache keine Seite veröffentlicht. Veröffentliche zuerst die Seite oder schicke Besucher an eine Adresse, die existiert.",
+      "REDIRECT_SOURCE_NOT_SHADOWED": "Unter dieser Adresse ist eine Seite veröffentlicht, deshalb sehen Besucher diese Seite und diese Weiterleitung bewirkt nichts.",
+      "AUTOMATIC_REDIRECT_UNCHANGED": "Diese Weiterleitung wurde automatisch erstellt, als eine Seite verschoben wurde. Wenn du sie änderst, können alte Links nicht mehr funktionieren.",
+      "NEWEST_FEATURED_HAS_CANDIDATE": "Kein veröffentlichter Beitrag ist als Hervorgehoben markiert, deshalb würde dieses Element „{type}“ nichts zeigen.",
+      "PINNED_POST_TRANSLATED": "Der angeheftete Beitrag hat keine Version auf {languages}, deshalb erscheint dieser Hero nicht auf Seiten auf {languages}.",
+      "TAXONOMY_LIST_MATCHES_KIND": "Dieses Element „{type}“ listet {kind, select, TOPICS {Themen} other {Tags}}; das Modul ist auf {listKind, select, TOPICS {Themen} other {Tags}} eingestellt."
     },
     "pricingTier": {
       "title": "Preisstufe",

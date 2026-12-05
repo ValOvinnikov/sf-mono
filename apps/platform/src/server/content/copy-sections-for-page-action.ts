@@ -1,12 +1,9 @@
 'use server';
 
-import { ACTION_OUTCOME } from '@shinefold/config';
-import { hasLength } from '@shinefold/utils/primitives';
-
+import { checkDocumentSet } from './publish-set/check-document-set';
 import { copySharedMembers } from './publish-set/copy-shared-members';
 import { findSharedChanges } from './publish-set/find-shared-changes';
 import {
-  documentSetProblems,
   publishDocumentSet,
   staleDocumentRefusal,
 } from './publish-set/publish-document-set';
@@ -26,10 +23,8 @@ export const copySectionsForPageAction = async (
     { tenantId, section, documentId },
     input,
     async ({ tenant, userId, context, set }) => {
-      const problems = documentSetProblems(set, context);
-      if (hasLength(problems)) {
-        return { outcome: ACTION_OUTCOME.INVALID, problems };
-      }
+      const checked = await checkDocumentSet(tenant.id, set, context);
+      if (!checked.ok) return checked.error;
       const stale = staleDocumentRefusal(set);
       if (stale) return stale;
 
@@ -47,6 +42,7 @@ export const copySectionsForPageAction = async (
         userId,
         set: copied.data,
         context,
+        checkedProblems: checked.data,
       });
     },
   );

@@ -3,7 +3,7 @@ import {
   readMembers,
   readObject,
   type TContentPath,
-  type TContentProblem,
+  type TRuleProblem,
   type TRichTextShape,
 } from '@shinefold/config/content-model/format';
 import { isString } from '@shinefold/utils/primitives';
@@ -18,19 +18,19 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 
 import { toUndeclaredMemberProblem } from './member-field';
 
-type TCheckMember = (member: unknown, path: TContentPath) => TContentProblem[];
+type TCheckMember = (member: unknown, path: TContentPath) => TRuleProblem[];
 
 type TCheckNamedValue = (
   typeName: string,
   value: unknown,
   path: TContentPath,
-) => TContentProblem[];
+) => TRuleProblem[];
 
 export const checkMembers = (
   value: unknown,
   path: TContentPath,
   checkMember: TCheckMember,
-): TContentProblem[] =>
+): TRuleProblem[] =>
   readMembers(value).flatMap((member, index) =>
     checkMember(member, [...path, getMemberSegment(member, index)]),
   );
@@ -49,7 +49,7 @@ const checkBlockLimit = (
   maxBlocks: TMaybeUndefined<number>,
   value: unknown,
   path: TContentPath,
-): TContentProblem[] =>
+): TRuleProblem[] =>
   isNumber(maxBlocks) && readMembers(value).length > maxBlocks
     ? [
         {
@@ -66,7 +66,7 @@ export const checkRichText = (
   value: unknown,
   path: TContentPath,
   checkNamed: TCheckNamedValue,
-): TContentProblem[] => [
+): TRuleProblem[] => [
   ...checkBlockLimit(maxBlocks, value, path),
   ...checkMembers(value, path, (block, blockPath) => {
     const { _type: type, markDefs } = readObject(block);

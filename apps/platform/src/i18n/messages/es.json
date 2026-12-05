@@ -3261,6 +3261,7 @@
       "publishedToast": "Publicado.",
       "scheduledToast": "Programada para el {date}.",
       "failed": "No se pudo publicar. Inténtalo de nuevo.",
+      "checkFailed": "No se pudo comprobar este elemento «{type}» antes de publicar. Inténtalo de nuevo.",
       "sharedTitle": "Esto también cambia {count, plural, one {# página más} other {# páginas más}}",
       "sharedUsedOn": "“{title}” se usa en más páginas además de esta.",
       "updatesEverywhere": "Al publicarla, se actualiza en todas partes.",
@@ -3816,6 +3817,9 @@
           "label": "Descripción",
           "help": "Una breve explicación de lo que abarca este tema, visible en la página del tema."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "Ninguna página de tema muestra todavía este tema."
       }
     },
     "blog_tag": {
@@ -3832,6 +3836,9 @@
           "label": "Descripción",
           "help": "Un breve resumen, visible en la página de la etiqueta y usado como su descripción para buscadores."
         }
+      },
+      "problems": {
+        "TERM_HAS_PAGE": "Ninguna página de etiqueta muestra todavía esta etiqueta."
       }
     },
     "person": {
@@ -4476,7 +4483,10 @@
           "label": "Dirección"
         },
         "topic": {
-          "label": "Tema"
+          "label": "Tema",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Otra página de tema en este idioma ya muestra este tema. Cada tema tiene una página por idioma."
+          }
         },
         "headingBlock": {
           "label": "Encabezado"
@@ -4545,7 +4555,10 @@
           "label": "Dirección"
         },
         "tag": {
-          "label": "Etiqueta"
+          "label": "Etiqueta",
+          "problems": {
+            "UNIQUE_TAXONOMY_REFERENCE": "Otra página de etiqueta en este idioma ya muestra esta etiqueta. Cada etiqueta tiene una página por idioma."
+          }
         },
         "headingBlock": {
           "label": "Encabezado"
@@ -4850,7 +4863,7 @@
       "LANDING_SLUG": "Usa solo minúsculas, números y guiones.",
       "LEGAL_DOCUMENT_SLUG": "Usa solo minúsculas, números y guiones.",
       "MAX_WORDS": "Usa {limit} palabras como máximo.",
-      "MODULES_ENTITLED": "Tu plan no incluye una de estas secciones.",
+      "MODULES_ENTITLED": "{level, select, ERROR {{module} forma parte del plan {plan}. Quítalo o mejora tu plan para publicarlo.} other {Tu plan no incluye una de estas secciones.}}",
       "PRICING_COMPARE_AT_ABOVE_AMOUNT": "El precio anterior debe ser mayor que el precio.",
       "PRICING_PRICE_PERIODS_UNIQUE": "Usa cada periodo de facturación una sola vez.",
       "PRICING_SINGLE_HIGHLIGHTED_TIER": "Destaca un plan como máximo.",
@@ -4877,7 +4890,24 @@
       "LINK_INTERNAL_PAGE_REQUIRED": "Elige una página.",
       "REDIRECT_SOURCE_NOT_HOME": "La página de inicio no se puede redirigir.",
       "REDIRECT_SITE_PATH": "Escribe una dirección de este sitio que empiece por /.",
-      "REDIRECT_DESTINATION_DIFFERS": "Envía a los visitantes a otro sitio distinto del de origen."
+      "REDIRECT_DESTINATION_DIFFERS": "Envía a los visitantes a otro sitio distinto del de origen.",
+      "ONE_PER_LANGUAGE": "Ya hay un elemento «{type}» en {language}.",
+      "SLUG_UNIQUE_IN_LANGUAGE": "Otro elemento «{type}» en este idioma ya usa esta dirección.",
+      "LANDING_SLUG_UNIQUE_AMONG_SIBLINGS": "Otra página bajo la misma página principal ya usa esta dirección.",
+      "LANDING_PARENT": "{case, select, CYCLE {Una página no puede estar debajo de sí misma ni de una de sus subpáginas. Elige otra página principal.} LANGUAGE {La página principal debe estar en el mismo idioma que esta página.} other {Las páginas se anidan como máximo {max} niveles, contando esta página y las que haya debajo. Elige una página principal más arriba.}}",
+      "SETTING_MATCHES_DEFAULT_LANGUAGE": "«{field}» está configurado de forma distinta a su página en {language}.",
+      "TEMPLATE_MATCHES_DEFAULT_LANGUAGE": "Esta página usa una plantilla distinta de su página en {language}.",
+      "UNIQUE_LEGAL_PAGE_KIND": "Ya hay una página publicada del tipo {kind} en {language}. Solo las páginas del tipo Otro pueden compartir tipo.",
+      "UNIQUE_TAXONOMY_REFERENCE": "Otro elemento «{type}» en este idioma ya muestra esto. Cada uno tiene una página por idioma.",
+      "TERM_HAS_PAGE": "Ninguna página muestra todavía este elemento «{type}».",
+      "REDIRECT_SOURCE_NOT_CHAINED": "{case, select, DUPLICATE {Otra redirección ya empieza en esta dirección. Edita esa en su lugar.} SENT_HERE {Otra redirección envía a los visitantes a esta dirección. Haz que apunte directamente a la nueva dirección en lugar de encadenar dos redirecciones.} other {Esto enviaría {destination} a {source} y de vuelta. Cambia una de las dos.}}",
+      "REDIRECT_DESTINATION_NOT_CHAINED": "Esta dirección ya está redirigida. Envía a los visitantes a la dirección final en lugar de encadenar dos redirecciones.",
+      "REDIRECT_DESTINATION_PUBLISHED": "No hay ninguna página publicada en esta dirección en este idioma. Publica primero la página o envía a los visitantes a una dirección que exista.",
+      "REDIRECT_SOURCE_NOT_SHADOWED": "Hay una página publicada en esta dirección, así que los visitantes ven esa página y esta redirección no hace nada.",
+      "AUTOMATIC_REDIRECT_UNCHANGED": "Esta redirección se creó automáticamente cuando se movió una página. Cambiarla puede romper enlaces antiguos.",
+      "NEWEST_FEATURED_HAS_CANDIDATE": "Ninguna entrada publicada está marcada como Destacada, así que este elemento «{type}» no mostraría nada.",
+      "PINNED_POST_TRANSLATED": "La entrada fijada no tiene versión en {languages}, así que este hero no se mostrará en las páginas en {languages}.",
+      "TAXONOMY_LIST_MATCHES_KIND": "Este elemento «{type}» muestra {kind, select, TOPICS {temas} other {etiquetas}}; el módulo está configurado para {listKind, select, TOPICS {temas} other {etiquetas}}."
     },
     "pricingTier": {
       "title": "Plan de precios",

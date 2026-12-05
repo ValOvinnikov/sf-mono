@@ -31,7 +31,7 @@ import {
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
-import { useContentDocumentForm } from './content-document-form-provider';
+import { useContentDocumentForm } from './content-document-form-context';
 
 const CONTAINER_KINDS: readonly TContentFieldKind[] = [
   CONTENT_FIELD_KIND.GROUP,

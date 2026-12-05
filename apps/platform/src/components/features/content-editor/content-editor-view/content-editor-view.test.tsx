@@ -694,6 +694,7 @@ describe(`<${ContentEditorView.name}/>`, () => {
           finishPublish({
             outcome: ACTION_OUTCOME.SUCCESS,
             revision: MOCK_NEXT_CONTENT_REVISION,
+            problems: [],
           });
         });
 

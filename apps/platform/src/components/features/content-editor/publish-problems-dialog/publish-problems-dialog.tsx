@@ -31,7 +31,8 @@ export const PublishProblemsDialog = ({
   onClose,
 }: TPublishProblemsDialogProps) => {
   const t = useTranslations('contentEditor.publish');
-  const { revealField, language } = useContentDocumentForm();
+  const { revealField, language, documentProblemAlertId } =
+    useContentDocumentForm();
   const hrefOf = useLanguageFieldHref();
   const router = useRouter();
   const links = usePublishProblemLinks(problems);
@@ -43,6 +44,12 @@ export const PublishProblemsDialog = ({
     onClose();
     if (problemLanguage && problemLanguage !== language) {
       router.replace(hrefOf(problemLanguage, path));
+      return;
+    }
+    if (!hasLength(path)) {
+      requestAnimationFrame(() =>
+        document.getElementById(documentProblemAlertId)?.focus(),
+      );
       return;
     }
     revealField(path);
