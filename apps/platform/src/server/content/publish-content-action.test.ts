@@ -401,7 +401,7 @@ describe(publishContentAction, () => {
       );
     });
 
-    it('publishes it with the redirect from its old address, records and revalidates both', async () => {
+    it('publishes it with its redirect, then records and revalidates both', async () => {
       await publish(CONTENT_SECTION.PAGES);
 
       expect(publishContentDocuments).toHaveBeenCalledExactlyOnceWith(
