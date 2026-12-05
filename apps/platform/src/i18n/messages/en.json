@@ -46,7 +46,8 @@
     "contentTemplates": "Templates",
     "contentMedia": "Media",
     "contentTrash": "Trash",
-    "contentNavigation": "Navigation"
+    "contentNavigation": "Navigation",
+    "contentFooter": "Footer"
   },
   "signInPage": {
     "heading": "Sign in",
@@ -3226,6 +3227,10 @@
         "noMatches": "No links match “{search}”.",
         "noFilterMatches": "No links match this filter."
       },
+      "footer": {
+        "name": "Footer",
+        "description": "The links, social profiles and small print at the foot of every page."
+      },
       "redirects": {
         "name": "Redirects",
         "description": "Old addresses and where they send readers.",
@@ -3312,7 +3317,8 @@
         "site-details": "these site details",
         "other": "this item",
         "section": "this section",
-        "navigation": "the menu"
+        "navigation": "the menu",
+        "footer": "the footer"
       },
       "trashed": {
         "pages": "This page was moved to the trash.",
@@ -3327,7 +3333,8 @@
         "site-details": "These site details were moved to the trash.",
         "other": "This item was moved to the trash.",
         "section": "This section was moved to the trash.",
-        "navigation": "The menu was moved to the trash."
+        "navigation": "The menu was moved to the trash.",
+        "footer": "The footer was moved to the trash."
       }
     },
     "media": {
@@ -4251,6 +4258,25 @@
             "THREADS": "Threads",
             "RSS": "RSS feed"
           }
+        }
+      }
+    },
+    "footerLinkGroup": {
+      "title": "Link group",
+      "fields": {
+        "heading": {
+          "label": "Heading"
+        },
+        "links": {
+          "label": "Links"
+        }
+      }
+    },
+    "cookieSettingsItem": {
+      "title": "Cookie settings",
+      "fields": {
+        "marker": {
+          "label": "Marker"
         }
       }
     },
@@ -7193,6 +7219,42 @@
           "help": "Lets readers switch between your site’s languages from the header."
         }
       }
+    },
+    "settings_footer": {
+      "title": "Footer",
+      "fields": {
+        "title": {
+          "label": "Title"
+        },
+        "social": {
+          "label": "Social profiles"
+        },
+        "groups": {
+          "label": "Link groups"
+        },
+        "about": {
+          "label": "About",
+          "help": "A line about your site, shown beside your logo."
+        },
+        "address": {
+          "label": "Address"
+        },
+        "copyrightName": {
+          "label": "Copyright name",
+          "help": "Shown after © in the footer. Leave it empty to use your brand name."
+        },
+        "finePrint": {
+          "label": "Small print"
+        },
+        "showLanguageSwitcher": {
+          "label": "Show the language switcher",
+          "help": "Lets readers switch between your site’s languages from the footer."
+        },
+        "showRssFeed": {
+          "label": "Show the RSS feed link",
+          "help": "Links to your site’s RSS feed from the footer."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -7467,5 +7529,18 @@
     "headerCard": "Header",
     "headerAction": "Header action",
     "addHeaderAction": "Add a header action"
+  },
+  "footerEditor": {
+    "linkGroups": "Link groups",
+    "addLinkGroup": "Add a link group",
+    "linksIn": "Links in {heading}",
+    "addLinkTo": "Add a link to {heading}",
+    "linkCount": "{count, plural, one {# link} other {# links}}",
+    "socialProfiles": "Social profiles",
+    "addSocialProfile": "Add a social profile",
+    "smallPrint": "Small print",
+    "addLink": "Add a link",
+    "addCookieSettings": "Add the cookie settings link",
+    "about": "About"
   }
 }

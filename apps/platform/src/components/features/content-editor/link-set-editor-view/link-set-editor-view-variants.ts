@@ -1,5 +1,5 @@
 import { tv } from '@platform/utils/tv/tv';
 
-export const navigationEditorCardsVariants = tv({
+export const linkSetCardsVariants = tv({
   base: ['flex flex-col gap-6'],
 });

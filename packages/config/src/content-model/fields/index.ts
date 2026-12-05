@@ -14,6 +14,7 @@ export * from './embed-url-field';
 export * from './eyebrow-field';
 export * from './filled-localized-string-field';
 export * from './footnote-field';
+export * from './footer-link-group-fields';
 export * from './heading-block-fields';
 export * from './hero-fields';
 export * from './hero-fieldsets';

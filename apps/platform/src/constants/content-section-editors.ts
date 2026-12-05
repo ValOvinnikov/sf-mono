@@ -1,10 +1,8 @@
 import {
   CONTENT_SECTION,
-  NAVIGATION_DOCUMENT_ID,
-  NAVIGATION_PREVIEW_DOCUMENT_ID,
+  FOOTER_TYPE,
   NAVIGATION_TYPE,
   REDIRECT_TYPE,
-  SITE_DETAILS_DOCUMENT_ID,
   SITE_DETAILS_TYPE,
   type TContentSection,
 } from '@platform/constants/content-editor';
@@ -22,7 +20,7 @@ export const CONTENT_EDITOR_VIEW = {
   POST: 'POST',
   MODULE: 'MODULE',
   TEMPLATE: 'TEMPLATE',
-  NAVIGATION: 'NAVIGATION',
+  LINK_SET: 'LINK_SET',
 } as const;
 
 type TContentEditorView = TValueOf<typeof CONTENT_EDITOR_VIEW>;
@@ -33,6 +31,11 @@ export type TContentSectionEditor = {
   view: TContentEditorView;
   hasListValues?: boolean;
 };
+
+const LINK_SET_EDITOR = {
+  inPlaceTypes: [LINK_DOCUMENT_TYPE],
+  view: CONTENT_EDITOR_VIEW.LINK_SET,
+} as const;
 
 export const MODULE_TYPES = keys(MODULE_PACK_BY_TYPE);
 
@@ -87,36 +90,12 @@ export const CONTENT_SECTION_EDITORS = {
   },
   [CONTENT_SECTION.NAVIGATION]: {
     types: [NAVIGATION_TYPE],
-    inPlaceTypes: [LINK_DOCUMENT_TYPE],
-    view: CONTENT_EDITOR_VIEW.NAVIGATION,
+    ...LINK_SET_EDITOR,
   },
+  [CONTENT_SECTION.FOOTER]: { types: [FOOTER_TYPE], ...LINK_SET_EDITOR },
 } as const satisfies Partial<Record<TContentSection, TContentSectionEditor>>;
 
 export type TEditableContentSection = keyof typeof CONTENT_SECTION_EDITORS;
-
-export const SINGLETON_EDITORS = {
-  [CONTENT_SECTION.SITE_DETAILS]: {
-    documentId: SITE_DETAILS_DOCUMENT_ID,
-    listSection: CONTENT_SECTION.MORE,
-    previewDocumentId: SITE_DETAILS_DOCUMENT_ID,
-  },
-  [CONTENT_SECTION.NAVIGATION]: {
-    documentId: NAVIGATION_DOCUMENT_ID,
-    listSection: CONTENT_SECTION.NAVIGATION,
-    previewDocumentId: NAVIGATION_PREVIEW_DOCUMENT_ID,
-  },
-} as const satisfies Partial<
-  Record<
-    TEditableContentSection,
-    {
-      documentId: string;
-      listSection: TContentSection;
-      previewDocumentId: string;
-    }
-  >
->;
-
-export type TSingletonContentSection = keyof typeof SINGLETON_EDITORS;
 
 export const CONTENT_EDITOR_TYPES = flatMap(
   values(CONTENT_SECTION_EDITORS),

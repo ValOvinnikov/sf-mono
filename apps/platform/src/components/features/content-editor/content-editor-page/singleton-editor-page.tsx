@@ -1,7 +1,7 @@
 import {
   SINGLETON_EDITORS,
   type TSingletonContentSection,
-} from '@platform/constants/content-section-editors';
+} from '@platform/constants/singleton-editors';
 import {
   requireContentEditor,
   requireDashboardContentEditor,

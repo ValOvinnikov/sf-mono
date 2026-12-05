@@ -63,6 +63,7 @@ rest of epic #8390.
 
 | Route                                       | Shows                                                   |
 | ------------------------------------------- | ------------------------------------------------------- |
+| `/dashboard/content/footer`                 | The site's `settings_footer` document in its editor     |
 | `/dashboard/content/media`                  | Media: the site's images, uploaded and opened           |
 | `/dashboard/content/modules`                | Modules: every module, grouped by kind, with its pages  |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
@@ -85,13 +86,13 @@ rest of epic #8390.
   none of them.
 - More stays the current sidebar item on every content page except those
   sections and their editors, where the section's own row is current.
-- The More page lists Topics, Tags, People, Reusable blocks, Links,
+- The More page lists Topics, Tags, People, Reusable blocks, Links, Footer,
   Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`),
   each 64px row led by its icon in a 32px `platform-pill-neutral` tile
   (`MORE_CONTENT_SECTION_ICONS`: `HASH`, `TAG`, `USER`, `LAYERS`, `LINK`,
-  `REDIRECT`, `BROWSER`, `TRASH`). The page is titled "More", described as
-  "The rest of your site's content, and what you deleted." Each row but Site
-  details shows, right of its text and before the chevron, how many items its
+  `MENU_ROWS`, `REDIRECT`, `BROWSER`, `TRASH`). The page is titled "More", described as
+  "The rest of your site's content, and what you deleted." Each row but Footer
+  and Site details shows, right of its text and before the chevron, how many items its
   section holds ("6 topics", "2 items"), in 12px `platform-muted`: Topics,
   Tags, People, Reusable blocks, Links and Redirects count their live
   (not trashed) documents in one grouped query per page load
@@ -109,8 +110,8 @@ rest of epic #8390.
   title field as it is typed; the editor hands it to the topbar through
   `DocumentCrumbProvider` (`context/document-crumb-provider/`). On a phone the
   trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
-  same way after the tenant's name. The Site details editor's title is the
-  section's name, "Site details".
+  same way after the tenant's name. The Site details and Footer editors' titles
+  are their section's name, "Site details" and "Footer".
 
 ## The content language
 
@@ -394,9 +395,9 @@ document still links to the one being removed.
   whenever the parameter appears, the same document included, then drops it
   from the address so a reload does not reveal it again. Following a link
   closes the dialog and leaves focus to the reveal; Close or Escape returns
-  focus to the More actions button that opened it. A menu place opens
-  Navigation with the item in view. A place whose document has no editor yet
-  (the footer) is plain text. Copy is
+  focus to the More actions button that opened it. A menu or footer place
+  opens Navigation or Footer with the item in view. A place whose document has
+  no editor yet (a template) is plain text. Copy is
   `contentEditor.inUse`.
 
 ## Pages
@@ -1144,8 +1145,9 @@ publishes a document together with others can pass its own.
 The Navigation section (`CONTENT_SECTION.NAVIGATION`) opens the site's one
 `settings_navigation` document directly, like Site details
 (`SINGLETON_EDITORS`); it has no list and no back link. Its editor is
-`NavigationEditorPage` → `NavigationEditorView`, titled "Menu", with the home
-page in the preview pane, and three cards:
+`LinkSetEditorPage` → `LinkSetEditorView` with `NavigationEditorCards`, titled
+"Menu", with the home page in the preview pane (`HOME_PREVIEW_DOCUMENT_ID`),
+and three cards:
 
 - **Menu:** the menu items as a sortable list (`MenuItemsField`,
   `MenuEntryList`). A `linkRef` and a `linkRefWithSubItems` are both one menu
@@ -1169,12 +1171,43 @@ page in the preview pane, and three cards:
 Rows read each link's draft and its page from `loadMenuLinks`, and an open
 link form reports its edits back (`MenuLinksContext`) so the row follows the
 form. Publish publishes the navigation and every changed link in it
-(`publishNavigationAction`, through `publishSetCheckedBy`; the members come
-from `menuLinkMembers`). Before it writes, a changed link used by any other
+(`publishLinkSetAction` bound to the section, through `publishSetCheckedBy`;
+the members come from `linkSetMembers`). Before it writes, a changed link used by any other
 published document asks first: the shared-change dialog says "This link is
 also used in {count} other places" and lists each document with its kind
 (`sharedLinkChangesCheck`); it offers no copy. A problem in a link is named
 "{link label} · {field}" and opens that item in place at the field.
+
+### Footer
+
+The Footer section (`CONTENT_SECTION.FOOTER`) opens the site's one
+`settings_footer` document directly from its row on More, which its back link
+returns to. It is the same link-set editor as Navigation (`LinkSetEditorPage`
+with `FooterEditorCards`), titled "Footer", with the home page in the preview
+pane, and four cards:
+
+- **Link groups:** the groups as a sortable list (`LinkGroupsField`). A row
+  shows the group's heading (or "Untitled link group") and "{count} links".
+  Opening a group shows its heading field, then its links as a nested sortable
+  list named "Links in {heading}" with "+ Add a link to {heading}"; each link
+  is a menu-style row edited in place, the deleted-page row included. "+ Add a
+  link group" adds an empty group and opens it.
+- **Social profiles:** one row per profile (`SocialProfilesField`), titled by
+  its platform's name, showing where its link goes. Opening it shows the
+  platform choice and the link's form in place. "+ Add a social profile"
+  creates a new `link` draft and adds a `socialProfile` pointing at it.
+- **Small print:** links and the cookie-settings item in one sortable list
+  (`FinePrintField`). "+ Add a link" opens a menu with "Add a link" and "Add the
+  cookie settings link"; the second adds a `cookieSettingsItem` without making
+  a link, and leaves the menu once the list holds one (`readOnceMemberTypes`
+  reads the type's at-most-once rule), so the add row becomes a plain "+ Add a
+  link". The cookie row is titled "Cookie settings" and has nothing to edit.
+- **About:** About, Address and Copyright name, then "Show the language
+  switcher" and "Show the RSS feed link".
+
+Rows, in-place link forms and Publish work as in Navigation: Publish puts the
+footer and its changed links live together, and a link also used elsewhere is
+named first in the shared-change dialog.
 
 ### Publishing a page with its sections
 
@@ -2144,8 +2177,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   (Redirects) an Editor gets no New and no row menu, and on its document (a
   redirect, Site details) every control in its read-only look, with no Publish,
   phone publish bar, More actions, save status or "Add section", and no
-  autosave. Navigation, Footer and the template page have no editor screen
-  yet; they follow on the same provider. Both carry an info `Alert` under
+  autosave; Navigation and Footer show the same way. The template page has no
+  editor screen yet; it follows on the same provider. Both carry an info `Alert` under
   the header: "Only the site owner can change {section}." On a page's editor
   and in the page tree's row menu an Editor gets no Delete or Unpublish, and
   More actions ends with "Only the site owner can delete or unpublish pages."

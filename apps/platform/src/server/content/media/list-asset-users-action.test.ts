@@ -1,5 +1,7 @@
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { FOOTER_TYPE } from '@platform/constants/content-permissions';
+import {
+  CONTENT_SECTION,
+  FOOTER_TYPE,
+} from '@platform/constants/content-editor';
 import { MEDIA_LOG } from '@platform/constants/media';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
@@ -36,7 +38,7 @@ describe(listAssetUsersAction, () => {
     listContentAssetUses.mockResolvedValue([MOCK_POST_USE, MOCK_FOOTER_USE]);
   });
 
-  it('lists each document using the image, with its section where it has one', async () => {
+  it('lists each document using the image, with its section', async () => {
     await expect(listUsers()).resolves.toEqual([
       {
         id: MOCK_POST_USE.id,
@@ -46,7 +48,7 @@ describe(listAssetUsersAction, () => {
       {
         id: MOCK_FOOTER_USE.id,
         title: mockUntitledTitle(FOOTER_TYPE),
-        section: undefined,
+        section: CONTENT_SECTION.FOOTER,
       },
     ]);
     expect(requireContentEditor).toHaveBeenCalledWith(MOCK_TENANT_ID);

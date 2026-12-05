@@ -1,6 +1,6 @@
 import 'server-only';
 
-import { menuLinkMembers } from '@platform/utils/menu-items/menu-link-members';
+import { linkSetMembers } from '@platform/utils/menu-items/menu-link-members';
 import type { TMenuLinks } from '@platform/utils/menu-items/menu-link-row';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TContentDocument } from '@shinefold/config/types';
@@ -15,7 +15,7 @@ export const loadMenuLinks = async (
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>,
   document: TContentDocument,
 ): Promise<TMenuLinks> => {
-  const ids = menuLinkMembers(document).map(({ id }) => id);
+  const ids = linkSetMembers(document).map(({ id }) => id);
   if (!hasArrayGotItems(ids)) return { links: {}, pages: {} };
 
   const entries = await queries.contentDocuments.getContentDocuments(

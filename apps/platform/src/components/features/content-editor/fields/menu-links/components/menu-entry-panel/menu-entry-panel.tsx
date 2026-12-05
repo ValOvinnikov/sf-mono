@@ -12,12 +12,14 @@ import { menuEntryPanelVariants } from './menu-entry-panel-variants';
 
 type TMenuEntryPanelProps = {
   linkId: TMaybeUndefined<string>;
+  fields: ReactNode;
   revealPath: TMaybeUndefined<TContentPath>;
   subItems: TMaybeUndefined<ReactNode>;
 };
 
 export const MenuEntryPanel = ({
   linkId,
+  fields,
   revealPath,
   subItems,
 }: TMenuEntryPanelProps) => {
@@ -26,6 +28,7 @@ export const MenuEntryPanel = ({
 
   return (
     <div className={root()}>
+      {fields}
       {linkId && (
         <InPlaceDocument documentId={linkId} revealPath={revealPath}>
           <MenuLinkReporter />

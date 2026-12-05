@@ -1,9 +1,7 @@
 'use server';
 
-import {
-  CONTENT_SECTION,
-  NAVIGATION_DOCUMENT_ID,
-} from '@platform/constants/content-editor';
+import type { TLinkSetSection } from '@platform/constants/link-set-sections';
+import { SINGLETON_EDITORS } from '@platform/constants/singleton-editors';
 
 import { sharedLinkChangesCheck } from './publish-set/find-shared-changes';
 import type {
@@ -12,16 +10,13 @@ import type {
 } from './publish-set/publish-set-types';
 import { publishSetCheckedBy } from './publish-set/run-page-publish-set';
 
-export const publishNavigationAction = async (
+export const publishLinkSetAction = async (
   tenantId: string,
+  section: TLinkSetSection,
   input: TPublishSetInput,
 ): Promise<TPublishSetResult> =>
   publishSetCheckedBy(
-    {
-      tenantId,
-      section: CONTENT_SECTION.NAVIGATION,
-      documentId: NAVIGATION_DOCUMENT_ID,
-    },
+    { tenantId, section, documentId: SINGLETON_EDITORS[section].documentId },
     input,
     sharedLinkChangesCheck,
   );
