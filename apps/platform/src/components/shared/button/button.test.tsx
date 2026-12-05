@@ -255,5 +255,19 @@ describe(`<${Button.name}/>`, () => {
       expect(pendingStatus).toBe(status);
       expect(status).toHaveTextContent(MOCK_PENDING_LABEL);
     });
+
+    it('leaves the announcement to the caller without a status of its own', () => {
+      setup({
+        isPending: true,
+        pendingLabel: MOCK_PENDING_LABEL,
+        hasPendingStatus: false,
+      });
+
+      const status = screen.queryByRole('status');
+      const button = screen.getByRole('button');
+
+      expect(status).not.toBeInTheDocument();
+      expect(button).toHaveTextContent(MOCK_PENDING_LABEL);
+    });
   });
 });

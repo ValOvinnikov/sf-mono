@@ -4,6 +4,7 @@ import { ContentDocumentCard } from '@platform/components/features/content-edito
 import { usePostAiAssist } from '@platform/components/features/content-editor/post-ai-assist-provider';
 import { Card } from '@platform/components/shared/card';
 import { StatusBadge } from '@platform/components/shared/status-badge';
+import { SEO_AI_FOOTER_TEST_ID } from '@platform/constants/ai-assistance';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { POST_SEARCH_AND_SHARING_FIELDS } from '@platform/constants/post-editor';
 import { useTranslations } from 'next-intl';
@@ -30,7 +31,7 @@ export const SeoCard = () => {
       }
       footer={
         seo.isOffered && (
-          <Card.Footer canWrap={true}>
+          <Card.Footer canWrap={true} dataTestId={SEO_AI_FOOTER_TEST_ID}>
             <SeoCardAiActions />
           </Card.Footer>
         )

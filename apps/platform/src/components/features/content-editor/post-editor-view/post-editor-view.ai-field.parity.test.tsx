@@ -11,6 +11,12 @@ import type { TSuggestPostFields } from '@platform/server/content/suggest-post-f
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
 import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import {
+  clickThenUnhover,
+  MOCK_BOARD_ALLOWANCE,
+  mockSuggestedSeoDocument,
+  openFold,
+} from '@platform/testing/content-editor/post-ai-board-fixtures';
+import {
   mockPostSummaryRead,
   mockPostSummarySetup,
 } from '@platform/testing/content-editor/post-summary-fixtures';
@@ -21,11 +27,10 @@ import { renderScreen } from '@platform/testing/parity/render-screen';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
-import { AI_SUGGESTED_FIELDS_FIELD } from '@shinefold/config/content-model/fields';
 import type { TContentDocument, TPostSummary } from '@shinefold/config/types';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import type { ReactNode } from 'react';
-import { page, userEvent } from 'vitest/browser';
+import { page } from 'vitest/browser';
 
 import { SeoCard } from './components/seo-card/seo-card';
 import { SummaryCard } from './components/summary-card/summary-card';
@@ -47,8 +52,6 @@ const CELL = {
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.AI_FIELD];
 const BOARD_CELL_WIDTH_PX = 384;
 const META_DESCRIPTION_PATH = [POST_FIELD.SEO, SEO_FIELD_NAME.META_DESCRIPTION];
-const MOCK_SUGGESTED_DESCRIPTION =
-  'See what each Northwind plan includes, what it costs, and the point at which Free stops being enough.';
 const t = makeEnTranslator('postEditor.aiAssist');
 const tPost = makeEnTranslator('postEditor');
 const SEARCH_AND_SHARING = tPost('searchAndSharing');
@@ -60,8 +63,6 @@ const BOARD_WIDE_CELL_WIDTH_PX = {
 const BELOW_TALLER_FOLD_HEADER = ['top'] as const;
 const BELOW_SOCIAL_IMAGE_FIELD = ['top'] as const;
 const BESIDE_BUTTON_WITH_BUSY_ROOM = ['top'] as const;
-const MOCK_BOARD_ALLOWANCE = { left: 183, total: 200 };
-const MOCK_META_TITLE = 'Pricing, explained | Northwind';
 const SUGGEST = t('suggestLabel', { field: AI_ASSIST_FIELD.META_DESCRIPTION });
 
 type TCellProps = {
@@ -121,11 +122,8 @@ const answeringWith = (
   return aiAssist;
 };
 
-const pressSuggest = async () => {
-  const suggest = page.getByRole('button', { name: SUGGEST });
-  await userEvent.click(suggest);
-  await userEvent.unhover(suggest);
-};
+const pressSuggest = () =>
+  clickThenUnhover(page.getByRole('button', { name: SUGGEST }));
 
 describe(`<${PostAiAssistProvider.name}/> against the AiField board`, () => {
   it('matches a field at rest', async () => {
@@ -161,7 +159,7 @@ describe(`<${PostAiAssistProvider.name}/> against the AiField board`, () => {
       elements: [
         {
           name: NAME.WRITING_BUTTON,
-          locator: page.getByRole('button', { name: t('writing') }),
+          locator: page.getByRole('button', { name: SUGGEST }),
           anchor,
         },
         {
@@ -174,15 +172,7 @@ describe(`<${PostAiAssistProvider.name}/> against the AiField board`, () => {
   });
 
   it('matches a suggested field', async () => {
-    await renderCell(
-      { cell: CELL.SUGGESTED },
-      mockPostDocument({
-        [POST_FIELD.SEO]: {
-          [SEO_FIELD_NAME.META_DESCRIPTION]: MOCK_SUGGESTED_DESCRIPTION,
-        },
-        [AI_SUGGESTED_FIELDS_FIELD]: [AI_ASSIST_FIELD.META_DESCRIPTION],
-      }),
-    );
+    await renderCell({ cell: CELL.SUGGESTED }, mockSuggestedSeoDocument());
     const anchor = anchorOf(CELL.SUGGESTED);
 
     await expectScreenMatchesBoard({
@@ -315,20 +305,9 @@ describe(`<${PostAiAssistProvider.name}/> against the AiField board`, () => {
         ),
         children: () => <SeoCard />,
       },
-      mockPostDocument({
-        [POST_FIELD.SEO]: {
-          [SEO_FIELD_NAME.META_TITLE]: MOCK_META_TITLE,
-          [SEO_FIELD_NAME.META_DESCRIPTION]: MOCK_SUGGESTED_DESCRIPTION,
-        },
-        [AI_SUGGESTED_FIELDS_FIELD]: [AI_ASSIST_FIELD.META_DESCRIPTION],
-      }),
+      mockSuggestedSeoDocument(),
     );
-    const trigger = page.getByRole('button', { name: SEARCH_AND_SHARING });
-    await userEvent.click(trigger);
-    await userEvent.unhover(trigger);
-    await Promise.all(
-      document.getAnimations().map((animation) => animation.finished),
-    );
+    await openFold(page.getByRole('button', { name: SEARCH_AND_SHARING }));
     const anchor = anchorOf(CELL.SEO_CARD);
 
     await expectScreenMatchesBoard({

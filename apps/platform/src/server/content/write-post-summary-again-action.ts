@@ -9,7 +9,7 @@ import {
   type TPostSummaryRefusal,
 } from '@platform/constants/post-summary';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { callWebRoute } from '@platform/server/web-request/call-web-route';
+import { callPostWebRoute } from '@platform/server/web-request/call-post-web-route';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
@@ -56,7 +56,7 @@ const requestNewSummary = (
   tenant: TPlatformTenant,
   postId: string,
 ): Promise<TWritePostSummaryAgainResult> =>
-  callWebRoute({
+  callPostWebRoute({
     path: POST_SUMMARY_REGENERATE_PATH,
     context: { tenantId: tenant.id, postId },
     log: {

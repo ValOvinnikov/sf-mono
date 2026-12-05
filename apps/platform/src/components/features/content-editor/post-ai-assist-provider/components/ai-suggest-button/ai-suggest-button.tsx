@@ -29,7 +29,6 @@ export const AiSuggestButton = ({
   const isRow = placement === AI_SUGGEST_PLACEMENT.ROW;
 
   const label = () => {
-    if (isWriting) return t('writing');
     if (!isAgain) return t('suggest');
     return isRow ? t('againShort') : t('suggestAgain');
   };
@@ -44,16 +43,18 @@ export const AiSuggestButton = ({
       hasPendingRoom={false}
       isPending={isWriting}
       hasPendingSpark={true}
+      pendingLabel={t('writing')}
+      hasPendingStatus={false}
       isAriaDisabled={ai.isUsedUp}
       aria-describedby={ai.isUsedUp ? usedUpIdOf(field) : undefined}
-      aria-label={isWriting ? undefined : name}
+      aria-label={name}
       onClick={() => void ai.suggest([field])}
       className={aiSuggestButtonVariants({
         placement,
         isEndOfRow: isRow && isAgain,
       })}
     >
-      {!isWriting && <AiMark size={isRow ? SIZE.XS : SIZE.SM} />}
+      <AiMark size={isRow ? SIZE.XS : SIZE.SM} />
       {label()}
     </Button>
   );

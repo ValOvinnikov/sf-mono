@@ -10,7 +10,7 @@ import {
   AI_TEXT_FIELDS,
   type TAiTextField,
 } from '@platform/constants/post-editor';
-import { callWebRoute } from '@platform/server/web-request/call-web-route';
+import { callPostWebRoute } from '@platform/server/web-request/call-post-web-route';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import {
   ACTION_OUTCOME,
@@ -62,7 +62,7 @@ export const requestPostSuggestions = (
   tenant: TPlatformTenant,
   request: TPostSuggestionRequest,
 ): Promise<TSuggestPostFieldsResult> =>
-  callWebRoute({
+  callPostWebRoute({
     path: AI_SUGGEST_PATH,
     context: { tenantId: tenant.id, postId: request.postId },
     body: { language: request.language, fields: request.fields },

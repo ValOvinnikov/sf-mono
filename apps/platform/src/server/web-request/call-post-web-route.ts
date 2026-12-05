@@ -7,7 +7,7 @@ import { ACTION_OUTCOME, HTTP_STATUS } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
-type TWebRouteCall<TSuccess, TRefusal extends string> = {
+type TPostWebRouteCall<TSuccess, TRefusal extends string> = {
   path: string;
   context: { tenantId: string; postId: string };
   body?: Record<string, unknown>;
@@ -19,14 +19,14 @@ type TWebRouteCall<TSuccess, TRefusal extends string> = {
 // The web routes stop themselves at 80 seconds; the margin covers the round trip.
 const WEB_ROUTE_TIMEOUT_MS = 90_000;
 
-export const callWebRoute = async <TSuccess, TRefusal extends string>({
+export const callPostWebRoute = async <TSuccess, TRefusal extends string>({
   path,
   context,
   body,
   log,
   readSuccess,
   recheckRefusal,
-}: TWebRouteCall<TSuccess, TRefusal>) => {
+}: TPostWebRouteCall<TSuccess, TRefusal>) => {
   const response = await postToWebApp({
     path,
     body: { ...context, ...body },

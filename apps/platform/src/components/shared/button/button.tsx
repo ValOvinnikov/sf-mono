@@ -23,6 +23,7 @@ export type TButtonProps = IWithClassName & {
   hasPendingSpark?: boolean;
   hasMinWidth?: boolean;
   pendingLabel?: string;
+  hasPendingStatus?: boolean;
   onClick?: MouseEventHandler<HTMLButtonElement>;
   children?: ReactNode;
   'aria-describedby'?: AriaAttributes['aria-describedby'];
@@ -49,6 +50,7 @@ export const Button = ({
   hasPendingSpark = false,
   hasMinWidth = false,
   pendingLabel,
+  hasPendingStatus = true,
   onClick,
   children,
   className,
@@ -140,7 +142,7 @@ export const Button = ({
         )}
         {hasArrow && <Icon name={ICONS.ARROW} />}
       </button>
-      {hasPendingLabel && (
+      {hasPendingLabel && hasPendingStatus && (
         <span
           role={ARIA_ROLE.STATUS}
           aria-live="polite"

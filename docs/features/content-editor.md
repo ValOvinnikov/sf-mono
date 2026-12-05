@@ -881,7 +881,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   `Textarea`'s `tint`, the busy look `Button`'s `isPending` with
   `hasPendingSpark`. Suggest shows only while the field is empty or
   still marked ("Suggest again"); a typed field has none. Writing keeps the
-  button's size and place ("Writing…"), makes the field read-only and leaves
+  button's place ("Writing…", its 104px floor from `md`; the field's own
+  status names it to screen readers), makes the field read-only and leaves
   the rest of the form usable. A suggestion fills the field as a draft change,
   tints it, puts "Suggested" in its label and offers Keep and Clear; Keep or
   any edit drops the mark, Clear empties the field; both move focus to the
@@ -900,7 +901,7 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   `suggest-post-fields-action.ts`: it refuses a malformed request
   (`NOT_FOUND`), an archived site, AI Off or fewer assists left than fields,
   then `POST`s `{ tenantId, postId, language, fields }` to the web app's
-  `/api/generate-skim/suggest` through `callWebRoute`
+  `/api/generate-skim/suggest` through `callPostWebRoute`
   (`server/web-request/`, 90 seconds, shared with Write again). A 403
   re-checks the refusal; anything else is logged as `ai_suggest.failed` (or
   `_skipped`) and fails every field asked for. A
@@ -2415,7 +2416,7 @@ engine's behaviour, autosave and the save action, the "changed elsewhere"
 dialog and the load action, the post's Summary card, dialog and its read and
 save actions, the post's AI suggestions and their action (with a parity test
 against the AiField board's field states, SEO card, introduction and Summary
-count), the reference pickers, their
+count, and one against the AiPhone board's SEO card at phone width), the reference pickers, their
 candidate action and filters, the text-link dialog and its save and resolve
 actions, the catalogue's completeness, the media upload's
 token route, record action and client hook, the Media pages, grid, view,
