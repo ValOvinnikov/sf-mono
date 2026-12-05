@@ -16,10 +16,15 @@ import { useOptimistic } from 'react';
 
 import { contentListToolbarVariants } from './content-list-toolbar-variants';
 
+export type TContentListFilterOption<TValue extends string> = {
+  value: TValue;
+  label: string;
+};
+
 type TContentListFilter<TValue extends string> = TListFilterParam & {
   label: string;
   value: TValue;
-  options: { value: TValue; label: string }[];
+  options: TContentListFilterOption<TValue>[];
 };
 
 export type TContentListToolbarProps<TValue extends string> = {

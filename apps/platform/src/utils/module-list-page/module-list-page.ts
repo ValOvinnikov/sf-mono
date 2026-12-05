@@ -5,15 +5,15 @@ import {
   type TModuleListFilter,
 } from '@platform/constants/module-list';
 import type { TModuleUses } from '@platform/server/content-editor/module-uses';
-import {
-  contentTranslationLanguage,
-  isUntranslated,
-  type TContentListLanguages,
-} from '@platform/utils/content-list-page/content-list-page';
 import type { TContentListRow } from '@platform/utils/content-list-row/content-list-row';
 import { groupModuleTypesByKind } from '@platform/utils/module-kind-groups/module-kind-groups';
 import type { TModuleListQuery } from '@platform/utils/module-list-query/module-list-query';
 import { matchesTitleSearch } from '@platform/utils/title-search/title-search';
+import {
+  filteredRows,
+  resolveTranslationFilter,
+  type TTranslationFilterScope,
+} from '@platform/utils/translation-filter/translation-filter';
 import type {
   TContentModuleKind,
   TLocaleIsoCode,
@@ -45,7 +45,7 @@ export type TModuleListPage = {
   isMultilingual: boolean;
 };
 
-type TModuleListScope = TContentListLanguages & {
+type TModuleListScope = TTranslationFilterScope & {
   locale: TLocaleIsoCode;
   untitledTitle: (type: string) => string;
 };
@@ -57,30 +57,28 @@ export const moduleUsage = ({ pages, templates }: TModuleUses) => {
   return hasArrayGotItems(places) ? MODULE_USAGE.ONE : MODULE_USAGE.NONE;
 };
 
+const hasUsage = (filter: TModuleListFilter) => (row: TModuleListRow) =>
+  filter === MODULE_LIST_FILTER.ALL || moduleUsage(row.uses) === filter;
+
 export const toModuleListPage = (
   rows: readonly TModuleListRow[],
   query: TModuleListQuery,
   { locale, untitledTitle, ...languages }: TModuleListScope,
 ): TModuleListPage => {
-  const translationLanguage = contentTranslationLanguage(languages);
-  const filter =
-    !translationLanguage && query.filter === MODULE_LIST_FILTER.UNTRANSLATED
-      ? MODULE_LIST_FILTER.ALL
-      : query.filter;
+  const { translationLanguage, filter } = resolveTranslationFilter(
+    query.filter,
+    languages,
+  );
   const searched = rows.filter(({ title, type }) =>
     matchesTitleSearch(title ?? untitledTitle(type), query.search, locale),
   );
-  const untranslated = translationLanguage
-    ? searched.filter(isUntranslated(languages))
-    : [];
-  const rowsWith = (listFilter: TModuleListFilter) =>
-    listFilter === MODULE_LIST_FILTER.UNTRANSLATED
-      ? untranslated
-      : searched.filter(
-          (row) =>
-            listFilter === MODULE_LIST_FILTER.ALL ||
-            moduleUsage(row.uses) === listFilter,
-        );
+  const rowsWith = filteredRows({
+    ...languages,
+    searched,
+    shown: searched,
+    translationLanguage,
+    hasFilter: hasUsage,
+  });
   const shown = rowsWith(filter);
 
   return {

@@ -630,7 +630,11 @@ whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
 - The toolbar holds the list search and a usage filter, "All", "On several
   pages", "On one page" and "Not used", each with its count over the searched
   rows; the filter is the URL's `usage` (`parseModuleListQuery`,
-  `moduleListHref`). `ContentListToolbar` takes either list's filter — its
+  `moduleListHref`). With a language other than the default chosen on a
+  multilingual site, the strip ends with "Not translated {count}", the
+  modules missing values in that language, written as `?status=UNTRANSLATED`
+  like the other lists (`resolveTranslationFilter` and `filteredRows` in
+  `utils/translation-filter/` serve both). `ContentListToolbar` takes either list's filter — its
   query parameter, options and value — and `listHref` writes both addresses.
   The list is not paged.
 - Rows sit under a heading row per kind — Heroes, Explainers, Proof,
@@ -972,7 +976,7 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   where it and Publish are equal halves (`ContentEditorView`'s
   `hasPreviewPane`). Its button, `content-editor/open-preview-button/`, and
   its label are the post editor's too.
-- The page, guide and template editor routes, dashboard and operator, are in
+- The page, guide, module and template editor routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the
   site-wide one. That policy comes from a response header, so it applies only
@@ -981,7 +985,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   the unsaved-changes guard or a new or duplicated page makes go through
   `navigateTo`, after the guard has saved: `needsNewDocument(from, to)` loads
   the whole document (`loadDocument`) only when the target frames the site
-  and the current page does not, as from the Pages or Templates list.
+  and the current page does not, as from the Pages, Modules or Templates
+  list, so a new module's editor opens with a full page load.
   Between two editors it is a `router.push` inside the unsaved-changes
   provider's transition: the sidebar, header and preview stay on screen, and
   `ViewSplit` dims its edit column, makes it `inert` and `aria-busy`, and announces

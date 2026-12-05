@@ -7,6 +7,7 @@ import {
 import { MODULE_LIST_FILTER } from '@platform/constants/module-list';
 import messages from '@platform/i18n/messages/en.json';
 import { createModuleAction } from '@platform/server/content/create-module-action';
+import { untranslatedFilterName } from '@platform/testing/content-editor/content-language-fixtures';
 import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_NEW_DOCUMENT_ID,
@@ -56,7 +57,6 @@ const tPicker = makeEnTranslator('modulePicker');
 const tSection = makeEnTranslator('contentEditor.sections.modules');
 const tGrowth = makeEnTranslator('growthBadge');
 const tModel = makeEnTranslator('contentModel');
-const tList = makeEnTranslator('contentList');
 const tEditor = makeEnTranslator('contentEditor');
 const tLanguage = makeEnTranslator('languageNames');
 const { NL } = LOCALE_ISO_CODES;
@@ -87,9 +87,9 @@ const MOCK_DUTCH_LIST = mockModuleListPage({
   translationLanguage: NL,
   isMultilingual: true,
 });
-const UNTRANSLATED_FILTER = tList(`status.${MODULE_LIST_FILTER.UNTRANSLATED}`, {
-  count: MOCK_COUNTS[MODULE_LIST_FILTER.UNTRANSLATED],
-});
+const UNTRANSLATED_FILTER = untranslatedFilterName(
+  MOCK_COUNTS[MODULE_LIST_FILTER.UNTRANSLATED],
+);
 const MOCK_TARGET = mockContentListTarget({
   section: CONTENT_SECTION.MODULES,
   listPath: MOCK_MODULE_LIST_PATH,
