@@ -452,7 +452,7 @@ describe(`<${NewsletterCard.name}/>`, () => {
       expect(saveDraft).toHaveBeenCalledWith(
         expect.objectContaining({
           document: expect.objectContaining({
-            [POST_FIELD.SEND_TO_SUBSCRIBERS]: true,
+            [POST_FIELD.SEND_TO_SUBSCRIBERS]: false,
           }),
         }),
       );

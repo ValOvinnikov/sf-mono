@@ -1,14 +1,18 @@
 'use client';
 
 import { FieldNotes } from '@platform/components/features/content-editor/content-document-form/components/field-notes/field-notes';
+import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form/content-document-form-context';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { RevealingSwitchField } from '@platform/components/features/content-editor/fields/revealing-switch-field/revealing-switch-field';
 import { SettingRow } from '@platform/components/shared/setting-row';
 import { Switch } from '@platform/components/shared/switch';
+import { readFieldDefault } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
+import { isBoolean } from 'remeda';
 
 export const BooleanField = ({
+  field,
   value,
   onChange,
   copy: { label, hint, error, warning },
@@ -16,7 +20,10 @@ export const BooleanField = ({
   dependentFields,
 }: TFieldKindProps) => {
   const t = useTranslations('contentDocumentForm');
-  const isOn = value === true;
+  const { context } = useContentDocumentForm();
+  const isOn = isBoolean(value)
+    ? value
+    : readFieldDefault(field, context) === true;
 
   const renderSwitch = (controls?: TMaybeUndefined<string>) => (
     <SettingRow

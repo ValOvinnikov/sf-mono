@@ -8,7 +8,7 @@ import type {
   TContentValue,
 } from './content-model-context';
 import type { TContentType, TDocumentType, TObjectType } from './content-type';
-import type { TNamedField } from './field-types';
+import type { TField, TNamedField } from './field-types';
 
 export type TFindContentType = (name: string) => TMaybeUndefined<TContentType>;
 
@@ -41,14 +41,18 @@ const getNamedDefaults = (
   return nested && { _type: type, ...nested };
 };
 
+export const readFieldDefault = (
+  field: TField,
+  context: TContentModelContext,
+): unknown =>
+  isFunction(field.default) ? field.default(context) : field.default;
+
 const getFieldDefault = (
   field: TNamedField,
   scope: TDefaultsScope,
 ): unknown => {
   if (isDefined(field.default)) {
-    return isFunction(field.default)
-      ? field.default(scope.context)
-      : field.default;
+    return readFieldDefault(field, scope.context);
   }
 
   if (field.kind === FIELD_KIND.OBJECT) {
