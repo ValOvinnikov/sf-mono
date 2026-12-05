@@ -73,9 +73,7 @@ export const CONTENT_LOOKUP_RULE = {
 
 export type TContentLookupRule = TValueOf<typeof CONTENT_LOOKUP_RULE>;
 
-export const isContentLookupRule = (
-  code: string,
-): code is TContentLookupRule =>
+export const isContentLookupRule = (code: string): code is TContentLookupRule =>
   isOneOf(Object.values(CONTENT_LOOKUP_RULE), code);
 
 export const RULE_MEASURE = {
