@@ -1,8 +1,12 @@
+import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
 import { Button } from '@platform/components/shared/button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import type { TGuideRowKind } from '@platform/constants/guide';
+import { useContentLanguageHref } from '@platform/context/content-language-provider';
+import { Link } from '@platform/i18n/navigation';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { isUntranslatedPage } from '@platform/utils/untranslated-page-tree/untranslated-page-tree';
 import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 
 import { guideSidebarRowVariants } from './guide-sidebar-row-variants';
@@ -21,20 +25,38 @@ export const GuideSidebarRow = ({
   onChoose,
 }: TGuideSidebarRowProps) => {
   const title = usePageTreeTitle()(page);
+  const href = useContentLanguageHref(page.href);
+  const { missingLanguages, status } = page;
   const { root, title: titleSlot } = guideSidebarRowVariants({
     kind,
     isChosen,
   });
 
-  return (
+  const content = (
+    <>
+      <span className={titleSlot()}>{title}</span>
+      {isUntranslatedPage(page) && (
+        <ContentLanguages
+          languages={missingLanguages}
+          missingLanguages={missingLanguages}
+        />
+      )}
+      <ContentStatusBadge status={status} />
+    </>
+  );
+
+  return isUntranslatedPage(page) ? (
+    <Link href={href} className={root()}>
+      {content}
+    </Link>
+  ) : (
     <Button
       variant={BUTTON_VARIANT.UNSTYLED}
       className={root()}
       aria-current={isChosen || undefined}
       onClick={() => onChoose(page.id)}
     >
-      <span className={titleSlot()}>{title}</span>
-      <ContentStatusBadge status={page.status} />
+      {content}
     </Button>
   );
 };

@@ -141,7 +141,7 @@ describe(`<${ContentListView.name}/> for templates`, () => {
     it('turns Delete off for the only template of a kind and says why', async () => {
       await openRowMenu(user, MOCK_HOME_ROW.title);
 
-      const remove = screen.getByRole('menuitem', {
+      const remove = await screen.findByRole('menuitem', {
         name: new RegExp(tTrash('deleteButton')),
       });
 
@@ -155,7 +155,7 @@ describe(`<${ContentListView.name}/> for templates`, () => {
 
     it('renames a template', async () => {
       await openRowMenu(user, MOCK_UNUSED_ROW.title);
-      const renameItem = screen.getByRole('menuitem', {
+      const renameItem = await screen.findByRole('menuitem', {
         name: t('rename.action'),
       });
       await user.click(renameItem);
