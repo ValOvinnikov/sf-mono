@@ -49,7 +49,6 @@ function buildPost(
     slug: slug(QA_POST_SLUGS[index]!),
     headingBlock: pageHeadingBlock(title, summary),
     content: paragraphs([summary]),
-    template: reference(STARTER_DOCUMENT_IDS.POST_TEMPLATE),
     featured: true,
     author: reference(STARTER_DOCUMENT_IDS.BLOG_AUTHOR),
     topic: reference(STARTER_DOCUMENT_IDS.BLOG_TOPIC),

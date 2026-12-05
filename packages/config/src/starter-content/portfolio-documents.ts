@@ -76,6 +76,7 @@ export function buildPortfolioDocuments({
       name: 'Work',
       ids: {
         page: ids.PORTFOLIO_WORK,
+        template: ids.PORTFOLIO_WORK_TEMPLATE,
         list: ids.PORTFOLIO_WORK_LIST,
         childPrefix: ids.PORTFOLIO_PROJECT_PREFIX,
       },
