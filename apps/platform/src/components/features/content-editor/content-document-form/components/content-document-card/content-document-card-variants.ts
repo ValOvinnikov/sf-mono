@@ -7,7 +7,9 @@ export const contentDocumentCardVariants = tv({
     trigger: [
       'border-platform-line px-platform-card data-[panel-open]:border-b',
     ],
-    panel: ['px-platform-card py-4 max-lg:px-platform-card max-lg:py-4'],
+    panel: [
+      'px-platform-card py-4 max-lg:px-platform-card max-lg:py-4 max-md:px-platform-card-phone',
+    ],
     fields: [
       'flex flex-col gap-4',
       '[&>*]:border-platform-line',

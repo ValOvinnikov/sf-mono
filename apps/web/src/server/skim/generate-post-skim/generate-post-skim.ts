@@ -8,12 +8,15 @@ import {
   GENERATE_SKIM_LOG,
   SKIM_GENERATION_MODEL,
 } from '@web/constants/generate-skim';
+import {
+  refuseUnlessAssistanceOn,
+  type TAssistanceRefusal,
+} from '@web/server/ai-assistance/refuse-unless-assistance-on/refuse-unless-assistance-on';
 import { draftSummary } from '@web/server/skim/draft-summary/draft-summary';
 import { saveSummaryDraft } from '@web/server/skim/save-summary-draft/save-summary-draft';
 import {
   gateSkimWrite,
   releaseSkimGeneration,
-  type TSkimRefusal,
 } from '@web/server/skim/skim-write-gate/skim-write-gate';
 import type { TTenantWriteContext } from '@web/server/tenant/tenant-sanity-context/tenant-sanity-context';
 import { logger } from '@web/utils/logger/logger';
@@ -27,7 +30,7 @@ export type TGeneratePostSkimInput = {
 
 export type TGeneratePostSkimResult =
   | { isGenerated: true; count: number }
-  | ({ isGenerated: false } & TSkimRefusal);
+  | ({ isGenerated: false } & TAssistanceRefusal);
 
 const SAVE_FAILED_MESSAGE = 'Failed to save the skim draft.';
 
@@ -38,6 +41,7 @@ const refuse = (
   isGenerated: false,
   message,
   status,
+  isAssistanceOff: false,
 });
 
 export const generatePostSkim = async ({
@@ -47,9 +51,13 @@ export const generatePostSkim = async ({
   writeContext,
 }: TGeneratePostSkimInput): Promise<TGeneratePostSkimResult> => {
   const { tenantId } = writeContext;
+  const modeRefusal =
+    tenantId && (await refuseUnlessAssistanceOn(tenantId, postId));
+  if (modeRefusal) return { isGenerated: false, ...modeRefusal };
+
   const gate = await gateSkimWrite(postId, writeContext);
   if (!gate.isAllowed) {
-    return { isGenerated: false, ...gate.refusal };
+    return { isGenerated: false, isAssistanceOff: false, ...gate.refusal };
   }
   const { tenant: writeTenant, claim } = gate;
 

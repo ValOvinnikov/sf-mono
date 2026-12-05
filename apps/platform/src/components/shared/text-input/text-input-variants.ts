@@ -1,4 +1,5 @@
 import { FIELD_APPEARANCE } from '@platform/constants/field-appearance';
+import { FIELD_TINT } from '@platform/constants/field-tint';
 import { DISABLED_READONLY_SURFACE_CLASSES } from '@platform/utils/disabled-state-classes/disabled-state-classes';
 import {
   FIELD_FOCUS_CLASSES,
@@ -30,6 +31,11 @@ export const textInputVariants = tv({
     },
     isReadOnly: {
       true: `${DISABLED_READONLY_SURFACE_CLASSES} text-platform-muted`,
+    },
+    tint: {
+      [FIELD_TINT.SUGGESTED]: 'bg-platform-brand-weak',
+      [FIELD_TINT.WRITING]:
+        'border-platform-control-line bg-platform-bg text-platform-muted',
     },
   },
   defaultVariants: {

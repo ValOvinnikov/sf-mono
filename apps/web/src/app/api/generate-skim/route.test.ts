@@ -5,6 +5,7 @@ import {
   HTTP_STATUS,
   POST_SUMMARY_MAX_WORDS,
 } from '@shinefold/config/constants';
+import { queries } from '@shinefold/db';
 import type * as ServiceModule from '@shinefold/service';
 import { mockStoreTenant } from '@shinefold/service/testing/store/fixtures';
 import { errorResult, okResult } from '@shinefold/utils';
@@ -32,8 +33,6 @@ const {
   getHostTenantSanityContextMock,
   getHostTenantWriteContextMock,
   getPlatformSanityWriteContextMock,
-  claimAiAssistsMock,
-  releaseAiAssistsMock,
   envMock,
 } = vi.hoisted(() => ({
   getPublishedPostBodyMock: vi.fn(),
@@ -42,22 +41,16 @@ const {
   getHostTenantSanityContextMock: vi.fn(),
   getHostTenantWriteContextMock: vi.fn(),
   getPlatformSanityWriteContextMock: vi.fn(),
-  claimAiAssistsMock: vi.fn(),
-  releaseAiAssistsMock: vi.fn(),
   envMock: {} as {
     SANITY_GENERATE_SECRET?: string;
     ANTHROPIC_API_KEY?: string;
   },
 }));
 
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    aiAssists: {
-      claimAiAssists: claimAiAssistsMock,
-      releaseAiAssists: releaseAiAssistsMock,
-    },
-  },
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@web/testing/server/ai-assistance/ai-assistance-db'),
+);
 
 vi.mock('@shinefold/service', async (importActual) => ({
   isTenantStoreContext: (await importActual<typeof ServiceModule>())
@@ -88,6 +81,11 @@ vi.mock(
 );
 
 vi.mock('@web/utils/env/env', () => ({ env: envMock }));
+
+const {
+  claimAiAssists: claimAiAssistsMock,
+  releaseAiAssists: releaseAiAssistsMock,
+} = vi.mocked(queries.aiAssists);
 
 faker.seed(6009);
 

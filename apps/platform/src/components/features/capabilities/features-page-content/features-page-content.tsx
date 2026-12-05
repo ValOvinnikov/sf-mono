@@ -1,13 +1,12 @@
 import { FeaturesSettings } from '@platform/components/features/capabilities/features-settings';
+import { plansPageUrl } from '@platform/server/billing/plans-page-url';
 import { getSettingsFeaturesOrDefaults } from '@platform/server/settings-features/settings-features-or-defaults';
 import {
   toAnalyticsDraft,
   withConsentBannerForGoogleAnalytics,
 } from '@platform/utils/analytics-draft/analytics-draft';
-import { env } from '@platform/utils/env/env';
 import { toGrantTarget } from '@platform/utils/grant-target/grant-target';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
-import { toPricingPageUrl } from '@platform/utils/pricing-page-url/pricing-page-url';
 import {
   clampToEntitlement,
   withComingSoonOff,
@@ -54,10 +53,7 @@ export const FeaturesPageContent = async ({
           used: assistsUsed,
           allowance: entitlements.aiAssistsPerMonth,
         },
-        plansHref: toPricingPageUrl({
-          marketingSiteUrl: env.MARKETING_SITE_URL,
-          rootDomain: env.TENANT_ROOT_DOMAIN,
-        }),
+        plansHref: plansPageUrl(),
       }}
       initialValues={initialValues}
       savedAt={savedAt}

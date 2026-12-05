@@ -15,3 +15,8 @@ export { ContentField } from './content-field/content-field';
 export { useDocumentCrumb } from './use-document-crumb';
 export { useLanguageFieldHref } from './use-language-field-href';
 export { useRevealOpen } from './use-reveal-open';
+export {
+  ContentFieldAssistContext,
+  type TContentFieldAssist,
+  useContentFieldAssist,
+} from './content-field/content-field-assist-context';

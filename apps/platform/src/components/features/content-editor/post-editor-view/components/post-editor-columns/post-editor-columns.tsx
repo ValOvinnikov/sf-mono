@@ -10,12 +10,12 @@ import {
 } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import { OrganiseCard } from '@platform/components/features/content-editor/post-editor-view/components/organise-card/organise-card';
 import { PublishingCard } from '@platform/components/features/content-editor/post-editor-view/components/publishing-card/publishing-card';
+import { SeoCard } from '@platform/components/features/content-editor/post-editor-view/components/seo-card/seo-card';
 import { WritingCard } from '@platform/components/features/content-editor/post-editor-view/components/writing-card/writing-card';
 import { useViewTabs, ViewTabs } from '@platform/components/shared/view-tabs';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import {
   POST_LAYOUT_FIELDS,
-  POST_SEARCH_AND_SHARING_FIELDS,
   POST_SIDE_PANEL_FIELDS,
 } from '@platform/constants/post-editor';
 import {
@@ -86,11 +86,7 @@ export const PostEditorColumns = ({
           <OrganiseCard />
           {summaryCard}
           <NewsletterCard setup={newsletter} />
-          <ContentDocumentCard
-            title={t('searchAndSharing')}
-            fieldNames={POST_SEARCH_AND_SHARING_FIELDS}
-            isCollapsible={true}
-          />
+          <SeoCard />
           <ContentDocumentCard
             title={t('layout')}
             fieldNames={POST_LAYOUT_FIELDS}

@@ -314,6 +314,7 @@ describe(POST, () => {
       isGenerated: false,
       message: MOCK_REFUSAL_MESSAGE,
       status: HTTP_STATUS.FORBIDDEN,
+      isAssistanceOff: false,
     });
 
     const response = await goLive();
@@ -322,5 +323,18 @@ describe(POST, () => {
     await expect(response.json()).resolves.toEqual({
       message: MOCK_REFUSAL_MESSAGE,
     });
+  });
+
+  it('ends the run with nothing done when AI assistance is off', async () => {
+    vi.mocked(generatePostSkim).mockResolvedValue({
+      isGenerated: false,
+      message: MOCK_REFUSAL_MESSAGE,
+      status: HTTP_STATUS.FORBIDDEN,
+      isAssistanceOff: true,
+    });
+
+    const response = await goLive();
+
+    expect(response.status).toBe(HTTP_STATUS.NO_CONTENT);
   });
 });

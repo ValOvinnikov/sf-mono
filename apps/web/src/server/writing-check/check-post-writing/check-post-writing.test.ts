@@ -1,4 +1,5 @@
 import { AI_ASSISTANCE_MODE, HTTP_STATUS } from '@shinefold/config/constants';
+import { queries } from '@shinefold/db';
 import { AI_ASSISTANCE_LOG } from '@web/constants/ai-assistance';
 import {
   WRITING_CHECK_LOG,
@@ -26,22 +27,10 @@ import { logger } from '@web/utils/logger/logger';
 
 import { checkPostWriting } from './check-post-writing';
 
-const { getAiAssistanceModeMock, claimAiAssistsMock, releaseAiAssistsMock } =
-  vi.hoisted(() => ({
-    getAiAssistanceModeMock: vi.fn(),
-    claimAiAssistsMock: vi.fn(),
-    releaseAiAssistsMock: vi.fn(),
-  }));
-
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    settingsFeatures: { getAiAssistanceMode: getAiAssistanceModeMock },
-    aiAssists: {
-      claimAiAssists: claimAiAssistsMock,
-      releaseAiAssists: releaseAiAssistsMock,
-    },
-  },
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@web/testing/server/ai-assistance/ai-assistance-db'),
+);
 
 vi.mock(
   '@web/server/writing-check/read-writing-paragraphs/read-writing-paragraphs',
@@ -51,6 +40,14 @@ vi.mock(
   }),
 );
 vi.mock('@web/server/writing-check/write-writing-fixes/write-writing-fixes');
+
+const { getAiAssistanceMode: getAiAssistanceModeMock } = vi.mocked(
+  queries.settingsFeatures,
+);
+const {
+  claimAiAssists: claimAiAssistsMock,
+  releaseAiAssists: releaseAiAssistsMock,
+} = vi.mocked(queries.aiAssists);
 
 const MOCK_REQUEST = mockWritingCheckRequest();
 const MOCK_PARAGRAPH = mockParagraphWithPhrase();
@@ -75,7 +72,6 @@ const expectNoModelCall = () => {
 
 describe(checkPostWriting, () => {
   beforeEach(() => {
-    getAiAssistanceModeMock.mockResolvedValue(AI_ASSISTANCE_MODE.ON_REQUEST);
     claimAiAssistsMock.mockResolvedValue(MOCK_CLAIM);
     vi.mocked(readWritingParagraphs).mockResolvedValue(MOCK_SOURCE);
     vi.mocked(writeWritingFixes).mockResolvedValue([MOCK_FIX]);
