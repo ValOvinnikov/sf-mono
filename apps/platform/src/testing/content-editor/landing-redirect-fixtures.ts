@@ -25,7 +25,7 @@ export const MOCK_EXISTING_REDIRECT_REVISION = landingRedirectFaker.number.int({
 });
 export const MOCK_OTHER_REDIRECT_SOURCE = `/${landingRedirectFaker.lorem.slug()}`;
 
-export const mockSlugValue = (current: string) => ({
+const mockSlugValue = (current: string) => ({
   _type: SLUG_FIELD,
   current,
 });
