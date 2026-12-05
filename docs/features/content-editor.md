@@ -901,8 +901,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   renders. Each press first flushes the draft (`draftSave.saveNow()`), since
   the web app writes from the stored draft, then calls
   `suggest-post-fields-action.ts`: it refuses a malformed request
-  (`NOT_FOUND`), an archived site, AI Off or fewer assists left than fields,
-  then `POST`s `{ tenantId, postId, language, fields }` to the web app's
+  (`NOT_FOUND`), an archived site, AI Off or fewer assists left than fields
+  (a topic asked with tags counts as one, `countAssistsFor`), then `POST`s `{ tenantId, postId, language, fields }` to the web app's
   `/api/generate-skim/suggest` through `callPostWebRoute`
   (`server/web-request/`, 90 seconds, shared with Write again). A 403
   re-checks the refusal; anything else is logged as `ai_suggest.failed` (or

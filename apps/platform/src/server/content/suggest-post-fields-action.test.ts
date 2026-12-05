@@ -191,14 +191,31 @@ describe(suggestPostFieldsAction, () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('refuses when fewer assists are left than fields asked for', async () => {
-    countAiAssistsThisMonth.mockResolvedValue(aiAssistsPerMonth - 1);
-
-    await expect(suggest()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.REFUSED,
-      reason: AI_SUGGEST_REFUSAL.ALLOWANCE_USED,
+  describe('with one assist left', () => {
+    beforeEach(() => {
+      countAiAssistsThisMonth.mockResolvedValue(aiAssistsPerMonth - 1);
     });
-    expect(fetchMock).not.toHaveBeenCalled();
+
+    it('refuses when fewer assists are left than fields asked for', async () => {
+      await expect(suggest()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.REFUSED,
+        reason: AI_SUGGEST_REFUSAL.ALLOWANCE_USED,
+      });
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('counts the topic and tags as one assist when one is left', async () => {
+      vi.mocked(listContentRows).mockResolvedValueOnce(MOCK_TERM_ROWS);
+      answerWith(HTTP_STATUS.OK, {
+        ok: true,
+        suggestions: { [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID] },
+        unfilled: [],
+      });
+
+      await expect(suggestTerms()).resolves.toMatchObject({
+        outcome: ACTION_OUTCOME.SUCCESS,
+      });
+    });
   });
 
   it('refuses with the allowance reason when the web app refuses the last claim', async () => {

@@ -97,10 +97,10 @@ export const usePostAiFields = (
       isWriting: AI_SEO_FIELDS.some((field) => writing.includes(field)),
     },
     suggest: (requested: readonly TAiSuggestField[]) => {
-      const asked = requested.filter(canSuggest);
-      const withTopic =
-        asked.includes(TAGS) && isTopicAskable ? [...asked, TOPIC] : asked;
-      return request(withTopic.slice(0, allowance.left));
+      const asked = requested.filter(canSuggest).slice(0, allowance.left);
+      return request(
+        asked.includes(TAGS) && isTopicAskable ? [...asked, TOPIC] : asked,
+      );
     },
     keep: unmark,
     clear: (field: TAiSuggestField) => {

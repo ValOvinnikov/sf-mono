@@ -9,6 +9,7 @@ import {
   mockPostEditorViewProps,
 } from '@platform/testing/content-editor/post-editor-view-fixtures';
 import {
+  MOCK_SUMMARY_ALLOWANCE,
   mockPostSummaryRead,
   mockPostSummarySetup,
 } from '@platform/testing/content-editor/post-summary-fixtures';
@@ -193,6 +194,23 @@ describe(`<${PostEditorView.name}/> AI topic and tags`, () => {
       expect(badge).toBeVisible();
       expect(keep).toBeVisible();
     });
+  });
+
+  it('asks for the tags and the topic with one assist left', async () => {
+    const { aiAssist } = setup({
+      summary: mockPostSummarySetup(
+        mockPostSummaryRead({
+          allowance: { ...MOCK_SUMMARY_ALLOWANCE, left: 1 },
+        }),
+      ),
+    });
+
+    await suggestTags(user);
+
+    expect(aiAssist.suggest).toHaveBeenCalledExactlyOnceWith(
+      LOCALE_ISO_CODES.EN,
+      [AI_ASSIST_FIELD.TAGS, AI_ASSIST_FIELD.TOPIC],
+    );
   });
 
   it('asks only for tags when a person already chose the topic', async () => {

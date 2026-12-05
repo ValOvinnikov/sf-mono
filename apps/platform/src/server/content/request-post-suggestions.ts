@@ -8,6 +8,7 @@ import {
 } from '@platform/constants/ai-assistance';
 import type { TAiSuggestField } from '@platform/constants/post-editor';
 import { callPostWebRoute } from '@platform/server/web-request/call-post-web-route';
+import { countAssistsFor } from '@platform/utils/ai-assist-cost/ai-assist-cost';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
 import {
@@ -53,7 +54,7 @@ export const suggestRefusalOf = async (
   const { isAiOff, allowance } = await loadPostSummary(tenant, postId);
   if (isAiOff) return AI_SUGGEST_REFUSAL.AI_OFF;
 
-  return allowance.left < fields.length
+  return allowance.left < countAssistsFor(fields)
     ? AI_SUGGEST_REFUSAL.ALLOWANCE_USED
     : undefined;
 };
