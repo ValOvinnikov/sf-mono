@@ -7,14 +7,14 @@ import {
   AI_SUGGEST_PLACEMENT,
   type TAiSuggestPlacement,
 } from '@platform/constants/ai-assistance';
-import type { TAiTextField } from '@platform/constants/post-editor';
+import type { TAiSuggestField } from '@platform/constants/post-editor';
 import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
 import { aiSuggestButtonVariants } from './ai-suggest-button-variants';
 
 type TAiSuggestButtonProps = {
-  field: TAiTextField;
+  field: TAiSuggestField;
   placement: TAiSuggestPlacement;
 };
 
@@ -25,7 +25,7 @@ export const AiSuggestButton = ({
   const t = useTranslations('postEditor.aiAssist');
   const { ai, usedUpIdOf } = usePostAiAssist();
   const isWriting = ai.isWriting(field);
-  const isAgain = ai.isMarked(field) && !ai.isUsedUp;
+  const isAgain = ai.hasSuggestion(field) && !ai.isUsedUp;
   const isRow = placement === AI_SUGGEST_PLACEMENT.ROW;
 
   const label = () => {

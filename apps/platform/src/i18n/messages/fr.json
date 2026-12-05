@@ -7508,10 +7508,10 @@
       "suggest": "Suggérer",
       "suggestAgain": "Suggérer à nouveau",
       "againShort": "À nouveau",
-      "suggestLabel": "{field, select, INTRODUCTION {Suggérer une introduction} META_TITLE {Suggérer un méta-titre} META_DESCRIPTION {Suggérer une méta-description} SOCIAL_TITLE {Suggérer un titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {Suggérer une description pour les réseaux sociaux} other {}}",
-      "suggestAgainLabel": "Suggérer à nouveau : {field, select, INTRODUCTION {introduction} META_TITLE {méta-titre} META_DESCRIPTION {méta-description} SOCIAL_TITLE {titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {description pour les réseaux sociaux} other {}}",
+      "suggestLabel": "{field, select, INTRODUCTION {Suggérer une introduction} META_TITLE {Suggérer un méta-titre} META_DESCRIPTION {Suggérer une méta-description} SOCIAL_TITLE {Suggérer un titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {Suggérer une description pour les réseaux sociaux} TAGS {Suggérer des étiquettes} other {}}",
+      "suggestAgainLabel": "Suggérer à nouveau : {field, select, INTRODUCTION {introduction} META_TITLE {méta-titre} META_DESCRIPTION {méta-description} SOCIAL_TITLE {titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {description pour les réseaux sociaux} TAGS {étiquettes} other {}}",
       "writing": "Rédaction…",
-      "writingStatus": "Rédaction d’une suggestion : {field, select, INTRODUCTION {introduction} META_TITLE {méta-titre} META_DESCRIPTION {méta-description} SOCIAL_TITLE {titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {description pour les réseaux sociaux} other {}}",
+      "writingStatus": "Rédaction d’une suggestion : {field, select, INTRODUCTION {introduction} META_TITLE {méta-titre} META_DESCRIPTION {méta-description} SOCIAL_TITLE {titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {description pour les réseaux sociaux} TOPIC {thème} TAGS {étiquettes} other {}}",
       "suggested": "Suggéré",
       "keep": "Garder",
       "clear": "Effacer",
@@ -7522,7 +7522,11 @@
       "usedUpPlaceholder": "{field, select, INTRODUCTION {Rédigez-en une} META_TITLE {Rédigez-en un} META_DESCRIPTION {Rédigez-en une} SOCIAL_TITLE {Rédigez-en un} SOCIAL_DESCRIPTION {Rédigez-en une} other {}}",
       "count": "{left} aides IA sur {total} restantes ce mois-ci",
       "fillEmpty": "{count, plural, one {Suggérer le champ vide} other {Suggérer les # champs vides}}",
-      "toReview": "{count} à vérifier"
+      "toReview": "{count} à vérifier",
+      "suggestedTags": "Étiquettes suggérées",
+      "suggestedLead": "Suggérées :",
+      "addSuggestedTag": "Ajouter l’étiquette {title}",
+      "noTagFits": "Aucune étiquette existante ne correspond à cet article."
     }
   },
   "contentLanguage": {

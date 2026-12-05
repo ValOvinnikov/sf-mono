@@ -6,8 +6,8 @@ import {
 } from '@platform/constants/ai-assistance';
 import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import {
-  AI_TEXT_FIELDS,
-  type TAiTextField,
+  AI_SUGGEST_FIELDS,
+  type TAiSuggestField,
 } from '@platform/constants/post-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
@@ -28,21 +28,21 @@ import {
 
 export type TSuggestPostFields = (
   language: string,
-  fields: readonly TAiTextField[],
+  fields: readonly TAiSuggestField[],
 ) => Promise<TSuggestPostFieldsResult>;
 
 const suggestInputSchema = z.object({
   tenantId: tenantIdSchema,
   postId: z.string().min(1),
   language: z.enum(LOCALE_ISO_CODES),
-  fields: z.array(z.enum(AI_TEXT_FIELDS)).min(1),
+  fields: z.array(z.enum(AI_SUGGEST_FIELDS)).min(1),
 });
 
 export const suggestPostFieldsAction = async (
   tenantId: string,
   postId: string,
   language: string,
-  fields: readonly TAiTextField[],
+  fields: readonly TAiSuggestField[],
 ): Promise<TSuggestPostFieldsResult> => {
   const parsed = suggestInputSchema.safeParse({
     tenantId,

@@ -6,12 +6,10 @@ import {
   AI_SUGGEST_REFUSAL,
   type TAiSuggestRefusal,
 } from '@platform/constants/ai-assistance';
-import {
-  AI_TEXT_FIELDS,
-  type TAiTextField,
-} from '@platform/constants/post-editor';
+import type { TAiSuggestField } from '@platform/constants/post-editor';
 import { callPostWebRoute } from '@platform/server/web-request/call-post-web-route';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
 import {
   ACTION_OUTCOME,
   type TActionResult,
@@ -20,12 +18,18 @@ import {
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { z } from 'zod';
 
+import { aiSuggestionsSchema, type TAiSuggestions } from './ai-suggestions';
 import { loadPostSummary } from './load-post-summary';
+import { resolveSuggestedTerms } from './resolve-suggested-terms';
 
-export type TAiTextSuggestions = Partial<Record<TAiTextField, string>>;
+const suggestResponseSchema = z.object({ suggestions: aiSuggestionsSchema });
 
 export type TSuggestPostFieldsResult =
-  | { outcome: typeof ACTION_OUTCOME.SUCCESS; suggestions: TAiTextSuggestions }
+  | {
+      outcome: typeof ACTION_OUTCOME.SUCCESS;
+      suggestions: TAiSuggestions;
+      terms: TReferenceCandidate[];
+    }
   | Exclude<
       TActionResult<
         typeof ACTION_OUTCOME.REFUSED | typeof ACTION_OUTCOME.SERVER_ERROR,
@@ -39,12 +43,8 @@ export type TSuggestPostFieldsResult =
 export type TPostSuggestionRequest = {
   postId: string;
   language: TLocaleIsoCode;
-  fields: TAiTextField[];
+  fields: TAiSuggestField[];
 };
-
-const suggestResponseSchema = z.object({
-  suggestions: z.partialRecord(z.enum(AI_TEXT_FIELDS), z.string().min(1)),
-});
 
 export const suggestRefusalOf = async (
   tenant: TPlatformTenant,
@@ -69,9 +69,12 @@ export const requestPostSuggestions = (
     log: { skipped: AI_SUGGEST_LOG.SKIPPED, failed: AI_SUGGEST_LOG.FAILED },
     readSuccess: async (response) => {
       const parsed = suggestResponseSchema.safeParse(await response.json());
-      return parsed.success
-        ? { outcome: ACTION_OUTCOME.SUCCESS, ...parsed.data }
-        : undefined;
+      if (!parsed.success) return undefined;
+
+      return {
+        outcome: ACTION_OUTCOME.SUCCESS,
+        ...(await resolveSuggestedTerms(tenant, parsed.data.suggestions)),
+      };
     },
     recheckRefusal: () => suggestRefusalOf(tenant, request),
   });

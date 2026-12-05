@@ -1,5 +1,6 @@
 'use client';
 
+import { useContentFieldAssist } from '@platform/components/features/content-editor/content-document-form/content-field/content-field-assist-context';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { ReferenceListField } from '@platform/components/features/content-editor/fields/reference-list-field';
 import {
@@ -11,6 +12,7 @@ import {
 } from '@platform/utils/reference-value/reference-value';
 
 export const ArrayOfReferencesKind = ({
+  path,
   field,
   value,
   onChange,
@@ -19,6 +21,7 @@ export const ArrayOfReferencesKind = ({
 }: TFieldKindProps) => {
   const memberFields = readReferenceMemberFields(field);
   const members = readReferenceMembers(value);
+  const assist = useContentFieldAssist(path);
 
   return (
     <ReferenceListField
@@ -33,6 +36,7 @@ export const ArrayOfReferencesKind = ({
       }
       copy={copy}
       access={access}
+      assist={assist}
     />
   );
 };

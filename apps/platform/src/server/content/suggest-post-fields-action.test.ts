@@ -4,7 +4,9 @@ import {
   AI_SUGGEST_REFUSAL,
 } from '@platform/constants/ai-assistance';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
+import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
+import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import { MOCK_POST_EDITOR_CONTEXT } from '@platform/testing/content-editor/post-summary-db';
 import {
   MOCK_REVALIDATE_SECRET,
@@ -36,6 +38,7 @@ import { queries } from '@shinefold/db';
 import { suggestPostFieldsAction } from './suggest-post-fields-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
+vi.mock('@platform/server/content-editor/list-content-rows');
 vi.mock('@platform/utils/env/env');
 
 vi.mock('@shinefold/db', async () =>
@@ -51,6 +54,10 @@ const MOCK_SUGGESTIONS = {
   [AI_ASSIST_FIELD.META_TITLE]: suggestFaker.lorem.words(4),
 };
 const MOCK_FAILURE = new Error(suggestFaker.lorem.words(3));
+const MOCK_TOPIC_ID = suggestFaker.string.uuid();
+const MOCK_TAG_ID = suggestFaker.string.uuid();
+const MOCK_UNKNOWN_TAG_ID = suggestFaker.string.uuid();
+const MOCK_TERM_FIELDS = [AI_ASSIST_FIELD.TAGS, AI_ASSIST_FIELD.TOPIC];
 const SUGGEST_URL = new URL(AI_SUGGEST_PATH, MOCK_WEB_APP_URL);
 const MOCK_LOG_CONTEXT = {
   tenantId: MOCK_TENANT_ID,
@@ -68,13 +75,12 @@ const answerWith = (status: number, body: unknown = null) =>
 const suggest = (
   tenantId = MOCK_TENANT_ID,
   language: string = LOCALE_ISO_CODES.EN,
+  fields: Parameters<typeof suggestPostFieldsAction>[3] = MOCK_FIELDS,
 ) =>
-  suggestPostFieldsAction(
-    tenantId,
-    MOCK_CONTENT_DOCUMENT_ID,
-    language,
-    MOCK_FIELDS,
-  );
+  suggestPostFieldsAction(tenantId, MOCK_CONTENT_DOCUMENT_ID, language, fields);
+
+const suggestTerms = () =>
+  suggest(MOCK_TENANT_ID, LOCALE_ISO_CODES.EN, MOCK_TERM_FIELDS);
 
 describe(suggestPostFieldsAction, () => {
   beforeEach(() => {
@@ -98,7 +104,9 @@ describe(suggestPostFieldsAction, () => {
     await expect(suggest()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
       suggestions: MOCK_SUGGESTIONS,
+      terms: [],
     });
+    expect(listContentRows).not.toHaveBeenCalled();
     expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
       SUGGEST_URL,
       expect.objectContaining({
@@ -113,6 +121,54 @@ describe(suggestPostFieldsAction, () => {
         }),
       }),
     );
+  });
+
+  it('names the suggested topic and tags, keeping only ones the site still has', async () => {
+    vi.mocked(listContentRows).mockResolvedValueOnce([
+      mockContentListRow({ id: MOCK_TOPIC_ID }),
+      mockContentListRow({ id: MOCK_TAG_ID }),
+    ]);
+    answerWith(HTTP_STATUS.OK, {
+      ok: true,
+      suggestions: {
+        [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
+        [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID, MOCK_UNKNOWN_TAG_ID],
+      },
+      unfilled: [],
+    });
+
+    await expect(suggestTerms()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      suggestions: {
+        [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
+        [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID],
+      },
+      terms: [
+        expect.objectContaining({ id: MOCK_TOPIC_ID }),
+        expect.objectContaining({ id: MOCK_TAG_ID }),
+      ],
+    });
+  });
+
+  it('reads a topic the site no longer has as none fitting', async () => {
+    vi.mocked(listContentRows).mockResolvedValueOnce([]);
+    answerWith(HTTP_STATUS.OK, {
+      ok: true,
+      suggestions: {
+        [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
+        [AI_ASSIST_FIELD.TAGS]: [],
+      },
+      unfilled: [],
+    });
+
+    await expect(suggestTerms()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      suggestions: {
+        [AI_ASSIST_FIELD.TOPIC]: null,
+        [AI_ASSIST_FIELD.TAGS]: [],
+      },
+      terms: [],
+    });
   });
 
   it('refuses while AI assistance is off, without calling the web app', async () => {

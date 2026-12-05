@@ -7508,10 +7508,10 @@
       "suggest": "Sugerir",
       "suggestAgain": "Sugerir de nuevo",
       "againShort": "De nuevo",
-      "suggestLabel": "{field, select, INTRODUCTION {Sugerir una introducción} META_TITLE {Sugerir un metatítulo} META_DESCRIPTION {Sugerir una metadescripción} SOCIAL_TITLE {Sugerir un título para redes sociales} SOCIAL_DESCRIPTION {Sugerir una descripción para redes sociales} other {}}",
-      "suggestAgainLabel": "Sugerir de nuevo: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} other {}}",
+      "suggestLabel": "{field, select, INTRODUCTION {Sugerir una introducción} META_TITLE {Sugerir un metatítulo} META_DESCRIPTION {Sugerir una metadescripción} SOCIAL_TITLE {Sugerir un título para redes sociales} SOCIAL_DESCRIPTION {Sugerir una descripción para redes sociales} TAGS {Sugerir etiquetas} other {}}",
+      "suggestAgainLabel": "Sugerir de nuevo: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} TAGS {etiquetas} other {}}",
       "writing": "Escribiendo…",
-      "writingStatus": "Escribiendo una sugerencia para: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} other {}}",
+      "writingStatus": "Escribiendo una sugerencia para: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} TOPIC {tema} TAGS {etiquetas} other {}}",
       "suggested": "Sugerido",
       "keep": "Conservar",
       "clear": "Borrar",
@@ -7522,7 +7522,11 @@
       "usedUpPlaceholder": "{field, select, INTRODUCTION {Escribe una} META_TITLE {Escribe uno} META_DESCRIPTION {Escribe una} SOCIAL_TITLE {Escribe uno} SOCIAL_DESCRIPTION {Escribe una} other {}}",
       "count": "Te quedan {left} de {total} asistencias de IA este mes",
       "fillEmpty": "{count, plural, one {Sugerir el campo vacío} other {Sugerir los # campos vacíos}}",
-      "toReview": "{count} por revisar"
+      "toReview": "{count} por revisar",
+      "suggestedTags": "Etiquetas sugeridas",
+      "suggestedLead": "Sugeridas:",
+      "addSuggestedTag": "Añadir la etiqueta {title}",
+      "noTagFits": "Ninguna etiqueta existente encaja con esta entrada."
     }
   },
   "contentLanguage": {

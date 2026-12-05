@@ -7508,10 +7508,10 @@
       "suggest": "Voorstellen",
       "suggestAgain": "Opnieuw voorstellen",
       "againShort": "Opnieuw",
-      "suggestLabel": "{field, select, INTRODUCTION {Een inleiding voorstellen} META_TITLE {Een metatitel voorstellen} META_DESCRIPTION {Een metabeschrijving voorstellen} SOCIAL_TITLE {Een titel voor sociale media voorstellen} SOCIAL_DESCRIPTION {Een beschrijving voor sociale media voorstellen} other {}}",
-      "suggestAgainLabel": "Opnieuw voorstellen: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} other {}}",
+      "suggestLabel": "{field, select, INTRODUCTION {Een inleiding voorstellen} META_TITLE {Een metatitel voorstellen} META_DESCRIPTION {Een metabeschrijving voorstellen} SOCIAL_TITLE {Een titel voor sociale media voorstellen} SOCIAL_DESCRIPTION {Een beschrijving voor sociale media voorstellen} TAGS {Tags voorstellen} other {}}",
+      "suggestAgainLabel": "Opnieuw voorstellen: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} TAGS {tags} other {}}",
       "writing": "Bezig met schrijven…",
-      "writingStatus": "Voorstel schrijven voor: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} other {}}",
+      "writingStatus": "Voorstel schrijven voor: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} TOPIC {onderwerp} TAGS {tags} other {}}",
       "suggested": "Voorgesteld",
       "keep": "Houden",
       "clear": "Wissen",
@@ -7522,7 +7522,11 @@
       "usedUpPlaceholder": "Schrijf er een",
       "count": "Nog {left} van {total} AI-hulpen over deze maand",
       "fillEmpty": "{count, plural, one {Het lege veld voorstellen} other {De # lege velden voorstellen}}",
-      "toReview": "{count} na te kijken"
+      "toReview": "{count} na te kijken",
+      "suggestedTags": "Voorgestelde tags",
+      "suggestedLead": "Voorgesteld:",
+      "addSuggestedTag": "Tag {title} toevoegen",
+      "noTagFits": "Geen bestaande tag past bij dit bericht."
     }
   },
   "contentLanguage": {

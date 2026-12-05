@@ -9,6 +9,7 @@ export const ARIA_ROLE = {
   CELL: 'cell',
   STATUS: 'status',
   ALERT: 'alert',
+  GROUP: 'group',
   LIST: 'list',
   RADIO: 'radio',
   SEARCH: TEXT_INPUT_TYPE.SEARCH,

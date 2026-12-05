@@ -1,3 +1,4 @@
+import { ContentDocumentCard } from '@platform/components/features/content-editor/content-document-form';
 import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
 import { PostAiAssistProvider } from '@platform/components/features/content-editor/post-ai-assist-provider';
 import { Card } from '@platform/components/shared/card';
@@ -13,6 +14,10 @@ import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-
 import {
   clickThenUnhover,
   MOCK_BOARD_ALLOWANCE,
+  MOCK_BOARD_SUGGESTED_TAGS,
+  MOCK_BOARD_TERM_REFERENCES,
+  MOCK_BOARD_TOPIC,
+  mockBoardTaggedDocument,
   mockSuggestedSeoDocument,
   openFold,
 } from '@platform/testing/content-editor/post-ai-board-fixtures';
@@ -27,7 +32,7 @@ import { renderScreen } from '@platform/testing/parity/render-screen';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
-import type { TContentDocument, TPostSummary } from '@shinefold/config/types';
+import type { TPostSummary } from '@shinefold/config/types';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import type { ReactNode } from 'react';
 import { page } from 'vitest/browser';
@@ -47,6 +52,8 @@ const CELL = {
   SEO_CARD: 'seo-card',
   INTRODUCTION: 'introduction',
   SUMMARY: 'summary',
+  ORGANISE: 'organise',
+  NO_TAG_FITS: NAME.NO_TAG_FITS,
 } as const;
 
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.AI_FIELD];
@@ -54,16 +61,29 @@ const BOARD_CELL_WIDTH_PX = 384;
 const META_DESCRIPTION_PATH = [POST_FIELD.SEO, SEO_FIELD_NAME.META_DESCRIPTION];
 const t = makeEnTranslator('postEditor.aiAssist');
 const tPost = makeEnTranslator('postEditor');
+const tModel = makeEnTranslator('contentModel');
 const SEARCH_AND_SHARING = tPost('searchAndSharing');
 const BOARD_WIDE_CELL_WIDTH_PX = {
   SEO_CARD: 633.3,
   INTRODUCTION: 550.7,
   SUMMARY: 550.7,
+  ORGANISE: 550.7,
+  NO_TAG_FITS: 550.7,
 } as const;
 const BELOW_TALLER_FOLD_HEADER = ['top'] as const;
 const BELOW_SOCIAL_IMAGE_FIELD = ['top'] as const;
 const BESIDE_BUTTON_WITH_BUSY_ROOM = ['top'] as const;
+const BELOW_HINT_THE_BOARD_OMITS = ['top'] as const;
+const REFERENCE_PICKER_BOX = [
+  ...BELOW_HINT_THE_BOARD_OMITS,
+  'padding-top',
+  'padding-right',
+  'padding-bottom',
+] as const;
 const SUGGEST = t('suggestLabel', { field: AI_ASSIST_FIELD.META_DESCRIPTION });
+const SUGGEST_TAGS = t('suggestLabel', { field: AI_ASSIST_FIELD.TAGS });
+const TOPIC_LABEL = new RegExp(`^${tModel('blog_topic.title')}`);
+const [MOCK_FIRST_SUGGESTED_TAG] = MOCK_BOARD_SUGGESTED_TAGS;
 
 type TCellProps = {
   cell: string;
@@ -101,10 +121,14 @@ const AiCell = ({
 
 const MOCK_DOCUMENT_ID = mockPostDocument()._id;
 
-const renderCell = (props: TCellProps, document?: TContentDocument) =>
+const renderCell = (
+  props: TCellProps,
+  form: Parameters<typeof inContentDocumentForm>[1] = {},
+) =>
   renderScreen(
     inContentDocumentForm(<AiCell {...props} />, {
-      document: document ?? mockPostDocument(),
+      document: mockPostDocument(),
+      ...form,
     }),
     PREVIEW_DEVICE.DESKTOP,
   );
@@ -122,8 +146,8 @@ const answeringWith = (
   return aiAssist;
 };
 
-const pressSuggest = () =>
-  clickThenUnhover(page.getByRole('button', { name: SUGGEST }));
+const pressSuggest = (name = SUGGEST) =>
+  clickThenUnhover(page.getByRole('button', { name }).first());
 
 describe(`<${PostAiAssistProvider.name}/> against the AiField board`, () => {
   it('matches a field at rest', async () => {
@@ -172,7 +196,10 @@ describe(`<${PostAiAssistProvider.name}/> against the AiField board`, () => {
   });
 
   it('matches a suggested field', async () => {
-    await renderCell({ cell: CELL.SUGGESTED }, mockSuggestedSeoDocument());
+    await renderCell(
+      { cell: CELL.SUGGESTED },
+      { document: mockSuggestedSeoDocument() },
+    );
     const anchor = anchorOf(CELL.SUGGESTED);
 
     await expectScreenMatchesBoard({
@@ -305,7 +332,7 @@ describe(`<${PostAiAssistProvider.name}/> against the AiField board`, () => {
         ),
         children: () => <SeoCard />,
       },
-      mockSuggestedSeoDocument(),
+      { document: mockSuggestedSeoDocument() },
     );
     await openFold(page.getByRole('button', { name: SEARCH_AND_SHARING }));
     const anchor = anchorOf(CELL.SEO_CARD);
@@ -402,6 +429,101 @@ describe(`<${PostAiAssistProvider.name}/> against the AiField board`, () => {
           locator: page.getByText(t('count', MOCK_BOARD_ALLOWANCE)),
           anchor: anchorOf(CELL.SUMMARY),
           skipped: BESIDE_BUTTON_WITH_BUSY_ROOM,
+        },
+      ],
+    });
+  });
+  it('matches the Organise card with a suggested topic and tags', async () => {
+    await renderCell(
+      {
+        cell: CELL.ORGANISE,
+        width: BOARD_WIDE_CELL_WIDTH_PX.ORGANISE,
+        aiAssist: mockPostAiAssistSetup(
+          {
+            [AI_ASSIST_FIELD.TOPIC]: MOCK_BOARD_TOPIC.id,
+            [AI_ASSIST_FIELD.TAGS]: MOCK_BOARD_SUGGESTED_TAGS.map(
+              ({ id }) => id,
+            ),
+          },
+          [MOCK_BOARD_TOPIC, ...MOCK_BOARD_SUGGESTED_TAGS],
+        ),
+        children: () => (
+          <ContentDocumentCard
+            title={tPost('organise')}
+            fieldNames={[POST_FIELD.TOPIC, POST_FIELD.TAGS]}
+          />
+        ),
+      },
+      {
+        document: mockBoardTaggedDocument(),
+        references: MOCK_BOARD_TERM_REFERENCES,
+      },
+    );
+    await pressSuggest(SUGGEST_TAGS);
+    const suggestedTags = page.getByRole('group', {
+      name: t('suggestedTags'),
+    });
+    await expect.element(suggestedTags).toBeVisible();
+    const anchor = anchorOf(CELL.ORGANISE);
+
+    await expectScreenMatchesBoard({
+      board: BOARD,
+      device: PREVIEW_DEVICE.DESKTOP,
+      elements: [
+        {
+          name: NAME.SUGGESTED_TOPIC,
+          locator: page
+            .getByRole('group')
+            .filter({ has: page.getByRole('combobox', { name: TOPIC_LABEL }) }),
+          anchor,
+          skipped: REFERENCE_PICKER_BOX,
+        },
+        {
+          name: NAME.SUGGESTED_TAGS,
+          locator: suggestedTags,
+          anchor,
+          skipped: BELOW_HINT_THE_BOARD_OMITS,
+        },
+        {
+          name: NAME.SUGGESTED_TAG_CHIP,
+          locator: page.getByRole('button', {
+            name: t('addSuggestedTag', {
+              title: MOCK_FIRST_SUGGESTED_TAG!.title!,
+            }),
+          }),
+          anchor,
+          skipped: BELOW_HINT_THE_BOARD_OMITS,
+        },
+      ],
+    });
+  });
+
+  it('matches the Tags field when no existing tag fits', async () => {
+    await renderCell({
+      cell: CELL.NO_TAG_FITS,
+      width: BOARD_WIDE_CELL_WIDTH_PX.NO_TAG_FITS,
+      aiAssist: mockPostAiAssistSetup({ [AI_ASSIST_FIELD.TAGS]: [] }),
+      children: () => (
+        <Card>
+          <Card.Body>
+            <ContentField path={[POST_FIELD.TAGS]} />
+          </Card.Body>
+        </Card>
+      ),
+    });
+    await pressSuggest(SUGGEST_TAGS);
+    const noneFit = page.getByText(t('noTagFits'));
+    await expect.element(noneFit).toBeVisible();
+
+    await expectScreenMatchesBoard({
+      board: BOARD,
+      device: PREVIEW_DEVICE.DESKTOP,
+      elements: [
+        {
+          name: NAME.NO_TAG_FITS,
+          locator: noneFit,
+          anchor: anchorOf(CELL.NO_TAG_FITS),
+          skipped: BELOW_HINT_THE_BOARD_OMITS,
         },
       ],
     });

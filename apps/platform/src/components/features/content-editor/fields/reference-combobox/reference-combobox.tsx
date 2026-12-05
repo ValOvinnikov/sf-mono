@@ -6,6 +6,7 @@ import { PageKindGlyph } from '@platform/components/features/content-editor/page
 import { useFormFieldControl } from '@platform/components/shared/form-field';
 import { Icon } from '@platform/components/shared/icon';
 import { CONTENT_GLYPH_SIZE } from '@platform/constants/content-glyph';
+import type { TFieldTint } from '@platform/constants/field-tint';
 import { pageTypeKind } from '@platform/utils/page-kind/page-kind';
 import type {
   TReferenceCandidate,
@@ -28,24 +29,29 @@ type TReferenceComboboxCopy = {
   targetName: string;
 };
 
+type TReferenceComboboxList = {
+  hiddenIds: ReadonlySet<string>;
+  chips: ReactNode;
+};
+
 export type TReferenceComboboxProps = {
   source: TReferenceSource;
   chosen: TMaybeNull<TReferenceCandidate>;
-  hiddenIds?: ReadonlySet<string>;
   onChoose: (candidate: TMaybeNull<TReferenceCandidate>) => void;
   copy: TReferenceComboboxCopy;
   access: TFieldKindProps['access'];
-  chips?: ReactNode;
+  list?: TReferenceComboboxList;
+  tint?: TFieldTint;
 };
 
 export const ReferenceCombobox = ({
   source,
   chosen,
-  hiddenIds,
   onChoose,
   copy: { placeholder, targetName },
   access: { isReadOnly, lockReason },
-  chips,
+  list,
+  tint,
 }: TReferenceComboboxProps) => {
   const t = useTranslations('contentDocumentForm.reference');
   const { describedBy } = useFormFieldControl();
@@ -58,11 +64,12 @@ export const ReferenceCombobox = ({
   const isInert = isLocked || isReadOnly;
   const chosenKind = chosen && !isOpen ? pageTypeKind(chosen.type) : undefined;
   const items = (candidates ?? (chosen ? [chosen] : [])).filter(
-    ({ id }) => !hiddenIds?.has(id),
+    ({ id }) => !list?.hiddenIds.has(id),
   );
   const { group, entry, input, kind, trigger } = referenceComboboxVariants({
     isInert,
-    hasChips: Boolean(chips),
+    hasChips: Boolean(list?.chips),
+    tint,
   });
 
   const emptyMessage = () => {
@@ -104,7 +111,7 @@ export const ReferenceCombobox = ({
     >
       <Combobox.InputGroup className={group()}>
         <span className={entry()}>
-          {chips}
+          {list?.chips}
           {chosenKind && (
             <PageKindGlyph kind={chosenKind} size={CONTENT_GLYPH_SIZE.ROW} />
           )}

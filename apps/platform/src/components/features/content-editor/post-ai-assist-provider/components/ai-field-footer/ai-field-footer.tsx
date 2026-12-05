@@ -10,7 +10,7 @@ import {
 } from '@platform/constants/ai-assistance';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import type { TAiTextField } from '@platform/constants/post-editor';
+import type { TAiSuggestField } from '@platform/constants/post-editor';
 import { allowanceResetsOn } from '@platform/utils/allowance-resets-on/allowance-resets-on';
 import { focusFieldEntry } from '@platform/utils/focus-field-entry/focus-field-entry';
 import { SIZE } from '@shinefold/config';
@@ -20,7 +20,7 @@ import type { MouseEvent } from 'react';
 import { aiFieldFooterVariants } from './ai-field-footer-variants';
 
 type TAiFieldFooterProps = {
-  field: TAiTextField;
+  field: TAiSuggestField;
 };
 
 export const AiFieldFooter = ({ field }: TAiFieldFooterProps) => {
@@ -28,7 +28,7 @@ export const AiFieldFooter = ({ field }: TAiFieldFooterProps) => {
   const format = useFormatter();
   const { ai, plansHref, usedUpIdOf } = usePostAiAssist();
   const settle =
-    (action: (each: TAiTextField) => void) =>
+    (action: (each: TAiSuggestField) => void) =>
     ({ currentTarget }: MouseEvent<HTMLButtonElement>) => {
       focusFieldEntry(currentTarget);
       action(field);
@@ -41,7 +41,7 @@ export const AiFieldFooter = ({ field }: TAiFieldFooterProps) => {
 
   return (
     <>
-      {canSuggest && (
+      {(canSuggest || isMarked) && (
         <div className={row()}>
           {isMarked && (
             <>
@@ -62,7 +62,12 @@ export const AiFieldFooter = ({ field }: TAiFieldFooterProps) => {
               </Button>
             </>
           )}
-          <AiSuggestButton field={field} placement={AI_SUGGEST_PLACEMENT.ROW} />
+          {canSuggest && (
+            <AiSuggestButton
+              field={field}
+              placement={AI_SUGGEST_PLACEMENT.ROW}
+            />
+          )}
         </div>
       )}
       <span role={ARIA_ROLE.STATUS} className={status()}>
