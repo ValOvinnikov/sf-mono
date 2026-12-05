@@ -32,7 +32,7 @@ epics: [2682, 1880]
 
 ## What it does
 
-A post is an article written in the Studio: a heading and lead, an optional hero image, a rich-text body, an author, one topic, up to six tags and a publish date. Each post renders at `/blog/{slug}` with a byline, reading time, share and bookmark actions, a table of contents for longer pieces, tag chips, and its own modules below the article. A post has no hero module: its heading, hero image, article and sections render in that order, and a hero still present in its data is ignored. Posts with a future publish date stay hidden everywhere until that date passes. A draft with no author previews without the byline, and one with no content previews with an empty body.
+A post is an article written in the Studio: a heading and lead, an optional hero image, a rich-text body, an author, one topic, up to six tags and a publish date. Each post renders at `/blog/{slug}` with a byline, reading time, share and bookmark actions, a table of contents for longer pieces, tag chips, and its own modules below the article. A post has no hero module: its heading, hero image, article and sections render in that order. Posts with a future publish date stay hidden everywhere until that date passes. A draft with no author previews without the byline, and one with no content previews with an empty body.
 
 ## Surfaces and routes
 

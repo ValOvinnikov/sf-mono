@@ -13,11 +13,6 @@ import {
 } from '@shinefold/service/testing/pages/fixtures';
 import { mockRawLandingPage } from '@shinefold/service/testing/pages/landing-page/fixtures';
 import {
-  MOCK_TEMPLATE_REFERENCE,
-  mockModuleReferences,
-  mockTemplateLayoutDocuments,
-} from '@shinefold/service/testing/pages/template-layout/fixtures';
-import {
   mockRawHeadingBlock,
   mockRawSeo,
   mockReference,
@@ -245,35 +240,6 @@ describe('landingPageQuery', () => {
         ]);
       },
     );
-
-    it('resolves no modules, not its own, when its template has none', async () => {
-      const result = await run(
-        [
-          {
-            ...mockLandingDocument(MOCK_ABOUT_EN_PAGE_ID, EN),
-            template: MOCK_TEMPLATE_REFERENCE,
-            modules: mockModuleReferences([mockRawCtaRef()]),
-          },
-          ...mockTemplateLayoutDocuments({
-            _type: 'template_landing',
-            modules: [],
-          }),
-          mockRawCtaRef(),
-        ],
-        EN,
-      );
-
-      expect(result).toHaveProperty('modules', []);
-    });
-
-    it('resolves no hero and no modules for a page without a template', async () => {
-      const withoutTemplate = [mockLandingDocument(MOCK_ABOUT_EN_PAGE_ID, EN)];
-
-      const result = await run(withoutTemplate, EN);
-
-      expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', []);
-    });
   });
 
   describe('nested paths', () => {

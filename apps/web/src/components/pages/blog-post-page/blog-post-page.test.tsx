@@ -60,8 +60,6 @@ vi.mock('@web/server/bookmarks/bookmark-actions/bookmark-actions', () => ({
   setBookmarkStatus: vi.fn(),
 }));
 
-vi.mock('@web/server/settings-features/is-module-entitled/is-module-entitled');
-
 const getPostMock = vi.mocked(service.pages.post.v1.getPost);
 
 const MOCK_MISSING_SLUG = faker.lorem.slug();

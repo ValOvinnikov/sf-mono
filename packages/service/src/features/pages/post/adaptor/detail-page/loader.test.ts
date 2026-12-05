@@ -188,6 +188,12 @@ describe(getPost, () => {
     ]);
   });
 
+  it('maps an absent modules field to an empty array', async () => {
+    const result = await loadPost({ modules: null });
+
+    expect(result.modules).toEqual([]);
+  });
+
   it('computes the reading time from the word count', async () => {
     const result = await loadPost({ wordCount: 401 });
 
