@@ -22,6 +22,10 @@ export type TPublishCheckFailure = TOutcome<
   typeof ACTION_OUTCOME.SERVER_ERROR
 > & { hasCheckFailed: true };
 
+export type TPublishRedirectFailure = TOutcome<
+  typeof ACTION_OUTCOME.SERVER_ERROR
+> & { hasRedirectFailed: true };
+
 export type TPublishContentResult =
   | {
       outcome: typeof ACTION_OUTCOME.SUCCESS;
@@ -35,7 +39,8 @@ export type TPublishContentResult =
       values?: TReasonValues;
     }
   | TOutcome<typeof ACTION_OUTCOME.SERVER_ERROR>
-  | TPublishCheckFailure;
+  | TPublishCheckFailure
+  | TPublishRedirectFailure;
 
 export type TPublishContent = (
   input: TContentRevisionInput,

@@ -1,36 +1,25 @@
 import 'server-only';
 
 import { contentDocumentTitle } from '@platform/utils/content-document-title/content-document-title';
+import { readDocumentSlug } from '@platform/utils/document-slug/document-slug';
 import { LINK_DOCUMENT_TYPE } from '@platform/utils/link-document-type/link-document-type';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import { LINK_TYPE, type TLocaleIsoCode } from '@shinefold/config/constants';
-import {
-  readLocalizedString,
-  readObject,
-  SLUG_FIELD,
-} from '@shinefold/config/content-model';
+import { readLocalizedString } from '@shinefold/config/content-model';
 import { pageHref } from '@shinefold/config/routes';
 import type {
   TContentDocument,
-  TMaybeNull,
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import { isString } from '@shinefold/utils/primitives';
 import { indexBy, unique } from 'remeda';
 
 import type { TLinkDestination } from './build-link-document';
 import type { TRichTextLink, TRichTextLinkPage } from './rich-text-link-result';
 
 type TLinkTenant = Pick<TPlatformTenant, 'id' | 'locale'>;
-
-const readSlug = (page: TContentDocument): TMaybeNull<string> => {
-  const { current } = readObject(page[SLUG_FIELD]);
-
-  return isString(current) ? current : null;
-};
 
 const loadPage = async (
   tenant: TLinkTenant,
@@ -47,7 +36,8 @@ const loadPage = async (
     isDeleted: !entry,
     isPublished: Boolean(published),
     title: entry && contentDocumentTitle(entry.document, tenant.locale),
-    address: entry && pageHref(entry.document._type, readSlug(entry.document)),
+    address:
+      entry && pageHref(entry.document._type, readDocumentSlug(entry.document)),
   };
 };
 

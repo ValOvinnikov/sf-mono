@@ -177,4 +177,14 @@ describe(`<${ContentEditorView.name}/> lookup problems`, () => {
     );
     expect(message).toBeVisible();
   });
+
+  it('says the page was not published when its redirect could not be saved', async () => {
+    await publishReturning({
+      outcome: ACTION_OUTCOME.SERVER_ERROR,
+      hasRedirectFailed: true,
+    });
+
+    const message = await screen.findByText(tPublish('redirectFailed'));
+    expect(message).toBeVisible();
+  });
 });

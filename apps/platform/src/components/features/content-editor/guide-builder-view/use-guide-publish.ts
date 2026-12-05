@@ -3,6 +3,7 @@ import { useToast } from '@platform/context/toast-provider';
 import { useRouter } from '@platform/i18n/navigation';
 import { publishGuideAction } from '@platform/server/content/publish-guide-action';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { isPublishRedirectFailure } from '@platform/utils/publish-redirect-failure/publish-redirect-failure';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 import { useTransition } from 'react';
@@ -48,6 +49,8 @@ export const useGuidePublish = (tenantId: string, guide: TPageTreeRow) => {
       result.reason === CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH
     ) {
       toast.info({ message: tPublish('nothingToPublish') });
+    } else if (result && isPublishRedirectFailure(result)) {
+      toast.error({ message: tPublish('redirectFailed') });
     } else {
       toast.error({ message: tPublish('failed') });
     }

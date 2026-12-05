@@ -3283,6 +3283,7 @@
       "scheduledToast": "Planifié pour le {date}.",
       "failed": "Impossible de publier. Réessayez.",
       "checkFailed": "Impossible de vérifier cet élément « {type} » avant la publication. Réessayez.",
+      "redirectFailed": "Non publié. La redirection depuis l’ancienne adresse de cette page n’a pas pu être enregistrée. Réessayez de publier.",
       "sharedTitle": "Cela modifie aussi {count, plural, one {# autre page} other {# autres pages}}",
       "sharedEverywhereTitle": "Cela modifie {count, plural, one {# page} other {# pages}}",
       "sharedUsedOn": "« {title} » est utilisée sur d’autres pages que celle-ci.",
