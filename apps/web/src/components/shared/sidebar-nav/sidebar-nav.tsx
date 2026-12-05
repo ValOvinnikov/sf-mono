@@ -1,6 +1,12 @@
 'use client';
 
-import type { IWithClassName, TMaybeUndefined } from '@shinefold/config';
+import {
+  ICONS,
+  SIZE,
+  type IWithClassName,
+  type TMaybeUndefined,
+} from '@shinefold/config';
+import { Icon } from '@shinefold/ui/components/atoms/icon';
 import { SidebarNavBackLink } from '@web/components/shared/sidebar-nav/components/sidebar-nav-back-link/sidebar-nav-back-link';
 import { SidebarNavGroupLabel } from '@web/components/shared/sidebar-nav/components/sidebar-nav-group-label/sidebar-nav-group-label';
 import { SidebarNavHeading } from '@web/components/shared/sidebar-nav/components/sidebar-nav-heading/sidebar-nav-heading';
@@ -65,12 +71,13 @@ export const SidebarNav = ({
       {backLink && (
         <SidebarNavBackLink backLink={backLink} onNavigate={onNavigate} />
       )}
-      <SidebarNavHeading
-        label={heading?.label ?? label}
-        href={heading?.href}
-        ariaCurrent={toAriaCurrent(heading?.href)}
-        onNavigate={onNavigate}
-      />
+      {!isInPanel && (
+        <SidebarNavHeading
+          label={heading?.label ?? label}
+          href={heading?.href}
+          ariaCurrent={toAriaCurrent(heading?.href)}
+        />
+      )}
       <div className={s.groups()}>
         {groups.map(({ label: groupLabel, href, items }, index) => {
           const labelId = `${groupsId}-${String(isInPanel)}-${index}`;
@@ -124,7 +131,11 @@ export const SidebarNav = ({
             <span id={currentItemId} className={s.toggleLabel()}>
               {activeItem?.label}
             </span>
-            <span aria-hidden={true} className={s.chevron({ open })} />
+            <Icon
+              name={ICONS.CHEVRON_DOWN}
+              size={SIZE.SM}
+              className={s.chevron({ open })}
+            />
           </button>
         </div>
         <div ref={panelRef} id={panelId} hidden={!open} className={s.panel()}>
