@@ -14,15 +14,18 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { AUDIT_ACTION } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 
 import { deleteTrashedFiles } from './delete-trashed-files';
 import { emptyContentTrashAction } from './empty-content-trash-action';
+import { recordContentAuditEvent } from './record-content-audit-event';
 
 vi.mock('@platform/utils/env/env');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./delete-trashed-files');
+vi.mock('./record-content-audit-event');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: { emptyContentTrash: vi.fn() },
@@ -59,6 +62,27 @@ describe(emptyContentTrashAction, () => {
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
   });
 
+  it('records how many documents and images it emptied in the audit log', async () => {
+    emptyContentTrash.mockResolvedValueOnce(2);
+
+    await emptyContentTrashAction(MOCK_TENANT_ID);
+
+    expect(recordContentAuditEvent).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      AUDIT_ACTION.CONTENT_TRASH_EMPTIED,
+      { count: 3 },
+    );
+  });
+
+  it('records nothing when the trash was already empty', async () => {
+    emptyContentTrash.mockResolvedValueOnce(0);
+    emptyContentAssetTrash.mockResolvedValueOnce({ count: 0, fileUrls: [] });
+
+    await emptyContentTrashAction(MOCK_TENANT_ID);
+
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
+  });
+
   it('keeps images and their files when emptying documents fails', async () => {
     emptyContentTrash.mockRejectedValueOnce(new Error());
 
@@ -67,6 +91,7 @@ describe(emptyContentTrashAction, () => {
     );
     expect(emptyContentAssetTrash).not.toHaveBeenCalled();
     expect(deleteTrashedFiles).not.toHaveBeenCalled();
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
   });
 
   it('refuses an editor without emptying', async () => {

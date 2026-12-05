@@ -1,6 +1,10 @@
 import { faker } from '@faker-js/faker';
 import { CAPABILITY, type TCapability } from '@shinefold/config';
-import { TENANT_PLAN, type TTenantPlan } from '@shinefold/config/constants';
+import {
+  AI_ASSISTANCE_MODE,
+  TENANT_PLAN,
+  type TTenantPlan,
+} from '@shinefold/config/constants';
 import type { TSettingsFeatures } from '@shinefold/db/schema/settings-features';
 import {
   resolveTenantEntitlements,
@@ -27,6 +31,7 @@ export const mockSettingsFeaturesRow = (
   analyticsEnabled: true,
   consentBannerEnabled: true,
   contactFormEnabled: true,
+  aiAssistanceMode: AI_ASSISTANCE_MODE.ON_REQUEST,
   createdAt: MOCK_SETTINGS_FEATURES_CREATED_AT,
   updatedAt: MOCK_SETTINGS_FEATURES_CREATED_AT,
   ...overrides,

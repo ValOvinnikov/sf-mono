@@ -27,18 +27,20 @@ import {
 } from '@platform/testing/tenants/fixtures';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
-import { ACTION_OUTCOME } from '@shinefold/config';
+import { ACTION_OUTCOME, AUDIT_ACTION } from '@shinefold/config';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { findDocumentInUse } from './document-in-use/find-document-in-use';
+import { recordContentAuditEvent } from './record-content-audit-event';
 import { revalidateContent } from './revalidate-content';
 import { unpublishContentAction } from './unpublish-content-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('@platform/utils/env/env');
+vi.mock('./record-content-audit-event');
 vi.mock('./revalidate-content');
 vi.mock('./document-in-use/find-document-in-use');
 vi.mock('@shinefold/db', () => ({
@@ -107,7 +109,7 @@ describe(unpublishContentAction, () => {
     );
   });
 
-  it('tells the site the copy it removed is gone', async () => {
+  it('tells the site the copy it removed is gone and records the unpublish', async () => {
     await unpublish();
 
     expect(revalidateContent).toHaveBeenCalledExactlyOnceWith({
@@ -116,6 +118,14 @@ describe(unpublishContentAction, () => {
       before: MOCK_PUBLISHED,
       after: null,
     });
+    expect(recordContentAuditEvent).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      AUDIT_ACTION.CONTENT_UNPUBLISHED,
+      {
+        documentId: MOCK_CONTENT_DOCUMENT_ID,
+        documentType: MOCK_PUBLISHED._type,
+      },
+    );
   });
 
   it('tells the site nothing when nothing was unpublished', async () => {
@@ -124,6 +134,7 @@ describe(unpublishContentAction, () => {
     await unpublish();
 
     expect(revalidateContent).not.toHaveBeenCalled();
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
   });
 
   it('refuses a document that exists once, such as the site details', async () => {
