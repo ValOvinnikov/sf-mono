@@ -2,7 +2,7 @@ import { KEY } from '@platform/constants/keyboard';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { contentTypeNames } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { expect, type Page } from '@playwright/test';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { LOCALE_ISO_CODES, POST_PAGE_TYPE } from '@shinefold/config/constants';
 import { routes } from '@shinefold/config/routes';
 
 import {
@@ -11,18 +11,21 @@ import {
   DELETE_LABEL,
   expectDraftSaved,
   fieldByLabel,
+  moreActionsButton,
   moveOpenDocumentToTrash,
   moveRowToTrash,
   openMoreSection,
   openPages,
+  publishButton,
   publishDocument,
   rowActionsButton,
   tEditor,
 } from './helpers/content-editor';
 import {
-  deleteForeverIfTrashed,
+  deleteForever,
   openTrash,
   removeDocumentForGood,
+  restoreButton,
   restoreFromTrash,
 } from './helpers/content-trash';
 import { openLinks } from './helpers/links';
@@ -31,6 +34,7 @@ import {
   addMenuItemButton,
   addMenuItemToPage,
   MENU_OWNER_ONLY_NOTICE,
+  PAGE_OWNER_ONLY_NOTE,
   openNavigation,
   removeMenuItem,
 } from './helpers/navigation';
@@ -51,14 +55,13 @@ import { test } from './helpers/test';
 
 const { EN } = LOCALE_ISO_CODES;
 const SLUG_LABEL = 'slug.label';
-const POST_TYPE = 'page_post';
 const tModel = makeEnTranslator('contentModel');
 const tPostFields = makeEnTranslator('contentModel.page_post.fields');
 const tLandingFields = makeEnTranslator('contentModel.page_landing.fields');
 const tTrash = makeEnTranslator('contentTrash');
 const tList = makeEnTranslator('contentList');
 const DUPLICATE_ADDRESS_PROBLEM = tModel('rules.SLUG_UNIQUE_IN_LANGUAGE', {
-  ...contentTypeNames(tModel, POST_TYPE),
+  ...contentTypeNames(tModel, POST_PAGE_TYPE),
 });
 
 const REDIRECT_ON_PUBLISH_PENDING = {
@@ -71,12 +74,6 @@ const buildQaRulesPage = (runId: number, name: string): TQaPage => ({
   address: `qa-rules-${name}-${runId}`,
   heading: `QA rules ${name} heading ${runId}`,
 });
-
-const publishButton = (page: Page) =>
-  page.getByRole('button', {
-    name: tEditor('publish.publishAction'),
-    exact: true,
-  });
 
 const postAddressField = (page: Page) =>
   fieldByLabel(page, tPostFields(SLUG_LABEL));
@@ -108,13 +105,9 @@ test('an editor cannot change the menu or delete a page but can trash a post', a
     await expect(addMenuItemButton(page)).toHaveCount(0);
     await expect(publishButton(page)).toHaveCount(0);
 
-    await openPageEditor(page, qaPage.title);
-    await page
-      .getByRole('button', { name: tTrash('moreActions'), exact: true })
-      .click();
-    await expect(
-      page.getByText(makeEnTranslator('contentEditor.ownerOnly')('pageNote')),
-    ).toBeVisible();
+    expect(await openPageEditor(page, qaPage.title)).toBe(true);
+    await moreActionsButton(page).click();
+    await expect(page.getByText(PAGE_OWNER_ONLY_NOTE)).toBeVisible();
     await expect(
       page.getByRole('menuitem', { name: DELETE_LABEL, exact: true }),
     ).toHaveCount(0);
@@ -162,6 +155,7 @@ test('a post at an address another post uses publishes once the address changes'
     });
     await expect(problems).toContainText(DUPLICATE_ADDRESS_PROBLEM);
     await problems.getByRole('listitem').getByRole('button').click();
+    await expect(problems).toBeHidden();
     await expect(postAddressField(page)).toBeFocused();
     await expect(page.getByText(DUPLICATE_ADDRESS_PROBLEM)).toBeVisible();
 
@@ -217,8 +211,10 @@ test('a page the menu links to cannot be deleted until its link is gone', async 
     await removeDocumentForGood(page, openLinks, menuLink.title);
     await openPages(page);
     await moveRowToTrash(page, qaPage.title);
-    await deleteForeverIfTrashed(page, qaPage.title);
-    await expect(contentRow(page, qaPage.title)).toHaveCount(0);
+    await openTrash(page);
+    await expect(restoreButton(page, qaPage.title)).toBeVisible();
+    await deleteForever(page, qaPage.title);
+    await expect(restoreButton(page, qaPage.title)).toHaveCount(0);
   } finally {
     await runEveryStep([
       () => removeMenuItem(page, menuLink.label),

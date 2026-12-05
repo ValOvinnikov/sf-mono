@@ -19,6 +19,8 @@ export const MENU_OWNER_ONLY_NOTICE = tOwnerOnly('notice', {
   section: tOwnerOnly('sections.NAVIGATION'),
 });
 
+export const PAGE_OWNER_ONLY_NOTE = tOwnerOnly('pageNote');
+
 export type TQaMenuLink = {
   title: string;
   label: string;
@@ -53,20 +55,35 @@ export const addMenuItemToPage = async (
   await publishDocument(page);
 };
 
+const menuItem = (page: Page, label: string) =>
+  menuList(page)
+    .getByRole('listitem')
+    .filter({ has: page.getByText(label, { exact: true }) });
+
 export const removeMenuItem = async (page: Page, label: string) => {
   await openNavigation(page);
-  const editButton = page.getByRole('button', {
-    name: tListField('editItem', { title: label }),
+  const item = menuItem(page, label);
+  if (!(await item.count())) return;
+  const removeButton = item.getByRole('button', {
+    name: tListField('remove'),
     exact: true,
   });
-  if (!(await editButton.count())) return;
-  await editButton.click();
-  await menuList(page)
-    .getByRole('listitem')
-    .filter({ hasText: label })
-    .getByRole('button', { name: tListField('remove'), exact: true })
-    .click();
-  await expect(editButton).toHaveCount(0);
+  if (!(await removeButton.isVisible())) {
+    await item
+      .getByRole('button', {
+        name: tListField('editItem', { title: label }),
+        exact: true,
+      })
+      .or(
+        item.getByRole('button', {
+          name: tListField('fixItem', { title: label }),
+          exact: true,
+        }),
+      )
+      .click();
+  }
+  await removeButton.click();
+  await expect(item).toHaveCount(0);
   await expectDraftSaved(page);
   await publishDocument(page);
 };

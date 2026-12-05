@@ -6,6 +6,7 @@ import {
   fieldByLabel,
   headingBlockField,
   openPages,
+  publishButton,
   tEditor,
 } from './content-editor';
 import { startsWith } from './text-match';
@@ -82,12 +83,7 @@ export const publishCopyForThisPage = async (
   page: Page,
   otherPages: number,
 ) => {
-  await page
-    .getByRole('button', {
-      name: tEditor('publish.publishAction'),
-      exact: true,
-    })
-    .click();
+  await publishButton(page).click();
   await page
     .getByRole('alertdialog', {
       name: tEditor('publish.sharedTitle', { count: otherPages }),
