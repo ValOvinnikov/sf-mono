@@ -1,9 +1,5 @@
-import { ContentEditorView } from '@platform/components/features/content-editor/content-editor-view';
-import { LinkDocumentForm } from '@platform/components/features/content-editor/link-document-form';
 import { NavigationEditorPage } from '@platform/components/features/content-editor/navigation-editor-page';
-import { PageEditorPage } from '@platform/components/features/content-editor/page-editor-page';
 import { PostEditorPage } from '@platform/components/features/content-editor/post-editor-page';
-import { TemplateEditorPage } from '@platform/components/features/content-editor/template-editor-page';
 import {
   CONTENT_EDITOR_VIEW,
   CONTENT_SECTION_EDITORS,
@@ -22,12 +18,13 @@ import {
   contentLanguageTag,
   withContentLanguageParam,
 } from '@platform/utils/content-language-param/content-language-param';
-import { LINK_DOCUMENT_TYPE } from '@platform/utils/link-document-type/link-document-type';
 import type { TSearchParam } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
 import { loadEditorBack } from './load-editor-back';
 import { loadTranslationMissing } from './load-translation-missing';
+import { SectionsEditorPage } from './sections-editor-page';
+import { StandardEditorView } from './standard-editor-view';
 
 export type TContentEditorPageProps = {
   context: TTenantMembershipContext;
@@ -121,11 +118,10 @@ export const ContentEditorPage = async ({
 
   if (view === CONTENT_EDITOR_VIEW.STANDARD) {
     return inLanguage(
-      <ContentEditorView {...viewProps}>
-        {loaded.document._type === LINK_DOCUMENT_TYPE ? (
-          <LinkDocumentForm initial={linkPageLanguages} />
-        ) : undefined}
-      </ContentEditorView>,
+      <StandardEditorView
+        viewProps={viewProps}
+        linkPageLanguages={linkPageLanguages}
+      />,
     );
   }
 
@@ -145,10 +141,11 @@ export const ContentEditorPage = async ({
   };
 
   return inLanguage(
-    view === CONTENT_EDITOR_VIEW.TEMPLATE ? (
-      <TemplateEditorPage {...sectionsPage} previewHrefOf={previewHrefOf} />
-    ) : (
-      <PageEditorPage {...sectionsPage} />
-    ),
+    <SectionsEditorPage
+      view={view}
+      page={sectionsPage}
+      language={languageState.current}
+      previewHrefOf={previewHrefOf}
+    />,
   );
 };

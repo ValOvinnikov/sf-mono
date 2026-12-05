@@ -31,7 +31,7 @@ export type TPreviewFocus = {
 
 type TPreviewFraming = {
   heading: ReactNode;
-  note: string;
+  note?: string;
 };
 
 type TContentPreviewPaneProps = {
@@ -93,7 +93,7 @@ export const ContentPreviewPane = ({
       }
       notes={
         <>
-          {framing && <p>{framing.note}</p>}
+          {framing?.note && <p>{framing.note}</p>}
           <p>{t('note')}</p>
         </>
       }

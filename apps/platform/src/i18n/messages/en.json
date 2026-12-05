@@ -42,6 +42,7 @@
     "contentList": "Content",
     "contentSiteDetails": "Site details",
     "contentPages": "Pages",
+    "contentModules": "Modules",
     "contentTemplates": "Templates",
     "contentMedia": "Media",
     "contentTrash": "Trash",
@@ -285,6 +286,7 @@
     "contentSections": {
       "pages": "Pages",
       "posts": "Posts",
+      "modules": "Modules",
       "templates": "Templates",
       "media": "Media",
       "navigation": "Navigation"
@@ -2137,10 +2139,10 @@
       "SANITY_MIGRATION": "Sanity migrations",
       "ENV": "Environment variables"
     },
-    "dbMigrations": "{count, plural, one {# migration to apply} other {# migrations to apply}}",
-    "dbMigrationsMinimum": "At least {count, plural, one {# migration to apply} other {# migrations to apply}}",
-    "sanityMigrations": "{count, plural, one {# migration} other {# migrations}} across {tenants, plural, one {# project} other {# projects}}",
-    "sanityMigrationsMinimum": "At least {count, plural, one {# migration} other {# migrations}} across {tenants, plural, one {# project} other {# projects}}"
+    "dbMigrations": "{count, plural, =0 {No database migrations to apply} one {# migration to apply} other {# migrations to apply}}",
+    "dbMigrationsMinimum": "{count, plural, =0 {No database migrations to apply} one {At least # migration to apply} other {At least # migrations to apply}}",
+    "sanityMigrations": "{count, plural, =0 {No content migrations to apply} one {# migration across {tenants, plural, one {# project} other {# projects}}} other {# migrations across {tenants, plural, one {# project} other {# projects}}}}",
+    "sanityMigrationsMinimum": "{count, plural, =0 {No content migrations to apply} one {At least # migration across {tenants, plural, one {# project} other {# projects}}} other {At least # migrations across {tenants, plural, one {# project} other {# projects}}}}"
   },
   "releaseContrastCard": {
     "title": "Contrast check",
@@ -3167,6 +3169,14 @@
         "description": "Your site’s fixed pages, and the pages you add.",
         "newAction": "New page"
       },
+      "modules": {
+        "name": "Modules",
+        "description": "Write a section once, translate it once, and add it to any page.",
+        "newAction": "New module",
+        "empty": "No modules yet.",
+        "noMatches": "No module matches “{search}”.",
+        "noFilterMatches": "No modules match this filter."
+      },
       "media": {
         "name": "Media",
         "description": "Images you can use anywhere on your site."
@@ -3269,6 +3279,7 @@
       "failed": "Couldn’t publish. Try again.",
       "checkFailed": "Couldn’t check this {typeInSentence} before publishing. Try again.",
       "sharedTitle": "This also changes {count, plural, one {# other page} other {# other pages}}",
+      "sharedEverywhereTitle": "This changes {count, plural, one {# page} other {# pages}}",
       "sharedUsedOn": "“{title}” is used on more than this page.",
       "updatesEverywhere": "Publishing updates it everywhere.",
       "view": "View",
@@ -3290,6 +3301,7 @@
       "things": {
         "pages": "this page",
         "posts": "this post",
+        "modules": "this section",
         "topics": "this topic",
         "tags": "this tag",
         "people": "this person",
@@ -3304,6 +3316,7 @@
       "trashed": {
         "pages": "This page was moved to the trash.",
         "posts": "This post was moved to the trash.",
+        "modules": "This section was moved to the trash.",
         "topics": "This topic was moved to the trash.",
         "tags": "This tag was moved to the trash.",
         "people": "This person was moved to the trash.",
@@ -3530,6 +3543,7 @@
       },
       "CANCEL_SCHEDULE": {
         "action": "Cancel schedule",
+        "keep": "Keep schedule",
         "pending": "Cancelling…",
         "title": "Cancel the schedule for “{title}”?",
         "description": "It won’t go live on {date}. It stays here as a draft.",
@@ -3725,8 +3739,8 @@
       "remove": "Remove {title}",
       "removeDeleted": "Remove the deleted item",
       "clear": "Clear",
-      "noMatch": "No {type} matches “{search}”.",
-      "noCandidates": "There’s no {type} to choose yet.",
+      "noMatch": "No {typeInSentence} matches “{search}”.",
+      "noCandidates": "There’s no {typeInSentence} to choose yet.",
       "loading": "Loading…",
       "loadFailed": "Couldn’t load the list. Close it and try again.",
       "deleted": "The {type} it pointed to was deleted",
@@ -3745,6 +3759,7 @@
   },
   "modulePicker": {
     "title": "Add a section",
+    "newModuleTitle": "New module",
     "close": "Close",
     "source": "Where the section comes from",
     "libraryTab": "From the library · {count}",
@@ -3781,6 +3796,24 @@
       "LOCKED": "Your site can’t use this kind of section right now.",
       "OWNER_ONLY": "Only the site owner can do this."
     }
+  },
+  "moduleList": {
+    "usage": {
+      "ALL": "All {count}",
+      "SEVERAL": "On several pages {count}",
+      "ONE": "On one page {count}",
+      "NONE": "Not used {count}"
+    },
+    "columnName": "Name",
+    "columnType": "Type",
+    "columnUsedOn": "Used on",
+    "usedOnTemplate": "Template: {title}",
+    "pageCount": "{count, plural, one {# page} other {# pages}}",
+    "notUsed": "Not used"
+  },
+  "moduleEditor": {
+    "notUsedYet": "Not used on any page yet.",
+    "previewOn": "Preview on"
   },
   "pageEditor": {
     "templatePlacement": "Shared by every page that uses this template.",

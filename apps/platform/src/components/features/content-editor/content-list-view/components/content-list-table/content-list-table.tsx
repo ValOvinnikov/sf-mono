@@ -1,9 +1,9 @@
+import { ContentListFooterEnd } from '@platform/components/features/content-editor/content-list-view/components/content-list-footer-end/content-list-footer-end';
 import { ContentListRow } from '@platform/components/features/content-editor/content-list-view/components/content-list-row/content-list-row';
 import { ContentListToolbar } from '@platform/components/features/content-editor/content-list-view/components/content-list-toolbar/content-list-toolbar';
 import { RedirectListRow } from '@platform/components/features/content-editor/content-list-view/components/redirect-list-row/redirect-list-row';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { Pagination } from '@platform/components/shared/pagination';
-import { TextLink } from '@platform/components/shared/text-link';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import {
   CONTENT_LIST_FILTER_STATUSES,
@@ -18,16 +18,15 @@ import { contentListEmptyMessage } from '@platform/utils/content-list-empty-mess
 import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
 import {
   contentListHref,
+  contentStatusFilter,
   type TContentListQuery,
   type TContentListTarget,
 } from '@platform/utils/content-list-query/content-list-query';
 import { contentSectionName } from '@platform/utils/content-section-copy/content-section-copy';
 import { toPageRange } from '@platform/utils/pagination/pagination';
-import { ICONS } from '@shinefold/config';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
-import { contentListTableVariants } from './content-list-table-variants';
 import { useContentListColumns } from './use-content-list-columns';
 
 export type TContentListTableProps = {
@@ -58,14 +57,17 @@ export const ContentListTable = ({
     translationLanguage,
     isMultilingual,
   } = list;
-  const { search, status } = query;
+  const { status, ...location } = query;
+  const { search } = location;
   const { section, listPath } = target;
   const isRedirects = section === CONTENT_SECTION.REDIRECTS;
   const columns = useContentListColumns(section, isMultilingual);
   const sectionStatuses =
     CONTENT_LIST_SECTION_FILTER_STATUSES[section] ??
     CONTENT_LIST_FILTER_STATUSES;
-  const { footerEnd } = contentListTableVariants();
+  const statuses = translationLanguage
+    ? [...sectionStatuses, CONTENT_LIST_STATUS.UNTRANSLATED]
+    : sectionStatuses;
   const range = toPageRange({
     page,
     pageSize: CONTENT_LIST_PAGE_SIZE,
@@ -103,23 +105,23 @@ export const ContentListTable = ({
     >
       <DataTableShell.Toolbar>
         <ContentListToolbar
-          query={query}
-          counts={counts}
-          statuses={
-            translationLanguage
-              ? [...sectionStatuses, CONTENT_LIST_STATUS.UNTRANSLATED]
-              : sectionStatuses
-          }
+          location={location}
+          filter={{
+            ...contentStatusFilter,
+            label: t('columnStatus'),
+            value: status,
+            options: statuses.map((value) => ({
+              value,
+              label: t(`status.${value}`, { count: counts[value] }),
+            })),
+          }}
           listPath={listPath}
           searchPlaceholder={isRedirects ? undefined : t('searchPlaceholder')}
         />
       </DataTableShell.Toolbar>
       <DataTableShell.Footer>
         {hasLength(rows) && <span>{t('showing', range)}</span>}
-        <div className={footerEnd()}>
-          <TextLink href={trash.href} icon={ICONS.TRASH} hasPhoneTapArea={true}>
-            {t('trashLink', { count: trash.count })}
-          </TextLink>
+        <ContentListFooterEnd trash={trash}>
           <Pagination
             page={page}
             totalPages={totalPages}
@@ -128,7 +130,7 @@ export const ContentListTable = ({
               contentListHref(listPath, { ...query, page: target })
             }
           />
-        </div>
+        </ContentListFooterEnd>
       </DataTableShell.Footer>
     </DataTableShell>
   );

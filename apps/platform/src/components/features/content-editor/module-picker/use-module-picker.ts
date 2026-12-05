@@ -1,4 +1,3 @@
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { useViewTabs } from '@platform/components/shared/view-tabs';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import {
@@ -8,7 +7,7 @@ import {
 import { MODULE_PICKER_VIEWS } from '@platform/constants/view-tabs';
 import type { TCreateModuleResult } from '@platform/server/content/create-module-action';
 import type { TLibraryModule } from '@platform/server/content/list-library-modules-action';
-import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
+import type { TReferenceCandidate } from '@platform/utils/reference-candidate/reference-candidate';
 import { REFUSAL_KEYS } from '@platform/utils/use-new-content-document/use-new-content-document';
 import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
 import {
@@ -17,6 +16,7 @@ import {
   isOutcomeSuccess,
 } from '@shinefold/config';
 import type { TModuleType } from '@shinefold/config/constants';
+import type { TContentModelContext } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
@@ -32,16 +32,26 @@ const PICKER_REFUSAL_KEYS = {
 
 export type TModulePickerChoice = { id: string; type: TModuleType };
 
+export type TModulePickerScope = {
+  context: TContentModelContext;
+  pageTitle?: string;
+  placedOnceTypes?: ReadonlySet<string>;
+  rememberReferences?: (candidates: readonly TReferenceCandidate[]) => void;
+};
+
 type TModulePickerHandlers = {
   onAdd: (choice: TModulePickerChoice) => void;
   onClose: () => void;
+  scope: TModulePickerScope;
 };
 
-export const useModulePicker = ({ onAdd, onClose }: TModulePickerHandlers) => {
+export const useModulePicker = ({
+  onAdd,
+  onClose,
+  scope: { pageTitle, rememberReferences },
+}: TModulePickerHandlers) => {
   const t = useTranslations('modulePicker');
   const { createModule } = useModulePickerActions();
-  const { document, language, rememberReferences } = useContentDocumentForm();
-  const pageTitle = useContentDocumentTitle(document, language);
   const { kindOf, titleOf } = useReferenceCopy();
   const tabs = useViewTabs({ isTabbed: true, views: MODULE_PICKER_VIEWS });
   const [pickedType, setPickedType] = useState<TMaybeUndefined<TModuleType>>();
@@ -75,11 +85,13 @@ export const useModulePicker = ({ onAdd, onClose }: TModulePickerHandlers) => {
       );
 
       if (isOutcomeSuccess(result)) {
-        rememberReferences([
+        rememberReferences?.([
           {
             id: result.id,
             type,
-            title: t('moduleTitle', { type: kindOf(type), page: pageTitle }),
+            title: pageTitle
+              ? t('moduleTitle', { type: kindOf(type), page: pageTitle })
+              : kindOf(type),
             status: CONTENT_DOCUMENT_STATUS.DRAFT,
           },
         ]);
@@ -96,7 +108,7 @@ export const useModulePicker = ({ onAdd, onClose }: TModulePickerHandlers) => {
 
   const add = () => {
     if (isLibrary && pickedModule) {
-      rememberReferences([pickedModule]);
+      rememberReferences?.([pickedModule]);
       finish({ id: pickedModule.id, type: pickedModule.type });
     } else if (!isLibrary && pickedType) {
       createNew(pickedType);

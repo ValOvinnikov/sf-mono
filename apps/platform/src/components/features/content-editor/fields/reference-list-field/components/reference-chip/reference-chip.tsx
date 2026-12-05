@@ -1,6 +1,7 @@
 'use client';
 
 import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
+import { ICON_SOLO_LOOK } from '@platform/constants/icon';
 import { ICONS } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
@@ -31,6 +32,7 @@ export const ReferenceChip = ({
           icon={ICONS.X}
           ariaLabel={removeLabel}
           onClick={onRemove}
+          look={ICON_SOLO_LOOK.COMPACT}
         />
       )}
     </li>

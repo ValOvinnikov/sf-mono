@@ -1,11 +1,11 @@
 import { ContentListHeader } from '@platform/components/features/content-editor/content-list-header';
 import { ContentListTable } from '@platform/components/features/content-editor/content-list-view/components/content-list-table/content-list-table';
+import { ModuleListTable } from '@platform/components/features/content-editor/content-list-view/components/module-list-table/module-list-table';
 import { NewContentAction } from '@platform/components/features/content-editor/new-content-action';
 import { OwnerOnlyNotice } from '@platform/components/features/content-editor/owner-only-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { PageStack } from '@platform/components/shared/page-stack';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
-import type { TAuthorPrompt } from '@platform/server/content/load-author-prompt';
 import type { TPersonLink } from '@platform/server/content/load-person-link';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
 import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
@@ -13,26 +13,35 @@ import type {
   TContentListQuery,
   TContentListTarget,
 } from '@platform/utils/content-list-query/content-list-query';
+import type { TModuleListPage } from '@platform/utils/module-list-page/module-list-page';
+import type { TModuleListQuery } from '@platform/utils/module-list-query/module-list-query';
 import { useTranslations } from 'next-intl';
+import type { ReactNode } from 'react';
 
-export type TContentListViewProps = {
+type TContentListing =
+  | { query: TContentListQuery; list: TContentListPage }
+  | { query: TModuleListQuery; list: TModuleListPage };
+
+export type TContentListViewProps = TContentListing & {
   target: TContentListTarget;
-  query: TContentListQuery;
-  list: TContentListPage;
-  authorPrompt?: TAuthorPrompt;
   personLink?: TPersonLink;
   trash: TContentTrashLink;
   moreHref?: string;
+  actions?: ReactNode;
 };
+
+const isModuleListing = (
+  listing: TContentListing,
+): listing is Extract<TContentListing, { list: TModuleListPage }> =>
+  'groups' in listing.list;
 
 export const ContentListView = ({
   target,
-  query,
-  list,
-  authorPrompt,
   personLink,
   trash,
   moreHref,
+  actions,
+  ...listing
 }: TContentListViewProps) => {
   const t = useTranslations('navSections');
   const [sectionType] = CONTENT_SECTION_EDITORS[target.section].types;
@@ -42,18 +51,19 @@ export const ContentListView = ({
       {moreHref && <BackLink href={moreHref}>{t('contentMore')}</BackLink>}
       <ContentListHeader
         section={target.section}
-        actions={
-          <NewContentAction target={target} authorPrompt={authorPrompt} />
-        }
+        actions={actions ?? <NewContentAction target={target} />}
       />
       <OwnerOnlyNotice type={sectionType} />
-      <ContentListTable
-        target={target}
-        query={query}
-        list={list}
-        trash={trash}
-        personLink={personLink}
-      />
+      {isModuleListing(listing) ? (
+        <ModuleListTable target={target} trash={trash} {...listing} />
+      ) : (
+        <ContentListTable
+          target={target}
+          trash={trash}
+          personLink={personLink}
+          {...listing}
+        />
+      )}
     </PageStack>
   );
 };

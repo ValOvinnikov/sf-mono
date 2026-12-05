@@ -1,16 +1,20 @@
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect, type Page } from '@playwright/test';
 
-import { expectDraftSaved, fieldByLabel, tEditor } from './content-editor';
+import {
+  expectDraftSaved,
+  fieldByLabel,
+  openSidebarSection,
+  tEditor,
+} from './content-editor';
 import { QA_FIXTURE_AUTHOR, QA_FIXTURE_TOPIC } from './qa-fixtures';
 import { chooseCandidate } from './reference-candidate';
-import { openSidebarPage } from './test';
 import { startsWith } from './text-match';
 
 const tPostFields = makeEnTranslator('contentModel.page_post.fields');
 const tPostEditor = makeEnTranslator('postEditor');
 const tForm = makeEnTranslator('contentDocumentForm');
-const POSTS_LABEL = makeEnTranslator('navSections')('contentSections.posts');
 const SCHEDULED_TOAST_PREFIX = tEditor('publish.scheduledToast', { date: '' })
   .replace(/\.$/, '')
   .trimEnd();
@@ -34,15 +38,8 @@ export const buildQaPost = (): TQaPost => {
   };
 };
 
-export const openPosts = async (page: Page) => {
-  await openSidebarPage(page, POSTS_LABEL);
-  await expect(
-    page.getByRole('heading', {
-      level: 1,
-      name: tEditor('sections.posts.name'),
-    }),
-  ).toBeVisible();
-};
+export const openPosts = (page: Page) =>
+  openSidebarSection(page, CONTENT_SECTION.POSTS);
 
 const keepFromSubscribers = async (page: Page) => {
   const sendSwitch = page.getByRole('switch', {

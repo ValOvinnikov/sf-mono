@@ -44,9 +44,11 @@ export const PostEditorHeader = ({
           actions={actions}
           listHref={list}
           preview={
-            <OpenPreviewButton href={preview}>
-              {tContentEditor('openPreview')}
-            </OpenPreviewButton>
+            preview && (
+              <OpenPreviewButton href={preview}>
+                {tContentEditor('openPreview')}
+              </OpenPreviewButton>
+            )
           }
         />
       }

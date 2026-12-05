@@ -1,22 +1,19 @@
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect, type Locator, type Page } from '@playwright/test';
 
 import {
   expectDraftSaved,
   fieldByLabel,
+  openSidebarSection,
   publishDocument,
-  tEditor,
 } from './content-editor';
 import { chooseCandidate } from './reference-candidate';
-import { openSidebarPage } from './test';
 
 const tNavigation = makeEnTranslator('navigationEditor');
 const tLinkFields = makeEnTranslator('contentModel.link.fields');
 const tListField = makeEnTranslator('sortableListField');
 const tOwnerOnly = makeEnTranslator('contentEditor.ownerOnly');
-const NAVIGATION_LABEL = makeEnTranslator('navSections')(
-  'contentSections.navigation',
-);
 
 export const MENU_OWNER_ONLY_NOTICE = tOwnerOnly('notice', {
   section: tOwnerOnly('sections.NAVIGATION'),
@@ -27,15 +24,8 @@ export type TQaMenuLink = {
   label: string;
 };
 
-export const openNavigation = async (page: Page) => {
-  await openSidebarPage(page, NAVIGATION_LABEL);
-  await expect(
-    page.getByRole('heading', {
-      level: 1,
-      name: tEditor('sections.navigation.name'),
-    }),
-  ).toBeVisible();
-};
+export const openNavigation = (page: Page) =>
+  openSidebarSection(page, CONTENT_SECTION.NAVIGATION);
 
 export const addMenuItemButton = (page: Page) =>
   page.getByRole('button', { name: tNavigation('addMenuItem'), exact: true });

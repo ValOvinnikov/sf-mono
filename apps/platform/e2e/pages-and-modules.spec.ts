@@ -1,8 +1,13 @@
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expect, type Page } from '@playwright/test';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { routes } from '@shinefold/config/routes';
 
-import { expectDraftSaved, publishDocument } from './helpers/content-editor';
+import {
+  expectDraftSaved,
+  openModules,
+  publishDocument,
+} from './helpers/content-editor';
 import { removeDocumentForGood } from './helpers/content-trash';
 import { openLinks, publishWebAddressLink } from './helpers/links';
 import { addLibrarySection, addNewSection } from './helpers/module-picker';
@@ -30,6 +35,7 @@ import { selectPhraseOnCaretLine } from './helpers/rich-text';
 import { runEveryStep } from './helpers/run-every-step';
 import { test } from './helpers/test';
 
+const tPublish = makeEnTranslator('contentEditor.publish');
 const { EN } = LOCALE_ISO_CODES;
 const BOLD_SHORTCUT = 'ControlOrMeta+b';
 const BOLD_WORD = 'today';
@@ -105,10 +111,10 @@ test('an owner adds a call to action to a page and sees it in the preview and on
       },
     );
   } finally {
-    // TODO(#8485): delete the call-to-action module for good once the Modules section can.
     await runEveryStep([
       () => takeButtonOffSection(page, qaPage.title, sectionTitle),
       () => removePageForGood(page, qaPage.title, EN),
+      () => removeDocumentForGood(page, openModules, sectionTitle),
       () => removeDocumentForGood(page, openLinks, link.title),
     ]);
   }
@@ -153,10 +159,16 @@ test('an owner copies a library module edited on a second page, and the first pa
       (site) => expectHeadingText(site, firstHeading),
     );
   } finally {
-    // TODO(#8485): delete the module and its copy for good once the Modules section can.
     await runEveryStep([
       () => removePageForGood(page, secondPage.title, EN),
       () => removePageForGood(page, firstPage.title, EN),
+      () => removeDocumentForGood(page, openModules, sectionTitle),
+      () =>
+        removeDocumentForGood(
+          page,
+          openModules,
+          tPublish('copyTitle', { title: sectionTitle }),
+        ),
     ]);
   }
 });
