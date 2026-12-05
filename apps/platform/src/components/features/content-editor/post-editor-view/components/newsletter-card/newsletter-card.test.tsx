@@ -152,10 +152,10 @@ describe(`<${NewsletterCard.name}/>`, () => {
 
     it('says why once, for the switch and the test send alike', () => {
       const reason = screen.getByText(COPY.lock.NOT_IN_PLAN);
-      const test = screen.getByRole('button', SEND_TEST);
+      const sendTest = screen.getByRole('button', SEND_TEST);
 
       expect(reason).toBeVisible();
-      expect(test).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
+      expect(sendTest).toHaveAttribute(ARIA_ATTRIBUTE.DISABLED, String(true));
     });
   });
 

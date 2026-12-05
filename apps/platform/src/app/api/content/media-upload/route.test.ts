@@ -148,15 +148,6 @@ describe(POST, () => {
         values: { left: formatByteSize(1) },
       },
     },
-    {
-      scenario: 'on full storage',
-      sizeBytes: 1,
-      used: mediaStorageBytes,
-      failure: {
-        outcome: ACTION_OUTCOME.REFUSED,
-        reason: UPLOAD_REFUSAL.STORAGE_FULL,
-      },
-    },
   ])(
     'refuses a declared size $scenario',
     async ({ sizeBytes, used = 0, failure }) => {

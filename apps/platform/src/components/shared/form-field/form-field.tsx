@@ -62,7 +62,6 @@ type TFormFieldControl = {
   isHintHidden?: boolean;
   appearance?: TFieldAppearance;
   insetFocusRingGround?: TFocusRingGround;
-  hasAutoFocus?: boolean;
   lang?: TLocaleBcp47Tag;
 };
 
