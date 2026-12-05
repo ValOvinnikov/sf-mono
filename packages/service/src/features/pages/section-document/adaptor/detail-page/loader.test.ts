@@ -52,7 +52,24 @@ describe(getSectionDocument, () => {
     expect(result?.seo.title).toBe(MOCK_TITLE);
   });
 
+  it('maps a brand-new draft to an empty title and body and no kind', async () => {
+    const result = await loadDocument(
+      { title: null, kind: null, body: null, seo: null },
+      MOCK_DRAFT_TENANT,
+    );
+
+    expect(result).toMatchObject({
+      title: '',
+      kind: undefined,
+      body: [],
+      seo: { title: '' },
+    });
+  });
+
   it.each([
+    ['title', { title: null }],
+    ['kind', { kind: null }],
+    ['body', { body: null }],
     ['SEO', { seo: null }],
     [
       'heading in its heading block',

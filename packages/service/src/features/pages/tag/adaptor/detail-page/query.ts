@@ -27,7 +27,7 @@ export const tagPageQuery = q
         ...tagFragment,
         description: getLocalizedField(tagSub, 'description'),
       }))
-      .notNull(),
+      .nullable(true),
     headingBlock: sub
       .field('headingBlock')
       .project(pageHeadingBlockDraftFragment)

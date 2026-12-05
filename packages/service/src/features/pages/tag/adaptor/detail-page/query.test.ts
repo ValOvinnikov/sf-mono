@@ -53,8 +53,8 @@ describe('tagPageQuery', () => {
     expect(() => tagPageQuery.parse(raw)).not.toThrow();
   });
 
-  it('parses a new draft with no heading block or SEO', () => {
-    const raw = mockRawTagPage({ headingBlock: null, seo: null });
+  it('parses a new draft with no tag, heading block or SEO', () => {
+    const raw = mockRawTagPage({ tag: null, headingBlock: null, seo: null });
 
     expect(() => tagPageQuery.parse(raw)).not.toThrow();
   });

@@ -17,9 +17,9 @@ export const sectionDocumentPageQuery = q
   .project((sub) => ({
     _id: true,
     _type: true,
-    title: sub.field('title').notNull(),
+    title: sub.field('title').nullable(true),
     slug: sub.field('slug.current').notNull(),
-    kind: sub.field('kind').notNull(),
+    kind: sub.field('kind').nullable(true),
     headingBlock: sub
       .field('headingBlock')
       .project(pageHeadingBlockDraftFragment)
@@ -28,7 +28,7 @@ export const sectionDocumentPageQuery = q
     body: sub
       .field('content[]')
       .project(portableTextBodyItemFragment)
-      .notNull(),
+      .nullable(true),
     seo: sub.field('seo').project(seoDraftFragment).nullable(true),
     translations: translationsQuery,
   }))

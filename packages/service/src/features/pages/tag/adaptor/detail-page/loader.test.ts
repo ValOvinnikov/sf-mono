@@ -77,6 +77,22 @@ describe(getTagPageDocument, () => {
     expect(headingBlock.heading).toBe('');
   });
 
+  describe('with no tag chosen', () => {
+    beforeEach(() => {
+      mockRun.mockResolvedValueOnce(mockRawTagPage({ tag: null }));
+    });
+
+    it('resolves a draft to no page', async () => {
+      expect(
+        await getTagPageDocument(MOCK_TAG_SLUG, MOCK_DRAFT_TENANT),
+      ).toBeUndefined();
+    });
+
+    it('rejects a published page', async () => {
+      await expect(getTagPageDocument(MOCK_TAG_SLUG, tenant)).rejects.toThrow();
+    });
+  });
+
   it('rejects a published tag page with no heading block or SEO', async () => {
     mockRun.mockResolvedValueOnce(
       mockRawTagPage({ headingBlock: null, seo: null }),

@@ -1,4 +1,5 @@
 import { toPageTranslations } from '@shinefold/service/shared/localization/page-translations/to-page-translations';
+import { requireUnlessDraft } from '@shinefold/service/shared/transformers/draft/require-unless-draft';
 import { resolveDraftHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/resolve-draft-heading-block';
 import { toHeadingAlignment } from '@shinefold/service/shared/transformers/heading-block/to-heading-alignment';
 import { toPortableTextBody } from '@shinefold/service/shared/transformers/portable-text/to-portable-text-body';
@@ -29,19 +30,20 @@ export function toSectionDocumentDetail(
     translations,
   } = raw;
   const read = { isDraft, documentType: _type };
+  const documentTitle = requireUnlessDraft(title, 'title', '', read);
 
   return {
     id: _id,
     type: _type,
-    title,
+    title: documentTitle,
     slug,
-    kind,
+    kind: requireUnlessDraft(kind ?? undefined, 'kind', undefined, read),
     headingBlock: headingBlock
       ? resolveDraftHeadingBlock(headingBlock, read)
       : undefined,
     headingAlignment: toHeadingAlignment(contentAlignment),
-    body: toPortableTextBody(body),
-    seo: resolveDraftSeo(seo, title, read),
+    body: toPortableTextBody(requireUnlessDraft(body, 'body', [], read)),
+    seo: resolveDraftSeo(seo, documentTitle, read),
     translations: toPageTranslations(translations),
   };
 }

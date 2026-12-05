@@ -1,4 +1,6 @@
+import type { TMaybeUndefined } from '@shinefold/config';
 import { toPageTranslations } from '@shinefold/service/shared/localization/page-translations/to-page-translations';
+import { requireUnlessDraft } from '@shinefold/service/shared/transformers/draft/require-unless-draft';
 import { resolveDraftHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/resolve-draft-heading-block';
 import { toHeadingAlignment } from '@shinefold/service/shared/transformers/heading-block/to-heading-alignment';
 import {
@@ -12,7 +14,7 @@ import type { tagPageQuery } from './query';
 import type { TTagDetailPageDocument, TTagDetailPageTag } from './types';
 
 export type TRawTagPage = NonNullable<InferResultType<typeof tagPageQuery>>;
-type TRawTagDetailPageTag = TRawTagPage['tag'];
+type TRawTagDetailPageTag = NonNullable<TRawTagPage['tag']>;
 
 function toTagDetailPageTag(rawTag: TRawTagDetailPageTag): TTagDetailPageTag {
   return {
@@ -26,9 +28,12 @@ function toTagDetailPageTag(rawTag: TRawTagDetailPageTag): TTagDetailPageTag {
 export function toTagDetailPage(
   rawPage: TRawTagPage,
   isDraft: boolean,
-): TTagDetailPageDocument {
-  const tag = toTagDetailPageTag(rawPage.tag);
+): TMaybeUndefined<TTagDetailPageDocument> {
   const read = { isDraft, documentType: 'page_tag' };
+  const rawTag = requireUnlessDraft(rawPage.tag, 'tag', null, read);
+  if (!rawTag) return undefined;
+
+  const tag = toTagDetailPageTag(rawTag);
   const headingBlock = resolveDraftHeadingBlock(rawPage.headingBlock, read);
 
   return {
