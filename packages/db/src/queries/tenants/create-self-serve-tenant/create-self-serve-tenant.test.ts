@@ -236,7 +236,7 @@ describe(createSelfServeTenant, () => {
         siteTemplateVersion: null,
         sanityProjectId: null,
         createdFromPlatform: false,
-        contentSource: CONTENT_SOURCE.SANITY,
+        contentSource: CONTENT_SOURCE.POSTGRES,
       });
     });
 
@@ -319,11 +319,11 @@ describe(createSelfServeTenant, () => {
     const { contentSource } = unwrapOk(
       await createSelfServeTenant({
         ...MOCK_INPUT,
-        contentSource: CONTENT_SOURCE.POSTGRES,
+        contentSource: CONTENT_SOURCE.SANITY,
       }),
     );
 
-    expect(contentSource).toBe(CONTENT_SOURCE.POSTGRES);
+    expect(contentSource).toBe(CONTENT_SOURCE.SANITY);
   });
 
   describe('the owner and the one Free-or-trial site guard', () => {

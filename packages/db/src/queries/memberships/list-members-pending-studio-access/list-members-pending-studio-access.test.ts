@@ -14,6 +14,7 @@ import {
   toMemberStudioAccessColumns,
 } from '@shinefold/db/testing/memberships/studio-access';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
+import { MOCK_SANITY_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 
 import { listMembersPendingStudioAccess } from './list-members-pending-studio-access';
@@ -25,6 +26,7 @@ faker.seed(71682);
 const db = useQueryTestDb();
 
 const READY_TENANT = {
+  ...MOCK_SANITY_CONTENT_STORE,
   provisioningStatus: TENANT_PROVISIONING_STATUS.READY,
 };
 

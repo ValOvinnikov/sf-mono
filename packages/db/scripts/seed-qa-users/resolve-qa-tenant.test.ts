@@ -9,7 +9,10 @@ import {
   insertTestTenantDomain,
   MOCK_MISSING_TENANT_DOMAIN,
 } from '@shinefold/db/testing/tenant-domains/fixtures';
-import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
+import {
+  MOCK_POSTGRES_CONTENT_STORE,
+  MOCK_SANITY_CONTENT_STORE,
+} from '@shinefold/db/testing/tenants/content-store';
 import { useTestTenant } from '@shinefold/db/testing/test-tenant';
 
 import {
@@ -27,6 +30,7 @@ const MOCK_EDITOR_EMAIL = faker.internet.email().toLowerCase();
 
 const db = useQueryTestDb();
 const tenant = useTestTenant(db);
+const sanityTenant = useTestTenant(db, MOCK_SANITY_CONTENT_STORE);
 const postgresTenant = useTestTenant(db, {
   ...MOCK_POSTGRES_CONTENT_STORE,
   plan: TENANT_PLAN.GROWTH,
@@ -77,14 +81,18 @@ describe(resolveQaTenant, () => {
 
 describe(resolveQaTenantOnPostgres, () => {
   beforeEach(async () => {
-    await insertTestTenantDomain(db(), tenant().id, tenant().primaryDomain);
-    await insertTestMember(db(), tenant().id, MOCK_OWNER_EMAIL);
+    await insertTestTenantDomain(
+      db(),
+      sanityTenant().id,
+      sanityTenant().primaryDomain,
+    );
+    await insertTestMember(db(), sanityTenant().id, MOCK_OWNER_EMAIL);
   });
 
   it('refuses a tenant whose content is on Sanity, naming it', async () => {
     await expect(
-      resolveQaTenantOnPostgres(tenant().primaryDomain),
-    ).rejects.toThrow(tenant().primaryDomain);
+      resolveQaTenantOnPostgres(sanityTenant().primaryDomain),
+    ).rejects.toThrow(sanityTenant().primaryDomain);
   });
 });
 
