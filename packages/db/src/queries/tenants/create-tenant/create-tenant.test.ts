@@ -1,8 +1,11 @@
 import { ERROR_CODE } from '@shinefold/config/constants';
-import { TENANT_STATUS } from '@shinefold/db/constants';
+import { CONTENT_SOURCE, TENANT_STATUS } from '@shinefold/db/constants';
 import * as schema from '@shinefold/db/schema';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
-import { MOCK_TENANT_VALUES } from '@shinefold/db/testing/tenants/fixtures';
+import {
+  MOCK_TENANT_VALUES,
+  unwrapOk,
+} from '@shinefold/db/testing/tenants/fixtures';
 import {
   MOCK_SELF_SERVE_DOMAIN,
   MOCK_SELF_SERVE_PADDED_DOMAIN,
@@ -48,6 +51,12 @@ describe(createTenant, () => {
       plan,
       status,
     }).toEqual(MOCK_TENANT_INPUT);
+  });
+
+  it('creates the tenant on Sanity, the only source its credentials serve', async () => {
+    const { contentSource } = unwrapOk(await createTenant(MOCK_TENANT_INPUT));
+
+    expect(contentSource).toBe(CONTENT_SOURCE.SANITY);
   });
 
   it.each([

@@ -1,6 +1,7 @@
 import { CONTENT_SOURCE } from '@shinefold/db/constants';
 import { MOCK_NOW, useFrozenClock } from '@shinefold/db/testing/frozen-clock';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
+import { MOCK_SANITY_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import {
   readTestTenant,
   useTestTenant,
@@ -12,7 +13,7 @@ vi.mock('@shinefold/db/client');
 
 const db = useQueryTestDb();
 useFrozenClock();
-const tenant = useTestTenant(db);
+const tenant = useTestTenant(db, MOCK_SANITY_CONTENT_STORE);
 
 describe(setTenantContentSource, () => {
   it('records the content source, leaving every other column untouched', async () => {
