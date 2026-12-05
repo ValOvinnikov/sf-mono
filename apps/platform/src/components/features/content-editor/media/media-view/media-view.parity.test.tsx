@@ -3,10 +3,12 @@ import { FOCAL_POINT_PREVIEWS_TEST_ID } from '@platform/constants/focal-point';
 import {
   MEDIA_BOARD_GRID_ANCHOR,
   MEDIA_BOARD_PARITY_NAME as NAME,
-  PARITY_BOARD,
-  PARITY_BOARD_PATH,
   PARITY_WIDTH_PROPERTIES,
 } from '@platform/constants/parity';
+import {
+  PARITY_BOARD,
+  PARITY_BOARD_PATH,
+} from '@platform/constants/parity-board';
 import {
   PREVIEW_DEVICE,
   type TPreviewDevice,
@@ -37,9 +39,6 @@ import { page } from 'vitest/browser';
 
 import { MediaView } from './media-view';
 
-vi.mock('@platform/server/content/media/record-media-upload-action', () => ({
-  recordMediaUploadAction: vi.fn(),
-}));
 vi.mock('@platform/server/content/media/move-asset-to-trash-action', () => ({
   moveAssetToTrashAction: vi.fn(),
 }));

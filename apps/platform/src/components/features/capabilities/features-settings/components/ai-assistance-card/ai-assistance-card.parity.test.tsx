@@ -2,9 +2,11 @@ import { AI_ASSIST_COUNT_TEST_ID } from '@platform/constants/ai-assistance';
 import {
   AI_PUBLISH_BOARD_PARITY_NAME as NAME,
   AI_PUBLISH_BOARD_SETTING_ANCHOR,
+} from '@platform/constants/parity';
+import {
   PARITY_BOARD,
   PARITY_BOARD_PATH,
-} from '@platform/constants/parity';
+} from '@platform/constants/parity-board';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { SettingsFormProvider } from '@platform/context/settings-form-provider';
 import messages from '@platform/i18n/messages/en.json';

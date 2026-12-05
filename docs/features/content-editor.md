@@ -1048,6 +1048,49 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
 
+### The pages panel
+
+- A page with a page above or under it (`findPagesPanelTop`, from
+  `loadLandingPagePlace`: the trail's guide, or else the trail's top page when
+  it has pages under it) opens wrapped in `PagesPanel`
+  (`components/features/content-editor/pages-panel/`, placed around
+  `PageEditorView` by `PageEditorPage`) left of the cards; a page with
+  neither has no panel. A guide's pages and an ordinary page tree
+  show the same panel.
+- From `lg` the panel is a 18.25rem sticky column whose card ("Pages in
+  {title}") scrolls inside itself: the top page, then the chapters, each
+  folding, with their pages, the open page marked (`aria-current="page"`).
+  The tree is `GuideTree` (`components/features/content-editor/guide-tree/`),
+  the one the guide builder's sidebar also renders: its `view` sets the
+  chosen row, where adding happens (`GUIDE_TREE_ADD_PLACE`: under each
+  chapter here, at the list's end in the sidebar), the compact look (rows
+  without the Published badge), read-only rows and folding. Choosing one is a client navigation: the editor below the
+  `content/pages/layout.tsx` remounts, but `PagesPanelMemoryProvider` in that
+  layout keeps each tree's folds, scroll and search, so only the open page's
+  chapter starts unfolded the first time. "Find a page" shows from 10 pages
+  (`PAGES_PANEL_FIND_FROM_PAGE_COUNT`, a `ListSearch` with its label hidden
+  and a search icon) and narrows the tree to the matching
+  titles and their chapters, with moves off while it does.
+- Its hide button stores `platform-pages-panel-hidden`
+  (`PAGES_PANEL_HIDDEN_COOKIE`), read by both route trees' layout
+  (`resolveIsPagesPanelHidden`), so the choice follows the person. Hidden, a
+  show button and the open page's path sit above the editor. Below `lg` that
+  row always shows and the button opens the panel as a phone sheet. Both
+  buttons are `IconSoloToggle`s, pressed while the panel or sheet shows;
+  hiding moves focus to the show button and showing to the hide button
+  (`usePagesPanelToggle`).
+- Editing reuses the guide builder's tree (`useGuideTree`,
+  `GuideTreeContext`): drag, keyboard moves and the page menu's "Move to…"
+  reorder and move pages, the + on a chapter and "Add a page" in the footer
+  turn into `GuideTitleBox`, and Enter adds a draft (`createSubPageAction`)
+  without leaving the open page. An archived site shows none of them.
+- "Publish all" with "{count} pages changed" shows in the footer while a page
+  other than the open one has unpublished changes. It flushes the open
+  page's save, then publishes the tree's changed pages through
+  `usePublishPageFamily` and `publishGuideAction`, which reads any page's
+  family with `loadPageFamily` (`loadGuide` builds on its `pageFamilyOf`), so an ordinary tree publishes the same way
+  as a guide. The header's Publish still publishes the open page only.
+
 ### The template editor
 
 - Templates (`/dashboard/content/templates`, and

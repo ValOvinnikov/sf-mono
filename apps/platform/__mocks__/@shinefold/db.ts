@@ -5,6 +5,7 @@ export const queries = {
     getContentDocumentDraft: vi.fn(),
     getContentDocuments: vi.fn(),
     listContentDocumentRows: vi.fn(),
+    listPageRows: vi.fn(),
     listContentDocumentUses: vi.fn(),
     listContentDocumentTranslations: vi.fn(),
     publishContentDocument: vi.fn(),

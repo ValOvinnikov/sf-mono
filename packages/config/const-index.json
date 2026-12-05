@@ -5606,8 +5606,8 @@
       {
         "ref": "PARITY_BOARD.MORE",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "UNDERLINE": [
@@ -12010,8 +12010,8 @@
       {
         "ref": "PARITY_BOARD.TEMPLATES",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "NAVIGATION": [
@@ -13714,11 +13714,25 @@
         "scope": "app:platform",
         "from": "@platform/constants/guide",
         "file": "apps/platform/src/constants/guide.ts"
+      },
+      {
+        "ref": "GUIDE_TREE_ADD_PLACE.CHAPTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
       }
     ],
     "PROBLEMS": [
       {
         "ref": "GUIDE_PUBLISH_HOLD.PROBLEMS",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
+      }
+    ],
+    "LIST_END": [
+      {
+        "ref": "GUIDE_TREE_ADD_PLACE.LIST_END",
         "scope": "app:platform",
         "from": "@platform/constants/guide",
         "file": "apps/platform/src/constants/guide.ts"
@@ -14676,96 +14690,104 @@
       {
         "ref": "PARITY_BOARD.AI_MARK",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "AI_PUBLISH": [
       {
         "ref": "PARITY_BOARD.AI_PUBLISH",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "MAIN": [
       {
         "ref": "PARITY_BOARD.MAIN",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "MEDIA": [
       {
         "ref": "PARITY_BOARD.MEDIA",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "MODULES": [
       {
         "ref": "PARITY_BOARD.MODULES",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "PAGE_EDITOR": [
       {
         "ref": "PARITY_BOARD.PAGE_EDITOR",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "PAGE_GLYPHS": [
       {
         "ref": "PARITY_BOARD.PAGE_GLYPHS",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "PAGE_PHONE": [
       {
         "ref": "PARITY_BOARD.PAGE_PHONE",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "PAGES": [
       {
         "ref": "PARITY_BOARD.PAGES",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "POST_EDITOR": [
       {
         "ref": "PARITY_BOARD.POST_EDITOR",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
+      }
+    ],
+    "SECTION_BUILDER": [
+      {
+        "ref": "PARITY_BOARD.SECTION_BUILDER",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "TEMPLATE_EDITOR": [
       {
         "ref": "PARITY_BOARD.TEMPLATE_EDITOR",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "TEMPLATE_FLOWS": [
       {
         "ref": "PARITY_BOARD.TEMPLATE_FLOWS",
         "scope": "app:platform",
-        "from": "@platform/constants/parity",
-        "file": "apps/platform/src/constants/parity.ts"
+        "from": "@platform/constants/parity-board",
+        "file": "apps/platform/src/constants/parity-board.ts"
       }
     ],
     "page-title": [
@@ -16110,6 +16132,78 @@
         "scope": "app:platform",
         "from": "@platform/constants/sample-part",
         "file": "apps/platform/src/constants/sample-part.ts"
+      }
+    ],
+    "guide-panel": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_PANEL",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-panel-collapse": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_PANEL_COLLAPSE",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-panel-expand": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_PANEL_EXPAND",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-find": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_FIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-top-row": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_TOP_ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-row": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-row-current": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_ROW_CURRENT",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-add-page": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_ADD_PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
+      }
+    ],
+    "guide-publish-all": [
+      {
+        "ref": "SECTION_BUILDER_BOARD_PARITY_NAME.GUIDE_PUBLISH_ALL",
+        "scope": "app:platform",
+        "from": "@platform/constants/section-builder-parity",
+        "file": "apps/platform/src/constants/section-builder-parity.ts"
       }
     ],
     "FIT": [

@@ -1,7 +1,10 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { DOCUMENT_IN_USE_ACTION } from '@platform/constants/content-revert';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
-import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
+import {
+  PARITY_BOARD,
+  PARITY_BOARD_PATH,
+} from '@platform/constants/parity-board';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import {
   TEMPLATE_FLOWS_BOARD_ANCHOR as ANCHOR,

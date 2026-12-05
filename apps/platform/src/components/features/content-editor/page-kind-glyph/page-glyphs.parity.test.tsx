@@ -10,9 +10,12 @@ import {
 } from '@platform/constants/content-glyph';
 import {
   PAGE_GLYPHS_BOARD_PARITY_NAME as NAME,
+  PARITY_POSITION_PROPERTIES,
+} from '@platform/constants/parity';
+import {
   PARITY_BOARD,
   PARITY_BOARD_PATH,
-} from '@platform/constants/parity';
+} from '@platform/constants/parity-board';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { mockContentTrashLink } from '@platform/testing/content-editor/list-fixtures';
 import {
@@ -27,7 +30,6 @@ import { page } from 'vitest/browser';
 
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.PAGE_GLYPHS];
 const DEVICE = PREVIEW_DEVICE.DESKTOP;
-const SPECIMEN_POSITION = ['left', 'top'] as const;
 const MOCK_SECTION_KEY = 'latest-posts';
 const MOCK_SECTION_TITLE = 'Latest posts';
 const MOCK_SECTION_KIND = 'Posts';
@@ -109,7 +111,7 @@ describe('Page and module icons against the PageGlyphs board', () => {
       elements: Object.values(NAME).map((name) => ({
         name,
         locator: glyphIn(name),
-        skipped: SPECIMEN_POSITION,
+        skipped: PARITY_POSITION_PROPERTIES,
       })),
     });
   });

@@ -2,9 +2,11 @@ import { ContentField } from '@platform/components/features/content-editor/conte
 import {
   PAGE_EDITOR_BOARD_FIELD_ANCHOR,
   PAGE_EDITOR_BOARD_PARITY_NAME as NAME,
+} from '@platform/constants/parity';
+import {
   PARITY_BOARD,
   PARITY_BOARD_PATH,
-} from '@platform/constants/parity';
+} from '@platform/constants/parity-board';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import messages from '@platform/i18n/messages/en.json';
 import { mockContentLanguageState } from '@platform/testing/content-editor/content-language-fixtures';
@@ -21,31 +23,6 @@ import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { page } from 'vitest/browser';
 
 import { LocalizedField } from './localized-field';
-
-vi.mock('@platform/server/content/media/get-field-images-action', () => ({
-  getFieldImagesAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/media/list-media-action', () => ({
-  listMediaAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/list-reference-candidates-action', () => ({
-  listReferenceCandidatesAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/list-saved-links-action', () => ({
-  listSavedLinksAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/media/record-media-upload-action', () => ({
-  recordMediaUploadAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/resolve-rich-text-links-action', () => ({
-  resolveRichTextLinksAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/save-pasted-rich-text-links-action', () => ({
-  savePastedRichTextLinksAction: vi.fn(),
-}));
-vi.mock('@platform/server/content/save-rich-text-link-action', () => ({
-  saveRichTextLinkAction: vi.fn(),
-}));
 
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.PAGE_EDITOR];
 const FIELD_WIDTH_PROPERTIES = ['width'] as const;
