@@ -60,11 +60,9 @@ export const publishGuideAction = async (
     const stale = sets.map(staleDocumentRefusal).find(Boolean);
     if (stale) return stale;
 
-    const { ready, unpublished } = await holdGuideSets({
-      tenant,
-      sets,
-      context,
-    });
+    const held = await holdGuideSets({ tenant, sets, context });
+    if (!held.ok) return held.error;
+    const { ready, unpublished } = held.data;
     const listed = ready.flatMap(listedDocuments);
     if (hasLength(listed)) {
       const published = await publishListedDocuments(

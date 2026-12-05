@@ -2,7 +2,11 @@ import {
   startsWithContentPath,
   toContentPathKey,
 } from '@platform/utils/content-path/content-path';
-import { RULE_LEVEL } from '@shinefold/config/constants';
+import {
+  CONTENT_RULE,
+  isContentLookupRule,
+  RULE_LEVEL,
+} from '@shinefold/config/constants';
 import type {
   TContentPath,
   TContentProblem,
@@ -12,6 +16,10 @@ import { isString } from '@shinefold/utils/primitives';
 
 export const isErrorProblem = ({ level }: TContentProblem): boolean =>
   level === RULE_LEVEL.ERROR;
+
+export const isPublishOnlyProblem = (problem: TContentProblem): boolean =>
+  isContentLookupRule(problem.code) ||
+  (problem.code === CONTENT_RULE.MODULES_ENTITLED && isErrorProblem(problem));
 
 const isAtField = (
   problemPath: TContentPath,

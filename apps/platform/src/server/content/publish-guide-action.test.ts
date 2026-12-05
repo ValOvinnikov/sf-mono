@@ -40,6 +40,7 @@ import { queries } from '@shinefold/db';
 import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 
+import { lookupProblems } from './publish-checks/lookup-problems';
 import { publishGuideAction } from './publish-guide-action';
 import { revalidateContent } from './revalidate-content';
 
@@ -48,6 +49,7 @@ vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/server/content-editor/load-guide');
 vi.mock('@platform/utils/env/env');
 vi.mock('./revalidate-content');
+vi.mock('./publish-checks/lookup-problems');
 vi.mock('@platform/utils/content-permissions/content-permissions');
 vi.mock('@shinefold/config/content-model');
 vi.mock('@shinefold/db');
@@ -118,6 +120,7 @@ describe(publishGuideAction, () => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
     vi.mocked(loadGuide).mockResolvedValue(MOCK_GUIDE);
     vi.mocked(validateContentDocument).mockReturnValue([]);
+    vi.mocked(lookupProblems).mockResolvedValue([]);
     vi.mocked(canTakeContentAction).mockReturnValue(true);
     contentDocuments.getContentDocuments.mockImplementation(
       async (_tenantId, ids) =>
@@ -318,6 +321,16 @@ describe(publishGuideAction, () => {
       outcome: ACTION_OUTCOME.REFUSED,
       reason: CONTENT_PUBLISH_REFUSAL.CHANGED_ELSEWHERE,
     });
+  });
+
+  it('writes nothing when a publish check cannot run', async () => {
+    vi.mocked(lookupProblems).mockRejectedValue(new Error());
+
+    await expect(publish()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SERVER_ERROR,
+      hasCheckFailed: true,
+    });
+    expect(contentDocuments.publishContentDocuments).not.toHaveBeenCalled();
   });
 
   it('answers a server error when loading the guide throws', async () => {
