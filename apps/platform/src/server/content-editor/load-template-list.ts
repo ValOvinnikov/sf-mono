@@ -2,7 +2,7 @@ import 'server-only';
 
 import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
-import { loadTemplatePageGroups } from '@platform/server/content-editor/load-template-kinds';
+import { loadTemplatePageGroups } from '@platform/server/content-editor/load-template-pages';
 import { tenantContentLanguages } from '@platform/server/content-editor/tenant-content-languages';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import { toContentListRows } from '@platform/utils/content-list-row/content-list-row';

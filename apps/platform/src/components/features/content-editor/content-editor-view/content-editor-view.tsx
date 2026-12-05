@@ -24,6 +24,8 @@ import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenan
 import { BackLink } from '@platform/components/shared/back-link';
 import { PageHeader } from '@platform/components/shared/page-header';
 import { PageStack } from '@platform/components/shared/page-stack';
+import { StatusBadge } from '@platform/components/shared/status-badge';
+import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { useViewOnlySection } from '@platform/context/content-viewer-provider';
 import type { TPublishSetActions } from '@platform/server/content/publish-set/publish-set-types';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
@@ -93,9 +95,18 @@ export const ContentEditorView = ({
         <PageStack className={root()}>
           {back && <BackLink href={back.href}>{back.label}</BackLink>}
           <PageHeader
-            title={<DocumentTitle listHref={listHref} heading={heading} />}
+            title={<DocumentTitle listHref={listHref} />}
             description={heading?.description}
-            badges={<DocumentStatusBadge />}
+            badges={
+              <>
+                {heading && (
+                  <StatusBadge tone={BADGE_TONE.NEUTRAL} hasDot={false}>
+                    {heading.badge}
+                  </StatusBadge>
+                )}
+                <DocumentStatusBadge />
+              </>
+            }
             isActionsFullWidthBelowMd={true}
             actions={
               <EditorHeaderActions

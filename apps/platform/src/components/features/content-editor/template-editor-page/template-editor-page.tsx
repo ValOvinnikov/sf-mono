@@ -7,9 +7,12 @@ import type { TEditableContentSection } from '@platform/constants/content-sectio
 import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
 import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
 import { loadTemplateEditor } from '@platform/server/content-editor/load-template-editor';
-import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
-import { withContentLanguageParam } from '@platform/utils/content-language-param/content-language-param';
+import { contentSectionPathOf } from '@platform/utils/content-editor-routes/content-editor-routes';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import {
+  templateEditorHeading,
+  templatePageLinks,
+} from '@platform/utils/template-editor-page/template-editor-page';
 import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { notFound } from 'next/navigation';
@@ -41,17 +44,11 @@ export const TemplateEditorPage = async ({
   );
   if (!kind) notFound();
 
-  const [{ kinds, templates, samplePages, moduleUses, siteColorMode }, t] =
-    await Promise.all([
-      loadTemplateEditor(tenant, loaded.document),
-      getTranslations('templateEditor'),
-    ]);
-  const hrefOf = (templateId: string) =>
-    withContentLanguageParam(
-      contentDocumentHref(listPath, templateId),
-      languageTag,
-    );
-  const [firstSample] = samplePages;
+  const [{ pages, moduleUses, siteColorMode }, t] = await Promise.all([
+    loadTemplateEditor(tenant, loaded.document),
+    getTranslations('templateEditor'),
+  ]);
+  const [firstPage] = pages;
 
   const {
     publishSet: { publish },
@@ -65,12 +62,8 @@ export const TemplateEditorPage = async ({
       hasPreviewPane={true}
       links={{
         ...links,
-        heading: {
-          title: t('title'),
-          description: t('description'),
-          crumb: t(`kinds.${kind}.name`),
-        },
-        preview: firstSample ? previewHrefOf(firstSample.id) : links.preview,
+        heading: templateEditorHeading(t, kind, pages.length),
+        preview: firstPage ? previewHrefOf(firstPage.id) : links.preview,
       }}
       actions={{
         ...viewProps.actions,
@@ -79,21 +72,12 @@ export const TemplateEditorPage = async ({
     >
       <TemplateEditorView
         kind={kind}
-        tabs={kinds.flatMap(({ type, templates: [first] }) =>
-          first
-            ? [
-                {
-                  type,
-                  href: hrefOf(type === kind ? documentId : first.id),
-                },
-              ]
-            : [],
+        pages={templatePageLinks(
+          pages,
+          contentSectionPathOf(listPath),
+          languageTag,
         )}
-        templates={templates.map((template) => ({
-          ...template,
-          href: hrefOf(template.id),
-        }))}
-        preview={{ samplePages, siteColorMode }}
+        siteColorMode={siteColorMode}
         sections={{ moduleUses, inPlaceActions, pickerActions }}
       />
     </ContentEditorView>

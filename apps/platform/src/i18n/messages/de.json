@@ -3916,9 +3916,6 @@
     "empty": "Die Vorlage dieser Seite fügt noch nichts hinzu."
   },
   "templateEditor": {
-    "title": "Vorlagen",
-    "description": "Die Abschnitte, die alle Seiten einer Art teilen. Ändere sie hier, und jede dieser Seiten folgt.",
-    "tabsLabel": "Seitenarten",
     "kinds": {
       "template_home": {
         "name": "Startseite",
@@ -3971,7 +3968,6 @@
         "other": "Rechtsseiten"
       }
     },
-    "usedBy": "Verwendet von {count, plural, one {# {kind}} other {# {kindPlural}}}",
     "postPlacement": "Titel und Text jedes Beitrags stehen immer zuerst. Diese Abschnitte folgen in jedem Beitrag darauf.",
     "pagePlacement": "Diese Abschnitte stehen vor den eigenen Abschnitten jeder Seite.",
     "hero": "Hero",
@@ -3980,12 +3976,13 @@
     "removeHero": "Entfernen",
     "sections": "Abschnitte auf allen {kindPlural}",
     "sectionCount": "{count, plural, =0 {Keine Abschnitte} one {# Abschnitt} other {# Abschnitte}}",
+    "morePages": "{count, plural, one {# weitere Seite} other {# weitere Seiten}}",
     "template": "Vorlage",
-    "templateOption": "{title} · {usedBy}",
-    "previewHeading": "Vorschau · Beispiel: {kind}",
-    "samplePage": "Beispielseite",
+    "headingDescription": "Für {kindPlural} · {count, plural, =0 {noch nicht verwendet} one {verwendet von # {kind}} other {verwendet von # {kindPlural}}}. Ändere sie hier, und alles, was sie verwendet, folgt.",
+    "previewHeading": "Vorschau",
+    "previewWith": "Vorschau mit",
     "dimmedNote": "Der eigene Inhalt ({kind}) ist abgeblendet. Die Vorlage fügt hinzu, was danach folgt.",
-    "noSamplePage": "Noch keine {kindPlural} verwenden diese Vorlage, daher gibt es nichts zu zeigen."
+    "noPage": "Noch keine Seite verwendet diese Vorlage."
   },
   "contentModel": {
     "blog_topic": {
@@ -5478,7 +5475,8 @@
       "title": "Beitragsvorlage",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Name",
+          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
         },
         "hero": {
           "label": "Hero"
@@ -5865,7 +5863,8 @@
       "title": "Vorlage für die Startseite",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Name",
+          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
         },
         "hero": {
           "label": "Hero"
@@ -6477,7 +6476,8 @@
       "title": "Vorlage für Landingpages",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Name",
+          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
         },
         "hero": {
           "label": "Hero"
@@ -6559,7 +6559,8 @@
       "title": "Vorlage für die Beitragsübersicht",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Name",
+          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
         },
         "hero": {
           "label": "Hero"
@@ -6647,7 +6648,8 @@
       "title": "Vorlage für Themen",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Name",
+          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
         },
         "hero": {
           "label": "Hero"
@@ -6661,7 +6663,8 @@
       "title": "Vorlage für die Themenübersicht",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Name",
+          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
         },
         "hero": {
           "label": "Hero"
@@ -6675,7 +6678,8 @@
       "title": "Vorlage für Schlagwörter",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Name",
+          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
         },
         "hero": {
           "label": "Hero"
@@ -6689,7 +6693,8 @@
       "title": "Vorlage für die Schlagwortübersicht",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Name",
+          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
         },
         "hero": {
           "label": "Hero"
@@ -6703,7 +6708,8 @@
       "title": "Vorlage für die Datenschutzübersicht",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Name",
+          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
         },
         "hero": {
           "label": "Hero"
@@ -6717,7 +6723,8 @@
       "title": "Vorlage für die Rechtsübersicht",
       "fields": {
         "title": {
-          "label": "Titel"
+          "label": "Name",
+          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
         },
         "hero": {
           "label": "Hero"

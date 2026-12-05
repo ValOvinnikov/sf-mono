@@ -19,5 +19,3 @@ export type TModuleListFilter = TValueOf<typeof MODULE_LIST_FILTER>;
 export const MODULE_LIST_SEARCH_PARAM = {
   USAGE: 'usage',
 } as const;
-
-export const MODULE_USED_ON_SHOWN_TITLES = 3;

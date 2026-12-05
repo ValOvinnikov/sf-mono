@@ -1,5 +1,8 @@
 import { tv } from '@platform/utils/tv/tv';
 
 export const templateEditorCardsVariants = tv({
-  base: ['flex flex-col gap-6'],
+  slots: {
+    root: ['flex flex-col gap-6'],
+    fields: ['flex flex-col gap-4'],
+  },
 });

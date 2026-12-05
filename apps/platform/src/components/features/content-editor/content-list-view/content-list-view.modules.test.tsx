@@ -29,7 +29,7 @@ import {
   MOCK_HERO_MODULE_TYPE,
   MOCK_PRICING_MODULE_TYPE,
 } from '@platform/testing/content-editor/page-editor-fixtures';
-import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-fixtures';
+import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-page-fixtures';
 import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';

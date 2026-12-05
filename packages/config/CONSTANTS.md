@@ -583,10 +583,6 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ARIA_ATTRIBUTE**: `ACTIVEDESCENDANT`=`"aria-activedescendant"`, `BUSY`=`"aria-busy"`, `CHECKED`=`"aria-checked"`, `CONTROLS`=`"aria-controls"`, `CURRENT`=`"aria-current"`, `DESCRIBEDBY`=`"aria-describedby"`, `DISABLED`=`"aria-disabled"`, `EXPANDED`=`"aria-expanded"`, `HASPOPUP`=`"aria-haspopup"`, `HIDDEN`=`"aria-hidden"`, `INVALID`=`"aria-invalid"`, `KEYSHORTCUTS`=`"aria-keyshortcuts"`, `LABEL`=`"aria-label"`, `LABELLEDBY`=`"aria-labelledby"`, `LIVE`=`"aria-live"`, `MODAL`=`"aria-modal"`, `MULTILINE`=`"aria-multiline"`, `POSINSET`=`"aria-posinset"`, `PRESSED`=`"aria-pressed"`, `READONLY`=`"aria-readonly"`, `SELECTED`=`"aria-selected"`, `SETSIZE`=`"aria-setsize"`, `SORT`=`"aria-sort"`, `VALUEMAX`=`"aria-valuemax"`, `VALUENOW`=`"aria-valuenow"`, `VALUETEXT`=`"aria-valuetext"`
 
-### `@platform/constants/aria-current` — `apps/platform/src/constants/aria-current.ts`
-
-- **ARIA_CURRENT**: `PAGE`=`"page"`
-
 ### `@platform/constants/aria-role` — `apps/platform/src/constants/aria-role.ts`
 
 - **ARIA_ROLE**: `REGION`=`"region"`, `TABLE`=`"table"`, `ROWGROUP`=`"rowgroup"`, `ROW`=`"row"`, `ROWHEADER`=`"rowheader"`, `CELL`=`"cell"`, `STATUS`=`"status"`, `LIST`=`"list"`, `RADIO`=`"radio"`
@@ -1216,9 +1212,10 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/template-parity` — `apps/platform/src/constants/template-parity.ts`
 
-- **TEMPLATES_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `NEW_TEMPLATE_BUTTON`=`"new-template-button"`, `KIND_FILTER`=`"kind-filter"`, `SEARCH`=`"search"`, `TEMPLATE_ROW`=`"template-row"`, `TEMPLATE_NAME`=`"template-name"`, `TEMPLATE_KIND`=`"template-kind"`, `TEMPLATE_USED_BY`=`"template-used-by"`, `ROW_MENU_BUTTON`=`"row-menu-button"`, `ROW_MENU`=`"row-menu"`, `LIST_COUNT`=`"list-count"`
+- **TEMPLATES_BOARD_PARITY_NAME**: `NEW_TEMPLATE_BUTTON`=`"new-template-button"`, `KIND_FILTER`=`"kind-filter"`, `SEARCH`=`"search"`, `TEMPLATE_ROW`=`"template-row"`, `TEMPLATE_NAME`=`"template-name"`, `TEMPLATE_KIND`=`"template-kind"`, `TEMPLATE_USED_BY`=`"template-used-by"`, `ROW_MENU_BUTTON`=`"row-menu-button"`, `ROW_MENU`=`"row-menu"`, `LIST_COUNT`=`"list-count"`
 - **TEMPLATE_FLOWS_BOARD_PARITY_NAME**: `NEW_TEMPLATE_NAME`=`"new-template-name"`, `NEW_TEMPLATE_KIND`=`"new-template-kind"`, `NEW_TEMPLATE_START`=`"new-template-start"`, `DELETE_REFUSED_PAGES`=`"delete-refused-pages"`
 - **TEMPLATE_FLOWS_BOARD_ANCHOR**: `NEW_TEMPLATE`=`"new-template"`, `DELETE_REFUSED`=`"delete-refused"`
+- **TEMPLATE_EDITOR_BOARD_PARITY_NAME**: `NAME_FIELD`=`"name-field"`, `USED_BY`=`"used-by"`, `HERO_ROW`=`"hero-row"`, `PREVIEW_WITH`=`"preview-with"`, `PREVIEW_NOTE`=`"preview-note"`
 
 ### `@platform/constants/tenant` — `apps/platform/src/constants/tenant.ts`
 

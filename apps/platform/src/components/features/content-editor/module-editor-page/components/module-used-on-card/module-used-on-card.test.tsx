@@ -1,7 +1,7 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { mockModuleUses } from '@platform/testing/content-editor/module-row-fixtures';
 import { MOCK_LANDING_TEMPLATE_TYPE } from '@platform/testing/content-editor/page-editor-fixtures';
-import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-fixtures';
+import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-page-fixtures';
 import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { contentEditorHref } from '@platform/utils/content-editor-routes/content-editor-routes';

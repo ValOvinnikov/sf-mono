@@ -2,6 +2,7 @@ import {
   CONTENT_EDITOR_SEARCH_PARAM,
   CONTENT_SECTION,
 } from '@platform/constants/content-editor';
+import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { DUTCH_QUERY } from '@platform/testing/content-editor/content-language-fixtures';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
@@ -14,6 +15,7 @@ import {
   contentEditorRoutes,
   contentFieldHref,
   contentSectionPathOf,
+  documentEditorHref,
 } from './content-editor-routes';
 
 const MOCK_FIELD_PATH = toContentPathKey([
@@ -85,5 +87,35 @@ describe(contentFieldHref, () => {
 
   it('leaves the editor address alone when there is no field', () => {
     expect(contentFieldHref(editorHref, '')).toBe(editorHref);
+  });
+});
+
+describe(documentEditorHref, () => {
+  const sectionPath = contentSectionPathOf(
+    contentEditorRoutes.tenantContent(MOCK_TENANT_ID, CONTENT_SECTION.PAGES),
+  );
+
+  it("opens a document in its type's section", () => {
+    expect(
+      documentEditorHref(sectionPath, {
+        id: MOCK_CONTENT_DOCUMENT_ID,
+        type: ADDED_PAGE_TYPE,
+      }),
+    ).toBe(
+      contentEditorRoutes.tenantContentDocument(
+        MOCK_TENANT_ID,
+        CONTENT_SECTION.PAGES,
+        MOCK_CONTENT_DOCUMENT_ID,
+      ),
+    );
+  });
+
+  it('gives no address for a type with no section', () => {
+    expect(
+      documentEditorHref(sectionPath, {
+        id: MOCK_CONTENT_DOCUMENT_ID,
+        type: MOCK_FIELD_PATH,
+      }),
+    ).toBeUndefined();
   });
 });
