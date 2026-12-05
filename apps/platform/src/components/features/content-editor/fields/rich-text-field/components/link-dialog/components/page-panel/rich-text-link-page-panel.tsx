@@ -44,7 +44,7 @@ export const RichTextLinkPagePanel = ({
         <RichTextLinkResultOption
           title={titleOf(candidate)}
           address={candidate.address}
-          kind={detailOf(candidate)}
+          detail={detailOf(candidate)}
         />
       )}
       copy={{

@@ -7,23 +7,23 @@ import { richTextLinkResultOptionVariants } from './rich-text-link-result-option
 export type TRichTextLinkResultOptionProps = {
   title: string;
   address: TMaybeUndefined<string>;
-  kind: string;
+  detail: string;
 };
 
 export const RichTextLinkResultOption = ({
   title,
   address,
-  kind,
+  detail,
 }: TRichTextLinkResultOptionProps) => {
   const { root, title: titleText } = referenceCandidateOptionVariants();
-  const { details, kind: kindText } = richTextLinkResultOptionVariants();
+  const { meta, detail: detailText } = richTextLinkResultOptionVariants();
 
   return (
     <span className={root()}>
       <span className={titleText()}>{title}</span>
-      <span className={details()}>
+      <span className={meta()}>
         {address && <RichTextLinkAddress address={address} />}
-        <span className={kindText()}>{kind}</span>
+        <span className={detailText()}>{detail}</span>
       </span>
     </span>
   );

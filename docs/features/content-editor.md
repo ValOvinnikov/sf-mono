@@ -1447,8 +1447,10 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   (`list-saved-links-action.ts`) and reuses the one picked. Each result in
   either list shows its title and, under it, the site path (`/about`) or a
   saved web address in the mono style, cut in the middle as the link card
-  cuts it, then its kind; a page's path comes from its draft slug, read in
-  the same candidate request the list loads once on open. Saving a page or
+  cuts it. A page or post result then shows its kind and status ("Landing
+  page · Published"); a saved link shows its kind alone. A page's path comes
+  from its draft slug, which the candidate action reads for every target type
+  in the one request the list makes on open. Saving a page or
   a web address calls `save-rich-text-link-action.ts`, which reuses a
   published link to the same page, or with the same default-language address
   and new-tab choice, and otherwise creates a `link` document named after the

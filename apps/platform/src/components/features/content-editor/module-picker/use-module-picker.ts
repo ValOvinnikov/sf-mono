@@ -81,7 +81,6 @@ export const useModulePicker = ({ onAdd, onClose }: TModulePickerHandlers) => {
             type,
             title: t('moduleTitle', { type: kindOf(type), page: pageTitle }),
             status: CONTENT_DOCUMENT_STATUS.DRAFT,
-            address: undefined,
           },
         ]);
         finish({ id: result.id, type });

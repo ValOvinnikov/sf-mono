@@ -91,7 +91,6 @@ export const mockLibraryModule = (
   type: MOCK_FAQ_MODULE_TYPE,
   title: pageEditorFaker.lorem.words(2),
   status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
-  address: undefined,
   languages: [LOCALE_ISO_CODES.EN],
   missingLanguages: [],
   useCount: 0,

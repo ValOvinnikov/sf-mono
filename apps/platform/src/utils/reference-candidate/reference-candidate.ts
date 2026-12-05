@@ -20,7 +20,7 @@ export type TReferenceCandidate = {
   type: string;
   title: TMaybeUndefined<string>;
   status: TContentDocumentStatus;
-  address: TMaybeUndefined<string>;
+  address?: string;
 };
 
 export type TReferenceSource = {
@@ -41,14 +41,15 @@ export const toReferenceCandidate = (
     Pick<Partial<TContentListRowWithValues>, 'values'>,
   language: TLocaleIsoCode,
 ): TReferenceCandidate => {
-  const slug = row.values?.[CONTENT_LIST_VALUE.SLUG];
+  const { id, type, title, values } = row;
+  const slug = values?.[CONTENT_LIST_VALUE.SLUG];
 
   return {
-    id: row.id,
-    type: row.type,
-    title: contentTitleText(row.title, language),
+    id,
+    type,
+    title: contentTitleText(title, language),
     status: contentDocumentStatus(row),
-    address: pageHref(row.type, isString(slug) ? slug : null),
+    address: values && pageHref(type, isString(slug) ? slug : null),
   };
 };
 

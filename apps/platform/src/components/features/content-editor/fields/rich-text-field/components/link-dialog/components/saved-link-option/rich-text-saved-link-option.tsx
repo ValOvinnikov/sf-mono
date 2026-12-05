@@ -24,7 +24,7 @@ export const RichTextSavedLinkOption = ({
     <RichTextLinkResultOption
       title={savedLinkTitle(link)}
       address={isExternal ? url : page?.address}
-      kind={t(
+      detail={t(
         `targets.${isExternal ? RICH_TEXT_LINK_TARGET.ADDRESS : RICH_TEXT_LINK_TARGET.PAGE}`,
       )}
     />
