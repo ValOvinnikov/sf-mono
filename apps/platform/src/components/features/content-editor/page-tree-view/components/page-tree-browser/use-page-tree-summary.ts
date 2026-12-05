@@ -5,26 +5,23 @@ import {
 } from '@platform/constants/page-tree';
 import type { TPageTree } from '@platform/utils/page-tree/page-tree';
 import { pageTreeGroupRows } from '@platform/utils/page-tree-group/page-tree-group';
-import { countPages, toPageRange } from '@platform/utils/pagination/pagination';
+import { slicePage, toPageRange } from '@platform/utils/pagination/pagination';
 import { useTranslations } from 'next-intl';
 
-import type { usePageTreeBrowser } from './use-page-tree-browser';
-
-type TPageTreeBrowserState = ReturnType<typeof usePageTreeBrowser>;
+import type { TPageTreeBrowser } from './use-page-tree-browser';
 
 export const usePageTreeSummary = (
   tree: TPageTree,
-  { group, isFound, search, page, foundTotal, counts }: TPageTreeBrowserState,
+  { group, isFound, search, page, found, foundTotal, counts }: TPageTreeBrowser,
 ) => {
   const t = useTranslations('pageTree');
   const tList = useTranslations('contentList');
   const tGuide = useTranslations('guide');
   const isPaged = isFound || group === PAGE_TREE_GROUP.ADDED;
   const total = isFound ? foundTotal : pageTreeGroupRows(tree, group).length;
-  const rowCount = Math.min(
-    PAGE_TREE_PAGE_SIZE,
-    total - (page - 1) * PAGE_TREE_PAGE_SIZE,
-  );
+  const shown = isFound
+    ? found
+    : slicePage(pageTreeGroupRows(tree, group), page, PAGE_TREE_PAGE_SIZE);
 
   const summary = () => {
     if (search) return t('matches', { count: total, search });
@@ -34,12 +31,18 @@ export const usePageTreeSummary = (
     }
     return tList(
       'showing',
-      toPageRange({ page, pageSize: PAGE_TREE_PAGE_SIZE, rowCount, total }),
+      toPageRange({
+        page: shown.page,
+        pageSize: PAGE_TREE_PAGE_SIZE,
+        rowCount: shown.rows.length,
+        total,
+      }),
     );
   };
 
   return {
     summary: summary(),
-    totalPages: isPaged ? countPages(total, PAGE_TREE_PAGE_SIZE) : 1,
+    shownPage: shown.page,
+    totalPages: isPaged ? shown.totalPages : 1,
   };
 };

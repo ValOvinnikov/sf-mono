@@ -1,6 +1,7 @@
 'use client';
 
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
+import { OpenGuideItem } from '@platform/components/features/content-editor/page-tree-view/components/open-guide-item/open-guide-item';
 import { PageTreeGripSpacer } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-grip-spacer/page-tree-grip-spacer';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { pageTreeToggleVariants } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle-variants';
@@ -22,7 +23,7 @@ export const FoundPageItem = ({
   target,
 }: TFoundPageItemProps) => {
   const titleOf = usePageTreeTitle();
-  const { id, type, status } = row;
+  const { id, type, status, href, isGuide } = row;
   const { tenantId, listPath, isArchived, hasLanguages } = target;
 
   return (
@@ -48,7 +49,9 @@ export const FoundPageItem = ({
             <ContentRowMenu
               target={{ tenantId, section: CONTENT_SECTION.PAGES, listPath }}
               document={{ id, type, title: titleOf(row), status }}
-            />
+            >
+              {isGuide && <OpenGuideItem href={href} />}
+            </ContentRowMenu>
           )
         }
       />

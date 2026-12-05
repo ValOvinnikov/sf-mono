@@ -24,7 +24,7 @@ import {
 } from './use-page-tree-browser';
 import { usePageTreeSummary } from './use-page-tree-summary';
 
-export type TPageTreeBrowserProps = TPageTreeBrowserInput & {
+export type TPageTreeBrowserProps = Omit<TPageTreeBrowserInput, 'listPath'> & {
   target: TPageTreeViewTarget;
   trash: TContentTrashLink;
 };
@@ -36,10 +36,10 @@ export const PageTreeBrowser = ({
 }: TPageTreeBrowserProps) => {
   const tList = useTranslations('contentList');
   const { tree } = input;
-  const browser = usePageTreeBrowser(input);
+  const browser = usePageTreeBrowser({ ...input, listPath: target.listPath });
   const open = usePageTreeOpen(target.tenantId);
-  const { summary, totalPages } = usePageTreeSummary(tree, browser);
-  const { group, search, status, sort, page, isFound } = browser;
+  const { summary, shownPage, totalPages } = usePageTreeSummary(tree, browser);
+  const { group, search, status, sort, isFound } = browser;
   const classes = pageTreeBrowserVariants();
 
   return (
@@ -85,7 +85,11 @@ export const PageTreeBrowser = ({
           <PageTreeFooter
             summary={summary}
             trash={trash}
-            paging={{ page, totalPages, onPageChange: browser.setPage }}
+            paging={{
+              page: shownPage,
+              totalPages,
+              onPageChange: browser.setPage,
+            }}
             onClear={isFound ? browser.clear : undefined}
           />
         </Card>

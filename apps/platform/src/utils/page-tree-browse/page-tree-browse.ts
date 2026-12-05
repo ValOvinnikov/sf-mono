@@ -6,6 +6,7 @@ import {
   PAGE_TREE_SORT,
   type TPageTreeSort,
 } from '@platform/constants/page-tree';
+import { asGuideRow } from '@platform/utils/guide/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { sortPagesByTitle } from '@platform/utils/page-tree-forest/page-tree-forest';
 import { matchesTitleSearch } from '@platform/utils/title-search/title-search';
@@ -24,6 +25,16 @@ export type TPageSearch = {
   locale: TLocaleIsoCode;
   titleOf: (row: TPageTreeRow) => string;
 };
+
+export const asListedPages = (
+  rows: readonly TPageTreeRow[],
+  listPath: string,
+): TPageTreeRow[] =>
+  rows.map((row) =>
+    row.isGuide
+      ? asGuideRow(row, listPath)
+      : { ...row, children: asListedPages(row.children, listPath) },
+  );
 
 export const flattenPages = (
   rows: readonly TPageTreeRow[],
@@ -46,16 +57,13 @@ export const hasPageStatus =
   };
 
 export const countPageStatuses = <TStatus extends TContentListStatus>(
-  rows: readonly TPageTreeRow[],
+  pages: readonly TFoundPage[],
   statuses: readonly TStatus[],
-): Record<TStatus, number> => {
-  const pages = flattenPages(rows);
-
-  return mapToObj(statuses, (status) => [
+): Record<TStatus, number> =>
+  mapToObj(statuses, (status) => [
     status,
     pages.filter(hasPageStatus(status)).length,
   ]);
-};
 
 export const matchesPageSearch =
   ({ search, locale, titleOf }: TPageSearch) =>

@@ -39,6 +39,7 @@ const MOCK_LONG_TITLE = 'Spring campaign: early access for founding members';
 const MOCK_DRAFT_TITLE = 'Draft page';
 const MOCK_FOUND_TITLE = `${MOCK_SUB_PAGE_TITLE} ${MOCK_SEARCH}`;
 const MOCK_HOME_TITLE = t('fixedTitles.page_home');
+const DRAFT_FILTER_KEY = 'status.DRAFT';
 const SORT_LABEL = t('sortLabel', { sort: t('sort.UPDATED') });
 
 const numberedTitle = (index: number) => `Page ${index + 1}`;
@@ -107,7 +108,6 @@ describe(`<${PageTreeView.name}/> browsing many pages`, () => {
 
   beforeEach(() => {
     user = userEvent.setup();
-    localStorage.clear();
     arrangePageTreeActions();
   });
 
@@ -184,6 +184,7 @@ describe(`<${PageTreeView.name}/> browsing many pages`, () => {
       await user.click(byTitle);
 
       const titles = linkTitles();
+      expect(titles).toContain(numberedTitle(8));
       expect(titles.indexOf(numberedTitle(8))).toBeLessThan(
         titles.indexOf(numberedTitle(9)),
       );
@@ -200,8 +201,10 @@ describe(`<${PageTreeView.name}/> browsing many pages`, () => {
 
       const found = link(MOCK_FOUND_TITLE);
       const path = screen.getByText(MOCK_ADDED_PAGE_TITLE);
+      const foundDrafts = button(tList(DRAFT_FILTER_KEY, { count: 1 }));
       expect(found).toBeVisible();
       expect(path).toBeVisible();
+      expect(foundDrafts).toBeVisible();
 
       await user.click(button(t('clear')));
 
@@ -222,7 +225,7 @@ describe(`<${PageTreeView.name}/> browsing many pages`, () => {
 
     it('shows only the drafts, sub-pages included, as many as the filter counts', async () => {
       await user.click(
-        button(tList('status.DRAFT', { count: MOCK_DRAFT_COUNT })),
+        button(tList(DRAFT_FILTER_KEY, { count: MOCK_DRAFT_COUNT })),
       );
 
       const draft = link(MOCK_DRAFT_TITLE);

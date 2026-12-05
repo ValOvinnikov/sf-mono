@@ -2,7 +2,11 @@
 
 import { ContentListFooterEnd } from '@platform/components/features/content-editor/content-list-footer-end';
 import { Button } from '@platform/components/shared/button';
-import { Pagination } from '@platform/components/shared/pagination';
+import {
+  Pagination,
+  type TPaginationProps,
+  type TPaginationTarget,
+} from '@platform/components/shared/pagination';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { PAGE_TREE_FOOTER_TEST_ID } from '@platform/constants/page-tree';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
@@ -12,11 +16,8 @@ import { useTranslations } from 'next-intl';
 
 import { pageTreeFooterVariants } from './page-tree-footer-variants';
 
-type TPageTreeFooterPaging = {
-  page: number;
-  totalPages: number;
-  onPageChange: (page: number) => void;
-};
+type TPageTreeFooterPaging = Pick<TPaginationProps, 'page' | 'totalPages'> &
+  Extract<TPaginationTarget, { pageHref?: never }>;
 
 export type TPageTreeFooterProps = {
   summary: string;

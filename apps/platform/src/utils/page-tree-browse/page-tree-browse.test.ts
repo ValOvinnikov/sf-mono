@@ -2,10 +2,12 @@ import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import { PAGE_TREE_SORT } from '@platform/constants/page-tree';
 import { mockPageTreeRow } from '@platform/testing/content-editor/page-tree-fixtures';
+import { guideHref } from '@platform/utils/content-editor-routes/content-editor-routes';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 
 import {
+  asListedPages,
   countPageStatuses,
   flattenPages,
   matchesPageSearch,
@@ -34,6 +36,29 @@ const titleOf = ({ title }: TPageTreeRow) => title ?? '';
 
 const titles = (rows: readonly TPageTreeRow[]) => rows.map(titleOf);
 
+describe(asListedPages, () => {
+  const MOCK_LIST_PATH = '/content/pages';
+  const MOCK_GUIDE = mockPageTreeRow({
+    isGuide: true,
+    status: CONTENT_DOCUMENT_STATUS.PUBLISHED,
+    children: [mockPageTreeRow({ status: CONTENT_DOCUMENT_STATUS.DRAFT })],
+  });
+
+  it('lists a guide as one Changed row that opens the guide', () => {
+    const [guide] = asListedPages([MOCK_GUIDE], MOCK_LIST_PATH);
+
+    expect(guide).toMatchObject({
+      status: CONTENT_DOCUMENT_STATUS.CHANGED,
+      href: guideHref(MOCK_LIST_PATH, MOCK_GUIDE.id),
+      children: [],
+    });
+  });
+
+  it('keeps other pages and their sub-pages as they are', () => {
+    expect(asListedPages(MOCK_ROWS, MOCK_LIST_PATH)).toEqual(MOCK_ROWS);
+  });
+});
+
 describe(flattenPages, () => {
   it('lists every page with the pages it lives under', () => {
     expect(flattenPages(MOCK_ROWS)).toEqual([
@@ -47,7 +72,12 @@ describe(flattenPages, () => {
 describe(countPageStatuses, () => {
   it('counts each status with sub-pages included', () => {
     expect(
-      countPageStatuses(MOCK_ROWS, [ALL, DRAFT, CHANGED, UNTRANSLATED]),
+      countPageStatuses(flattenPages(MOCK_ROWS), [
+        ALL,
+        DRAFT,
+        CHANGED,
+        UNTRANSLATED,
+      ]),
     ).toEqual({ [ALL]: 3, [DRAFT]: 1, [CHANGED]: 1, [UNTRANSLATED]: 1 });
   });
 });

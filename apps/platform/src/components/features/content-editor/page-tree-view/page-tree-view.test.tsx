@@ -73,6 +73,7 @@ const MOCK_GUIDE = mockPageTreeRow({
 });
 const MOCK_CONTACT = mockPageTreeRow({ title: MOCK_SECOND_ADDED_PAGE_TITLE });
 const MOCK_TOPICS_TITLE = t('fixedTitles.page_topicIndex');
+const CHANGED_STATUS_KEY = 'status.CHANGED';
 const MOCK_NEW_PAGE = tEditor('sections.pages.newAction');
 
 const setup = customRender(PageTreeView, {
@@ -119,7 +120,6 @@ describe(`<${PageTreeView.name}/>`, () => {
 
   beforeEach(() => {
     user = userEvent.setup();
-    localStorage.clear();
     arrangePageTreeActions();
   });
 
@@ -308,7 +308,7 @@ describe(`<${PageTreeView.name}/>`, () => {
     it('is one Changed row with its badge and page count', () => {
       const badge = screen.getByText(t('guide'));
       const count = screen.getByText(tGuide('pageCount', { count: 2 }));
-      const changed = screen.getByText(tEditor('status.CHANGED'));
+      const changed = screen.getByText(tEditor(CHANGED_STATUS_KEY));
       const toggle = screen.queryByRole('button', {
         name: t('showChildren', { title: MOCK_GUIDE_PAGE_TITLE }),
       });
@@ -320,6 +320,33 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
 
     it('opens the guide from its title and from Open guide in its row menu', async () => {
+      const title = screen.getByRole('link', { name: MOCK_GUIDE_PAGE_TITLE });
+      await user.click(
+        button(tList('rowActionsLabel', { title: MOCK_GUIDE_PAGE_TITLE })),
+      );
+      const open = await screen.findByRole('menuitem', {
+        name: tGuide('openGuide'),
+      });
+
+      expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
+      expect(open).toHaveAttribute('href', MOCK_GUIDE_HREF);
+    });
+
+    it('is listed under Changed as the guide alone', async () => {
+      const changedFilter = button(tList(CHANGED_STATUS_KEY, { count: 1 }));
+
+      await user.click(changedFilter);
+
+      const title = screen.getByRole('link', { name: MOCK_GUIDE_PAGE_TITLE });
+      expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
+    });
+
+    it('opens the guide when found', async () => {
+      const findField = screen.getByRole('searchbox', {
+        name: t('findLabel'),
+      });
+
+      await user.type(findField, `${MOCK_GUIDE_PAGE_TITLE}{Enter}`);
       const title = screen.getByRole('link', { name: MOCK_GUIDE_PAGE_TITLE });
       await user.click(
         button(tList('rowActionsLabel', { title: MOCK_GUIDE_PAGE_TITLE })),

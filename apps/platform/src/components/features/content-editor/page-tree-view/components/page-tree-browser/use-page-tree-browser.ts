@@ -10,8 +10,12 @@ import {
   type TPageTreeGroup,
   type TPageTreeSort,
 } from '@platform/constants/page-tree';
-import type { TPageTree } from '@platform/utils/page-tree/page-tree';
+import type {
+  TPageTree,
+  TPageTreeRow,
+} from '@platform/utils/page-tree/page-tree';
 import {
+  asListedPages,
   countPageStatuses,
   flattenPages,
   hasPageStatus,
@@ -32,6 +36,7 @@ export type TPageTreeInitial = {
 };
 
 export type TPageTreeBrowserInput = {
+  listPath: string;
   tree: TPageTree;
   initial: TPageTreeInitial;
   translationLanguage: TMaybeUndefined<TLocaleIsoCode>;
@@ -41,6 +46,7 @@ export const usePageTreeBrowser = ({
   tree,
   initial,
   translationLanguage,
+  listPath,
 }: TPageTreeBrowserInput) => {
   const locale = useLocale();
   const titleOf = usePageTreeTitle();
@@ -62,15 +68,16 @@ export const usePageTreeBrowser = ({
       set(value);
       setPage(1);
     };
-  const groupRows = pageTreeGroupRows(tree, group);
+  const listed = (rows: readonly TPageTreeRow[]) =>
+    asListedPages(rows, listPath);
+  const groupRows = listed(pageTreeGroupRows(tree, group));
   const isFound = search !== '' || status !== CONTENT_LIST_STATUS.ALL;
-  const matches = flattenPages(
-    search ? [...tree.site, ...tree.added, ...tree.legal] : groupRows,
-  )
-    .filter(hasPageStatus(status))
-    .filter(
-      (row) => !search || matchesPageSearch({ search, locale, titleOf })(row),
-    );
+  const searched = flattenPages(
+    search ? listed([...tree.site, ...tree.added, ...tree.legal]) : groupRows,
+  ).filter(
+    (row) => !search || matchesPageSearch({ search, locale, titleOf })(row),
+  );
+  const matches = searched.filter(hasPageStatus(status));
 
   return {
     group,
@@ -83,7 +90,7 @@ export const usePageTreeBrowser = ({
     status,
     chooseStatus: fromFirstPage(setStatus),
     statuses,
-    counts: countPageStatuses(groupRows, statuses),
+    counts: countPageStatuses(searched, statuses),
     sort,
     chooseSort: fromFirstPage(setSort),
     page,
@@ -98,3 +105,5 @@ export const usePageTreeBrowser = ({
     },
   };
 };
+
+export type TPageTreeBrowser = ReturnType<typeof usePageTreeBrowser>;

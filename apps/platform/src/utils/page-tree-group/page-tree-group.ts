@@ -7,13 +7,13 @@ import type {
   TPageTreeRow,
 } from '@platform/utils/page-tree/page-tree';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import { isOneOf } from '@shinefold/utils/primitives';
 import { values } from 'remeda';
 
 export const toPageTreeGroup = (
   value: TMaybeUndefined<string>,
 ): TPageTreeGroup =>
-  values(PAGE_TREE_GROUP).find((group) => group === value) ??
-  PAGE_TREE_GROUP.ADDED;
+  isOneOf(values(PAGE_TREE_GROUP), value) ? value : PAGE_TREE_GROUP.ADDED;
 
 export const pageTreeGroupRows = (
   tree: TPageTree,

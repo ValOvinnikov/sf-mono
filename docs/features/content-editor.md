@@ -441,9 +441,11 @@ kind, sub-pages included) and, for Pages you added, a sort: Last edited (the
 default) or Title, A to Z in the list's language with numbers in number order.
 Sub-pages are always ordered by `orderRank` (unranked last, then by title);
 the site reads page order only among pages that share a parent. Finding
-searches all three kinds at once, and choosing a status narrows the chosen
-kind: either way the folds go and every match is one row, its parent pages'
-titles under its title ("Guides › Billing"). An empty result says what found
+searches all three kinds at once, and the status counts then count the found
+pages; choosing a status narrows the chosen kind, or the found pages while
+finding. Either way the folds go and every match is one row, its parent pages'
+titles under its title ("Guides › Billing"); a guide stays one row, Changed
+while any page in it has a draft, and opens the guide. An empty result says what found
 nothing and offers Clear, as the footer does while finding or filtering.
 
 Pages you added shows 25 top-level pages at a time (a page with sub-pages

@@ -3,7 +3,7 @@
 import { AddedPages } from '@platform/components/features/content-editor/page-tree-view/components/added-pages/added-pages';
 import { FixedPages } from '@platform/components/features/content-editor/page-tree-view/components/fixed-pages/fixed-pages';
 import { FoundPages } from '@platform/components/features/content-editor/page-tree-view/components/found-pages/found-pages';
-import type { usePageTreeBrowser } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-browser/use-page-tree-browser';
+import type { TPageTreeBrowser } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-browser/use-page-tree-browser';
 import { PageTreeEmpty } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-empty/page-tree-empty';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
@@ -20,7 +20,7 @@ import { useTranslations } from 'next-intl';
 export type TPageTreeRowsProps = {
   target: TPageTreeViewTarget;
   tree: TPageTree;
-  browser: ReturnType<typeof usePageTreeBrowser>;
+  browser: TPageTreeBrowser;
   translationLanguage: TMaybeUndefined<TLocaleIsoCode>;
 };
 

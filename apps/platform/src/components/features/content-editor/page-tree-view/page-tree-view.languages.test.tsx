@@ -105,7 +105,6 @@ describe(`<${PageTreeView.name}/> with a language other than the default chosen`
 
   beforeEach(() => {
     user = userEvent.setup();
-    localStorage.clear();
     arrangePageTreeActions();
   });
 
