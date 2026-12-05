@@ -88,3 +88,12 @@ export const MOCK_REDIRECT_WRITES: TRedirectWrites = {
     },
   ],
 };
+export const expectMovedLandingRedirectWrites = () =>
+  expect.objectContaining({
+    create: [
+      expect.objectContaining({
+        source: MOCK_OLD_LANDING_PATH,
+        destination: MOCK_NEW_LANDING_PATH,
+      }),
+    ],
+  });

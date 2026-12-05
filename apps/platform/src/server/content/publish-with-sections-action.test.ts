@@ -18,8 +18,7 @@ import {
   MOCK_CREATED_REDIRECT,
   MOCK_MOVED_LANDING,
   MOCK_MOVED_PLACEMENT,
-  MOCK_NEW_LANDING_PATH,
-  MOCK_OLD_LANDING_PATH,
+  expectMovedLandingRedirectWrites,
 } from '@platform/testing/content-editor/landing-redirect-fixtures';
 import {
   MOCK_LANDING_TEMPLATE_TYPE,
@@ -148,14 +147,7 @@ describe(publishWithSectionsAction, () => {
       MOCK_TENANT_ID,
       [{ id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION }],
       MOCK_CONTEXT.membership.userId,
-      expect.objectContaining({
-        create: [
-          expect.objectContaining({
-            source: MOCK_OLD_LANDING_PATH,
-            destination: MOCK_NEW_LANDING_PATH,
-          }),
-        ],
-      }),
+      expectMovedLandingRedirectWrites(),
     );
     expect(
       recordedAuditEvents(vi.mocked(recordAuditEvent)).map(({ details }) => [
