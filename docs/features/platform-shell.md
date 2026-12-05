@@ -693,6 +693,13 @@ save still settles as the form's generic server error.
   half in the surrounding text colour. With reduced motion it is the still
   disc. It is a `status` named by its label, which it can also show beside
   it.
+- The AI mark (`AiMark`) is the same folded disc with a four-point spark
+  beside it, at 14, 16, 20, 24 and 48px, in the text, brand and on-brand
+  tones. It marks an action that sends content to AI, or text AI wrote, and
+  always sits beside a word. The spinner's `hasSpark` form is the AI spinner:
+  the same loop with the spark turning beside the disc, in the mark's box, so
+  swapping one for the other at 14 or 24px moves nothing; with reduced motion
+  it is the still mark.
 
 - Controls that share a row share a height, from two tokens in
   `platform-theme.css`: the standard control height (`--platform-control`,

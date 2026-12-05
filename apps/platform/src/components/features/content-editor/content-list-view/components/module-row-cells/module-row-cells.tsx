@@ -2,9 +2,10 @@ import { ModuleUsedOn } from '@platform/components/features/content-editor/conte
 import { ModulePlanBadge } from '@platform/components/features/content-editor/module-plan-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { CONTENT_LIST_COLUMN } from '@platform/constants/content-list';
+import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { findModuleType } from '@platform/utils/module-kind-groups/module-kind-groups';
 import type { TModuleListRow } from '@platform/utils/module-list-page/module-list-page';
-import { useReferenceCopy } from '@platform/utils/use-reference-copy/use-reference-copy';
+import { useTranslations } from 'next-intl';
 
 import { moduleRowCellsVariants } from './module-row-cells-variants';
 
@@ -15,14 +16,14 @@ type TModuleRowCellsProps = {
 export const ModuleRowCells = ({
   row: { type, uses, lock },
 }: TModuleRowCellsProps) => {
-  const { kindOf } = useReferenceCopy();
+  const tModel = useTranslations('contentModel');
   const moduleType = findModuleType(type);
 
   return (
     <>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.KIND}>
         <span className={moduleRowCellsVariants()}>
-          {kindOf(type)}
+          {tModel(contentModelCopy.typeTitle(type))}
           {moduleType && <ModulePlanBadge type={moduleType} lock={lock} />}
         </span>
       </DataTableShell.Cell>

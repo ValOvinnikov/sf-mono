@@ -117,6 +117,8 @@
   --platform-look-index: 65px;
   --platform-spinner-loop: 3s;
   --platform-spinner-ease: cubic-bezier(0.6, 0, 0.3, 1);
+  /* The AI mark's 0.7-unit gap along the fold, as a share of its 5.5-unit half disc. */
+  --platform-ai-crease: 12.7%;
 }
 
 @media (width >= 48rem) {
@@ -507,6 +509,8 @@
     var(--platform-spinner-loop) var(--platform-spinner-ease) infinite;
   --animate-platform-spinner-unlit: platform-spinner-unlit
     var(--platform-spinner-loop) var(--platform-spinner-ease) infinite;
+  --animate-platform-ai-spinner-spark: platform-ai-spinner-spark
+    var(--platform-spinner-loop) var(--platform-spinner-ease) infinite;
 
   @keyframes platform-spinner-orbit {
     0%,
@@ -567,6 +571,35 @@
       width: 30%;
       height: 30%;
       border-radius: 50%;
+    }
+  }
+
+  @keyframes platform-ai-spinner-spark {
+    0%,
+    8% {
+      scale: 1;
+      rotate: 0deg;
+      opacity: 1;
+    }
+    34% {
+      scale: 0.6;
+      rotate: 90deg;
+      opacity: 0.6;
+    }
+    57% {
+      scale: 1.08;
+      rotate: 180deg;
+      opacity: 1;
+    }
+    80% {
+      scale: 0.6;
+      rotate: 270deg;
+      opacity: 0.6;
+    }
+    100% {
+      scale: 1;
+      rotate: 360deg;
+      opacity: 1;
     }
   }
 }

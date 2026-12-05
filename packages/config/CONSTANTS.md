@@ -984,8 +984,9 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
-- **PARITY_BOARD**: `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
+- **PARITY_BOARD**: `AI_MARK`, `MAIN`, `MEDIA`, `MODULES`, `MORE`, `PAGE_EDITOR`, `PAGE_PHONE`, `PAGES`, `POST_EDITOR`, `TEMPLATES`
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
+- **AI_MARK_BOARD_PARITY_NAME**: `MARK_TEXT`=`"mark-text"`, `MARK_BRAND`=`"mark-brand"`, `MARK_ON_DARK`=`"mark-on-dark"`, `MARK_14`=`"mark-14"`, `MARK_16`=`"mark-16"`, `MARK_20`=`"mark-20"`, `MARK_24`=`"mark-24"`, `MARK_48`=`"mark-48"`, `SPINNER_14`=`"spinner-14"`, `SPINNER_18`=`"spinner-18"`, `SPINNER_24`=`"spinner-24"`
 - **PAGE_EDITOR_BOARD_PARITY_NAME**: `MISSING_TRANSLATION_NOTE`=`"missing-translation-note"`
 - **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
 
@@ -1262,9 +1263,13 @@ Every key/value const an agent should reuse before writing a literal. The
 
 - **ACCOUNT_LOG**: `PROVIDER_UNLINK_FAILED`=`"account.provider_unlink_failed"`, `DISPLAY_NAME_UPDATE_FAILED`=`"account.display_name_update_failed"`, `EXPORT_FAILED`=`"account.export_failed"`, `DELETE_FAILED`=`"account.delete_failed"`
 
+### `@web/constants/ai-assistance` — `apps/web/src/constants/ai-assistance.ts`
+
+- **AI_ASSISTANCE_LOG**: `MODE_LOOKUP_FAILED`=`"ai_assistance.mode_lookup_failed"`
+
 ### `@web/constants/ai-suggestion` — `apps/web/src/constants/ai-suggestion.ts`
 
-- **AI_SUGGESTION_LOG**: `MODE_LOOKUP_FAILED`=`"ai_suggestion.mode_lookup_failed"`, `SOURCE_READ_FAILED`=`"ai_suggestion.source_read_failed"`, `GENERATION_FAILED`=`"ai_suggestion.generation_failed"`
+- **AI_SUGGESTION_LOG**: `SOURCE_READ_FAILED`=`"ai_suggestion.source_read_failed"`, `GENERATION_FAILED`=`"ai_suggestion.generation_failed"`
 - **CLAUDE_IMAGE_MEDIA_TYPE**: `JPEG`=`"image/jpeg"`, `PNG`=`"image/png"`, `GIF`=`"image/gif"`, `WEBP`=`"image/webp"`
 
 ### `@web/constants/bar-backgrounds` — `apps/web/src/constants/bar-backgrounds.ts`
@@ -1592,6 +1597,10 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@web/constants/translation-map` — `apps/web/src/constants/translation-map.ts`
 
 - **TRANSLATION_MAP_LOG**: `FETCH_FAILED`=`"translation_map.fetch_failed"`
+
+### `@web/constants/writing-check` — `apps/web/src/constants/writing-check.ts`
+
+- **WRITING_CHECK_LOG**: `SOURCE_READ_FAILED`=`"writing_check.source_read_failed"`, `CHECK_FAILED`=`"writing_check.check_failed"`
 
 ## app:worker
 

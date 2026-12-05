@@ -1,3 +1,4 @@
+import { AI_ASSISTANCE_MODE } from '@shinefold/config/constants';
 import * as schema from '@shinefold/db/schema';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
@@ -63,6 +64,18 @@ describe(upsertSettingsFeatures, () => {
 
     expect(result.newsletterEnabled).toBe(true);
     expect(result.commentsEnabled).toBe(false);
+  });
+
+  it('stores the AI assistance mode and keeps it when a toggle saves later', async () => {
+    await upsertSettingsFeatures(tenantId, {
+      aiAssistanceMode: AI_ASSISTANCE_MODE.OFF,
+    });
+
+    const result = await upsertSettingsFeatures(tenantId, {
+      commentsEnabled: true,
+    });
+
+    expect(result.aiAssistanceMode).toBe(AI_ASSISTANCE_MODE.OFF);
   });
 
   it('rejects a tenant that does not exist', async () => {

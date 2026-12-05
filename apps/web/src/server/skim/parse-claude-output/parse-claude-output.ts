@@ -12,11 +12,12 @@ export const parseClaudeOutput = async <TSchema extends z.ZodType>(
   apiKey: string,
   content: MessageParam['content'],
   schema: TSchema,
+  maxTokens = SKIM_GENERATION_MAX_TOKENS,
 ): Promise<z.infer<TSchema>> => {
   const message = await new Anthropic({ apiKey }).messages.parse(
     {
       model: SKIM_GENERATION_MODEL,
-      max_tokens: SKIM_GENERATION_MAX_TOKENS,
+      max_tokens: maxTokens,
       messages: [{ role: 'user', content }],
       output_config: { format: zodOutputFormat(schema) },
     },

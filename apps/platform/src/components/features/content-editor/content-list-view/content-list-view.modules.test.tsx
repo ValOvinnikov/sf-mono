@@ -32,6 +32,7 @@ import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { contentDocumentHref } from '@platform/utils/content-editor-routes/content-editor-routes';
+import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { moduleListHref } from '@platform/utils/module-list-query/module-list-query';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { MODULE_KIND, MODULE_PACK } from '@shinefold/config/constants';
@@ -47,6 +48,7 @@ const t = makeEnTranslator('moduleList');
 const tPicker = makeEnTranslator('modulePicker');
 const tSection = makeEnTranslator('contentEditor.sections.modules');
 const tGrowth = makeEnTranslator('growthBadge');
+const tModel = makeEnTranslator('contentModel');
 const MOCK_TEMPLATE = mockSharedChangePage();
 const MOCK_PAGES = mockUsePages(4);
 const MOCK_HERO_ROW = mockModuleListRow({
@@ -132,6 +134,14 @@ describe(`<${ContentListView.name}/> for modules`, () => {
         expect(heading).toBeVisible();
       },
     );
+
+    it('names the type of each module', () => {
+      const kind = within(rowOf(MOCK_HERO_ROW.title!)).getByText(
+        tModel(contentModelCopy.typeTitle(MOCK_HERO_MODULE_TYPE)),
+      );
+
+      expect(kind).toBeVisible();
+    });
 
     it('names the template a module is on', () => {
       const usedOn = within(rowOf(MOCK_HERO_ROW.title!)).getByText(
