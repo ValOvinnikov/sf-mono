@@ -20,7 +20,7 @@ export const RichTextKindField = (props: TFieldKindProps) => {
 
   return (
     <RichTextField
-      formField={toFormFieldProps(copy, access)}
+      formField={{ ...toFormFieldProps(copy, access), label: copy.label }}
       shape={shape}
       path={path}
       value={Array.isArray(value) ? value : []}

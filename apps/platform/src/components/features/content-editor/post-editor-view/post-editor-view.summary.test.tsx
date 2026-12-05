@@ -80,6 +80,7 @@ const MOCK_WRITTEN = mockPostSummaryRead({
 });
 const MOCK_TO_REVIEW = { ...MOCK_WRITTEN, isToReview: true };
 const tWrite = makeEnTranslator('postEditor.summary.write');
+const tAssist = makeEnTranslator('postEditor.aiAssist');
 const WRITE_AGAIN = tWrite('again');
 const WRITE_ONE = tWrite('one');
 const NOT_LIVE_REASON = tWrite('locked.notLive');
@@ -184,7 +185,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
     setup();
     const card = summaryCard();
 
-    expect(card).toHaveTextContent(t('allowance', MOCK_SUMMARY_ALLOWANCE));
+    expect(card).toHaveTextContent(tAssist('count', MOCK_SUMMARY_ALLOWANCE));
   });
 
   it('marks a written summary not published and offers Review', () => {
@@ -447,7 +448,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
         expect(written).toBeVisible();
         expect(card).toHaveTextContent(NOT_PUBLISHED_BADGE);
         expect(card).toHaveTextContent(
-          t('allowance', MOCK_REWRITTEN.allowance),
+          tAssist('count', MOCK_REWRITTEN.allowance),
         );
       });
 
@@ -554,7 +555,7 @@ describe(`<${PostEditorView.name}/> summary`, () => {
       expect(writeAgain).not.toBeInTheDocument();
       expect(card).not.toHaveTextContent(NOT_PUBLISHED_BADGE);
       expect(card).not.toHaveTextContent(
-        t('allowance', MOCK_SUMMARY_ALLOWANCE),
+        tAssist('count', MOCK_SUMMARY_ALLOWANCE),
       );
     });
 

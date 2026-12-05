@@ -8,12 +8,9 @@ import {
   mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
-import { mockGeneratedPostTakeaways } from '@platform/testing/content-editor/post-summary-fixtures';
-import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
-import {
-  MOCK_TENANT_ID,
-  mockReadyTenant,
-} from '@platform/testing/tenants/fixtures';
+import { MOCK_POST_EDITOR_CONTEXT } from '@platform/testing/content-editor/post-summary-db';
+import { mockGeneratedPostTakeaways } from '@platform/testing/content-editor/post-takeaways-fixtures';
+import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import { logger } from '@platform/utils/logger/logger';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 import { AI_ASSISTANCE_MODE } from '@shinefold/config/constants';
@@ -32,20 +29,15 @@ import { readPostSummaryAction } from './read-post-summary-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
 
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    contentDocuments: { getContentDocument: vi.fn() },
-    aiAssists: { countAiAssistsThisMonth: vi.fn() },
-    settingsFeatures: { getAiAssistanceMode: vi.fn() },
-  },
-}));
+vi.mock('@shinefold/db', async () =>
+  (
+    await import('@platform/testing/content-editor/post-summary-db')
+  ).mockPostSummaryDb(),
+);
 
 const readFaker = createMockFaker(85001);
 const MOCK_USED = 3;
-const MOCK_CONTEXT = mockEditorMembershipContext(
-  mockReadyTenant({ id: MOCK_TENANT_ID }),
-);
-const { aiAssistsPerMonth } = MOCK_CONTEXT.tenant.entitlements;
+const { aiAssistsPerMonth } = MOCK_POST_EDITOR_CONTEXT.tenant.entitlements;
 const MOCK_TAKEAWAYS = buildTestPostTakeaways();
 const MOCK_GENERATED = mockGeneratedPostTakeaways();
 const MOCK_PAST = readFaker.date.past().toISOString();
@@ -80,7 +72,7 @@ const readStored = (
 
 describe(readPostSummaryAction, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_POST_EDITOR_CONTEXT);
     getAiAssistanceMode.mockResolvedValue(AI_ASSISTANCE_MODE.ON_REQUEST);
     countAiAssistsThisMonth.mockResolvedValue(MOCK_USED);
     storeCopies({ [CONTENT_COPY.DRAFT]: mockPostDocument() });

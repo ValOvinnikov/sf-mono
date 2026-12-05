@@ -9,10 +9,21 @@ import {
   hasArrayGotMultipleItems,
   isUndefined,
 } from '@shinefold/utils/primitives';
-import { type ReactNode, useId, useState } from 'react';
+import {
+  type ComponentProps,
+  type ReactElement,
+  type ReactNode,
+  useId,
+  useState,
+} from 'react';
 
 import { contentDocumentCardVariants } from './content-document-card-variants';
 import { useCardSummary } from './use-card-summary';
+
+type TCardFooterElement = ReactElement<
+  ComponentProps<typeof Card.Footer>,
+  typeof Card.Footer
+>;
 
 export type TContentDocumentCardProps = {
   title: string;
@@ -20,6 +31,8 @@ export type TContentDocumentCardProps = {
   notes?: Readonly<Record<string, string>>;
   afterField?: Readonly<Record<string, ReactNode>>;
   isCollapsible?: boolean;
+  trailing?: ReactNode;
+  footer?: TCardFooterElement | false;
 };
 
 export const ContentDocumentCard = ({
@@ -28,6 +41,8 @@ export const ContentDocumentCard = ({
   notes,
   afterField,
   isCollapsible = false,
+  trailing,
+  footer,
 }: TContentDocumentCardProps) => {
   const titleId = useId();
   const summary = useCardSummary(fieldNames, isCollapsible);
@@ -57,6 +72,7 @@ export const ContentDocumentCard = ({
       <Card>
         <Card.Header title={title} titleId={titleId} />
         <Card.Body>{cardFields}</Card.Body>
+        {footer}
       </Card>
     );
   }
@@ -73,6 +89,7 @@ export const ContentDocumentCard = ({
             headingLevel={2}
             summary={{ text: summary }}
             isTitleFitted={true}
+            trailing={trailing}
             className={trigger()}
           >
             <span id={titleId}>{title}</span>
@@ -80,6 +97,7 @@ export const ContentDocumentCard = ({
           <Accordion.Panel className={panel()}>{cardFields}</Accordion.Panel>
         </Accordion.Item>
       </Accordion>
+      {isOpen && footer}
     </Card>
   );
 };

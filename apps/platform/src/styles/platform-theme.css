@@ -440,6 +440,7 @@
   --spacing-platform-control: var(--platform-control);
   --spacing-platform-control-compact: var(--platform-control-compact);
   --spacing-platform-card: 18px;
+  --spacing-platform-card-phone: 16px;
   --spacing-platform-cell-inset: 14px;
   --spacing-platform-hue-readout: 62px;
   --spacing-platform-bar: 3px;

@@ -8,49 +8,15 @@ import {
   type TFieldAppearance,
 } from '@platform/constants/field-appearance';
 import type { TFocusRingGround } from '@platform/constants/focus-ring';
-import { HIDDEN_FIELD_LABEL_TEST_ID } from '@platform/constants/form-field';
-import { tv } from '@platform/utils/tv/tv';
+import {
+  FORM_FIELD_SLOT,
+  HIDDEN_FIELD_LABEL_TEST_ID,
+} from '@platform/constants/form-field';
 import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import type { ReactNode } from 'react';
 
 import { FormFieldControlProvider } from './form-field-control-provider';
-
-const formFieldVariants = tv({
-  slots: {
-    root: ['flex flex-col'],
-    header: ['flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5'],
-    label: ['flex items-center gap-[7px]', 'font-semibold text-platform-text'],
-    hint: [],
-    error: ['text-platform-bad'],
-  },
-  variants: {
-    isLabelHidden: {
-      true: { label: ['sr-only'] },
-    },
-    isHeaderHidden: {
-      true: { header: ['sr-only'] },
-    },
-    isHintHidden: {
-      true: { hint: ['sr-only'] },
-    },
-    appearance: {
-      [FIELD_APPEARANCE.DEFAULT]: {
-        root: ['gap-[5px]'],
-        label: ['text-platform-13'],
-        error: ['text-platform-11-5'],
-      },
-      [FIELD_APPEARANCE.WIZARD]: {
-        root: ['gap-1.5'],
-        label: ['text-platform-13-5'],
-        hint: ['leading-platform-1-45'],
-        error: ['text-platform-12 leading-platform-1-45 font-medium'],
-      },
-    },
-  },
-  defaultVariants: {
-    appearance: FIELD_APPEARANCE.DEFAULT,
-  },
-});
+import { formFieldVariants } from './form-field-variants';
 
 type TFormFieldControl = {
   id?: string;
@@ -66,7 +32,7 @@ type TFormFieldControl = {
 };
 
 export type TFormFieldProps = {
-  label: string;
+  label: ReactNode;
   hint?: ReactNode;
   error?: string;
   children: ReactNode;
@@ -118,6 +84,7 @@ export const FormField = ({
 
   return (
     <Field.Root
+      data-slot={FORM_FIELD_SLOT}
       className={root()}
       invalid={Boolean(error)}
       disabled={isDisabled}
