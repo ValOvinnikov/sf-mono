@@ -52,8 +52,26 @@ describe(getSectionDocument, () => {
     expect(result?.seo.title).toBe(MOCK_TITLE);
   });
 
-  it('rejects a published document with no SEO', async () => {
-    await expect(loadDocument({ seo: null })).rejects.toThrow();
+  it.each([
+    ['SEO', { seo: null }],
+    [
+      'heading in its heading block',
+      { headingBlock: { heading: null, supportingText: MOCK_SUPPORTING_TEXT } },
+    ],
+  ])('rejects a published document with no %s', async (_, overrides) => {
+    await expect(loadDocument(overrides)).rejects.toThrow();
+  });
+
+  it('maps a draft heading block with no heading to an empty heading', async () => {
+    const result = await loadDocument(
+      { headingBlock: { heading: null, supportingText: MOCK_SUPPORTING_TEXT } },
+      MOCK_DRAFT_TENANT,
+    );
+
+    expect(result?.headingBlock).toEqual({
+      heading: '',
+      supportingText: MOCK_SUPPORTING_TEXT,
+    });
   });
 
   it('maps the raw page into a document detail', async () => {

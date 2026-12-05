@@ -1,5 +1,5 @@
 import { q } from '@shinefold/service/sanity/query/query';
-import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
+import { pageHeadingBlockDraftFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
 import { moduleContentAlignmentLeftCenterFragment } from '@shinefold/service/shared/fragments/module/module-content-alignment';
 import { portableTextBodyItemFragment } from '@shinefold/service/shared/fragments/portable-text/portable-text-body-item';
 import { seoDraftFragment } from '@shinefold/service/shared/fragments/seo/seo';
@@ -22,7 +22,7 @@ export const sectionDocumentPageQuery = q
     kind: sub.field('kind').notNull(),
     headingBlock: sub
       .field('headingBlock')
-      .project(pageHeadingBlockFragment)
+      .project(pageHeadingBlockDraftFragment)
       .nullable(true),
     ...moduleContentAlignmentLeftCenterFragment,
     body: sub

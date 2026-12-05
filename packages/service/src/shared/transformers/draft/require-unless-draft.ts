@@ -1,9 +1,11 @@
 import type { TNullable } from '@shinefold/config';
 import { isString } from '@shinefold/utils/primitives';
 
+export type TDraftRead = { isDraft: boolean; documentType: string };
+
 class IncompletePublishedPageError extends Error {
-  constructor(field: string) {
-    super(`A published page has no ${field}`);
+  constructor(documentType: string, field: string) {
+    super(`A published ${documentType} has no ${field}`);
   }
 }
 
@@ -11,10 +13,10 @@ export function requireUnlessDraft(
   value: TNullable<string>,
   field: string,
   draftFallback: string,
-  isDraft: boolean,
+  { isDraft, documentType }: TDraftRead,
 ): string {
   if (isString(value)) return value;
-  if (!isDraft) throw new IncompletePublishedPageError(field);
+  if (!isDraft) throw new IncompletePublishedPageError(documentType, field);
 
   return draftFallback;
 }

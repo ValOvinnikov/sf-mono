@@ -1,6 +1,6 @@
 import { toPageTranslations } from '@shinefold/service/shared/localization/page-translations/to-page-translations';
+import { resolveDraftHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/resolve-draft-heading-block';
 import { toHeadingAlignment } from '@shinefold/service/shared/transformers/heading-block/to-heading-alignment';
-import { toHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-heading-block';
 import { toPortableTextBody } from '@shinefold/service/shared/transformers/portable-text/to-portable-text-body';
 import { resolveDraftSeo } from '@shinefold/service/shared/transformers/seo/resolve-draft-seo';
 import type { InferResultType } from 'groqd';
@@ -28,6 +28,7 @@ export function toSectionDocumentDetail(
     seo,
     translations,
   } = raw;
+  const read = { isDraft, documentType: _type };
 
   return {
     id: _id,
@@ -35,10 +36,12 @@ export function toSectionDocumentDetail(
     title,
     slug,
     kind,
-    headingBlock: toHeadingBlock(headingBlock),
+    headingBlock: headingBlock
+      ? resolveDraftHeadingBlock(headingBlock, read)
+      : undefined,
     headingAlignment: toHeadingAlignment(contentAlignment),
     body: toPortableTextBody(body),
-    seo: resolveDraftSeo(seo, title, isDraft),
+    seo: resolveDraftSeo(seo, title, read),
     translations: toPageTranslations(translations),
   };
 }

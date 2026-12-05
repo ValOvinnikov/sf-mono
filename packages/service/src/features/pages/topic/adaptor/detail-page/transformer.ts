@@ -21,7 +21,8 @@ export function toTopicDetailPage(
 ): TMaybeUndefined<TTopicDetailPageDocument> {
   if (!rawPage.topic) return undefined;
 
-  const headingBlock = resolveDraftHeadingBlock(rawPage.headingBlock, isDraft);
+  const read = { isDraft, documentType: 'page_topic' };
+  const headingBlock = resolveDraftHeadingBlock(rawPage.headingBlock, read);
 
   return {
     topic: toTopic(rawPage.topic),
@@ -29,7 +30,7 @@ export function toTopicDetailPage(
     headingAlignment: toHeadingAlignment(rawPage.contentAlignment),
     hero: toHeroSlot(rawPage.hero),
     modules: rawPage.modules.map(toModule),
-    seo: resolveDraftSeo(rawPage.seo, headingBlock.heading, isDraft),
+    seo: resolveDraftSeo(rawPage.seo, headingBlock.heading, read),
     translations: toPageTranslations(rawPage.translations),
   };
 }

@@ -1,4 +1,8 @@
 import { faker } from '@faker-js/faker';
+import {
+  MOCK_DRAFT_READ,
+  MOCK_PUBLISHED_READ,
+} from '@shinefold/service/testing/shared/draft-read';
 
 import { resolveDraftHeadingBlock } from './resolve-draft-heading-block';
 
@@ -12,7 +16,7 @@ describe(resolveDraftHeadingBlock, () => {
     expect(
       resolveDraftHeadingBlock(
         { heading: MOCK_HEADING, supportingText: MOCK_SUPPORTING_TEXT },
-        false,
+        MOCK_PUBLISHED_READ,
       ),
     ).toEqual({ heading: MOCK_HEADING, supportingText: MOCK_SUPPORTING_TEXT });
   });
@@ -24,14 +28,14 @@ describe(resolveDraftHeadingBlock, () => {
       { heading: null, supportingText: MOCK_SUPPORTING_TEXT },
     ],
   ])('throws on a published read with %s', (_, raw) => {
-    expect(() => resolveDraftHeadingBlock(raw, false)).toThrow();
+    expect(() => resolveDraftHeadingBlock(raw, MOCK_PUBLISHED_READ)).toThrow();
   });
 
   it('maps a draft with a supporting text but no heading to an empty heading', () => {
     expect(
       resolveDraftHeadingBlock(
         { heading: null, supportingText: MOCK_SUPPORTING_TEXT },
-        true,
+        MOCK_DRAFT_READ,
       ),
     ).toEqual({ heading: '', supportingText: MOCK_SUPPORTING_TEXT });
   });

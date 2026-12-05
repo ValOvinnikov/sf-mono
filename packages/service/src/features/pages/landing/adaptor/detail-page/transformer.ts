@@ -58,7 +58,8 @@ export function toLandingPage(
   raw: TRawLandingPage,
   isDraft: boolean,
 ): TLandingPageDocument {
-  const headingBlock = resolveDraftHeadingBlock(raw.headingBlock, isDraft);
+  const read = { isDraft, documentType: 'page_landing' };
+  const headingBlock = resolveDraftHeadingBlock(raw.headingBlock, read);
 
   return {
     id: raw._id,
@@ -67,7 +68,7 @@ export function toLandingPage(
     headingAlignment: toHeadingAlignment(raw.contentAlignment),
     hero: toHeroSlot(raw.hero),
     modules: raw.modules.map(toModule),
-    seo: resolveDraftSeo(raw.seo, headingBlock.heading, isDraft),
+    seo: resolveDraftSeo(raw.seo, headingBlock.heading, read),
     translations: toPageTranslations(raw.translations),
     sectionNavigation: toSectionNavigation(raw),
     adjacentPages: toAdjacentPages(raw),

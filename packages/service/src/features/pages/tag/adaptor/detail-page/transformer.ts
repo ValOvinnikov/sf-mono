@@ -28,7 +28,8 @@ export function toTagDetailPage(
   isDraft: boolean,
 ): TTagDetailPageDocument {
   const tag = toTagDetailPageTag(rawPage.tag);
-  const headingBlock = resolveDraftHeadingBlock(rawPage.headingBlock, isDraft);
+  const read = { isDraft, documentType: 'page_tag' };
+  const headingBlock = resolveDraftHeadingBlock(rawPage.headingBlock, read);
 
   return {
     tag,
@@ -36,7 +37,7 @@ export function toTagDetailPage(
     headingAlignment: toHeadingAlignment(rawPage.contentAlignment),
     hero: toHeroSlot(rawPage.hero),
     modules: rawPage.modules.map(toModule),
-    seo: resolveDraftSeo(rawPage.seo, headingBlock.heading, isDraft),
+    seo: resolveDraftSeo(rawPage.seo, headingBlock.heading, read),
     translations: toPageTranslations(rawPage.translations),
   };
 }

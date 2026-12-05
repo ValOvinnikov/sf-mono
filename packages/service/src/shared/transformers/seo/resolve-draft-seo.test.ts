@@ -1,4 +1,8 @@
 import { faker } from '@faker-js/faker';
+import {
+  MOCK_DRAFT_READ,
+  MOCK_PUBLISHED_READ,
+} from '@shinefold/service/testing/shared/draft-read';
 import { mockRawSeo } from '@shinefold/service/testing/shared/fixtures';
 
 import { resolveDraftSeo } from './resolve-draft-seo';
@@ -13,9 +17,9 @@ describe(resolveDraftSeo, () => {
   it('uses the authored meta title over the draft title', () => {
     const raw = mockRawSeo({ metaTitle: MOCK_META_TITLE });
 
-    expect(resolveDraftSeo(raw, MOCK_DRAFT_TITLE, false).title).toBe(
-      MOCK_META_TITLE,
-    );
+    expect(
+      resolveDraftSeo(raw, MOCK_DRAFT_TITLE, MOCK_PUBLISHED_READ).title,
+    ).toBe(MOCK_META_TITLE);
   });
 
   it.each([
@@ -25,7 +29,9 @@ describe(resolveDraftSeo, () => {
       { ...mockRawSeo({ metaDescription: MOCK_DESCRIPTION }), metaTitle: null },
     ],
   ])('throws on a published read with %s', (_, raw) => {
-    expect(() => resolveDraftSeo(raw, MOCK_DRAFT_TITLE, false)).toThrow();
+    expect(() =>
+      resolveDraftSeo(raw, MOCK_DRAFT_TITLE, MOCK_PUBLISHED_READ),
+    ).toThrow();
   });
 
   it('titles a draft with a description but no meta title after the draft title', () => {
@@ -34,7 +40,9 @@ describe(resolveDraftSeo, () => {
       metaTitle: null,
     };
 
-    expect(resolveDraftSeo(raw, MOCK_DRAFT_TITLE, true)).toMatchObject({
+    expect(
+      resolveDraftSeo(raw, MOCK_DRAFT_TITLE, MOCK_DRAFT_READ),
+    ).toMatchObject({
       title: MOCK_DRAFT_TITLE,
       description: MOCK_DESCRIPTION,
     });
