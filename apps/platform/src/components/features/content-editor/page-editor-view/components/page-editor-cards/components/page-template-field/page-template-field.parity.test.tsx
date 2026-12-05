@@ -32,7 +32,7 @@ import { PageTemplateField } from './page-template-field';
 const t = makeEnTranslator('pageEditor');
 const tTemplate = makeEnTranslator('templateEditor');
 const [MOCK_CHOSEN] = MOCK_PAGE_TEMPLATE_BOARD_OPTIONS;
-const COLUMN_WIDTH_PROPERTIES = ['width'] as const;
+const BELOW_WRAPPED_HINT_PROPERTIES = ['top', 'width'] as const;
 const WRAPPED_LINK_PROPERTIES = [
   ...PARITY_GEOMETRY_PROPERTIES,
   ...PARITY_RADIUS_PROPERTIES,
@@ -61,7 +61,7 @@ describe(`<${PageTemplateField.name}/> against the Template flows board`, () => 
       inContentDocumentForm(
         <ContentDocumentCard title={t('pageCard')} fieldNames={[]}>
           <PageTemplateField
-            {...mockPageTemplates(MOCK_PAGE_TEMPLATE_BOARD_OPTIONS)}
+            templates={mockPageTemplates(MOCK_PAGE_TEMPLATE_BOARD_OPTIONS)}
           />
         </ContentDocumentCard>,
         {
@@ -79,7 +79,7 @@ describe(`<${PageTemplateField.name}/> against the Template flows board`, () => 
       {
         name: NAME.TEMPLATE_SELECT,
         locator: templateSelect(),
-        skipped: [...COLUMN_WIDTH_PROPERTIES, 'top'],
+        skipped: BELOW_WRAPPED_HINT_PROPERTIES,
       },
       {
         name: NAME.EDIT_TEMPLATE_LINK,
@@ -96,7 +96,7 @@ describe(`<${PageTemplateField.name}/> against the Template flows board`, () => 
       {
         name: NAME.TEMPLATE_OPTIONS,
         locator: page.getByTestId(TEMPLATE_OPTIONS_TEST_ID),
-        skipped: [...COLUMN_WIDTH_PROPERTIES, 'top'],
+        skipped: BELOW_WRAPPED_HINT_PROPERTIES,
       },
     ]);
   });

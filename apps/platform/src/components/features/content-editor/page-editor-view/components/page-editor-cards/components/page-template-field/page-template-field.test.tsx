@@ -10,6 +10,7 @@ import {
   mockPageTemplates,
 } from '@platform/testing/content-editor/page-template-fixtures';
 import { inContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
+import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import {
   renderWithIntl,
   screen,
@@ -40,6 +41,7 @@ const pageEditorCopy = makeEnTranslator('pageEditor');
 const templateEditorCopy = makeEnTranslator('templateEditor');
 const listCopy = makeEnTranslator('templateList');
 const PAGE_KIND = templateEditorCopy(`kinds.${MOCK_TEMPLATES.type}.name`);
+const UNTITLED = mockUntitledTitle(MOCK_TEMPLATES.type);
 const usedBy = (count: number) =>
   templateEditorCopy('usedBy', {
     count,
@@ -52,7 +54,7 @@ let savePage: ReturnType<typeof mockSaveContentDraft>;
 
 const renderField = (viewer?: typeof EDITOR_CONTENT_VIEWER) => {
   const form = inContentDocumentForm(
-    <PageTemplateField {...MOCK_TEMPLATES} />,
+    <PageTemplateField templates={MOCK_TEMPLATES} />,
     {
       saveDraft: savePage,
       document: mockLandingPageDocument({
@@ -114,7 +116,7 @@ describe(`<${PageTemplateField.name}/>`, () => {
         listbox = await openTemplates();
       });
 
-      it('lists the kind’s templates with their use, naming an untitled one by its kind', async () => {
+      it('lists the kind’s templates with their use, naming an untitled one as the Templates list does', async () => {
         const names = within(listbox)
           .getAllByRole('option')
           .map(({ textContent }) => textContent);
@@ -122,7 +124,7 @@ describe(`<${PageTemplateField.name}/>`, () => {
         expect(names).toEqual([
           `${MOCK_CHOSEN.title}${usedBy(MOCK_USE_COUNT)}`,
           `${MOCK_UNUSED.title}${listCopy('notUsed')}`,
-          `${PAGE_KIND}${listCopy('notUsed')}`,
+          `${UNTITLED}${listCopy('notUsed')}`,
           listCopy('new.title'),
         ]);
       });
@@ -164,15 +166,40 @@ describe(`<${PageTemplateField.name}/>`, () => {
     });
   });
 
-  it('lets an editor choose a template but not make one', async () => {
-    renderField(EDITOR_CONTENT_VIEWER);
-    const listbox = await openTemplates();
-    const options = within(listbox).getAllByRole('option');
-    const newTemplate = within(listbox).queryByRole('option', {
-      name: listCopy('new.title'),
+  describe('for an editor', () => {
+    let listbox: HTMLElement;
+
+    beforeEach(async () => {
+      renderField(EDITOR_CONTENT_VIEWER);
+      listbox = await openTemplates();
     });
 
-    expect(options).toHaveLength(3);
-    expect(newTemplate).not.toBeInTheDocument();
+    it('offers no New template', () => {
+      const options = within(listbox).getAllByRole('option');
+      const newTemplate = within(listbox).queryByRole('option', {
+        name: listCopy('new.title'),
+      });
+
+      expect(options).toHaveLength(MOCK_TEMPLATES.options.length);
+      expect(newTemplate).not.toBeInTheDocument();
+    });
+
+    it('saves the template the editor chooses', async () => {
+      const unused = within(listbox).getByRole('option', {
+        name: new RegExp(MOCK_UNUSED.title!),
+      });
+
+      await user.click(unused);
+
+      await waitFor(() =>
+        expect(savePage).toHaveBeenCalledWith(
+          expect.objectContaining({
+            document: expect.objectContaining({
+              [TEMPLATE_FIELD]: mockReference(MOCK_UNUSED.id),
+            }),
+          }),
+        ),
+      );
+    });
   });
 });

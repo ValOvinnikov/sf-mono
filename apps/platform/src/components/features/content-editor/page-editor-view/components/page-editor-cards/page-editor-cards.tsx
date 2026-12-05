@@ -66,7 +66,7 @@ export const PageEditorCards = ({
           }),
         }}
       >
-        {templates && <PageTemplateField {...templates} />}
+        {templates && <PageTemplateField templates={templates} />}
       </ContentDocumentCard>
       {guideCard}
       {template?.sectionsCard}
