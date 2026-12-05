@@ -2,11 +2,13 @@ import type { TAiAssistanceMode } from '@shinefold/config/constants';
 import { getDb } from '@shinefold/db/client';
 import { settingsFeatures } from '@shinefold/db/schema/settings-features';
 import { isUndefined } from '@shinefold/utils/primitives';
-import { pickBy } from 'remeda';
+import { omitBy } from 'remeda';
 
 import type { TSettingsFeaturesResult } from '../get-settings-features';
 
-// A field absent from the input is left untouched on update, so one save never changes a setting the caller didn't send.
+// A field absent from the input is left untouched on UPDATE and takes its
+// column default on a tenant's first INSERT, so one save never flips a field
+// the caller didn't send.
 export type TUpdateSettingsFeaturesInput = {
   readerAccountsEnabled?: boolean;
   commentsEnabled?: boolean;
@@ -24,7 +26,7 @@ export async function upsertSettingsFeatures(
   input: TUpdateSettingsFeaturesInput,
 ): Promise<TSettingsFeaturesResult> {
   const db = getDb();
-  const fields = pickBy(input, (value) => !isUndefined(value));
+  const fields = omitBy(input, isUndefined);
 
   const [row] = await db
     .insert(settingsFeatures)

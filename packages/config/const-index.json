@@ -18008,12 +18008,12 @@
         "file": "apps/web/src/constants/account.ts"
       }
     ],
-    "ai_suggestion.mode_lookup_failed": [
+    "ai_assistance.mode_lookup_failed": [
       {
-        "ref": "AI_SUGGESTION_LOG.MODE_LOOKUP_FAILED",
+        "ref": "AI_ASSISTANCE_LOG.MODE_LOOKUP_FAILED",
         "scope": "app:web",
-        "from": "@web/constants/ai-suggestion",
-        "file": "apps/web/src/constants/ai-suggestion.ts"
+        "from": "@web/constants/ai-assistance",
+        "file": "apps/web/src/constants/ai-assistance.ts"
       }
     ],
     "ai_suggestion.source_read_failed": [
@@ -20534,6 +20534,22 @@
         "scope": "app:web",
         "from": "@web/constants/translation-map",
         "file": "apps/web/src/constants/translation-map.ts"
+      }
+    ],
+    "writing_check.source_read_failed": [
+      {
+        "ref": "WRITING_CHECK_LOG.SOURCE_READ_FAILED",
+        "scope": "app:web",
+        "from": "@web/constants/writing-check",
+        "file": "apps/web/src/constants/writing-check.ts"
+      }
+    ],
+    "writing_check.check_failed": [
+      {
+        "ref": "WRITING_CHECK_LOG.CHECK_FAILED",
+        "scope": "app:web",
+        "from": "@web/constants/writing-check",
+        "file": "apps/web/src/constants/writing-check.ts"
       }
     ],
     "access_run.workflow_call_started": [
