@@ -3262,6 +3262,7 @@
       "scheduledToast": "Scheduled for {date}.",
       "failed": "Couldn’t publish. Try again.",
       "checkFailed": "Couldn’t check this {typeInSentence} before publishing. Try again.",
+      "redirectFailed": "Not published. The redirect from this page’s old address couldn’t be saved. Try publishing again.",
       "sharedTitle": "This also changes {count, plural, one {# other page} other {# other pages}}",
       "sharedUsedOn": "“{title}” is used on more than this page.",
       "updatesEverywhere": "Publishing updates it everywhere.",

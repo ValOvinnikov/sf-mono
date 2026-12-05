@@ -3262,6 +3262,7 @@
       "scheduledToast": "Programada para el {date}.",
       "failed": "No se pudo publicar. Inténtalo de nuevo.",
       "checkFailed": "No se pudo comprobar este elemento «{type}» antes de publicar. Inténtalo de nuevo.",
+      "redirectFailed": "No se ha publicado. No se pudo guardar la redirección desde la dirección anterior de esta página. Vuelve a intentar publicar.",
       "sharedTitle": "Esto también cambia {count, plural, one {# página más} other {# páginas más}}",
       "sharedUsedOn": "“{title}” se usa en más páginas además de esta.",
       "updatesEverywhere": "Al publicarla, se actualiza en todas partes.",

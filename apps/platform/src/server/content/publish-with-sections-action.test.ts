@@ -118,6 +118,7 @@ describe(publishWithSectionsAction, () => {
         { id: MOCK_SECTION_ID, revision: MOCK_SECTION_REVISION },
       ],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
   });
 
@@ -162,6 +163,7 @@ describe(publishWithSectionsAction, () => {
       MOCK_TENANT_ID,
       [{ id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION }],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
   });
 

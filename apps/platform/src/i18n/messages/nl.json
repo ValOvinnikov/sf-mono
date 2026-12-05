@@ -3262,6 +3262,7 @@
       "scheduledToast": "Ingepland voor {date}.",
       "failed": "Publiceren is mislukt. Probeer het opnieuw.",
       "checkFailed": "Kon deze {type} niet controleren voor het publiceren. Probeer het opnieuw.",
+      "redirectFailed": "Niet gepubliceerd. De doorverwijzing vanaf het oude adres van deze pagina kon niet worden opgeslagen. Probeer opnieuw te publiceren.",
       "sharedTitle": "Dit wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}",
       "sharedUsedOn": "“{title}” wordt op meer pagina’s dan deze gebruikt.",
       "updatesEverywhere": "Publiceren werkt het overal bij.",

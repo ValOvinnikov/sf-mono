@@ -3262,6 +3262,7 @@
       "scheduledToast": "Geplant für {date}.",
       "failed": "Veröffentlichen fehlgeschlagen. Bitte erneut versuchen.",
       "checkFailed": "Dieses Element „{type}“ konnte vor dem Veröffentlichen nicht geprüft werden. Versuche es noch einmal.",
+      "redirectFailed": "Nicht veröffentlicht. Die Weiterleitung von der alten Adresse dieser Seite konnte nicht gespeichert werden. Versuche noch einmal, zu veröffentlichen.",
       "sharedTitle": "Das ändert auch {count, plural, one {# andere Seite} other {# andere Seiten}}",
       "sharedUsedOn": "„{title}“ wird nicht nur auf dieser Seite verwendet.",
       "updatesEverywhere": "Beim Veröffentlichen ändert es sich überall.",

@@ -2,11 +2,15 @@ import 'server-only';
 
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { changedElsewhereValues } from '@platform/server/content/changed-elsewhere-values';
+import { publishWithRedirects } from '@platform/server/content/landing-redirects/publish-with-redirects';
+import type { TPublishRedirectFailure } from '@platform/server/content/publish-content-result';
 import { revalidatePublished } from '@platform/server/content/revalidate-published';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
-import { queries } from '@shinefold/db';
 import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
-import type { TContentWriteRefusal } from '@shinefold/db/queries/content-documents';
+import type {
+  TContentWriteRefusal,
+  TRedirectWrites,
+} from '@shinefold/db/queries/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 
 import type { TPublishedSetDocument } from './publish-set-types';
@@ -28,17 +32,25 @@ export const publishListedDocuments = async (
   tenantId: string,
   userId: string,
   listed: readonly TPublishedSetDocument[],
+  redirects?: TRedirectWrites,
 ): Promise<
-  TResult<TPublishedSetDocument[], ReturnType<typeof writeRefusal>>
+  TResult<
+    TPublishedSetDocument[],
+    ReturnType<typeof writeRefusal> | TPublishRedirectFailure
+  >
 > => {
-  const published = await queries.contentDocuments.publishContentDocuments(
+  const published = await publishWithRedirects(
     tenantId,
-    listed,
     userId,
+    listed,
+    redirects,
   );
-  if (!published.ok) return errorResult(writeRefusal(published.error));
+  if (!published.ok) {
+    const { error } = published;
+    return errorResult(Array.isArray(error) ? writeRefusal(error) : error);
+  }
 
-  const { documents } = published.data;
+  const documents = published.data;
   await Promise.all(
     documents.map((document) => revalidatePublished(tenantId, document)),
   );

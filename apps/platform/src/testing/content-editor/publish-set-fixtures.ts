@@ -7,6 +7,7 @@ import {
   mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { mockLandingPlacement } from '@platform/testing/content-editor/landing-redirect-fixtures';
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_CTA_MODULE_TYPE,
@@ -82,6 +83,9 @@ export const arrangePublishSetQueries = ({
   uses = {},
 }: TPublishSetArrangement = {}) => {
   const contentDocuments = vi.mocked(queries.contentDocuments);
+  vi.mocked(queries.contentRules.readLandingPlacement).mockResolvedValue(
+    mockLandingPlacement(),
+  );
   contentDocuments.getContentDocument.mockResolvedValue(
     mockStoredContentDocument({ document: root }),
   );

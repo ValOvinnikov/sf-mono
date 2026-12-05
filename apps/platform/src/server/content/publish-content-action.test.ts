@@ -49,6 +49,7 @@ import type {
   TMaybeUndefined,
 } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
+import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { lookupProblems } from './publish-checks/lookup-problems';
@@ -77,7 +78,7 @@ const MOCK_TEMPLATE_WARNING = mockLookupProblem(
   RULE_LEVEL.WARNING,
 );
 
-const { getContentDocument, getContentDocumentDraft, publishContentDocument } =
+const { getContentDocument, getContentDocumentDraft, publishContentDocuments } =
   vi.mocked(queries.contentDocuments);
 
 const publish = (section: TEditableContentSection = CONTENT_SECTION.LINKS) =>
@@ -87,11 +88,31 @@ const publish = (section: TEditableContentSection = CONTENT_SECTION.LINKS) =>
 
 const publishedDocument = (before: TMaybeUndefined<TContentDocument>) =>
   okResult({
-    id: MOCK_CONTENT_DOCUMENT_ID,
-    revision: MOCK_NEXT_CONTENT_REVISION,
-    before,
-    after: MOCK_DRAFT,
+    documents: [
+      {
+        id: MOCK_CONTENT_DOCUMENT_ID,
+        revision: MOCK_NEXT_CONTENT_REVISION,
+        before,
+        after: MOCK_DRAFT,
+      },
+    ],
+    redirects: [],
   });
+
+const MOCK_LAST_SAVE = {
+  revision: MOCK_NEXT_CONTENT_REVISION,
+  updatedAt: MOCK_STORED_AT,
+  updatedByName: MOCK_PERSON_NAME,
+};
+
+const revisionMoved = () =>
+  errorResult([
+    {
+      id: MOCK_CONTENT_DOCUMENT_ID,
+      reason: CONTENT_WRITE_REFUSAL.REVISION_MOVED,
+      lastSave: MOCK_LAST_SAVE,
+    },
+  ]);
 
 describe(publishContentAction, () => {
   beforeEach(() => {
@@ -100,7 +121,7 @@ describe(publishContentAction, () => {
     vi.mocked(lookupProblems).mockResolvedValue([]);
     getContentDocument.mockResolvedValue(mockStoredContentDocument());
     getContentDocumentDraft.mockResolvedValue(mockStoredContentDocument());
-    publishContentDocument.mockResolvedValue(
+    publishContentDocuments.mockResolvedValue(
       publishedDocument(MOCK_PUBLISHED_BEFORE),
     );
   });
@@ -111,11 +132,11 @@ describe(publishContentAction, () => {
       revision: MOCK_NEXT_CONTENT_REVISION,
       problems: [],
     });
-    expect(publishContentDocument).toHaveBeenCalledExactlyOnceWith(
+    expect(publishContentDocuments).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
-      MOCK_CONTENT_DOCUMENT_ID,
-      MOCK_CONTENT_REVISION,
+      [{ id: MOCK_CONTENT_DOCUMENT_ID, revision: MOCK_CONTENT_REVISION }],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
   });
 
@@ -131,7 +152,7 @@ describe(publishContentAction, () => {
   });
 
   it('tells the site a document was published for the first time', async () => {
-    publishContentDocument.mockResolvedValueOnce(publishedDocument(undefined));
+    publishContentDocuments.mockResolvedValueOnce(publishedDocument(undefined));
 
     await publish();
 
@@ -152,7 +173,7 @@ describe(publishContentAction, () => {
       outcome: ACTION_OUTCOME.INVALID,
       problems: [MOCK_MISSING_TITLE],
     });
-    expect(publishContentDocument).not.toHaveBeenCalled();
+    expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 
   it('refuses with the problem when a lookup rule fails, and publishes nothing', async () => {
@@ -162,7 +183,7 @@ describe(publishContentAction, () => {
       outcome: ACTION_OUTCOME.INVALID,
       problems: [MOCK_TAKEN_ADDRESS],
     });
-    expect(publishContentDocument).not.toHaveBeenCalled();
+    expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 
   it('publishes past a lookup warning and returns it', async () => {
@@ -183,7 +204,7 @@ describe(publishContentAction, () => {
       reason: CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH,
     });
     expect(validateContentDocument).not.toHaveBeenCalled();
-    expect(publishContentDocument).not.toHaveBeenCalled();
+    expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 
   it('says the document changed elsewhere when another publish cleared the draft', async () => {
@@ -191,13 +212,7 @@ describe(publishContentAction, () => {
       mockStoredContentDocument({ revision: MOCK_NEXT_CONTENT_REVISION }),
     );
     getContentDocumentDraft.mockResolvedValueOnce(undefined);
-    publishContentDocument.mockResolvedValueOnce(
-      errorResult({
-        revision: MOCK_NEXT_CONTENT_REVISION,
-        updatedAt: MOCK_STORED_AT,
-        updatedByName: MOCK_PERSON_NAME,
-      }),
-    );
+    publishContentDocuments.mockResolvedValueOnce(revisionMoved());
 
     await expect(publish()).resolves.toEqual(
       expect.objectContaining({
@@ -244,7 +259,7 @@ describe(publishContentAction, () => {
       CONTENT_EDITOR_LOG.PUBLISH_REFUSED,
       expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.ARCHIVED }),
     );
-    expect(publishContentDocument).not.toHaveBeenCalled();
+    expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 
   it('refuses a document outside the section', async () => {
@@ -277,7 +292,7 @@ describe(publishContentAction, () => {
       expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.OWNER_ONLY }),
     );
     expect(isStoredAutomaticRedirect).not.toHaveBeenCalled();
-    expect(publishContentDocument).not.toHaveBeenCalled();
+    expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 
   it('refuses, and logs, publishing a redirect the site made', async () => {
@@ -294,17 +309,11 @@ describe(publishContentAction, () => {
       CONTENT_EDITOR_LOG.PUBLISH_REFUSED,
       expect.objectContaining({ reason: CONTENT_PUBLISH_REFUSAL.READ_ONLY }),
     );
-    expect(publishContentDocument).not.toHaveBeenCalled();
+    expect(publishContentDocuments).not.toHaveBeenCalled();
   });
 
   it('says who saved last when the revision has moved', async () => {
-    publishContentDocument.mockResolvedValueOnce(
-      errorResult({
-        revision: MOCK_NEXT_CONTENT_REVISION,
-        updatedAt: MOCK_STORED_AT,
-        updatedByName: MOCK_PERSON_NAME,
-      }),
-    );
+    publishContentDocuments.mockResolvedValueOnce(revisionMoved());
 
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
@@ -313,12 +322,13 @@ describe(publishContentAction, () => {
         revision: MOCK_NEXT_CONTENT_REVISION,
         savedAt: MOCK_STORED_AT.getTime(),
         savedBy: MOCK_PERSON_NAME,
+        documentId: MOCK_CONTENT_DOCUMENT_ID,
       },
     });
   });
 
   it('refuses when there is no draft to publish', async () => {
-    publishContentDocument.mockResolvedValueOnce(errorResult(undefined));
+    publishContentDocuments.mockResolvedValueOnce(errorResult([]));
 
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
@@ -328,7 +338,7 @@ describe(publishContentAction, () => {
   });
 
   it('logs a failed write and reports a server error', async () => {
-    publishContentDocument.mockRejectedValueOnce(new Error());
+    publishContentDocuments.mockRejectedValueOnce(new Error());
 
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SERVER_ERROR,

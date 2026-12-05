@@ -96,6 +96,12 @@ export const usePublishResult = ({
         toast.error({
           message: t('checkFailed', contentTypeNames(tModel, document._type)),
         });
+      } else if (
+        result &&
+        isOutcomeServerError(result) &&
+        'hasRedirectFailed' in result
+      ) {
+        toast.error({ message: t('redirectFailed') });
       } else if (refusal?.reason === CONTENT_PUBLISH_REFUSAL.SHARED_CHANGES) {
         showSharedChanges(refusal.sharedChanges);
       } else if (

@@ -163,6 +163,7 @@ describe(publishGuideAction, () => {
         { id: MOCK_SECTION_ID, revision: MOCK_SECTION_REVISION },
       ],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
   });
 
@@ -186,6 +187,7 @@ describe(publishGuideAction, () => {
       MOCK_TENANT_ID,
       [{ id: MOCK_TOP._id, revision: MOCK_CONTENT_REVISION }],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
   });
 
@@ -212,6 +214,7 @@ describe(publishGuideAction, () => {
       MOCK_TENANT_ID,
       [{ id: MOCK_TOP._id, revision: MOCK_CONTENT_REVISION }],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
   });
 
@@ -222,6 +225,7 @@ describe(publishGuideAction, () => {
       MOCK_TENANT_ID,
       [{ id: MOCK_TOP._id, revision: MOCK_CONTENT_REVISION }],
       MOCK_CONTEXT.membership.userId,
+      undefined,
     );
   });
 
