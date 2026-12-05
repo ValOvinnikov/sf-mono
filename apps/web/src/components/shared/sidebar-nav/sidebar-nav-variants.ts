@@ -42,10 +42,7 @@ export const sidebarNavVariants = tv({
       'focus-visible:ring-offset-2 focus-visible:ring-offset-ambient',
     ],
     toggleLabel: ['flex-1 truncate'],
-    chevron: [
-      'size-1.5 shrink-0 rotate-45 border-r-2 border-b-2 border-current',
-      'transition-transform duration-base ease-smooth',
-    ],
+    chevron: ['shrink-0 transition-transform duration-base ease-smooth'],
     // `p-4` matches the nav-menu and share-post popover panels so all three read as one system.
     panel: [
       'absolute inset-x-0 top-full',
@@ -55,7 +52,7 @@ export const sidebarNavVariants = tv({
   },
   variants: {
     open: {
-      true: { chevron: ['-rotate-135'] },
+      true: { chevron: ['rotate-180'] },
     },
   },
 });

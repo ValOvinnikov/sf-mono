@@ -9,6 +9,9 @@ import type { TStudioNav } from '@platform/utils/studio-nav-item/studio-nav-item
 export const tNavSections = makeEnTranslator('navSections');
 
 export const NO_PLAN_PAGE: TPlanPageAccess = {
+  look: false,
+  voice: false,
+  features: false,
   languages: false,
   email: false,
   leads: false,
@@ -36,13 +39,7 @@ export const CONFIGURATION_KEYS = [
   'email',
   'subscribers',
 ];
-export const ALWAYS_AVAILABLE_KEYS = [
-  'look',
-  'voice',
-  'features',
-  'domain',
-  'signIn',
-];
+export const ALWAYS_AVAILABLE_KEYS = ['domain', 'signIn'];
 
 export const translated = (keys: string[]) =>
   keys.map((key) => tNavSections(key));

@@ -2881,7 +2881,7 @@
     "title": "Usage",
     "description": "What your plan includes and how much is used.",
     "labels": {
-      "TAKEAWAYS": "AI takeaways this month",
+      "AI_ASSISTS": "AI assists this month",
       "EMAILS": "Emails sent this month",
       "SEATS": "Team seats",
       "LANGUAGES": "Additional languages",
@@ -2901,10 +2901,10 @@
       "plansLink": "See what each plan includes"
     },
     "notes": {
-      "TAKEAWAYS": {
+      "AI_ASSISTS": {
         "UNDER": "Resets on {date}",
         "NEAR": "{percent}% used — {left, number} left<separator>·</separator><reset>Resets on {date}</reset>",
-        "FULL": "All used. New posts get no takeaways until {date}."
+        "FULL": "All used. AI assists start again on {date}."
       },
       "EMAILS": {
         "UNDER": "Resets on {date}",

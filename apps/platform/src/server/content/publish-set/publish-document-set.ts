@@ -77,7 +77,12 @@ export const publishDocumentSet = async ({
   );
   if (refusal) return refusal;
 
-  const published = await publishListedDocuments(tenantId, userId, listed);
+  const published = await publishListedDocuments({
+    tenantId,
+    userId,
+    rootId: set.root.id,
+    listed,
+  });
   if (!published.ok) return published.error;
 
   const documents = published.data;

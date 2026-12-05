@@ -2,6 +2,9 @@ import { CAPABILITY } from '@shinefold/config';
 import type { TTenantEntitlements } from '@shinefold/db/utils/resolve-tenant-entitlements/resolve-tenant-entitlements';
 
 export type TPlanPageAccess = {
+  look: boolean;
+  voice: boolean;
+  features: boolean;
   languages: boolean;
   email: boolean;
   leads: boolean;
@@ -13,6 +16,9 @@ export type TPlanPageAccess = {
 export type TPlanPage = keyof TPlanPageAccess;
 
 export const EVERY_PLAN_PAGE: TPlanPageAccess = {
+  look: true,
+  voice: true,
+  features: true,
   languages: true,
   email: true,
   leads: true,
@@ -36,6 +42,9 @@ export const entitlementPageAccess = ({
   TTenantEntitlements,
   'capabilities' | 'localeLimit' | 'seats'
 >): TPlanPageAccess => ({
+  look: true,
+  voice: true,
+  features: true,
   languages: localeLimit > 1,
   email: EMAIL_SENDING_CAPABILITIES.some((capability) =>
     capabilities.includes(capability),

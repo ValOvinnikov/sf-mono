@@ -37,7 +37,7 @@ vi.mock('@platform/utils/env/env');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: { getContentDocument: vi.fn() },
-    takeawayGenerations: { countTakeawayGenerationsThisMonth: vi.fn() },
+    aiAssists: { countAiAssistsThisMonth: vi.fn() },
   },
 }));
 
@@ -45,14 +45,12 @@ const writeFaker = createMockFaker(8501);
 const MOCK_CONTEXT = mockEditorMembershipContext(
   mockReadyTenant({ id: MOCK_TENANT_ID }),
 );
-const { takeawaysPerMonth } = MOCK_CONTEXT.tenant.entitlements;
+const { aiAssistsPerMonth } = MOCK_CONTEXT.tenant.entitlements;
 const MOCK_FUTURE = writeFaker.date.future().toISOString();
 const MOCK_FAILURE = new Error(writeFaker.lorem.words(3));
 const REGENERATE_URL = new URL(POST_SUMMARY_REGENERATE_PATH, MOCK_WEB_APP_URL);
 const { getContentDocument } = vi.mocked(queries.contentDocuments);
-const { countTakeawayGenerationsThisMonth } = vi.mocked(
-  queries.takeawayGenerations,
-);
+const { countAiAssistsThisMonth } = vi.mocked(queries.aiAssists);
 const fetchMock = vi.fn<typeof fetch>();
 
 const storePublished = (published = mockPostDocument()) =>
@@ -71,7 +69,7 @@ const writeAgain = (tenantId = MOCK_TENANT_ID) =>
 describe(writePostSummaryAgainAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
-    countTakeawayGenerationsThisMonth.mockResolvedValue(0);
+    countAiAssistsThisMonth.mockResolvedValue(0);
     storePublished();
     stubWebRevalidateFetch(fetchMock);
   });
@@ -123,7 +121,7 @@ describe(writePostSummaryAgainAction, () => {
   });
 
   it('refuses once the month’s allowance is used, without calling the web app', async () => {
-    countTakeawayGenerationsThisMonth.mockResolvedValue(takeawaysPerMonth);
+    countAiAssistsThisMonth.mockResolvedValue(aiAssistsPerMonth);
 
     await expect(writeAgain()).resolves.toEqual({
       outcome: ACTION_OUTCOME.REFUSED,
@@ -133,9 +131,9 @@ describe(writePostSummaryAgainAction, () => {
   });
 
   it('refuses with the allowance reason when the web app refuses the last claim', async () => {
-    countTakeawayGenerationsThisMonth
+    countAiAssistsThisMonth
       .mockResolvedValueOnce(0)
-      .mockResolvedValueOnce(takeawaysPerMonth);
+      .mockResolvedValueOnce(aiAssistsPerMonth);
     answerWith(HTTP_STATUS.FORBIDDEN);
 
     await expect(writeAgain()).resolves.toEqual({

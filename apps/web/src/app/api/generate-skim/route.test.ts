@@ -29,8 +29,8 @@ const {
   getHostTenantSanityContextMock,
   getHostTenantWriteContextMock,
   getPlatformSanityWriteContextMock,
-  claimTakeawayGenerationMock,
-  releaseTakeawayGenerationMock,
+  claimAiAssistsMock,
+  releaseAiAssistsMock,
   envMock,
   MOCK_SKIM_MODEL,
 } = vi.hoisted(() => ({
@@ -40,8 +40,8 @@ const {
   getHostTenantSanityContextMock: vi.fn(),
   getHostTenantWriteContextMock: vi.fn(),
   getPlatformSanityWriteContextMock: vi.fn(),
-  claimTakeawayGenerationMock: vi.fn(),
-  releaseTakeawayGenerationMock: vi.fn(),
+  claimAiAssistsMock: vi.fn(),
+  releaseAiAssistsMock: vi.fn(),
   envMock: {} as {
     SANITY_GENERATE_SECRET?: string;
     ANTHROPIC_API_KEY?: string;
@@ -51,9 +51,9 @@ const {
 
 vi.mock('@shinefold/db', () => ({
   queries: {
-    takeawayGenerations: {
-      claimTakeawayGeneration: claimTakeawayGenerationMock,
-      releaseTakeawayGeneration: releaseTakeawayGenerationMock,
+    aiAssists: {
+      claimAiAssists: claimAiAssistsMock,
+      releaseAiAssists: releaseAiAssistsMock,
     },
   },
 }));
@@ -115,7 +115,14 @@ const MOCK_OVERLONG_SUMMARY_BLOCKS = [
   },
 ];
 const MOCK_ERROR = new Error(faker.lorem.sentence());
-const MOCK_CLAIM = { tenantId: MOCK_TENANT_ID, month: '2026-11-01' };
+const BODY_READ_FAILS = 'the post body cannot be read';
+const GENERATION_FAILS = 'generation fails';
+
+const MOCK_CLAIM = {
+  tenantId: MOCK_TENANT_ID,
+  month: '2026-11-01',
+  assists: 1,
+};
 
 const buildCredentials = () => ({
   projectId: faker.string.alphanumeric(8),
@@ -168,10 +175,10 @@ describe(POST, () => {
       tenantId: undefined,
       isActive: true,
     });
-    claimTakeawayGenerationMock.mockReset();
-    claimTakeawayGenerationMock.mockResolvedValue(MOCK_CLAIM);
-    releaseTakeawayGenerationMock.mockReset();
-    releaseTakeawayGenerationMock.mockResolvedValue(undefined);
+    claimAiAssistsMock.mockReset();
+    claimAiAssistsMock.mockResolvedValue(MOCK_CLAIM);
+    releaseAiAssistsMock.mockReset();
+    releaseAiAssistsMock.mockResolvedValue(undefined);
     getPlatformSanityWriteContextMock.mockReset();
     getPlatformSanityWriteContextMock.mockReturnValue(
       MOCK_PLATFORM_CREDENTIALS,
@@ -216,7 +223,7 @@ describe(POST, () => {
 
     expect(response.status).toBe(HTTP_STATUS.OK);
     expect(json).toEqual({ ok: true, count: MOCK_SUMMARY_BLOCKS.length });
-    expect(claimTakeawayGenerationMock).not.toHaveBeenCalled();
+    expect(claimAiAssistsMock).not.toHaveBeenCalled();
     expect(getPublishedPostBodyMock).toHaveBeenCalledWith(
       MOCK_POST_ID,
       MOCK_PLATFORM_CREDENTIALS,
@@ -262,7 +269,7 @@ describe(POST, () => {
     const response = await POST(postRequest());
 
     expect(response.status).toBe(HTTP_STATUS.OK);
-    expect(claimTakeawayGenerationMock).toHaveBeenCalledWith(MOCK_TENANT_ID);
+    expect(claimAiAssistsMock).toHaveBeenCalledWith(MOCK_TENANT_ID, 1);
     expect(saveSkimDraftMock).toHaveBeenCalledWith(
       MOCK_SAVED_DRAFT,
       MOCK_WRITE_CREDENTIALS,
@@ -294,7 +301,7 @@ describe(POST, () => {
     const response = await POST(postRequest());
 
     expect(response.status).toBe(HTTP_STATUS.NOT_FOUND);
-    expect(claimTakeawayGenerationMock).not.toHaveBeenCalled();
+    expect(claimAiAssistsMock).not.toHaveBeenCalled();
     expect(getPublishedPostBodyMock).not.toHaveBeenCalled();
     expect(logger.error).not.toHaveBeenCalled();
   });
@@ -391,7 +398,7 @@ describe(POST, () => {
     });
 
     it('refuses a used allowance like an inactive tenant, without generating', async () => {
-      claimTakeawayGenerationMock.mockResolvedValue(null);
+      claimAiAssistsMock.mockResolvedValue(null);
 
       const response = await POST(postRequest());
 
@@ -404,7 +411,7 @@ describe(POST, () => {
     });
 
     it('answers unavailable and logs it when the claim cannot be made', async () => {
-      claimTakeawayGenerationMock.mockRejectedValue(MOCK_ERROR);
+      claimAiAssistsMock.mockRejectedValue(MOCK_ERROR);
 
       const response = await POST(postRequest());
 
@@ -423,26 +430,49 @@ describe(POST, () => {
     it('keeps the claim when the summary is saved', async () => {
       await POST(postRequest());
 
-      expect(releaseTakeawayGenerationMock).not.toHaveBeenCalled();
-    });
-
-    it('gives the claim back when the post body cannot be read', async () => {
-      getPublishedPostBodyMock.mockResolvedValue(errorResult(MOCK_ERROR));
-
-      await POST(postRequest());
-
-      expect(releaseTakeawayGenerationMock).toHaveBeenCalledWith(MOCK_CLAIM);
+      expect(releaseAiAssistsMock).not.toHaveBeenCalled();
     });
 
     it.each([
       [
-        'the post body cannot be read',
+        BODY_READ_FAILS,
+        () =>
+          getPublishedPostBodyMock.mockResolvedValue(errorResult(MOCK_ERROR)),
+      ],
+      [
+        GENERATION_FAILS,
+        () => generateTakeawaysMock.mockRejectedValue(MOCK_ERROR),
+      ],
+    ])('gives the claim back when %s', async (_case, fail) => {
+      fail();
+
+      await POST(postRequest());
+
+      expect(releaseAiAssistsMock).toHaveBeenCalledWith(MOCK_CLAIM);
+    });
+
+    it('logs a failed claim release and still answers the failure', async () => {
+      generateTakeawaysMock.mockRejectedValue(MOCK_ERROR);
+      releaseAiAssistsMock.mockRejectedValue(MOCK_ERROR);
+
+      const response = await POST(postRequest());
+
+      expect(response.status).toBe(HTTP_STATUS.UNPROCESSABLE_ENTITY);
+      expect(logger.error).toHaveBeenCalledWith(
+        GENERATE_SKIM_LOG.CLAIM_RELEASE_FAILED,
+        { postId: MOCK_POST_ID, tenantId: MOCK_TENANT_ID, error: MOCK_ERROR },
+      );
+    });
+
+    it.each([
+      [
+        BODY_READ_FAILS,
         GENERATE_SKIM_LOG.POST_BODY_FETCH_FAILED,
         () =>
           getPublishedPostBodyMock.mockResolvedValue(errorResult(MOCK_ERROR)),
       ],
       [
-        'generation fails',
+        GENERATION_FAILS,
         GENERATE_SKIM_LOG.GENERATION_FAILED,
         () => generateTakeawaysMock.mockRejectedValue(MOCK_ERROR),
       ],
@@ -476,31 +506,7 @@ describe(POST, () => {
 
         expect(response.status).toBe(HTTP_STATUS.UNPROCESSABLE_ENTITY);
         expect(saveSkimDraftMock).not.toHaveBeenCalled();
-        expect(releaseTakeawayGenerationMock).toHaveBeenCalledWith(MOCK_CLAIM);
-      });
-    });
-
-    describe('when generation fails', () => {
-      beforeEach(() => {
-        generateTakeawaysMock.mockRejectedValue(MOCK_ERROR);
-      });
-
-      it('gives the claim back', async () => {
-        await POST(postRequest());
-
-        expect(releaseTakeawayGenerationMock).toHaveBeenCalledWith(MOCK_CLAIM);
-      });
-
-      it('logs a failed claim release and still answers the failure', async () => {
-        releaseTakeawayGenerationMock.mockRejectedValue(MOCK_ERROR);
-
-        const response = await POST(postRequest());
-
-        expect(response.status).toBe(HTTP_STATUS.UNPROCESSABLE_ENTITY);
-        expect(logger.error).toHaveBeenCalledWith(
-          GENERATE_SKIM_LOG.CLAIM_RELEASE_FAILED,
-          { postId: MOCK_POST_ID, tenantId: MOCK_TENANT_ID, error: MOCK_ERROR },
-        );
+        expect(releaseAiAssistsMock).toHaveBeenCalledWith(MOCK_CLAIM);
       });
     });
   });
