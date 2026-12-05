@@ -12,6 +12,7 @@ import { desc, eq, sql } from 'drizzle-orm';
 export type TTrashedContentAsset = {
   id: string;
   filename: string;
+  sizeBytes: number;
   deletedAt: Date;
   deletedByName: TMaybeUndefined<string>;
 };
@@ -23,6 +24,7 @@ export async function listTrashedContentAssets(
     .select({
       id: contentAssets.id,
       filename: contentAssets.originalFilename,
+      sizeBytes: contentAssets.sizeBytes,
       deletedAt: sql<Date>`${contentAssets.deletedAt}`.mapWith(
         contentAssets.deletedAt,
       ),
