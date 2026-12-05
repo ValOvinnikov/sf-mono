@@ -2,6 +2,7 @@
 
 import { linkSummary } from '@platform/components/features/content-editor/fields/rich-text-field/components/links-provider/link-summary';
 import { useRichTextLinks } from '@platform/components/features/content-editor/fields/rich-text-field/components/links-provider/rich-text-links-provider';
+import { PORTABLE_TEXT_EVENT } from '@platform/constants/portable-text';
 import { useToast } from '@platform/context/toast-provider';
 import { savePastedRichTextLinksAction } from '@platform/server/content/save-pasted-rich-text-links-action';
 import { useEditor } from '@portabletext/editor';
@@ -13,8 +14,8 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useEffectEvent } from 'react';
 import { entries } from 'remeda';
 
+import { deserializeLinkedHtml } from './deserialize-linked-html';
 import {
-  deserializeLinkedHtml,
   hasPastedLinks,
   toLinkedBlocks,
   webAddressesOf,
@@ -26,18 +27,25 @@ export const useLinkPaste = () => {
   const toast = useToast();
   const { tenantId, rememberLink } = useRichTextLinks();
 
-  const saveAddresses = useEffectEvent(async (urls: string[]) => {
-    const result = await savePastedRichTextLinksAction({ tenantId, urls });
+  const saveAddresses = useEffectEvent(
+    async (urls: string[]): Promise<Record<string, string>> => {
+      const result = await savePastedRichTextLinksAction({
+        tenantId,
+        urls,
+      }).catch(() => undefined);
 
-    if (!isOutcomeSuccess(result)) {
-      toast.error({ message: t('saveFailed') });
-      return {};
-    }
-    for (const [url, linkId] of entries(result.linkIds)) {
-      rememberLink(linkSummary(linkId, { linkType: LINK_TYPE.EXTERNAL, url }));
-    }
-    return result.linkIds;
-  });
+      if (!result || !isOutcomeSuccess(result)) {
+        toast.error({ message: t('saveFailed') });
+        return {};
+      }
+      for (const [url, linkId] of entries(result.linkIds)) {
+        rememberLink(
+          linkSummary(linkId, { linkType: LINK_TYPE.EXTERNAL, url }),
+        );
+      }
+      return result.linkIds;
+    },
+  );
 
   useEffect(
     () =>
@@ -55,7 +63,7 @@ export const useLinkPaste = () => {
           actions: [
             ({ snapshot, event }, { blocks, addresses }) => {
               const pasted = (linkIds: Record<string, string>) => ({
-                type: 'deserialization.success' as const,
+                type: PORTABLE_TEXT_EVENT.DESERIALIZATION_SUCCESS,
                 mimeType: event.mimeType,
                 data: toLinkedBlocks(snapshot, blocks, linkIds),
                 originEvent: event.originEvent,

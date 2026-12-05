@@ -359,42 +359,49 @@ describe(`<${RichTextField.name}/> links`, () => {
       });
     });
 
-    it('keeps both as links to their addresses, saved in one request', async () => {
-      const onChange = await pasteLinks(MOCK_ADDRESS, MOCK_SECOND_ADDRESS);
+    it.each([
+      {
+        kind: 'two addresses as two links',
+        hrefs: [MOCK_ADDRESS, MOCK_SECOND_ADDRESS],
+        linkIds: [MOCK_FIRST_LINK_ID, MOCK_SECOND_LINK_ID],
+        urls: [MOCK_ADDRESS, MOCK_SECOND_ADDRESS],
+      },
+      {
+        kind: 'a repeated address as one link',
+        hrefs: [MOCK_ADDRESS, MOCK_ADDRESS],
+        linkIds: [MOCK_FIRST_LINK_ID, MOCK_FIRST_LINK_ID],
+        urls: [MOCK_ADDRESS],
+      },
+      {
+        kind: 'an address padded with spaces as its trimmed address',
+        hrefs: [` ${MOCK_ADDRESS} `, MOCK_SECOND_ADDRESS],
+        linkIds: [MOCK_FIRST_LINK_ID, MOCK_SECOND_LINK_ID],
+        urls: [MOCK_ADDRESS, MOCK_SECOND_ADDRESS],
+      },
+    ])(
+      'keeps $kind, saved in one request',
+      async ({ hrefs: [firstHref = '', secondHref = ''], linkIds, urls }) => {
+        const onChange = await pasteLinks(firstHref, secondHref);
 
-      await waitFor(() => {
-        expect(lastMarkDefs(onChange)).toEqual([
-          expect.objectContaining(mockLinkRef(MOCK_FIRST_LINK_ID)),
-          expect.objectContaining(mockLinkRef(MOCK_SECOND_LINK_ID)),
-        ]);
-      });
-      expect(savePastedRichTextLinksAction).toHaveBeenCalledExactlyOnceWith(
-        expect.objectContaining({ urls: [MOCK_ADDRESS, MOCK_SECOND_ADDRESS] }),
-      );
-    });
+        await waitFor(() => {
+          expect(lastMarkDefs(onChange)).toEqual(
+            linkIds.map((linkId) =>
+              expect.objectContaining(mockLinkRef(linkId)),
+            ),
+          );
+        });
+        expect(savePastedRichTextLinksAction).toHaveBeenCalledExactlyOnceWith(
+          expect.objectContaining({ urls }),
+        );
+      },
+    );
 
     it('opens each pasted link at its own address from the link card', async () => {
       await pasteLinks(MOCK_ADDRESS, MOCK_SECOND_ADDRESS);
-      const linkedText = await screen.findByText(MOCK_SECOND_PASTED);
-      await userEvent.hover(linkedText);
-      const card = await screen.findByRole('dialog');
+      const card = await hoverLinkedText(undefined, MOCK_SECOND_PASTED);
       const open = within(card).getByRole('link', { name: openCopy });
 
       expect(open).toHaveAttribute('href', MOCK_SECOND_ADDRESS);
-    });
-
-    it('asks for one link when both point at the same address', async () => {
-      const onChange = await pasteLinks(MOCK_ADDRESS, MOCK_ADDRESS);
-
-      await waitFor(() => {
-        expect(lastMarkDefs(onChange)).toEqual([
-          expect.objectContaining(mockLinkRef(MOCK_FIRST_LINK_ID)),
-          expect.objectContaining(mockLinkRef(MOCK_FIRST_LINK_ID)),
-        ]);
-      });
-      expect(savePastedRichTextLinksAction).toHaveBeenCalledExactlyOnceWith(
-        expect.objectContaining({ urls: [MOCK_ADDRESS] }),
-      );
     });
 
     it('pastes an email or script link as plain text without its address', async () => {
@@ -409,17 +416,33 @@ describe(`<${RichTextField.name}/> links`, () => {
       expect(savePastedRichTextLinksAction).not.toHaveBeenCalled();
     });
 
-    it('pastes the text unlinked and says so when saving fails', async () => {
-      vi.mocked(savePastedRichTextLinksAction).mockResolvedValue(
-        toOutcome(ACTION_OUTCOME.SERVER_ERROR),
-      );
-      const onChange = await pasteLinks(MOCK_ADDRESS, MOCK_SECOND_ADDRESS);
-      const message = await screen.findByText(linkCopy.saveFailed);
+    it.each([
+      {
+        kind: 'the save fails',
+        arrange: () =>
+          vi
+            .mocked(savePastedRichTextLinksAction)
+            .mockResolvedValue(toOutcome(ACTION_OUTCOME.SERVER_ERROR)),
+      },
+      {
+        kind: 'the request is lost',
+        arrange: () =>
+          vi
+            .mocked(savePastedRichTextLinksAction)
+            .mockRejectedValue(new Error(faker.lorem.words(2))),
+      },
+    ])(
+      'pastes the text unlinked and says so when $kind',
+      async ({ arrange }) => {
+        arrange();
+        const onChange = await pasteLinks(MOCK_ADDRESS, MOCK_SECOND_ADDRESS);
+        const message = await screen.findByText(linkCopy.saveFailed);
 
-      await waitFor(() => {
-        expect(onChange).toHaveBeenLastCalledWith(unlinkedParagraph);
-      });
-      expect(message).toBeVisible();
-    });
+        await waitFor(() => {
+          expect(onChange).toHaveBeenLastCalledWith(unlinkedParagraph);
+        });
+        expect(message).toBeVisible();
+      },
+    );
   });
 });

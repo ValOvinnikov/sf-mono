@@ -8,7 +8,10 @@ import { logger } from '@platform/utils/logger/logger';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import { CONTENT_RULE } from '@shinefold/config/constants';
-import { validateContentDocument } from '@shinefold/config/content-model';
+import {
+  type TContentModelContext,
+  validateContentDocument,
+} from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
@@ -21,7 +24,7 @@ export type TLinkScope = {
   tenant: TPlatformTenant;
   userId: string;
   published: TContentDocument[];
-  context: Awaited<ReturnType<typeof buildContentModelContext>>;
+  context: TContentModelContext;
 };
 
 export const loadLinkScope = async (

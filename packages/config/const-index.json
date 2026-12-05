@@ -14642,6 +14642,14 @@
         "file": "apps/platform/src/constants/portable-text.ts"
       }
     ],
+    "deserialization.success": [
+      {
+        "ref": "PORTABLE_TEXT_EVENT.DESERIALIZATION_SUCCESS",
+        "scope": "app:platform",
+        "from": "@platform/constants/portable-text",
+        "file": "apps/platform/src/constants/portable-text.ts"
+      }
+    ],
     "heading": [
       {
         "ref": "POST_FIELD.HEADING",

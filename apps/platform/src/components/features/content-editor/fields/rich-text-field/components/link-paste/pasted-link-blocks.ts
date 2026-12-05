@@ -5,55 +5,21 @@ import type {
   PortableTextObject,
 } from '@portabletext/editor';
 import { isSpan, isTextBlock } from '@portabletext/editor/utils';
-import {
-  MEDIA_TYPE,
-  PORTABLE_TEXT_BLOCK_TYPE,
-} from '@shinefold/config/constants';
+import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
+import { hasUriScheme } from '@shinefold/config/content-model';
 import { linkReferenceField } from '@shinefold/config/content-model/fields';
 import { reference } from '@shinefold/config/starter-content/starter-fields';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { hasLength, isOneOf, isString } from '@shinefold/utils/primitives';
+import { hasLength, isString } from '@shinefold/utils/primitives';
 import { unique } from 'remeda';
-
-const WEB_PROTOCOLS = ['http:', 'https:'];
 
 const isPastedLink = (markDef: PortableTextObject) =>
   markDef._type === WEB_ADDRESS_LINK_DEFINITION.name;
 
-const webAddressOf = ({ href }: PortableTextObject) =>
-  isString(href) &&
-  URL.canParse(href) &&
-  isOneOf(WEB_PROTOCOLS, new URL(href).protocol)
-    ? href
-    : undefined;
+const webAddressOf = ({ href }: PortableTextObject) => {
+  const address = isString(href) ? href.trim() : undefined;
 
-// @portabletext/html keeps an <a> as an annotation only when the schema names one `link`, and otherwise appends its href to the text.
-export const deserializeLinkedHtml = (
-  snapshot: EditorSnapshot,
-  html: string,
-): TMaybeUndefined<PortableTextBlock[]> => {
-  const { context } = snapshot;
-  const converter = context.converters.find(
-    ({ mimeType }) => mimeType === MEDIA_TYPE.HTML,
-  );
-  const result = converter?.deserialize({
-    snapshot: {
-      ...snapshot,
-      context: {
-        ...context,
-        schema: {
-          ...context.schema,
-          annotations: [
-            ...context.schema.annotations,
-            WEB_ADDRESS_LINK_DEFINITION,
-          ],
-        },
-      },
-    },
-    event: { type: 'deserialize', data: html },
-  });
-
-  return result?.type === 'deserialization.success' ? result.data : undefined;
+  return address && hasUriScheme(address) ? address : undefined;
 };
 
 const pastedLinksOf = (
