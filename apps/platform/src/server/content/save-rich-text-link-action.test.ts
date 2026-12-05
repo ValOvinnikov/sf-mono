@@ -115,7 +115,7 @@ describe(saveRichTextLinkAction, () => {
       linkId: MOCK_NEW_DOCUMENT_ID,
     });
     expect(recordContentPublished).toHaveBeenCalledExactlyOnceWith(
-      MOCK_CONTEXT.tenant.id,
+      MOCK_LINK_EDITOR_CONTEXT.tenant.id,
       {
         rootId: MOCK_NEW_DOCUMENT_ID,
         documents: [expect.objectContaining({ id: MOCK_NEW_DOCUMENT_ID })],

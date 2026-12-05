@@ -17,11 +17,13 @@ import { LINK_TYPE } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { errorResult } from '@shinefold/utils';
 
+import { recordContentPublished } from './record-content-audit-event';
 import { savePastedRichTextLinksAction } from './save-pasted-rich-text-links-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./record-content-audit-event');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
@@ -60,7 +62,7 @@ describe(savePastedRichTextLinksAction, () => {
     );
   });
 
-  it('reuses a saved address and creates one link for a repeated new one', async () => {
+  it('reuses a saved address and creates and records one link for a repeated new one', async () => {
     const result = await savePasted([
       MOCK_LINK_URL,
       MOCK_NEW_ADDRESS,
@@ -83,6 +85,10 @@ describe(savePastedRichTextLinksAction, () => {
       }),
       undefined,
       MOCK_LINK_EDITOR_CONTEXT.membership.userId,
+    );
+    expect(recordContentPublished).toHaveBeenCalledExactlyOnceWith(
+      MOCK_LINK_EDITOR_CONTEXT.tenant.id,
+      expect.objectContaining({ rootId: MOCK_NEW_DOCUMENT_ID }),
     );
   });
 
