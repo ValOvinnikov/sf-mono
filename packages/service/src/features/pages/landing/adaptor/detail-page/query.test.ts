@@ -19,6 +19,7 @@ import {
 } from '@shinefold/service/testing/pages/template-layout/fixtures';
 import {
   mockRawHeadingBlock,
+  mockRawSeo,
   mockReference,
   mockSlug,
 } from '@shinefold/service/testing/shared/fixtures';
@@ -40,6 +41,7 @@ faker.seed(6015108);
 const { EN, NL, FR } = LOCALE_ISO_CODES;
 const MOCK_TEMPLATE_ID = faker.string.uuid();
 const MOCK_SUPPORTING_TEXT = faker.lorem.sentence();
+const MOCK_SEO_TEXT = faker.lorem.sentence();
 const MOCK_EN_HEADING = faker.lorem.words(2);
 const MOCK_NL_HEADING = faker.lorem.words(3);
 const MOCK_LEGACY_SLUG = mockSlug();
@@ -82,10 +84,24 @@ describe('landingPageQuery', () => {
   });
 
   it.each([
-    ['authored SEO', { ...mockRawLandingPage(), seo: null }],
-    ['heading block', { ...mockRawLandingPage(), headingBlock: null }],
-  ])('rejects a landing page with no %s', (_, raw) => {
-    expect(() => landingPageQuery.parse(raw)).toThrow();
+    ['no heading block or SEO', { headingBlock: null, seo: null }],
+    [
+      'a supporting text but no heading',
+      { headingBlock: { heading: null, supportingText: MOCK_SUPPORTING_TEXT } },
+    ],
+    [
+      'an SEO description but no meta title',
+      {
+        seo: {
+          ...mockRawSeo({ metaDescription: MOCK_SEO_TEXT }),
+          metaTitle: null,
+        },
+      },
+    ],
+  ])('parses a new draft with %s', (_, overrides) => {
+    const raw = mockRawLandingPage(overrides);
+
+    expect(() => landingPageQuery.parse(raw)).not.toThrow();
   });
 
   it('parses a landing page that has no translation group', () => {

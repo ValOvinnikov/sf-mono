@@ -4,9 +4,9 @@ import {
   PAGE_MODULES_EXPRESSION,
   TEMPLATE_HERO_EXPRESSION,
 } from '@shinefold/service/shared/expressions/module/page-modules';
-import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
+import { pageHeadingBlockDraftFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
 import { moduleContentAlignmentLeftCenterFragment } from '@shinefold/service/shared/fragments/module/module-content-alignment';
-import { seoFragment } from '@shinefold/service/shared/fragments/seo/seo';
+import { seoDraftFragment } from '@shinefold/service/shared/fragments/seo/seo';
 import { topicFragment } from '@shinefold/service/shared/fragments/topic/topic';
 import { translationsQuery } from '@shinefold/service/shared/localization/page-translations/translations';
 import type { TRawModule } from '@shinefold/service/shared/transformers/module/to-module';
@@ -22,14 +22,14 @@ export const topicPageQuery = q
     topic: sub.field('topic').deref().project(topicFragment).nullable(true),
     headingBlock: sub
       .field('headingBlock')
-      .project(pageHeadingBlockFragment)
-      .notNull(),
+      .project(pageHeadingBlockDraftFragment)
+      .nullable(true),
     ...moduleContentAlignmentLeftCenterFragment,
     hero: sub.raw<TMaybeNull<TRawModule<TPageTopicType>>>(
       TEMPLATE_HERO_EXPRESSION,
     ),
     modules: sub.raw<TRawModule<TPageTopicType>[]>(PAGE_MODULES_EXPRESSION),
-    seo: sub.field('seo').project(seoFragment).notNull(),
+    seo: sub.field('seo').project(seoDraftFragment).nullable(true),
     translations: translationsQuery,
   }))
   .nullable(true);

@@ -4,6 +4,7 @@ import {
   runQuery,
   type TTenantContentContext,
 } from '@shinefold/service/sanity/query/query';
+import { isDraftRead } from '@shinefold/service/shared/perspective/is-draft-read/is-draft-read';
 
 import { tagPageQuery } from './query';
 import { toTagDetailPage } from './transformer';
@@ -20,5 +21,5 @@ export async function getTagPageDocument(
   });
   if (!rawPage) return undefined;
 
-  return toTagDetailPage(rawPage);
+  return toTagDetailPage(rawPage, isDraftRead(tenant));
 }
