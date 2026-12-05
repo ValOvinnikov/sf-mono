@@ -15,7 +15,15 @@ export const resolveTenantPageAccess = async (
   } = context;
   const access = { ...pageAccess, billing: isOwner || isSuperAdmin };
   if (!canManage) {
-    return { ...access, leads: false, subscribers: false, team: false };
+    return {
+      ...access,
+      look: false,
+      voice: false,
+      features: false,
+      leads: false,
+      subscribers: false,
+      team: false,
+    };
   }
   const [leads, subscribers, team] = await Promise.all([
     access.leads || hasStoredLeads(id),

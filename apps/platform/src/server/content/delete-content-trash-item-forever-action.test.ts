@@ -5,7 +5,7 @@ import {
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import {
   MOCK_CONTENT_DOCUMENT_ID,
-  mockLinkDocument,
+  MOCK_LINK_TYPE_NAME,
 } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_TRASH_NOT_FOUND,
@@ -22,16 +22,19 @@ import {
   MOCK_TENANT_ID,
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
+import { AUDIT_ACTION } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';
 
 import { deleteContentTrashItemForeverAction } from './delete-content-trash-item-forever-action';
 import { deleteTrashedFiles } from './delete-trashed-files';
+import { recordContentAuditEvent } from './record-content-audit-event';
 
 vi.mock('@platform/utils/env/env');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
 vi.mock('./delete-trashed-files');
+vi.mock('./record-content-audit-event');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: { deleteContentDocumentForever: vi.fn() },
@@ -40,7 +43,6 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
-const MOCK_LINK = mockLinkDocument();
 const { deleteContentDocumentForever } = vi.mocked(queries.contentDocuments);
 const { deleteContentAssetForever } = vi.mocked(queries.contentAssets);
 
@@ -64,7 +66,7 @@ describe(deleteContentTrashItemForeverAction, () => {
       mockMembershipContext(MOCK_TENANT),
     );
     deleteContentDocumentForever.mockResolvedValue({
-      type: MOCK_LINK._type,
+      type: MOCK_LINK_TYPE_NAME,
     });
     deleteContentAssetForever.mockResolvedValue({
       fileUrl: MOCK_MEDIA_BLOB_URL,
@@ -80,6 +82,19 @@ describe(deleteContentTrashItemForeverAction, () => {
     );
     expect(deleteTrashedFiles).not.toHaveBeenCalled();
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
+  });
+
+  it('records deleting a document for good in the audit log', async () => {
+    await deleteDocumentForever();
+
+    expect(recordContentAuditEvent).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT_ID,
+      AUDIT_ACTION.CONTENT_DELETED_FOREVER,
+      {
+        documentId: MOCK_CONTENT_DOCUMENT_ID,
+        documentType: MOCK_LINK_TYPE_NAME,
+      },
+    );
   });
 
   it('refuses an editor without deleting', async () => {
@@ -99,6 +114,7 @@ describe(deleteContentTrashItemForeverAction, () => {
     await expect(deleteDocumentForever()).resolves.toEqual(
       MOCK_TRASH_NOT_FOUND,
     );
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
   });
 
   it('lets an operator delete an image for good with its file', async () => {
@@ -115,6 +131,7 @@ describe(deleteContentTrashItemForeverAction, () => {
     expect(deleteTrashedFiles).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, [
       MOCK_MEDIA_BLOB_URL,
     ]);
+    expect(recordContentAuditEvent).not.toHaveBeenCalled();
     expect(result).toEqual(MOCK_TRASH_SUCCESS);
   });
 

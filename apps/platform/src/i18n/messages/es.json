@@ -2880,7 +2880,7 @@
     "title": "Uso",
     "description": "Lo que incluye tu plan y cuánto se ha usado.",
     "labels": {
-      "TAKEAWAYS": "Resúmenes con IA este mes",
+      "AI_ASSISTS": "Asistencias de IA este mes",
       "EMAILS": "Correos enviados este mes",
       "SEATS": "Plazas del equipo",
       "LANGUAGES": "Idiomas adicionales",
@@ -2900,10 +2900,10 @@
       "plansLink": "Consulta lo que incluye cada plan"
     },
     "notes": {
-      "TAKEAWAYS": {
+      "AI_ASSISTS": {
         "UNDER": "Se reinicia el {date}",
         "NEAR": "{percent} % usado — quedan {left, number}<separator>·</separator><reset>Se reinicia el {date}</reset>",
-        "FULL": "Todo usado. Las nuevas entradas no tendrán resúmenes hasta el {date}."
+        "FULL": "Todo usado. Las asistencias de IA vuelven el {date}."
       },
       "EMAILS": {
         "UNDER": "Se reinicia el {date}",

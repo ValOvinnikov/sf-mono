@@ -41,10 +41,10 @@ const dropTag = () => '';
 const NEAR_PERCENT = 85;
 const LANGUAGES_HREF = adminRoutes.dashboardLanguages();
 const TEAM_HREF = adminRoutes.dashboardTeam();
-const TAKEAWAYS_LABEL = t(`labels.${USAGE_METER.TAKEAWAYS}`);
+const AI_ASSISTS_LABEL = t(`labels.${USAGE_METER.AI_ASSISTS}`);
 const SEATS_LABEL = t(`labels.${USAGE_METER.SEATS}`);
 const RESETS_ON_NOTE = t(
-  `notes.${USAGE_METER.TAKEAWAYS}.${USAGE_LEVEL.UNDER}`,
+  `notes.${USAGE_METER.AI_ASSISTS}.${USAGE_LEVEL.UNDER}`,
   {
     date: MOCK_USAGE_RESETS_ON,
   },
@@ -75,7 +75,7 @@ describe(`<${UsageCard.name}/>`, () => {
 
     it('shows the meter as used of allowance with the reset date', () => {
       const title = screen.getByRole('heading', { level: 2, name: t('title') });
-      const meter = screen.getByRole('meter', { name: TAKEAWAYS_LABEL });
+      const meter = screen.getByRole('meter', { name: AI_ASSISTS_LABEL });
       const usedCount = screen.getByText(String(MOCK_USAGE_USED));
       const note = screen.getByText(RESETS_ON_NOTE);
 
@@ -112,7 +112,7 @@ describe(`<${UsageCard.name}/>`, () => {
     await setup();
 
     const warning = screen.getByText(
-      markup(`notes.${USAGE_METER.TAKEAWAYS}.${USAGE_LEVEL.NEAR}`, {
+      markup(`notes.${USAGE_METER.AI_ASSISTS}.${USAGE_LEVEL.NEAR}`, {
         percent: NEAR_PERCENT,
         left: MOCK_USAGE_ALLOWANCE - MOCK_USAGE_NEAR_USED,
         date: MOCK_USAGE_RESETS_ON,
@@ -139,9 +139,9 @@ describe(`<${UsageCard.name}/>`, () => {
 
     await setup();
 
-    const meter = screen.getByRole('meter', { name: TAKEAWAYS_LABEL });
+    const meter = screen.getByRole('meter', { name: AI_ASSISTS_LABEL });
     const note = screen.getByText(
-      t(`notes.${USAGE_METER.TAKEAWAYS}.${USAGE_LEVEL.FULL}`, {
+      t(`notes.${USAGE_METER.AI_ASSISTS}.${USAGE_LEVEL.FULL}`, {
         date: MOCK_USAGE_RESETS_ON,
       }),
     );
@@ -201,12 +201,14 @@ describe(`<${UsageCard.name}/>`, () => {
     const seatsLabel = screen.getByText(SEATS_LABEL);
     const failed = screen.getByText(t('failed'));
     const seatsMeter = screen.queryByRole('meter', { name: SEATS_LABEL });
-    const takeawaysMeter = screen.getByRole('meter', { name: TAKEAWAYS_LABEL });
+    const aiAssistsMeter = screen.getByRole('meter', {
+      name: AI_ASSISTS_LABEL,
+    });
 
     expect(seatsLabel).toBeVisible();
     expect(failed).toBeVisible();
     expect(seatsMeter).not.toBeInTheDocument();
-    expect(takeawaysMeter).toBeVisible();
+    expect(aiAssistsMeter).toBeVisible();
   });
 
   it('links the languages row and marks a granted allowance', async () => {

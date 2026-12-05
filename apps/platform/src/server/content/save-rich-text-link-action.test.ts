@@ -22,11 +22,13 @@ import { reference } from '@shinefold/config/starter-content/starter-fields';
 import { queries } from '@shinefold/db';
 import { errorResult } from '@shinefold/utils';
 
+import { recordContentPublished } from './record-content-audit-event';
 import { saveRichTextLinkAction } from './save-rich-text-link-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./record-content-audit-event');
 vi.mock('@shinefold/db', () => ({
   queries: {
     contentDocuments: {
@@ -88,7 +90,7 @@ describe(saveRichTextLinkAction, () => {
     },
   );
 
-  it('creates and publishes a link named after the page when none exists', async () => {
+  it('creates, publishes and records a link named after the page when none exists', async () => {
     const result = await save(MOCK_PAGE_DESTINATION);
 
     expect(saveContentDocumentDraft).toHaveBeenCalledExactlyOnceWith(
@@ -112,6 +114,14 @@ describe(saveRichTextLinkAction, () => {
       outcome: ACTION_OUTCOME.SUCCESS,
       linkId: MOCK_NEW_DOCUMENT_ID,
     });
+    expect(recordContentPublished).toHaveBeenCalledExactlyOnceWith(
+      MOCK_CONTEXT.tenant.id,
+      {
+        rootId: MOCK_NEW_DOCUMENT_ID,
+        documents: [expect.objectContaining({ id: MOCK_NEW_DOCUMENT_ID })],
+        redirects: [],
+      },
+    );
   });
 
   it('refuses a malformed web address with the link type’s rule and writes nothing', async () => {
@@ -147,5 +157,6 @@ describe(saveRichTextLinkAction, () => {
       CONTENT_EDITOR_LOG.RICH_TEXT_LINK_SAVE_FAILED,
       expect.objectContaining({ documentId: MOCK_NEW_DOCUMENT_ID }),
     );
+    expect(recordContentPublished).not.toHaveBeenCalled();
   });
 });

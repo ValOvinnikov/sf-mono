@@ -1,9 +1,11 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { POST_FIELD } from '@platform/constants/post-editor';
+import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
 import messages from '@platform/i18n/messages/en.json';
 import type { TSaveContentDraft } from '@platform/server/content/save-content-draft-action';
 import { MOCK_SIGN_IN_EMAIL } from '@platform/testing/auth/fixtures';
 import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
+import { EDITOR_CONTENT_VIEWER } from '@platform/testing/content-editor/content-viewers';
 import {
   MOCK_POST_ADDRESS,
   mockPostDocument,
@@ -16,6 +18,7 @@ import {
 import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { screen, waitFor, within } from '@platform/testing/custom-render';
 import { ARCHIVED_NOTICE_ID } from '@platform/testing/render-in-settings-form';
+import type { TContentViewer } from '@platform/utils/content-permissions/content-permissions';
 import { DAY_MONTH_YEAR_SHORT_UTC } from '@platform/utils/date-format-options/date-format-options';
 import { formatDate } from '@platform/utils/format-date/format-date';
 import { formatLocalMoment } from '@platform/utils/format-local-moment/format-local-moment';
@@ -59,6 +62,7 @@ type TRenderCardOptions = {
   document?: TContentDocument;
   saveDraft?: TSaveContentDraft;
   setup?: Partial<TPostNewsletterSetup>;
+  viewer?: TContentViewer;
 };
 
 const renderCard = (
@@ -68,14 +72,20 @@ const renderCard = (
     document = mockPostDocument(),
     saveDraft,
     setup: overrides,
+    viewer = { canManage: true },
   }: TRenderCardOptions = {},
 ): TPostNewsletterSetup => {
   const setup = mockPostNewsletterSetup(status, overrides);
-  renderInContentDocumentForm(<NewsletterCard setup={setup} />, {
-    document,
-    readOnlyNoticeId,
-    saveDraft,
-  });
+  renderInContentDocumentForm(
+    <ContentViewerProvider value={viewer}>
+      <NewsletterCard setup={setup} />
+    </ContentViewerProvider>,
+    {
+      document,
+      readOnlyNoticeId,
+      saveDraft,
+    },
+  );
   return setup;
 };
 
@@ -254,6 +264,24 @@ describe(`<${NewsletterCard.name}/>`, () => {
     });
 
     expect(link).toHaveAttribute('href', adminRoutes.dashboardFeatures());
+  });
+
+  it('gives an editor no link to Features while the newsletter is off', async () => {
+    renderCard(
+      mockNewsletterPostSendStatus(
+        {
+          status: NEWSLETTER_SEND_STATUS.SKIPPED,
+          skipReason: NEWSLETTER_SKIP_REASON.NEWSLETTER_OFF,
+        },
+        { sendingOffCause: NEWSLETTER_SKIP_REASON.NEWSLETTER_OFF },
+      ),
+      { viewer: EDITOR_CONTENT_VIEWER },
+    );
+    await statusRegion();
+
+    const link = screen.queryByRole('link', { name: COPY.link.openFeatures });
+
+    expect(link).not.toBeInTheDocument();
   });
 
   it('says when the status could not be read', async () => {

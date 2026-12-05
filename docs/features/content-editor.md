@@ -703,7 +703,7 @@ and Publish as the standard view, laid out in two columns.
   (`read-post-summary-action.ts`: the draft's summary, its word count, the
   post as unpublished, scheduled or live from its published copy, and
   "{left} of {total} left this month" from
-  `countTakeawayGenerationsThisMonth` and `takeawaysPerMonth`). It says a
+  `countAiAssistsThisMonth` and `aiAssistsPerMonth`). It says a
   summary comes with the first publish, or at go-live for a post dated
   ahead; after the first publish of a live post with none it shows "Writing
   a summary…" and re-reads every 10 seconds, six times, then falls to "No

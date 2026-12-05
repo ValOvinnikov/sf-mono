@@ -91,8 +91,8 @@ const PLAN_COMPARISON_READERS: Record<
     hasCapabilities(plan, CAPABILITY.NEWSLETTER)
       ? SUBSCRIBER_BAND_CEILINGS[0]
       : false,
-  [PLAN_COMPARISON_ROW.TAKEAWAYS_PER_MONTH]: (plan) =>
-    PLAN_ENTITLEMENTS[plan].takeawaysPerMonth,
+  [PLAN_COMPARISON_ROW.AI_ASSISTS_PER_MONTH]: (plan) =>
+    PLAN_ENTITLEMENTS[plan].aiAssistsPerMonth,
   [PLAN_COMPARISON_ROW.IMAGE_STORAGE]: (plan) =>
     toStorageAmount(PLAN_ENTITLEMENTS[plan].mediaStorageBytes),
 };

@@ -2880,7 +2880,7 @@
     "title": "Nutzung",
     "description": "Was dein Tarif enthält und wie viel davon genutzt ist.",
     "labels": {
-      "TAKEAWAYS": "KI-Kernaussagen diesen Monat",
+      "AI_ASSISTS": "KI-Hilfen diesen Monat",
       "EMAILS": "Diesen Monat gesendete E-Mails",
       "SEATS": "Team-Plätze",
       "LANGUAGES": "Zusätzliche Sprachen",
@@ -2900,10 +2900,10 @@
       "plansLink": "Sieh dir an, was jeder Tarif enthält"
     },
     "notes": {
-      "TAKEAWAYS": {
+      "AI_ASSISTS": {
         "UNDER": "Wird am {date} zurückgesetzt",
         "NEAR": "{percent} % genutzt — noch {left, number}<separator>·</separator><reset>Wird am {date} zurückgesetzt</reset>",
-        "FULL": "Alles genutzt. Neue Beiträge erhalten bis zum {date} keine Kernaussagen."
+        "FULL": "Alles genutzt. KI-Hilfen gibt es wieder ab dem {date}."
       },
       "EMAILS": {
         "UNDER": "Wird am {date} zurückgesetzt",

@@ -2,6 +2,7 @@ import 'server-only';
 
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { changedElsewhereValues } from '@platform/server/content/changed-elsewhere-values';
+import { recordContentPublished } from '@platform/server/content/record-content-audit-event';
 import { revalidatePublished } from '@platform/server/content/revalidate-published';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { queries } from '@shinefold/db';
@@ -24,11 +25,19 @@ export const writeRefusal = (refusals: readonly TContentWriteRefusal[]) => {
     : refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
 };
 
-export const publishListedDocuments = async (
-  tenantId: string,
-  userId: string,
-  listed: readonly TPublishedSetDocument[],
-): Promise<
+type TListedDocumentsPublish = {
+  tenantId: string;
+  userId: string;
+  rootId: string;
+  listed: readonly TPublishedSetDocument[];
+};
+
+export const publishListedDocuments = async ({
+  tenantId,
+  userId,
+  rootId,
+  listed,
+}: TListedDocumentsPublish): Promise<
   TResult<TPublishedSetDocument[], ReturnType<typeof writeRefusal>>
 > => {
   const published = await queries.contentDocuments.publishContentDocuments(
@@ -38,9 +47,10 @@ export const publishListedDocuments = async (
   );
   if (!published.ok) return errorResult(writeRefusal(published.error));
 
-  const { documents } = published.data;
+  const { documents, redirects } = published.data;
   await Promise.all(
     documents.map((document) => revalidatePublished(tenantId, document)),
   );
+  await recordContentPublished(tenantId, { rootId, documents, redirects });
   return okResult(documents.map(({ id, revision }) => ({ id, revision })));
 };
