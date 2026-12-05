@@ -15,7 +15,7 @@ import { MOCK_PLACEHOLDER_IMAGES } from '@shinefold/config/testing/placeholder-i
 import {
   buildSeededSchema,
   MOCK_SEEDED_AT,
-} from '@shinefold/studio/testing/validate-seeded-document';
+} from '@shinefold/studio/testing/seeded-schema';
 import { collectReferenceIds } from '@shinefold/utils/sanity-document-id';
 
 vi.mock('sanity/structure');

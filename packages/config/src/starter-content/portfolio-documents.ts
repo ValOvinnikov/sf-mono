@@ -80,6 +80,7 @@ export function buildPortfolioDocuments({
         childPrefix: ids.PORTFOLIO_PROJECT_PREFIX,
       },
       section: work,
+      position: 0,
       pages: projects,
     }),
   ];

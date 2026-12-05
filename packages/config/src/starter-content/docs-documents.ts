@@ -54,6 +54,7 @@ export function buildDocsDocuments({
         childPrefix: ids.DOCS_GUIDE_PREFIX,
       },
       section: guides,
+      position: 0,
       pages,
       hasSectionNavigation: true,
     }),

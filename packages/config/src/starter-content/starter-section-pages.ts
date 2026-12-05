@@ -34,6 +34,7 @@ export function buildSectionPages({
   name,
   ids,
   section,
+  position,
   pages,
   hasSectionNavigation = false,
 }: {
@@ -41,6 +42,7 @@ export function buildSectionPages({
   name: string;
   ids: { page: string; list: string; childPrefix: string };
   section: TSectionCopy;
+  position: number;
   pages: readonly TContentPageCopy[];
   hasSectionNavigation?: boolean;
 }): TStarterDocumentUnion[] {
@@ -55,7 +57,7 @@ export function buildSectionPages({
     {
       _id: ids.page,
       _type: 'page_landing',
-      orderRank: sectionPageOrderRank(0),
+      orderRank: sectionPageOrderRank(position),
       ...pageFields(locale, STARTER_DOCUMENT_IDS.LANDING_TEMPLATE, section),
       slug: slug(section.slug),
       modules: [moduleSlot(ids.list, 'module_sectionPages')],
