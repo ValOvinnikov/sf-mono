@@ -1,5 +1,9 @@
 import { faker } from '@faker-js/faker';
-import { DATA_TABLE_PHONE_ROLE } from '@platform/constants/data-table';
+import {
+  DATA_TABLE_PHONE_ROLE,
+  DATA_TABLE_STACKING,
+} from '@platform/constants/data-table';
+import { HTML_TAG } from '@platform/constants/html-tag';
 import {
   PREVIEW_DEVICE,
   type TPreviewDevice,
@@ -8,6 +12,8 @@ import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
 import {
   boxOf,
   boxOfButton,
+  boxOfText,
+  elementAtCentreOf,
   isOnOneLine,
 } from '@platform/testing/parity/element-box';
 import { renderScreen } from '@platform/testing/parity/render-screen';
@@ -35,12 +41,18 @@ const MOCK_COLUMN = {
   ACTIONS: faker.string.alpha(8),
 };
 
-const PhoneRowTable = ({ hasTwoActions }: { hasTwoActions: boolean }) => (
+const MOCK_ROW_HREF = `#${faker.lorem.slug()}`;
+
+type TPhoneRowTableProps = { hasTwoActions: boolean; hasRowLink: boolean };
+
+const PhoneRowTable = ({ hasTwoActions, hasRowLink }: TPhoneRowTableProps) => (
   <DataTableShell
     items={[faker.string.uuid()]}
     emptyMessage={faker.lorem.sentence()}
     ariaLabel={faker.lorem.word()}
-    isStacked={true}
+    stacking={
+      hasRowLink ? DATA_TABLE_STACKING.LINKED_ROWS : DATA_TABLE_STACKING.ROWS
+    }
     columns={[
       {
         key: MOCK_COLUMN.TITLE,
@@ -72,7 +84,11 @@ const PhoneRowTable = ({ hasTwoActions }: { hasTwoActions: boolean }) => (
     renderRow={(id) => (
       <DataTableShell.Row key={id}>
         <DataTableShell.Cell column={MOCK_COLUMN.TITLE}>
-          <span>{MOCK_TITLE}</span>
+          {hasRowLink ? (
+            <a href={MOCK_ROW_HREF}>{MOCK_TITLE}</a>
+          ) : (
+            <span>{MOCK_TITLE}</span>
+          )}
         </DataTableShell.Cell>
         <DataTableShell.Cell column={MOCK_COLUMN.FIRST_DETAIL}>
           <span>{MOCK_FIRST_DETAIL}</span>
@@ -101,21 +117,18 @@ const PhoneRowTable = ({ hasTwoActions }: { hasTwoActions: boolean }) => (
   </DataTableShell>
 );
 
-type TRenderOptions = { hasTwoActions?: boolean; cardWidth?: string };
+type TRenderOptions = Partial<TPhoneRowTableProps> & { cardWidth?: string };
 
 const renderTable = (
   device: TPreviewDevice,
-  { hasTwoActions = false, cardWidth }: TRenderOptions = {},
+  { hasTwoActions = false, hasRowLink = false, cardWidth }: TRenderOptions = {},
 ) =>
   renderScreen(
     <div style={{ width: cardWidth }}>
-      <PhoneRowTable hasTwoActions={hasTwoActions} />
+      <PhoneRowTable hasTwoActions={hasTwoActions} hasRowLink={hasRowLink} />
     </div>,
     device,
   );
-
-const boxOfText = (text: string) =>
-  boxOf(page.getByText(text, { exact: true }));
 
 const expectPhoneRow = () => {
   const title = boxOfText(MOCK_TITLE);
@@ -151,6 +164,45 @@ describe(`<${DataTableShell.name}/> in a browser`, () => {
     expect(detail.top).toBeGreaterThanOrEqual(title.bottom);
     expect(pin.top).toBeGreaterThanOrEqual(detail.bottom);
     expect(isOnOneLine(pin, open)).toBe(true);
+  });
+
+  describe('with a row link on a phone', () => {
+    beforeEach(async () => {
+      await renderTable(PREVIEW_DEVICE.PHONE, {
+        hasRowLink: true,
+        hasTwoActions: true,
+      });
+    });
+
+    it('opens the link from a detail anywhere on the row', () => {
+      const tapped = elementAtCentreOf(boxOfText(MOCK_SECOND_DETAIL));
+      const rowLink = page.getByRole('link', { name: MOCK_TITLE }).element();
+
+      expect(tapped?.closest(HTML_TAG.ANCHOR)).toBe(rowLink);
+    });
+
+    it('leaves each button working on its own', () => {
+      const pin = page.getByRole('button', { name: MOCK_PIN }).element();
+
+      const tapped = elementAtCentreOf(pin.getBoundingClientRect());
+
+      expect(tapped?.closest(HTML_TAG.BUTTON)).toBe(pin);
+    });
+
+    it('keeps two buttons on the title line', () => {
+      const title = boxOfText(MOCK_TITLE);
+
+      expect(isOnOneLine(title, boxOfButton(MOCK_PIN))).toBe(true);
+      expect(isOnOneLine(title, boxOfButton(MOCK_OPEN))).toBe(true);
+    });
+  });
+
+  it('keeps the rest of a wide row outside its row link', async () => {
+    await renderTable(PREVIEW_DEVICE.DESKTOP, { hasRowLink: true });
+
+    const tapped = elementAtCentreOf(boxOfText(MOCK_SECOND_DETAIL));
+
+    expect(tapped?.closest(HTML_TAG.ANCHOR)).toBeNull();
   });
 
   it('takes the phone row when its card is narrow in a wide window', async () => {

@@ -32,3 +32,10 @@ export const GUIDE_SWITCH_FIELDS = [
 ] as const;
 
 export type TGuideSwitchField = (typeof GUIDE_SWITCH_FIELDS)[number];
+
+export const GUIDE_PUBLISH_HOLD = {
+  PROBLEMS: 'PROBLEMS',
+  SHARED_CHANGES: 'SHARED_CHANGES',
+} as const;
+
+export type TGuidePublishHold = TValueOf<typeof GUIDE_PUBLISH_HOLD>;

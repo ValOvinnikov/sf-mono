@@ -14,45 +14,46 @@ import type {
   TPublishSetMember,
 } from './publish-set-types';
 
-type TPublishSetGathering = {
-  tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
+type TPublishSetRoot = {
   root: TPublishSetDocument;
   members: readonly TSectionMember[];
-  memberTypes: readonly string[];
-  memberRevisions: Readonly<Record<string, number>>;
 };
 
-const readMemberDrafts = (
-  tenantId: string,
-  members: readonly TSectionMember[],
-) =>
-  queries.contentDocuments.getContentDocuments(
-    tenantId,
-    members.map(({ id }) => id),
-    CONTENT_COPY.DRAFT,
-  );
+type TPublishSetsGathering = {
+  tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
+  roots: readonly TPublishSetRoot[];
+  memberTypes: readonly string[];
+  memberRevisions?: Readonly<Record<string, number>>;
+};
 
-export const gatherPublishSet = async ({
+type TPublishSetGathering = Omit<TPublishSetsGathering, 'roots'> &
+  TPublishSetRoot;
+
+const loadPublishSetBuilder = async ({
   tenant,
-  root,
-  members,
+  roots,
   memberTypes,
-  memberRevisions,
-}: TPublishSetGathering): Promise<TPublishDocumentSet> => {
+  memberRevisions = {},
+}: TPublishSetsGathering) => {
+  const rootTypes = roots.map(({ root }) => root.document._type);
+  const memberIds = roots.flatMap(({ members }) => members.map(({ id }) => id));
   const [rows, drafts] = await Promise.all([
-    listContentRows(tenant.id, [root.document._type, ...memberTypes]),
-    readMemberDrafts(tenant.id, members),
+    listContentRows(tenant.id, [...new Set([...rootTypes, ...memberTypes])]),
+    queries.contentDocuments.getContentDocuments(
+      tenant.id,
+      [...new Set(memberIds)],
+      CONTENT_COPY.DRAFT,
+    ),
   ]);
   const rowById = indexBy(rows, ({ id }) => id);
   const draftById = indexBy(drafts, ({ document }) => document._id);
 
-  return {
+  return ({ root, members }: TPublishSetRoot): TPublishDocumentSet => ({
     root: { ...root, hasDraft: Boolean(rowById[root.id]?.hasDraft) },
     members: members.flatMap((member): TPublishSetMember[] => {
       const row = rowById[member.id];
       const draft = draftById[member.id];
       if (!row?.hasDraft || !draft) return [];
-
       return [
         {
           ...member,
@@ -63,5 +64,24 @@ export const gatherPublishSet = async ({
         },
       ];
     }),
-  };
+  });
+};
+
+export const gatherPublishSets = async (
+  gathering: TPublishSetsGathering,
+): Promise<TPublishDocumentSet[]> => {
+  const toSet = await loadPublishSetBuilder(gathering);
+  return gathering.roots.map((root) => toSet(root));
+};
+
+export const gatherPublishSet = async ({
+  root,
+  members,
+  ...gathering
+}: TPublishSetGathering): Promise<TPublishDocumentSet> => {
+  const toSet = await loadPublishSetBuilder({
+    ...gathering,
+    roots: [{ root, members }],
+  });
+  return toSet({ root, members });
 };

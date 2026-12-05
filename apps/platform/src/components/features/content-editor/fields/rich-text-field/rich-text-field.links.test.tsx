@@ -1,10 +1,13 @@
 import { faker } from '@faker-js/faker';
 import { RICH_TEXT_LINK_TEST_ID } from '@platform/constants/rich-text-link';
 import messages from '@platform/i18n/messages/en.json';
+import { listReferenceCandidatesAction } from '@platform/server/content/list-reference-candidates-action';
+import { listSavedLinksAction } from '@platform/server/content/list-saved-links-action';
 import { resolveRichTextLinksAction } from '@platform/server/content/resolve-rich-text-links-action';
 import type { TRichTextLink } from '@platform/server/content/rich-text-link-result';
 import { saveRichTextLinkAction } from '@platform/server/content/save-rich-text-link-action';
 import { MOCK_LINK_TITLE } from '@platform/testing/content-editor/fixtures';
+import { mockReferenceCandidate } from '@platform/testing/content-editor/reference-fixtures';
 import {
   hoverLinkedText,
   MOCK_LINKED_TEXT,
@@ -37,6 +40,11 @@ const MOCK_LINKED_PAGE = {
   address: `/${faker.lorem.slug()}`,
   isPublished: true,
 };
+const MOCK_PAGE_TITLE = faker.lorem.words(2);
+const MOCK_PAGE_ADDRESSES = [
+  `/${faker.lorem.slug()}`,
+  `/${faker.lorem.slug()}`,
+];
 const openCopy = new RegExp(`^${linkCopy.card.openDestination}`);
 
 await vi.hoisted(async () => {
@@ -220,6 +228,14 @@ describe(`<${RichTextField.name}/> links`, () => {
   });
 
   describe('with a linked text whose link was deleted', () => {
+    const openDialog = async () => {
+      const card = await hoverLinkedText();
+      const edit = within(card).getByRole('button', {
+        name: linkCopy.card.editLink,
+      });
+      await userEvent.click(edit);
+    };
+
     beforeEach(async () => {
       renderRichTextField({
         value: [mockLinkedTextBlock(MOCK_LINKED_TEXT, mockLinkRef())],
@@ -249,6 +265,45 @@ describe(`<${RichTextField.name}/> links`, () => {
       expect(open).not.toBeInTheDocument();
     });
 
+    describe('with its dialog open on the search', () => {
+      it('lists same-titled pages with each one’s path under the title', async () => {
+        vi.mocked(listReferenceCandidatesAction).mockResolvedValue({
+          isLoaded: true,
+          candidates: MOCK_PAGE_ADDRESSES.map((address) =>
+            mockReferenceCandidate({ title: MOCK_PAGE_TITLE, address }),
+          ),
+        });
+        await openDialog();
+        const options = await screen.findAllByRole('option');
+
+        expect(options.map(({ textContent }) => textContent)).toEqual(
+          MOCK_PAGE_ADDRESSES.map((address) =>
+            expect.stringContaining(`${MOCK_PAGE_TITLE}${address}`),
+          ),
+        );
+      });
+
+      it('lists a saved web-address link with its address', async () => {
+        vi.mocked(listSavedLinksAction).mockResolvedValue({
+          isLoaded: true,
+          links: [
+            mockRichTextLink(faker.string.uuid(), {
+              linkType: LINK_TYPE.EXTERNAL,
+              url: MOCK_ADDRESS,
+            }),
+          ],
+        });
+        await openDialog();
+        const savedTab = screen.getByRole('button', {
+          name: linkCopy.targets.SAVED,
+        });
+        await userEvent.click(savedTab);
+        const option = await screen.findByRole('option');
+
+        expect(option).toHaveTextContent(`${MOCK_LINK_TITLE}${MOCK_ADDRESS}`);
+      });
+    });
+
     describe('with its dialog open', () => {
       const saveAddress = async () => {
         const addressTab = screen.getByRole('button', {
@@ -265,13 +320,7 @@ describe(`<${RichTextField.name}/> links`, () => {
         return address;
       };
 
-      beforeEach(async () => {
-        const card = await hoverLinkedText();
-        const edit = within(card).getByRole('button', {
-          name: linkCopy.card.editLink,
-        });
-        await userEvent.click(edit);
-      });
+      beforeEach(openDialog);
 
       it('says the link it pointed to was deleted', async () => {
         const dialog = await screen.findByRole('dialog', {

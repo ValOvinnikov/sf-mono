@@ -18,7 +18,8 @@ import {
   sql,
 } from 'drizzle-orm';
 
-export type TContentDocumentPublishedCopy = {
+export type TContentDocumentTrashChange = {
+  type: string;
   published: TMaybeUndefined<TContentDocument>;
 };
 
@@ -35,7 +36,7 @@ export async function changeContentDocumentTrashState(
   tenantId: string,
   id: string,
   trashState: Pick<TContentDocumentRow, 'deletedAt' | 'deletedBy'>,
-): Promise<TMaybeUndefined<TContentDocumentPublishedCopy>> {
+): Promise<TMaybeUndefined<TContentDocumentTrashChange>> {
   const db = getDb();
   const isMovingToTrash = !isNull(trashState.deletedAt);
 
@@ -52,7 +53,10 @@ export async function changeContentDocumentTrashState(
             : isNotNull(contentDocuments.deletedAt),
         ),
       )
-      .returning({ published: contentDocuments.published }),
+      .returning({
+        type: contentDocuments.type,
+        published: contentDocuments.published,
+      }),
   );
   const raisedVersion = raisedContentVersionCte(
     tenantId,
@@ -66,8 +70,8 @@ export async function changeContentDocumentTrashState(
 
   const [row] = await db
     .with(changed, raisedVersion)
-    .select({ published: changed.published })
+    .select({ type: changed.type, published: changed.published })
     .from(changed);
 
-  return row && { published: row.published ?? undefined };
+  return row && { type: row.type, published: row.published ?? undefined };
 }

@@ -60,9 +60,8 @@ export const VoiceSectionBarActions = ({
       <span aria-hidden={true} className={divider()} />
       <IconSoloControl
         ariaLabel={name}
-        tooltip={name}
         icon={ICONS.UNFOLD}
-        isTooltipEndAligned={true}
+        tooltip={{ isEndAligned: true }}
         className={iconButton()}
         control={
           <BaseButton

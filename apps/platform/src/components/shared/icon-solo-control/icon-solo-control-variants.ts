@@ -1,5 +1,5 @@
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
-import { ICON_SOLO_SIZE } from '@platform/constants/icon';
+import { ICON_SOLO_LOOK } from '@platform/constants/icon';
 import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { tv } from '@platform/utils/tv/tv';
 
@@ -15,14 +15,24 @@ export const iconSoloControlVariants = tv({
     focusRingClasses(FOCUS_RING_GROUND.SURFACE),
   ],
   variants: {
-    size: {
-      [ICON_SOLO_SIZE.BAR]:
+    look: {
+      [ICON_SOLO_LOOK.TILE]: [],
+      [ICON_SOLO_LOOK.BAR]:
         'md:size-platform-control-compact lg:size-platform-control-compact',
-      [ICON_SOLO_SIZE.COMPACT]: [
+      [ICON_SOLO_LOOK.PLAIN]: [
+        'border-transparent bg-transparent hover:bg-transparent hover:text-platform-text',
+        'data-[pressed]:border-transparent data-[pressed]:bg-transparent data-[pressed]:hover:bg-transparent',
+      ],
+      [ICON_SOLO_LOOK.COMPACT]: [
         'relative size-6 rounded-full border-0 bg-transparent md:size-6 lg:size-6 pointer-coarse:size-6',
         "after:absolute after:-inset-2.5 after:content-['']",
         focusRingClasses(FOCUS_RING_GROUND.PILL_NEUTRAL),
       ],
+      [ICON_SOLO_LOOK.PLAIN_IN_STACKED_ROW]: [
+        '@max-3xl/data-table:border-transparent @max-3xl/data-table:bg-transparent @max-3xl/data-table:hover:bg-transparent @max-3xl/data-table:hover:text-platform-text',
+        '@max-3xl/data-table:data-[pressed]:border-transparent @max-3xl/data-table:data-[pressed]:bg-transparent @max-3xl/data-table:data-[pressed]:hover:bg-transparent',
+      ],
     },
   },
+  defaultVariants: { look: ICON_SOLO_LOOK.TILE },
 });

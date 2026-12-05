@@ -6,7 +6,10 @@ import {
   MoreActions,
   type TMoreActionsProps,
 } from '@platform/components/features/content-editor/more-actions';
-import { PublishAction } from '@platform/components/features/content-editor/publish-action';
+import {
+  PublishAction,
+  useHasDraft,
+} from '@platform/components/features/content-editor/publish-action';
 import { PublishReason } from '@platform/components/features/content-editor/publish-reason';
 import { useViewOnlySection } from '@platform/context/content-viewer-provider';
 import { isAutomaticRedirectDocument } from '@shinefold/config/content-model';
@@ -31,6 +34,7 @@ export const EditorHeaderActions = ({
   const isViewOnly = Boolean(useViewOnlySection(document._type));
   const untranslatedDescriptions = useUntranslatedDescriptions();
   const reasonId = useId();
+  const hasDraft = useHasDraft();
   const { root, status, language, more, desktopOnly } =
     editorHeaderActionsVariants();
 
@@ -40,7 +44,7 @@ export const EditorHeaderActions = ({
         <span className={status()}>
           <DraftSaveStatus />
           <span className={desktopOnly()}>
-            <PublishReason id={reasonId} />
+            <PublishReason id={reasonId} isShown={!hasDraft} />
           </span>
         </span>
       )}

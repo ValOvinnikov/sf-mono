@@ -1,10 +1,9 @@
 'use client';
 
-import { Button as BaseButton } from '@base-ui/react/button';
 import { Collapsible } from '@base-ui/react/collapsible';
 import { ParentMemberTitleContext } from '@platform/components/features/content-editor/fields/sortable-list-field/member-title-context';
 import { Button } from '@platform/components/shared/button';
-import { IconSoloControl } from '@platform/components/shared/icon-solo-control';
+import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
 import {
   SortableRowGrip,
   SortableRowMoves,
@@ -57,7 +56,6 @@ export const ListRow = ({
   children,
 }: TListRowProps) => {
   const t = useTranslations('sortableListField');
-  const closeLabel = t('closeItem', { title });
   const sortable = useSortableRow(key);
   const { rowRef, rowStyle, isPlaceholder, isHeld } = sortable;
   const { panelRef, editRef } = useListRowFocus(isOpen);
@@ -109,17 +107,11 @@ export const ListRow = ({
               {t(editKey)}
             </Button>
             {isOpen && (
-              <IconSoloControl
-                control={
-                  <BaseButton
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => onOpenChange(false)}
-                  />
-                }
-                ariaLabel={closeLabel}
-                tooltip={closeLabel}
+              <IconSoloButton
+                ariaLabel={t('closeItem', { title })}
+                disclosure={{ isExpanded: isOpen, controls: panelId }}
                 icon={ICONS.X}
+                onClick={() => onOpenChange(false)}
                 className={classes.closeButton()}
               />
             )}

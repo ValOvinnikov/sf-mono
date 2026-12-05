@@ -1,3 +1,5 @@
+import type { TValueOf } from '@shinefold/config/utils';
+
 export const ICON_TEST_ID = 'icon';
 
 export const ICON_SIZE = {
@@ -10,11 +12,6 @@ export const ICON_SIZE = {
   XL: 'XL',
   XXL: 'XXL',
   XXXL: 'XXXL',
-} as const;
-
-export const ICON_SOLO_SIZE = {
-  BAR: 'BAR',
-  COMPACT: 'COMPACT',
 } as const;
 
 export const ICON_STROKE_WIDTH = {
@@ -30,3 +27,13 @@ export const PLATFORM_ICONS = {
   LIST_BULLET: 'LIST_BULLET',
   LIST_NUMBERED: 'LIST_NUMBERED',
 } as const;
+
+export const ICON_SOLO_LOOK = {
+  TILE: 'TILE',
+  BAR: 'BAR',
+  PLAIN: 'PLAIN',
+  PLAIN_IN_STACKED_ROW: 'PLAIN_IN_STACKED_ROW',
+  COMPACT: 'COMPACT',
+} as const;
+
+export type TIconSoloLook = TValueOf<typeof ICON_SOLO_LOOK>;

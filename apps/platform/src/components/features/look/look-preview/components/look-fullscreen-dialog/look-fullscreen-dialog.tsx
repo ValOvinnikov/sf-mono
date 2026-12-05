@@ -6,7 +6,7 @@ import { IconSoloControl } from '@platform/components/shared/icon-solo-control';
 import { previewFrameVariants } from '@platform/components/shared/preview-frame/preview-frame-variants';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { DEVICE_FRAME_FIT } from '@platform/constants/device-frame';
-import { ICON_SOLO_SIZE } from '@platform/constants/icon';
+import { ICON_SOLO_LOOK } from '@platform/constants/icon';
 import { KEY } from '@platform/constants/keyboard';
 import { MEDIA_QUERY } from '@platform/constants/media-query';
 import {
@@ -110,10 +110,9 @@ export const LookFullscreenDialog = ({
               <IconSoloControl
                 control={<Dialog.Close />}
                 ariaLabel={t('close')}
-                tooltip={t('close')}
                 icon={ICONS.X}
-                isTooltipEndAligned={true}
-                size={ICON_SOLO_SIZE.BAR}
+                tooltip={{ isEndAligned: true }}
+                look={ICON_SOLO_LOOK.BAR}
               />
             </span>
           </div>

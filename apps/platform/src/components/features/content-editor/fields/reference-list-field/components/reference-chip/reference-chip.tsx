@@ -1,8 +1,7 @@
 'use client';
 
-import { Button } from '@base-ui/react/button';
-import { IconSoloControl } from '@platform/components/shared/icon-solo-control';
-import { ICON_SOLO_SIZE } from '@platform/constants/icon';
+import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
+import { ICON_SOLO_LOOK } from '@platform/constants/icon';
 import { ICONS } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
@@ -29,12 +28,11 @@ export const ReferenceChip = ({
     <li className={root()}>
       <span className={label()}>{title}</span>
       {isRemovable && (
-        <IconSoloControl
-          control={<Button onClick={onRemove} />}
+        <IconSoloButton
           icon={ICONS.X}
           ariaLabel={removeLabel}
-          tooltip={removeLabel}
-          size={ICON_SOLO_SIZE.COMPACT}
+          onClick={onRemove}
+          look={ICON_SOLO_LOOK.COMPACT}
         />
       )}
     </li>

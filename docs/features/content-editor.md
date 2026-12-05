@@ -283,8 +283,10 @@ rest of epic #8390.
   when it has rows, and on the right "Trash ({count})", counting deleted
   documents and images, then Previous and Next when there is more than one
   page.
-- Below 768px a row's title link and the "Trash ({count})" link take a 44px
-  tap area (`TextLink`'s `hasPhoneTapArea`) without changing how they look.
+- Below 768px the whole row is its title link (`DataTableShell`'s
+  `DATA_TABLE_STACKING.LINKED_ROWS`): a tap anywhere but ⋮ opens the document,
+  and ⋮ still opens its menu. The "Trash ({count})" link takes a 44px tap area
+  (`TextLink`'s `hasPhoneTapArea`) without changing how it looks.
 
 ## Trash
 
@@ -558,8 +560,46 @@ page's own language).
   check the move against the pages in the language of the page they act on
   (`loadAddedPageForest`), so a guide shown in another language builds and
   moves the same way.
-- Not built yet: Publish for the whole
-  guide, and the "no version yet" state for a language the guide has no
+- The header's actions end with "Publish {count} changes", a primary `LG`
+  button counting the guide's pages in the shown language that have a draft:
+  Draft or Changed in the Sidebar card, or saved or edited on this screen
+  (the top page and the chosen page alike, through `GuidePublishProvider`,
+  which `useGuidePageDraft` tells of each edit and save). At none it is
+  `isAriaDisabled` and described by `PublishReason`, "Nothing to publish",
+  before the language switcher. An archived site shows no button.
+- Pressing it flushes every open page draft's save, then calls
+  `publishGuideAction` (`server/content/publish-guide-action.ts`,
+  `requireContentEditor`, refusing an archived site with `ARCHIVED`) with the
+  revision of each counted page as the editor last saw or saved it. Of the
+  guide's changed pages (`changedGuidePages`, sidebar order) it takes those
+  sent; with none it refuses `NOTHING_TO_PUBLISH`. It gathers each page's
+  publish set as the page editor's Publish does (the page and each of its own
+  sections with a draft, `gatherPublishSets`), refuses `OWNER_ONLY` unless the
+  viewer may publish every document in them (`isPublishSetPermitted`), and
+  refuses `CHANGED_ELSEWHERE`, writing nothing, when a page moved past the
+  revision sent. Each set is then checked (`holdGuideSets`): one failing the
+  page publish's checks (`checkDocumentSet`: validation, the plan gate and
+  lookup rules), or with a changed section other pages use
+  (`findSharedChanges`), is held back. A check that cannot run answers the
+  check-failure server error and publishes nothing. The rest are published
+  together in one statement (`publishListedDocuments`), and the site is told
+  once per published document. The refusal log and failure catch are the page
+  publish's (`publish-set/publish-set-shell.ts`).
+- Success shows `toast.success` "{count} pages published." (none when every
+  page was held back) and refreshes the screen. Each held-back page stays a
+  draft and is listed under the header in a warning `Alert`, "{count} pages
+  were not published", as a link to its editor, keeping `?language=`:
+  "{title}: fix {count} things" for problems, "{title}: also changes {count}
+  other pages" for a shared section, which its own editor publishes through
+  the shared-change dialog. Two pages of the same guide sharing a changed
+  section hold each other back too: the dialog is where a shared change is
+  confirmed, never the guide's button. The list lives in
+  `GuidePublishProvider`, outside the view's key, so it survives the refresh,
+  and clears on the next publish. A publish also reloads the chosen page, so
+  its next save starts from the published revision.
+  A refusal of `NOTHING_TO_PUBLISH` shows `toast.info` "Nothing to publish";
+  anything else "Couldn't publish. Try again."
+- Not built yet: the "no version yet" state for a language the guide has no
   version in.
 
 ## The editor
@@ -1511,7 +1551,13 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   segmented control. Page or post searches the `link` type's
   `internalReference` targets with the reference pickers' candidate action;
   Saved link lists the site's published `link` documents
-  (`list-saved-links-action.ts`) and reuses the one picked. Saving a page or
+  (`list-saved-links-action.ts`) and reuses the one picked. Each result in
+  either list shows its title and, under it, the site path (`/about`) or a
+  saved web address in the mono style, cut in the middle as the link card
+  cuts it. A page or post result then shows its kind and status ("Landing
+  page · Published"); a saved link shows its kind alone. A page's path comes
+  from its draft slug, which the candidate action reads for every target type
+  in the one request the list makes on open. Saving a page or
   a web address calls `save-rich-text-link-action.ts`, which reuses a
   published link to the same page, or with the same default-language address
   and new-tab choice, and otherwise creates a `link` document named after the
