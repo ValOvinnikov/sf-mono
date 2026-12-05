@@ -40,11 +40,23 @@ const MOCK_PORTFOLIO_LAYER = buildGrowthLayer({
 const MOCK_LAYER_DOCUMENTS = MOCK_PORTFOLIO_LAYER?.documents ?? [];
 const MOCK_GROWTH_SLOTS =
   MOCK_PORTFOLIO_LAYER?.homeSlots.map(({ slot }) => slot) ?? [];
-const MOCK_HOME_TEMPLATE_ENTRY = mockContentDocumentEntry({
-  _id: ids.HOME_TEMPLATE,
-  _type: 'template_home',
+const MOCK_NL_HOME_ID = `${ids.HOME}.nl`;
+const MOCK_HOME_PAGE_ENTRY = mockContentDocumentEntry({
+  _id: ids.HOME,
+  _type: 'page_home',
+  language: LOCALE_ISO_CODES.EN,
   modules: MOCK_FREE_MODULES,
 });
+const MOCK_NL_HOME_PAGE_ENTRY = {
+  ...mockContentDocumentEntry({
+    ...MOCK_HOME_PAGE_ENTRY.document,
+    _id: MOCK_NL_HOME_ID,
+    language: LOCALE_ISO_CODES.NL,
+  }),
+  revision: 3,
+};
+const MOCK_HOME_PAGE_ENTRIES = [MOCK_HOME_PAGE_ENTRY, MOCK_NL_HOME_PAGE_ENTRY];
+const MOCK_SLOTTED_MODULES = [...MOCK_FREE_MODULES, ...MOCK_GROWTH_SLOTS];
 const MOCK_OTHER_ENTRY = buildLedgerEntry(
   'other-migration',
   MOCK_NOW.toISOString(),
@@ -61,18 +73,18 @@ describe(applyPostgresGrowthLayer, () => {
   };
 
   function storeHolds(
-    stored: Partial<
-      Record<'homeTemplate' | 'ledger', TMaybeUndefined<TContentDocumentEntry>>
-    > = {},
+    stored: {
+      homePages?: TContentDocumentEntry[];
+      ledger?: TMaybeUndefined<TContentDocumentEntry>;
+    } = {},
   ) {
-    const { homeTemplate, ledger } = {
-      homeTemplate: MOCK_HOME_TEMPLATE_ENTRY,
+    const { homePages, ledger } = {
+      homePages: MOCK_HOME_PAGE_ENTRIES,
       ledger: MOCK_OPEN_LEDGER_ENTRY,
       ...stored,
     };
-    deps.getDocument.mockImplementation((_tenantId, id) =>
-      Promise.resolve(id === ids.HOME_TEMPLATE ? homeTemplate : ledger),
-    );
+    deps.listDocuments.mockResolvedValue(homePages);
+    deps.getDocument.mockResolvedValue(ledger);
   }
 
   function applyFor(siteType: TStarterSiteType = SITE_TYPE.PORTFOLIO) {
@@ -97,6 +109,7 @@ describe(applyPostgresGrowthLayer, () => {
   beforeEach(() => {
     freezeClock();
     deps = {
+      listDocuments: vi.fn(),
       getDocument: vi.fn(),
       createDocumentIfMissing: vi.fn().mockResolvedValue(true),
       replaceDocumentAtRevision: vi.fn().mockResolvedValue(true),
@@ -115,11 +128,11 @@ describe(applyPostgresGrowthLayer, () => {
       await applyFor();
     });
 
-    it('reads the published home template and ledger', () => {
-      expect(deps.getDocument).toHaveBeenCalledWith(
+    it('reads the published home pages and ledger', () => {
+      expect(deps.listDocuments).toHaveBeenCalledWith(
         MOCK_TENANT_ID,
-        ids.HOME_TEMPLATE,
         CONTENT_COPY.PUBLISHED,
+        MOCK_HOME_PAGE_ENTRY.document._type,
       );
       expect(deps.getDocument).toHaveBeenCalledWith(
         MOCK_TENANT_ID,
@@ -140,15 +153,19 @@ describe(applyPostgresGrowthLayer, () => {
       );
     });
 
-    it('adds the home sections at the revision it read', () => {
-      expect(replacedDocument(ids.HOME_TEMPLATE)).toEqual([
-        MOCK_TENANT_ID,
-        {
-          ...MOCK_HOME_TEMPLATE_ENTRY.document,
-          modules: [...MOCK_FREE_MODULES, ...MOCK_GROWTH_SLOTS],
-        },
-        MOCK_HOME_TEMPLATE_ENTRY.revision,
-      ]);
+    it.each([MOCK_HOME_PAGE_ENTRY, MOCK_NL_HOME_PAGE_ENTRY])(
+      'adds the home sections to the home page $document._id at the revision it read',
+      ({ document, revision }) => {
+        expect(replacedDocument(document._id)).toEqual([
+          MOCK_TENANT_ID,
+          { ...document, modules: MOCK_SLOTTED_MODULES },
+          revision,
+        ]);
+      },
+    );
+
+    it('leaves the home template as it is', () => {
+      expect(replacedDocument(ids.HOME_TEMPLATE)).toBeUndefined();
     });
 
     it('appends the layer to the ledger at the revision it read', () => {
@@ -207,7 +224,7 @@ describe(applyPostgresGrowthLayer, () => {
     expect(deps.raiseContentVersion).not.toHaveBeenCalled();
   });
 
-  it('fails unrecorded when the home template changed after it was read', async () => {
+  it('fails unrecorded when a home page changed after it was read', async () => {
     deps.replaceDocumentAtRevision.mockResolvedValueOnce(false);
 
     await expect(applyFor()).rejects.toThrow();
@@ -216,45 +233,62 @@ describe(applyPostgresGrowthLayer, () => {
     expect(deps.raiseContentVersion).not.toHaveBeenCalled();
   });
 
-  it('adds the home sections at the new revision on the retry after a conflict', async () => {
-    const changedHomeTemplate = { ...MOCK_HOME_TEMPLATE_ENTRY, revision: 2 };
+  it("keeps the owner's change on the retry after a conflict", async () => {
+    const ownerModule = mockKeyedReference(MOCK_NL_HOME_ID);
+    const changedHomePage = {
+      ...mockContentDocumentEntry({
+        ...MOCK_HOME_PAGE_ENTRY.document,
+        modules: [...MOCK_FREE_MODULES, ownerModule],
+      }),
+      revision: 2,
+    };
     deps.replaceDocumentAtRevision.mockResolvedValueOnce(false);
     await expect(applyFor()).rejects.toThrow();
-    storeHolds({ homeTemplate: changedHomeTemplate });
+    storeHolds({ homePages: [changedHomePage, MOCK_NL_HOME_PAGE_ENTRY] });
 
     await applyFor();
 
-    expect(deps.replaceDocumentAtRevision.mock.calls.at(-2)?.[2]).toBe(
-      changedHomeTemplate.revision,
-    );
+    expect(deps.replaceDocumentAtRevision.mock.calls.at(-3)).toEqual([
+      MOCK_TENANT_ID,
+      {
+        ...changedHomePage.document,
+        modules: [...MOCK_FREE_MODULES, ...MOCK_GROWTH_SLOTS, ownerModule],
+      },
+      changedHomePage.revision,
+    ]);
   });
 
-  it('leaves the home template when it already holds every section', async () => {
+  it('leaves a home page that already holds every section', async () => {
     storeHolds({
-      homeTemplate: mockContentDocumentEntry({
-        ...MOCK_HOME_TEMPLATE_ENTRY.document,
-        modules: [...MOCK_FREE_MODULES, ...MOCK_GROWTH_SLOTS],
-      }),
+      homePages: [
+        mockContentDocumentEntry({
+          ...MOCK_HOME_PAGE_ENTRY.document,
+          modules: MOCK_SLOTTED_MODULES,
+        }),
+        MOCK_NL_HOME_PAGE_ENTRY,
+      ],
     });
 
     await applyFor();
 
-    expect(replacedDocument(ids.HOME_TEMPLATE)).toBeUndefined();
+    expect(replacedDocument(ids.HOME)).toBeUndefined();
+    expect(replacedDocument(MOCK_NL_HOME_ID)).toBeDefined();
   });
 
-  it('adds no home sections when the tenant has no home template', async () => {
-    storeHolds({ homeTemplate: undefined });
+  it('adds no home sections when the tenant has no home page', async () => {
+    storeHolds({ homePages: [] });
 
     await applyFor();
 
-    expect(replacedDocument(ids.HOME_TEMPLATE)).toBeUndefined();
-    expect(replacedDocument(MIGRATION_LEDGER_ID)).toBeDefined();
+    expect(deps.replaceDocumentAtRevision.mock.calls).toEqual([
+      [MOCK_TENANT_ID, expect.anything(), MOCK_OPEN_LEDGER_ENTRY.revision],
+    ]);
   });
 
   it('fails when the ledger changed after it was read', async () => {
-    deps.replaceDocumentAtRevision
-      .mockResolvedValueOnce(true)
-      .mockResolvedValueOnce(false);
+    deps.replaceDocumentAtRevision.mockImplementation((_tenantId, document) =>
+      Promise.resolve(document._id !== MIGRATION_LEDGER_ID),
+    );
 
     await expect(applyFor()).rejects.toThrow();
   });
@@ -276,7 +310,7 @@ describe(applyPostgresGrowthLayer, () => {
   it('writes nothing for a site type without a layer', async () => {
     await applyFor(SITE_TYPE.BLOG);
 
-    expect(deps.getDocument).not.toHaveBeenCalled();
+    expect(deps.listDocuments).not.toHaveBeenCalled();
     expect(deps.createDocumentIfMissing).not.toHaveBeenCalled();
   });
 });
