@@ -3,7 +3,10 @@ import {
   CONTENT_TRASH_REFUSAL,
 } from '@platform/constants/content-trash';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
+import {
+  MOCK_CONTENT_DOCUMENT_ID,
+  mockLinkDocument,
+} from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_TRASH_NOT_FOUND,
   MOCK_TRASH_SUCCESS,
@@ -37,6 +40,7 @@ vi.mock('@shinefold/db', () => ({
 }));
 
 const MOCK_TENANT = mockReadyTenant({ id: MOCK_TENANT_ID });
+const MOCK_LINK = mockLinkDocument();
 const { deleteContentDocumentForever } = vi.mocked(queries.contentDocuments);
 const { deleteContentAssetForever } = vi.mocked(queries.contentAssets);
 
@@ -59,7 +63,9 @@ describe(deleteContentTrashItemForeverAction, () => {
     vi.mocked(requireContentEditor).mockResolvedValue(
       mockMembershipContext(MOCK_TENANT),
     );
-    deleteContentDocumentForever.mockResolvedValue(true);
+    deleteContentDocumentForever.mockResolvedValue({
+      type: MOCK_LINK._type,
+    });
     deleteContentAssetForever.mockResolvedValue({
       fileUrl: MOCK_MEDIA_BLOB_URL,
     });
@@ -88,7 +94,7 @@ describe(deleteContentTrashItemForeverAction, () => {
   });
 
   it('refuses a document that is not in the trash', async () => {
-    deleteContentDocumentForever.mockResolvedValueOnce(false);
+    deleteContentDocumentForever.mockResolvedValueOnce(undefined);
 
     await expect(deleteDocumentForever()).resolves.toEqual(
       MOCK_TRASH_NOT_FOUND,

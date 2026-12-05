@@ -1,7 +1,7 @@
 import { ERROR_CODE, type TErrorCode } from '@shinefold/config/constants';
 import {
   changeContentDocumentTrashState,
-  type TContentDocumentPublishedCopy,
+  type TContentDocumentTrashChange,
 } from '@shinefold/db/queries/content-documents/content-document-trash';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
 
@@ -9,7 +9,7 @@ export async function moveContentDocumentToTrash(
   tenantId: string,
   id: string,
   userId: string,
-): Promise<TResult<TContentDocumentPublishedCopy, TErrorCode>> {
+): Promise<TResult<TContentDocumentTrashChange, TErrorCode>> {
   const moved = await changeContentDocumentTrashState(tenantId, id, {
     deletedAt: new Date(),
     deletedBy: userId,

@@ -40,7 +40,10 @@ describe(emptyContentTrashAction, () => {
       mockOperatorMembershipContext(MOCK_TENANT),
     );
     emptyContentTrash.mockResolvedValue(1);
-    emptyContentAssetTrash.mockResolvedValue([MOCK_MEDIA_BLOB_URL]);
+    emptyContentAssetTrash.mockResolvedValue({
+      count: 1,
+      fileUrls: [MOCK_MEDIA_BLOB_URL],
+    });
   });
 
   it('lets an operator empty documents and images with their files', async () => {
