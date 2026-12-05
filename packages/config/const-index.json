@@ -11166,6 +11166,20 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "footer": [
+      {
+        "ref": "CONTENT_SECTION.FOOTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      },
+      {
+        "ref": "SAMPLE_PART.FOOTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-part",
+        "file": "apps/platform/src/constants/sample-part.ts"
+      }
+    ],
     "trash": [
       {
         "ref": "CONTENT_SECTION.TRASH",
@@ -11840,12 +11854,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-permissions",
         "file": "apps/platform/src/constants/content-permissions.ts"
-      },
-      {
-        "ref": "CONTENT_EDITOR_VIEW.NAVIGATION",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-section-editors",
-        "file": "apps/platform/src/constants/content-section-editors.ts"
       }
     ],
     "FOOTER": [
@@ -12044,6 +12052,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/sample-content",
         "file": "apps/platform/src/constants/sample-content.ts"
+      }
+    ],
+    "LINK_SET": [
+      {
+        "ref": "CONTENT_EDITOR_VIEW.LINK_SET",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-section-editors",
+        "file": "apps/platform/src/constants/content-section-editors.ts"
       }
     ],
     "content_trash.move_failed": [
@@ -14152,6 +14168,22 @@
         "file": "apps/platform/src/constants/menu-items.ts"
       }
     ],
+    "SOCIAL": [
+      {
+        "ref": "MENU_ENTRY_LIST_SHAPE.SOCIAL",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
+    "FINE_PRINT": [
+      {
+        "ref": "MENU_ENTRY_LIST_SHAPE.FINE_PRINT",
+        "scope": "app:platform",
+        "from": "@platform/constants/menu-items",
+        "file": "apps/platform/src/constants/menu-items.ts"
+      }
+    ],
     "DESKTOP": [
       {
         "ref": "MENU_RADIO_GROUP_SIZE.DESKTOP",
@@ -15543,14 +15575,6 @@
     "header": [
       {
         "ref": "SAMPLE_PART.HEADER",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-part",
-        "file": "apps/platform/src/constants/sample-part.ts"
-      }
-    ],
-    "footer": [
-      {
-        "ref": "SAMPLE_PART.FOOTER",
         "scope": "app:platform",
         "from": "@platform/constants/sample-part",
         "file": "apps/platform/src/constants/sample-part.ts"

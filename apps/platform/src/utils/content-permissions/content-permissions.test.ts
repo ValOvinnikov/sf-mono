@@ -1,11 +1,11 @@
 import {
+  FOOTER_TYPE,
   NAVIGATION_TYPE,
   REDIRECT_TYPE,
   SITE_DETAILS_TYPE,
 } from '@platform/constants/content-editor';
 import {
   CONTENT_ACTION,
-  FOOTER_TYPE,
   OWNER_ONLY_SECTION,
   type TContentAction,
 } from '@platform/constants/content-permissions';

@@ -647,7 +647,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-editor` — `apps/platform/src/constants/content-editor.ts`
 
-- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `NAVIGATION`=`"navigation"`, `TRASH`=`"trash"`
+- **CONTENT_SECTION**: `PAGES`=`"pages"`, `POSTS`=`"posts"`, `MEDIA`=`"media"`, `MORE`=`"more"`, `TOPICS`=`"topics"`, `TAGS`=`"tags"`, `PEOPLE`=`"people"`, `REUSABLE_BLOCKS`=`"reusable-blocks"`, `LINKS`=`"links"`, `REDIRECTS`=`"redirects"`, `SITE_DETAILS`=`"site-details"`, `NAVIGATION`=`"navigation"`, `FOOTER`=`"footer"`, `TRASH`=`"trash"`
 - **CONTENT_DOCUMENT_STATUS**: `DRAFT`, `PUBLISHED`, `CHANGED`, `SCHEDULED`
 - **CONTENT_FIELD_KIND**: `CHOICE_DROPDOWN`, `CHOICE_RADIO`, `CHOICE_SEGMENTED`, `CHOICE_TILES`, `ARRAY_OF_REFERENCES`, `ARRAY_OF_MODULES`, `ARRAY_OF_OBJECTS`, `TABLE`, `CODE_LANGUAGE`, `HIGHLIGHTED_LINES`, `GROUP`
 - **CONTENT_FIELD_LOCK**: `NOT_ON_PLAN`, `FEATURE_OFF`
@@ -694,7 +694,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/content-section-editors` — `apps/platform/src/constants/content-section-editors.ts`
 
-- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`, `NAVIGATION`
+- **CONTENT_EDITOR_VIEW**: `STANDARD`, `PAGE`, `POST`, `LINK_SET`
 
 ### `@platform/constants/content-trash` — `apps/platform/src/constants/content-trash.ts`
 
@@ -923,7 +923,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/menu-items` — `apps/platform/src/constants/menu-items.ts`
 
 - **MENU_LINK_DESTINATION**: `SITE_PAGE`, `WEB_ADDRESS`, `DELETED_PAGE`, `NOT_SET`
-- **MENU_ENTRY_LIST_SHAPE**: `MENU`, `SUB_ITEMS`, `SINGLE`
+- **MENU_ENTRY_LIST_SHAPE**: `MENU`, `SUB_ITEMS`, `SINGLE`, `SOCIAL`, `FINE_PRINT`
 
 ### `@platform/constants/menu-radio-group` — `apps/platform/src/constants/menu-radio-group.ts`
 

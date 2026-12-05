@@ -29,11 +29,19 @@ describe(readMenuItems, () => {
     ).toEqual([
       {
         key: MOCK_MENU_ITEM_KEY,
+        type: MENU_ITEM_WITH_SUB_ITEMS_TYPE,
         linkId: MOCK_MENU_LINK_ID,
-        subItems: [{ key: MOCK_SUB_ITEM_KEY, linkId: MOCK_SUB_LINK_ID }],
+        subItems: [
+          {
+            key: MOCK_SUB_ITEM_KEY,
+            type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
+            linkId: MOCK_SUB_LINK_ID,
+          },
+        ],
       },
       {
         key: MOCK_MENU_ITEM_KEY,
+        type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
         linkId: MOCK_MENU_LINK_ID,
         subItems: undefined,
       },

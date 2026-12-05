@@ -15,27 +15,29 @@ import {
 } from '@platform/components/features/content-editor/fields/menu-links';
 import { ViewSplit } from '@platform/components/shared/view-split';
 import { useViewTabs } from '@platform/components/shared/view-tabs';
-import { NAVIGATION_PREVIEW_DOCUMENT_ID } from '@platform/constants/content-editor';
+import { HOME_PREVIEW_DOCUMENT_ID } from '@platform/constants/content-editor';
 import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
 import type { TMenuLinks } from '@platform/utils/menu-items/menu-link-row';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import type { TColorMode } from '@shinefold/config';
+import type { IWithChildren } from '@shinefold/config/react';
 
-import { NavigationEditorCards } from './components/navigation-editor-cards/navigation-editor-cards';
+import { linkSetCardsVariants } from './link-set-editor-view-variants';
 
-type TNavigationEditorViewProps = {
+type TLinkSetEditorViewProps = IWithChildren & {
   menuLinks: TMenuLinks;
   createLink: () => Promise<TNewContentDocumentResult>;
   inPlaceActions: TInPlaceDocumentActions;
   siteColorMode: TColorMode;
 };
 
-export const NavigationEditorView = ({
+export const LinkSetEditorView = ({
   menuLinks,
   createLink,
   inPlaceActions,
   siteColorMode,
-}: TNavigationEditorViewProps) => {
+  children,
+}: TLinkSetEditorViewProps) => {
   const {
     document,
     language,
@@ -53,11 +55,11 @@ export const NavigationEditorView = ({
       <MenuLinksContext value={menuLinksActions}>
         <ViewSplit
           tabs={tabs}
-          edit={<NavigationEditorCards />}
+          edit={<div className={linkSetCardsVariants()}>{children}</div>}
           preview={
             <ContentPreviewPane
               tenantId={tenantId}
-              documentId={NAVIGATION_PREVIEW_DOCUMENT_ID}
+              documentId={HOME_PREVIEW_DOCUMENT_ID}
               pageTitle={title}
               siteColorMode={siteColorMode}
               savedAt={savedAt}

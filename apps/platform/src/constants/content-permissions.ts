@@ -4,8 +4,6 @@ import { TEMPLATE_TYPE_PREFIX } from '@shinefold/config/constants';
 import { contentTypes } from '@shinefold/config/content-model';
 import type { TValueOf } from '@shinefold/config/utils';
 
-export const FOOTER_TYPE = 'settings_footer';
-
 export const OWNER_ONLY_SECTION = {
   TEMPLATES: 'TEMPLATES',
   NAVIGATION: 'NAVIGATION',
@@ -22,7 +20,8 @@ export const OWNER_ONLY_SECTION_TYPES = {
     .filter((name) => name.startsWith(TEMPLATE_TYPE_PREFIX)),
   [OWNER_ONLY_SECTION.NAVIGATION]:
     CONTENT_SECTION_EDITORS[CONTENT_SECTION.NAVIGATION].types,
-  [OWNER_ONLY_SECTION.FOOTER]: [FOOTER_TYPE],
+  [OWNER_ONLY_SECTION.FOOTER]:
+    CONTENT_SECTION_EDITORS[CONTENT_SECTION.FOOTER].types,
   [OWNER_ONLY_SECTION.REDIRECTS]:
     CONTENT_SECTION_EDITORS[CONTENT_SECTION.REDIRECTS].types,
   [OWNER_ONLY_SECTION.SITE_DETAILS]:

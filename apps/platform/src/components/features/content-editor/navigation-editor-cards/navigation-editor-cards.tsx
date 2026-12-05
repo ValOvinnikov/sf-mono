@@ -14,13 +14,11 @@ import {
 } from '@platform/utils/menu-items/navigation-fields';
 import { useTranslations } from 'next-intl';
 
-import { navigationEditorCardsVariants } from './navigation-editor-cards-variants';
-
 export const NavigationEditorCards = () => {
   const t = useTranslations('navigationEditor');
 
   return (
-    <div className={navigationEditorCardsVariants()}>
+    <>
       <Card>
         <Card.Header title={t('menu')} />
         <Card.Body>
@@ -48,6 +46,6 @@ export const NavigationEditorCards = () => {
           <ContentField path={[LANGUAGE_SWITCHER_FIELD]} />
         </Card.Body>
       </Card>
-    </div>
+    </>
   );
 };

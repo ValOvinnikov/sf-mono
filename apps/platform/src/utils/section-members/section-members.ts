@@ -1,5 +1,5 @@
-import { NAVIGATION_TYPE } from '@platform/constants/content-editor';
-import { menuLinkMembers } from '@platform/utils/menu-items/menu-link-members';
+import { LINK_SET_TYPES } from '@platform/constants/content-editor';
+import { linkSetMembers } from '@platform/utils/menu-items/menu-link-members';
 import {
   readReferenceId,
   readReferenceMembers,
@@ -10,7 +10,7 @@ import {
   type TContentPath,
 } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
-import { isPlainObject, isString } from '@shinefold/utils/primitives';
+import { isOneOf, isPlainObject, isString } from '@shinefold/utils/primitives';
 import { uniqueBy } from 'remeda';
 
 export type TSectionMember = { id: string; prefix: TContentPath };
@@ -41,8 +41,8 @@ export const sectionMembers = (
 export const publishSetMembers = (
   document: TContentDocument,
 ): TSectionMember[] =>
-  document._type === NAVIGATION_TYPE
-    ? menuLinkMembers(document)
+  isOneOf(LINK_SET_TYPES, document._type)
+    ? linkSetMembers(document)
     : sectionMembers(document);
 
 export const repointSections = (

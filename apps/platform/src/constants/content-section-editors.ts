@@ -1,7 +1,9 @@
 import {
   CONTENT_SECTION,
+  FOOTER_DOCUMENT_ID,
+  FOOTER_TYPE,
+  HOME_PREVIEW_DOCUMENT_ID,
   NAVIGATION_DOCUMENT_ID,
-  NAVIGATION_PREVIEW_DOCUMENT_ID,
   NAVIGATION_TYPE,
   REDIRECT_TYPE,
   SITE_DETAILS_DOCUMENT_ID,
@@ -19,7 +21,7 @@ export const CONTENT_EDITOR_VIEW = {
   STANDARD: 'STANDARD',
   PAGE: 'PAGE',
   POST: 'POST',
-  NAVIGATION: 'NAVIGATION',
+  LINK_SET: 'LINK_SET',
 } as const;
 
 type TContentEditorView = TValueOf<typeof CONTENT_EDITOR_VIEW>;
@@ -76,7 +78,12 @@ export const CONTENT_SECTION_EDITORS = {
   [CONTENT_SECTION.NAVIGATION]: {
     types: [NAVIGATION_TYPE],
     inPlaceTypes: [LINK_DOCUMENT_TYPE],
-    view: CONTENT_EDITOR_VIEW.NAVIGATION,
+    view: CONTENT_EDITOR_VIEW.LINK_SET,
+  },
+  [CONTENT_SECTION.FOOTER]: {
+    types: [FOOTER_TYPE],
+    inPlaceTypes: [LINK_DOCUMENT_TYPE],
+    view: CONTENT_EDITOR_VIEW.LINK_SET,
   },
 } as const satisfies Partial<Record<TContentSection, TContentSectionEditor>>;
 
@@ -91,7 +98,12 @@ export const SINGLETON_EDITORS = {
   [CONTENT_SECTION.NAVIGATION]: {
     documentId: NAVIGATION_DOCUMENT_ID,
     listSection: CONTENT_SECTION.NAVIGATION,
-    previewDocumentId: NAVIGATION_PREVIEW_DOCUMENT_ID,
+    previewDocumentId: HOME_PREVIEW_DOCUMENT_ID,
+  },
+  [CONTENT_SECTION.FOOTER]: {
+    documentId: FOOTER_DOCUMENT_ID,
+    listSection: CONTENT_SECTION.MORE,
+    previewDocumentId: HOME_PREVIEW_DOCUMENT_ID,
   },
 } as const satisfies Partial<
   Record<
@@ -105,6 +117,13 @@ export const SINGLETON_EDITORS = {
 >;
 
 export type TSingletonContentSection = keyof typeof SINGLETON_EDITORS;
+
+export const LINK_SET_SECTIONS = [
+  CONTENT_SECTION.NAVIGATION,
+  CONTENT_SECTION.FOOTER,
+] as const satisfies readonly TSingletonContentSection[];
+
+export type TLinkSetSection = (typeof LINK_SET_SECTIONS)[number];
 
 export const CONTENT_EDITOR_TYPES = flatMap(
   values(CONTENT_SECTION_EDITORS),

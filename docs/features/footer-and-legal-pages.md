@@ -26,7 +26,9 @@ code:
   - apps/web/src/app/api/legal-page/**
   - apps/worker/src/app/api/cookie-statement/**
   - apps/platform/src/server/cookie-statement/**
-epics: [3726, 4995, 6505]
+  - apps/platform/src/components/features/content-editor/footer-editor-cards/**
+  - apps/platform/src/components/features/content-editor/fields/menu-links/**
+epics: [3726, 4995, 6505, 8390]
 ---
 
 # Footer and legal pages
@@ -41,6 +43,7 @@ The site footer closes every page with a brand column (the Look logo, an about l
 - **Public site, legal pages:** `/privacy` and `/legal` (hubs), `/privacy/[slug]` and `/legal/[slug]` (documents), `/legal/cookie-statement` (the cookie statement), and `/api/legal-page/[kind]`, which redirects to the published document of that kind in the tenant's default language. All five page routes are in the sitemap and follow the language switch.
 - **Studio:** Privacy Index Page and Legal Index Page (one per language, with their templates), Privacy Page and Legal Page (`page_privacyDocument`, `page_legalDocument`) and Cookie Statement (`page_cookieStatement`).
 - **Studio, footer:** Settings → Footer, the `settings_footer` singleton — Social Links, Groups, About, Address, Copyright name, Fine Print, Show language switcher, Show RSS feed. The copyright line shows Copyright name, or the brand name when it is blank; the Big wordmark always shows the brand name. The brand name is set on Look's Brand card, or is the tenant name when that is blank (./look.md).
+- **Platform, footer:** on a Postgres site, Content → More → Footer (`/dashboard/content/footer`, `/tenants/{tenantId}/content/footer`) edits the `settings_footer` singleton: link groups, social profiles, small print, about, address, copyright name and the two switches, with each link edited in place and published with the footer — see ./content-editor.md § Footer. Owner-only, as Navigation is.
 - **Platform:** Look › Footer sets Footer layout (Columns default · Centred · Compact · Big wordmark), Background (Plain · Shaded · Brand tint default · Ink) and Surface (Full width default · Card), all Growth-only, plus the Cookie settings button (./consent-and-analytics.md). Look also picks the switcher style and the theme tokens.
 
 ## Data
@@ -62,7 +65,7 @@ The site footer closes every page with a brand column (the Look logo, an about l
 
 ## Configuration
 
-- **Editors** manage social profiles, link groups, the about line, the address, the copyright name, the fine-print links, the switcher toggle and the RSS toggle in Studio; a profile's destination is edited on its `link` document (./links.md).
+- **Editors** manage social profiles, link groups, the about line, the address, the copyright name, the fine-print links, the switcher toggle and the RSS toggle in Studio, or on a Postgres site in the platform's Footer editor; a profile's destination is edited on its `link` document (./links.md), in place in the Footer editor.
 - The switcher shows only with two or more live languages, and Studio hides its toggle otherwise (./languages.md). Its style comes from Look (./look.md).
 - The cookie settings button reopens the consent preferences dialog (./consent-and-analytics.md). The RSS link goes to the current language's feed (./seo-and-feeds.md).
 - Layout, Background and Surface are Growth-only; a Free site renders the preset's. The content is not plan-gated.

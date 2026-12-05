@@ -44,7 +44,8 @@
     "contentPages": "Seiten",
     "contentMedia": "Medien",
     "contentTrash": "Papierkorb",
-    "contentNavigation": "Navigation"
+    "contentNavigation": "Navigation",
+    "contentFooter": "Fußzeile"
   },
   "signInPage": {
     "heading": "Anmelden",
@@ -3210,6 +3211,10 @@
         "noMatches": "Keine Links passen zu „{search}“.",
         "noFilterMatches": "Keine Links passen zu diesem Filter."
       },
+      "footer": {
+        "name": "Fußzeile",
+        "description": "Die Links, Social-Media-Profile und das Kleingedruckte am Ende jeder Seite."
+      },
       "redirects": {
         "name": "Weiterleitungen",
         "description": "Alte Adressen und wohin sie Leser schicken.",
@@ -3293,7 +3298,8 @@
         "site-details": "diese Website-Details",
         "other": "diesen Eintrag",
         "section": "diesen Abschnitt",
-        "navigation": "das Menü"
+        "navigation": "das Menü",
+        "footer": "die Fußzeile"
       },
       "trashed": {
         "pages": "Diese Seite wurde in den Papierkorb verschoben.",
@@ -3307,7 +3313,8 @@
         "site-details": "Diese Website-Details wurden in den Papierkorb verschoben.",
         "other": "Dieser Eintrag wurde in den Papierkorb verschoben.",
         "section": "Dieser Abschnitt wurde in den Papierkorb verschoben.",
-        "navigation": "Das Menü wurde in den Papierkorb verschoben."
+        "navigation": "Das Menü wurde in den Papierkorb verschoben.",
+        "footer": "Die Fußzeile wurde in den Papierkorb verschoben."
       }
     },
     "media": {
@@ -4138,6 +4145,25 @@
             "THREADS": "Threads",
             "RSS": "RSS-Feed"
           }
+        }
+      }
+    },
+    "footerLinkGroup": {
+      "title": "Linkgruppe",
+      "fields": {
+        "heading": {
+          "label": "Überschrift"
+        },
+        "links": {
+          "label": "Links"
+        }
+      }
+    },
+    "cookieSettingsItem": {
+      "title": "Cookie-Einstellungen",
+      "fields": {
+        "marker": {
+          "label": "Markierung"
         }
       }
     },
@@ -6970,6 +6996,42 @@
           "help": "Lässt Lesende in der Kopfzeile zwischen den Sprachen deiner Website wechseln."
         }
       }
+    },
+    "settings_footer": {
+      "title": "Fußzeile",
+      "fields": {
+        "title": {
+          "label": "Titel"
+        },
+        "social": {
+          "label": "Social-Media-Profile"
+        },
+        "groups": {
+          "label": "Linkgruppen"
+        },
+        "about": {
+          "label": "Über",
+          "help": "Eine Zeile über deine Website, neben deinem Logo angezeigt."
+        },
+        "address": {
+          "label": "Adresse"
+        },
+        "copyrightName": {
+          "label": "Name im Copyright",
+          "help": "Steht in der Fußzeile nach ©. Leer lassen, um deinen Markennamen zu verwenden."
+        },
+        "finePrint": {
+          "label": "Kleingedrucktes"
+        },
+        "showLanguageSwitcher": {
+          "label": "Sprachauswahl anzeigen",
+          "help": "Lässt Lesende in der Fußzeile zwischen den Sprachen deiner Website wechseln."
+        },
+        "showRssFeed": {
+          "label": "Link zum RSS-Feed anzeigen",
+          "help": "Verlinkt in der Fußzeile den RSS-Feed deiner Website."
+        }
+      }
     }
   },
   "sortableListField": {
@@ -7244,5 +7306,18 @@
     "headerCard": "Kopfzeile",
     "headerAction": "Aktion in der Kopfzeile",
     "addHeaderAction": "Aktion in der Kopfzeile hinzufügen"
+  },
+  "footerEditor": {
+    "linkGroups": "Linkgruppen",
+    "addLinkGroup": "Linkgruppe hinzufügen",
+    "linksIn": "Links in {heading}",
+    "addLinkTo": "Link zu {heading} hinzufügen",
+    "linkCount": "{count, plural, one {# Link} other {# Links}}",
+    "socialProfiles": "Social-Media-Profile",
+    "addSocialProfile": "Social-Media-Profil hinzufügen",
+    "smallPrint": "Kleingedrucktes",
+    "addLink": "Link hinzufügen",
+    "addCookieSettings": "Link zu den Cookie-Einstellungen hinzufügen",
+    "about": "Über"
   }
 }

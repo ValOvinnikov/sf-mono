@@ -1,9 +1,11 @@
 import type { TContentSection } from '@platform/constants/content-editor';
 import {
   CONTENT_SECTION_EDITORS,
+  LINK_SET_SECTIONS,
   SINGLETON_EDITORS,
   type TContentSectionEditor,
   type TEditableContentSection,
+  type TLinkSetSection,
   type TSingletonContentSection,
 } from '@platform/constants/content-section-editors';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -19,6 +21,9 @@ export const isSingletonContentSection = (
   section: string,
 ): section is TSingletonContentSection =>
   isOneOf(keys(SINGLETON_EDITORS), section);
+
+export const isLinkSetSection = (section: string): section is TLinkSetSection =>
+  isOneOf(LINK_SET_SECTIONS, section);
 
 export const isContentDocumentSection = (
   section: string,
