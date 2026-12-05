@@ -1,11 +1,6 @@
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
-
-const inSentence = (title: string) =>
-  title
-    .split(' ')
-    .map((word) => (word === word.toUpperCase() ? word : word.toLowerCase()))
-    .join(' ');
+import { typeInSentence } from '@platform/utils/type-in-sentence/type-in-sentence';
 
 export const contentTypeNames = (
   tModel: TLooseTranslator,
@@ -13,7 +8,7 @@ export const contentTypeNames = (
 ) => {
   const type = tModel(contentModelCopy.typeTitle(typeName));
 
-  return { type, typeInSentence: inSentence(type) };
+  return { type, typeInSentence: typeInSentence(type) };
 };
 
 export const untitledContentTitle = (

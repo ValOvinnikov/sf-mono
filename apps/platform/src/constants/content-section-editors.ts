@@ -1,12 +1,8 @@
 import {
   CONTENT_SECTION,
-  FOOTER_DOCUMENT_ID,
   FOOTER_TYPE,
-  HOME_PREVIEW_DOCUMENT_ID,
-  NAVIGATION_DOCUMENT_ID,
   NAVIGATION_TYPE,
   REDIRECT_TYPE,
-  SITE_DETAILS_DOCUMENT_ID,
   SITE_DETAILS_TYPE,
   type TContentSection,
 } from '@platform/constants/content-editor';
@@ -22,6 +18,7 @@ export const CONTENT_EDITOR_VIEW = {
   STANDARD: 'STANDARD',
   PAGE: 'PAGE',
   POST: 'POST',
+  MODULE: 'MODULE',
   TEMPLATE: 'TEMPLATE',
   LINK_SET: 'LINK_SET',
 } as const;
@@ -52,6 +49,10 @@ export const CONTENT_SECTION_EDITORS = {
     types: [POST_PAGE_TYPE],
     inPlaceTypes: MODULE_TYPES,
     view: CONTENT_EDITOR_VIEW.POST,
+  },
+  [CONTENT_SECTION.MODULES]: {
+    types: MODULE_TYPES,
+    view: CONTENT_EDITOR_VIEW.MODULE,
   },
   [CONTENT_SECTION.TEMPLATES]: {
     types: TEMPLATE_KIND_TYPES,
@@ -95,32 +96,6 @@ export const CONTENT_SECTION_EDITORS = {
 } as const satisfies Partial<Record<TContentSection, TContentSectionEditor>>;
 
 export type TEditableContentSection = keyof typeof CONTENT_SECTION_EDITORS;
-
-type TSingletonEditor = {
-  documentId: string;
-  listSection: TContentSection;
-  previewDocumentId: string;
-};
-
-export const SINGLETON_EDITORS = {
-  [CONTENT_SECTION.SITE_DETAILS]: {
-    documentId: SITE_DETAILS_DOCUMENT_ID,
-    listSection: CONTENT_SECTION.MORE,
-    previewDocumentId: SITE_DETAILS_DOCUMENT_ID,
-  },
-  [CONTENT_SECTION.NAVIGATION]: {
-    documentId: NAVIGATION_DOCUMENT_ID,
-    listSection: CONTENT_SECTION.NAVIGATION,
-    previewDocumentId: HOME_PREVIEW_DOCUMENT_ID,
-  },
-  [CONTENT_SECTION.FOOTER]: {
-    documentId: FOOTER_DOCUMENT_ID,
-    listSection: CONTENT_SECTION.MORE,
-    previewDocumentId: HOME_PREVIEW_DOCUMENT_ID,
-  },
-} as const satisfies Partial<Record<TEditableContentSection, TSingletonEditor>>;
-
-export type TSingletonContentSection = keyof typeof SINGLETON_EDITORS;
 
 export const CONTENT_EDITOR_TYPES = flatMap(
   values(CONTENT_SECTION_EDITORS),

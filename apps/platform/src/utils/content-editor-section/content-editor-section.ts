@@ -1,15 +1,17 @@
 import type { TContentSection } from '@platform/constants/content-editor';
 import {
   CONTENT_SECTION_EDITORS,
-  SINGLETON_EDITORS,
   type TContentSectionEditor,
   type TEditableContentSection,
-  type TSingletonContentSection,
 } from '@platform/constants/content-section-editors';
 import {
   LINK_SET_SECTIONS,
   type TLinkSetSection,
 } from '@platform/constants/link-set-sections';
+import {
+  SINGLETON_EDITORS,
+  type TSingletonContentSection,
+} from '@platform/constants/singleton-editors';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { isOneOf } from '@shinefold/utils/primitives';
 import { keys } from 'remeda';

@@ -40,6 +40,9 @@ vi.mock('@platform/server/content/media/record-media-upload-action', () => ({
 vi.mock('@platform/server/content/resolve-rich-text-links-action', () => ({
   resolveRichTextLinksAction: vi.fn(),
 }));
+vi.mock('@platform/server/content/save-pasted-rich-text-links-action', () => ({
+  savePastedRichTextLinksAction: vi.fn(),
+}));
 vi.mock('@platform/server/content/save-rich-text-link-action', () => ({
   saveRichTextLinkAction: vi.fn(),
 }));

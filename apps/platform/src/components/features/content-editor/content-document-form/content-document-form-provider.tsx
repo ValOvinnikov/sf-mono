@@ -4,6 +4,7 @@ import { EditorImagesProvider } from '@platform/components/features/content-edit
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
 import { toStepsContentPath } from '@platform/utils/content-field-at/steps-content-path';
+import { toRequiredChildProblems } from '@platform/utils/required-child-problems/required-child-problems';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import {
   type TContentModelContext,
@@ -75,7 +76,11 @@ export const ContentDocumentFormProvider = ({
   });
   const returned = useReturnedProblems(document);
   const ruleProblems = useMemo(
-    () => validateContentDocument(document, context),
+    () =>
+      toRequiredChildProblems(
+        document,
+        validateContentDocument(document, context),
+      ),
     [document, context],
   );
   const problems = [...ruleProblems, ...returned.problems];

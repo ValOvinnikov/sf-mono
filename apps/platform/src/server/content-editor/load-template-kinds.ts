@@ -1,7 +1,7 @@
 import 'server-only';
 
+import { NO_IDS } from '@platform/constants/content-editor';
 import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
-import { representativePage } from '@platform/server/content/publish-set/find-shared-changes';
 import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
 import {
   documentTitlePathsByType,
@@ -11,6 +11,7 @@ import {
   otherPageGroups,
   SECTION_HOLDER_TYPES,
 } from '@platform/server/content-editor/load-module-section-uses';
+import { representativePage } from '@platform/server/content-editor/module-uses';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TTemplateType } from '@shinefold/config/content-model';
@@ -36,8 +37,6 @@ export type TTemplateKinds = {
   pagesOf: (templateId: string) => TSharedChangePage[];
 };
 
-const NO_OWN_IDS: ReadonlySet<string> = new Set();
-
 export const loadTemplateKinds = async (
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>,
 ): Promise<TTemplateKinds> => {
@@ -52,7 +51,7 @@ export const loadTemplateKinds = async (
   const pageGroupsOf = (templateId: string) => {
     const use = uses[templateId];
 
-    return use ? otherPageGroups(use, NO_OWN_IDS) : [];
+    return use ? otherPageGroups(use, NO_IDS) : [];
   };
   const kinds = TEMPLATE_KIND_TYPES.map((type) => ({
     type,

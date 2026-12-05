@@ -8,6 +8,7 @@ export const PORTABLE_TEXT_FIELD_TYPE = {
 
 export const PORTABLE_TEXT_EVENT = {
   DELETE: 'delete',
+  DESERIALIZATION_SUCCESS: 'deserialization.success',
 } as const;
 
 export const EDITABLE_ROOT_SELECTOR = '[contenteditable="true"]';

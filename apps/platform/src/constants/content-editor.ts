@@ -14,11 +14,10 @@ export const NAVIGATION_TYPE = 'settings_navigation';
 
 export const FOOTER_TYPE = 'settings_footer';
 
-export const LINK_SET_TYPES = [NAVIGATION_TYPE, FOOTER_TYPE] as const;
-
 export const CONTENT_SECTION = {
   PAGES: 'pages',
   POSTS: 'posts',
+  MODULES: 'modules',
   TEMPLATES: 'templates',
   MEDIA: 'media',
   MORE: 'more',
@@ -141,3 +140,5 @@ export const CONTENT_EDITOR_LOG = {
   CREATE_TRANSLATION_FAILED: 'content_editor.create_translation_failed',
   AUDIT_FAILED: 'content_editor.audit_failed',
 } as const;
+
+export const NO_IDS: ReadonlySet<string> = new Set();

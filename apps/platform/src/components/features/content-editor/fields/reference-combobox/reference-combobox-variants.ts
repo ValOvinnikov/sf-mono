@@ -21,6 +21,7 @@ export const referenceComboboxVariants = tv({
       ),
       'has-[[data-invalid]]:border-platform-bad-line',
     ],
+    entry: ['flex min-w-0 flex-1 items-center gap-1'],
     input: [
       'min-w-0 flex-1 bg-transparent py-[9px] outline-hidden',
       FIELD_INPUT_LINE_HEIGHT_CLASSES,
@@ -39,7 +40,8 @@ export const referenceComboboxVariants = tv({
     },
     hasChips: {
       true: {
-        group: ['flex-wrap gap-1.5 py-[5px] pl-1.5'],
+        group: ['items-start gap-1.5 py-[5px] pl-1.5'],
+        entry: ['flex-wrap gap-1.5'],
         input: ['min-w-20 basis-[100px] p-1'],
       },
       false: {},

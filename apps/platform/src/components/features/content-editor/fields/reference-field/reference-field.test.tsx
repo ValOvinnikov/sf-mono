@@ -102,7 +102,7 @@ describe(`<${ReferenceField.name}/>`, () => {
 
     it('says so when a search matches nothing', async () => {
       const message = referenceCopy('noMatch', {
-        type: FIELD_LABEL,
+        typeInSentence: FIELD_LABEL.toLowerCase(),
         search: MOCK_NO_MATCH_SEARCH,
       });
 
@@ -152,6 +152,24 @@ describe(`<${ReferenceField.name}/>`, () => {
     await waitFor(() => {
       expect(spinner).not.toBeInTheDocument();
     });
+  });
+
+  it('offers a document created since the list last opened, without a reload', async () => {
+    const created = mockReferenceCandidate();
+    renderPageField();
+    await openList();
+    await user.keyboard(ESCAPE);
+    vi.mocked(listReferenceCandidatesAction).mockResolvedValueOnce({
+      isLoaded: true,
+      candidates: [MOCK_CHOSEN, MOCK_OTHER, created],
+    });
+
+    await openList();
+    const option = await screen.findByRole('option', {
+      name: new RegExp(created.title!),
+    });
+
+    expect(option).toBeInTheDocument();
   });
 
   it('keeps text typed before the options load and filters them once they arrive', async () => {

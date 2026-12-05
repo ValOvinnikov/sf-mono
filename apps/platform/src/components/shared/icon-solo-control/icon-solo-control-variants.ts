@@ -23,6 +23,11 @@ export const iconSoloControlVariants = tv({
         'border-transparent bg-transparent hover:bg-transparent hover:text-platform-text',
         'data-[pressed]:border-transparent data-[pressed]:bg-transparent data-[pressed]:hover:bg-transparent',
       ],
+      [ICON_SOLO_LOOK.COMPACT]: [
+        'relative size-6 rounded-full border-0 bg-transparent md:size-6 lg:size-6 pointer-coarse:size-6',
+        "after:absolute after:-inset-2.5 after:content-['']",
+        focusRingClasses(FOCUS_RING_GROUND.PILL_NEUTRAL),
+      ],
       [ICON_SOLO_LOOK.PLAIN_IN_STACKED_ROW]: [
         '@max-3xl/data-table:border-transparent @max-3xl/data-table:bg-transparent @max-3xl/data-table:hover:bg-transparent @max-3xl/data-table:hover:text-platform-text',
         '@max-3xl/data-table:data-[pressed]:border-transparent @max-3xl/data-table:data-[pressed]:bg-transparent @max-3xl/data-table:data-[pressed]:hover:bg-transparent',

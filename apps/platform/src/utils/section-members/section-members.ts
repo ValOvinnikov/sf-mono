@@ -1,4 +1,4 @@
-import { LINK_SET_TYPES } from '@platform/constants/content-editor';
+import { LINK_SET_TYPES } from '@platform/constants/link-set-sections';
 import { linkSetMembers } from '@platform/utils/menu-items/menu-link-members';
 import {
   readReferenceId,
