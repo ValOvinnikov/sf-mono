@@ -2,8 +2,11 @@
 
 import { Combobox } from '@base-ui/react/combobox';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
+import { PageKindGlyph } from '@platform/components/features/content-editor/page-kind-glyph';
 import { useFormFieldControl } from '@platform/components/shared/form-field';
 import { Icon } from '@platform/components/shared/icon';
+import { CONTENT_GLYPH_SIZE } from '@platform/constants/content-glyph';
+import { pageTypeKind } from '@platform/utils/page-kind/page-kind';
 import type {
   TReferenceCandidate,
   TReferenceSource,
@@ -53,6 +56,7 @@ export const ReferenceCombobox = ({
   const [query, setQuery] = useState('');
   const isLocked = Boolean(lockReason);
   const isInert = isLocked || isReadOnly;
+  const chosenKind = chosen && !isOpen ? pageTypeKind(chosen.type) : undefined;
   const items = (candidates ?? (chosen ? [chosen] : [])).filter(
     ({ id }) => !hiddenIds?.has(id),
   );
@@ -101,6 +105,9 @@ export const ReferenceCombobox = ({
       <Combobox.InputGroup className={group()}>
         <span className={entry()}>
           {chips}
+          {chosenKind && (
+            <PageKindGlyph kind={chosenKind} size={CONTENT_GLYPH_SIZE.ROW} />
+          )}
           <Combobox.Input
             placeholder={placeholder}
             aria-describedby={describedBy}

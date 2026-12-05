@@ -1,8 +1,8 @@
 import { q } from '@shinefold/service/sanity/query/query';
-import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
+import { pageHeadingBlockDraftFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
 import { moduleContentAlignmentLeftCenterFragment } from '@shinefold/service/shared/fragments/module/module-content-alignment';
 import { portableTextBodyItemFragment } from '@shinefold/service/shared/fragments/portable-text/portable-text-body-item';
-import { seoFragment } from '@shinefold/service/shared/fragments/seo/seo';
+import { seoDraftFragment } from '@shinefold/service/shared/fragments/seo/seo';
 import { translationsQuery } from '@shinefold/service/shared/localization/page-translations/translations';
 import type { TPageQueryParams } from '@shinefold/service/shared/types/page/page-query-params';
 import type { TSectionDocumentType } from '@shinefold/service/shared/types/page/section-document-type';
@@ -17,19 +17,19 @@ export const sectionDocumentPageQuery = q
   .project((sub) => ({
     _id: true,
     _type: true,
-    title: sub.field('title').notNull(),
+    title: sub.field('title').nullable(true),
     slug: sub.field('slug.current').notNull(),
-    kind: sub.field('kind').notNull(),
+    kind: sub.field('kind').nullable(true),
     headingBlock: sub
       .field('headingBlock')
-      .project(pageHeadingBlockFragment)
+      .project(pageHeadingBlockDraftFragment)
       .nullable(true),
     ...moduleContentAlignmentLeftCenterFragment,
     body: sub
       .field('content[]')
       .project(portableTextBodyItemFragment)
-      .notNull(),
-    seo: sub.field('seo').project(seoFragment).notNull(),
+      .nullable(true),
+    seo: sub.field('seo').project(seoDraftFragment).nullable(true),
     translations: translationsQuery,
   }))
   .nullable(true);

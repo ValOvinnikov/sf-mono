@@ -2,9 +2,11 @@ import { ContentField } from '@platform/components/features/content-editor/conte
 import {
   PAGE_EDITOR_BOARD_FIELD_ANCHOR,
   PAGE_EDITOR_BOARD_PARITY_NAME as NAME,
+} from '@platform/constants/parity';
+import {
   PARITY_BOARD,
   PARITY_BOARD_PATH,
-} from '@platform/constants/parity';
+} from '@platform/constants/parity-board';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import messages from '@platform/i18n/messages/en.json';
 import { mockContentLanguageState } from '@platform/testing/content-editor/content-language-fixtures';

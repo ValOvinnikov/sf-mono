@@ -5,6 +5,7 @@ import {
   MOCK_ADDED_PAGE_TITLE,
   MOCK_GUIDE_PAGE_TITLE,
   MOCK_SECOND_ADDED_PAGE_TITLE,
+  MOCK_SUB_PAGE_TITLE,
   mockPageId,
   mockPageTreeRow,
 } from './page-tree-fixtures';
@@ -29,6 +30,7 @@ const mockBoardChapter = (
 ) =>
   mockPageTreeRow({
     id,
+    title: MOCK_SUB_PAGE_TITLE,
     parentId: MOCK_BOARD_GUIDE_ID,
     children: pages(id),
   });

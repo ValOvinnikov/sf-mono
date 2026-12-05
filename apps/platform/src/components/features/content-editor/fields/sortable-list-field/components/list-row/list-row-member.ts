@@ -9,4 +9,5 @@ export type TListRowMember = Pick<
   status?: ReactNode;
   isProblemWarning?: boolean;
   detailIcon?: TRegisteredIconName;
+  glyph?: ReactNode;
 };

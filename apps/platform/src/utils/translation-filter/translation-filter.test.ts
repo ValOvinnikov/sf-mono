@@ -34,4 +34,11 @@ describe(resolveTranslationFilter, () => {
       status: CONTENT_LIST_STATUS.ALL,
     });
   });
+
+  it('leaves any other filter as chosen', () => {
+    expect(
+      resolveTranslationFilter(CONTENT_LIST_STATUS.DRAFT, MOCK_DUTCH_SCOPE)
+        .status,
+    ).toBe(CONTENT_LIST_STATUS.DRAFT);
+  });
 });

@@ -4,6 +4,7 @@ export const DRAFT_PREVIEW_SEGMENT = 'preview';
 const CONTENT_EDITOR_PREVIEW_ROUTES = [
   'content/pages',
   'content/pages/guides',
+  'content/modules',
   'content/templates',
 ];
 

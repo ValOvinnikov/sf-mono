@@ -24,7 +24,10 @@ import {
   mockRawHeadingBlock,
   mockRawSeo,
 } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import {
+  MOCK_DRAFT_TENANT,
+  mockTenant,
+} from '@shinefold/service/testing/tenant';
 
 import { getTopicPageDocument } from './loader';
 import { topicPageQuery } from './query';
@@ -40,9 +43,10 @@ const tenant = mockTenant();
 
 async function loadPage(
   overrides: Parameters<typeof mockRawTopicPage>[0] = {},
+  readTenant = tenant,
 ) {
   mockRun.mockResolvedValueOnce(mockRawTopicPage(overrides));
-  const result = await getTopicPageDocument(MOCK_TOPIC_SLUG, tenant);
+  const result = await getTopicPageDocument(MOCK_TOPIC_SLUG, readTenant);
   if (!result) throw new Error('expected a topic page');
 
   return result;
@@ -62,6 +66,25 @@ describe(getTopicPageDocument, () => {
       slug: MOCK_TOPIC_SLUG,
       description: MOCK_TOPIC_DESCRIPTION,
     });
+  });
+
+  it('maps a brand-new draft with no heading or SEO to an empty heading', async () => {
+    const { headingBlock } = await loadPage(
+      { headingBlock: null, seo: null },
+      MOCK_DRAFT_TENANT,
+    );
+
+    expect(headingBlock.heading).toBe('');
+  });
+
+  it('rejects a published topic page with no heading block or SEO', async () => {
+    mockRun.mockResolvedValueOnce(
+      mockRawTopicPage({ headingBlock: null, seo: null }),
+    );
+
+    await expect(
+      getTopicPageDocument(MOCK_TOPIC_SLUG, tenant),
+    ).rejects.toThrow();
   });
 
   it('leaves the seo description unset when none is authored', async () => {
