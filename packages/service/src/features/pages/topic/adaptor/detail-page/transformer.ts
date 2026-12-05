@@ -1,12 +1,12 @@
 import type { TMaybeUndefined } from '@shinefold/config';
 import { toPageTranslations } from '@shinefold/service/shared/localization/page-translations/to-page-translations';
+import { resolveDraftHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/resolve-draft-heading-block';
 import { toHeadingAlignment } from '@shinefold/service/shared/transformers/heading-block/to-heading-alignment';
-import { toHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-heading-block';
 import {
   toHeroSlot,
   toModule,
 } from '@shinefold/service/shared/transformers/module/to-module';
-import { resolveSeo } from '@shinefold/service/shared/transformers/seo/resolve-seo';
+import { resolveDraftSeo } from '@shinefold/service/shared/transformers/seo/resolve-draft-seo';
 import { toTopic } from '@shinefold/service/shared/transformers/topic/to-topic';
 import type { InferResultType } from 'groqd';
 
@@ -17,16 +17,19 @@ export type TRawTopicPage = NonNullable<InferResultType<typeof topicPageQuery>>;
 
 export function toTopicDetailPage(
   rawPage: TRawTopicPage,
+  isDraft: boolean,
 ): TMaybeUndefined<TTopicDetailPageDocument> {
   if (!rawPage.topic) return undefined;
 
+  const headingBlock = resolveDraftHeadingBlock(rawPage.headingBlock, isDraft);
+
   return {
     topic: toTopic(rawPage.topic),
-    headingBlock: toHeadingBlock(rawPage.headingBlock),
+    headingBlock,
     headingAlignment: toHeadingAlignment(rawPage.contentAlignment),
     hero: toHeroSlot(rawPage.hero),
     modules: rawPage.modules.map(toModule),
-    seo: resolveSeo(rawPage.seo),
+    seo: resolveDraftSeo(rawPage.seo, headingBlock.heading, isDraft),
     translations: toPageTranslations(rawPage.translations),
   };
 }

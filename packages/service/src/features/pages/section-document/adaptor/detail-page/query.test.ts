@@ -92,12 +92,15 @@ describe('sectionDocumentPageQuery', () => {
     expect(sectionDocumentPageQuery.parse(null)).toBeNull();
   });
 
-  it.each([['seo'], ['body'], ['kind']])(
-    'throws when a page has no %s',
-    (field) => {
-      const raw = { ...mockRawSectionDocumentDetail(), [field]: null };
+  it('parses a new draft with no SEO', () => {
+    const raw = mockRawSectionDocumentDetail({ seo: null });
 
-      expect(() => sectionDocumentPageQuery.parse(raw)).toThrow();
-    },
-  );
+    expect(() => sectionDocumentPageQuery.parse(raw)).not.toThrow();
+  });
+
+  it.each([['body'], ['kind']])('throws when a page has no %s', (field) => {
+    const raw = { ...mockRawSectionDocumentDetail(), [field]: null };
+
+    expect(() => sectionDocumentPageQuery.parse(raw)).toThrow();
+  });
 });

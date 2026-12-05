@@ -1,11 +1,11 @@
 import { toPageTranslations } from '@shinefold/service/shared/localization/page-translations/to-page-translations';
+import { resolveDraftHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/resolve-draft-heading-block';
 import { toHeadingAlignment } from '@shinefold/service/shared/transformers/heading-block/to-heading-alignment';
-import { toHeadingBlock } from '@shinefold/service/shared/transformers/heading-block/to-heading-block';
 import {
   toHeroSlot,
   toModule,
 } from '@shinefold/service/shared/transformers/module/to-module';
-import { resolveSeo } from '@shinefold/service/shared/transformers/seo/resolve-seo';
+import { resolveDraftSeo } from '@shinefold/service/shared/transformers/seo/resolve-draft-seo';
 import type { InferResultType } from 'groqd';
 
 import type { tagPageQuery } from './query';
@@ -23,16 +23,20 @@ function toTagDetailPageTag(rawTag: TRawTagDetailPageTag): TTagDetailPageTag {
   };
 }
 
-export function toTagDetailPage(rawPage: TRawTagPage): TTagDetailPageDocument {
+export function toTagDetailPage(
+  rawPage: TRawTagPage,
+  isDraft: boolean,
+): TTagDetailPageDocument {
   const tag = toTagDetailPageTag(rawPage.tag);
+  const headingBlock = resolveDraftHeadingBlock(rawPage.headingBlock, isDraft);
 
   return {
     tag,
-    headingBlock: toHeadingBlock(rawPage.headingBlock),
+    headingBlock,
     headingAlignment: toHeadingAlignment(rawPage.contentAlignment),
     hero: toHeroSlot(rawPage.hero),
     modules: rawPage.modules.map(toModule),
-    seo: resolveSeo(rawPage.seo),
+    seo: resolveDraftSeo(rawPage.seo, headingBlock.heading, isDraft),
     translations: toPageTranslations(rawPage.translations),
   };
 }

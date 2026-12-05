@@ -24,7 +24,10 @@ import {
   mockRawHeadingBlock,
   mockRawSeo,
 } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import {
+  MOCK_DRAFT_TENANT,
+  mockTenant,
+} from '@shinefold/service/testing/tenant';
 
 import { getTopicPageDocument } from './loader';
 import { topicPageQuery } from './query';
@@ -40,9 +43,10 @@ const tenant = mockTenant();
 
 async function loadPage(
   overrides: Parameters<typeof mockRawTopicPage>[0] = {},
+  readTenant = tenant,
 ) {
   mockRun.mockResolvedValueOnce(mockRawTopicPage(overrides));
-  const result = await getTopicPageDocument(MOCK_TOPIC_SLUG, tenant);
+  const result = await getTopicPageDocument(MOCK_TOPIC_SLUG, readTenant);
   if (!result) throw new Error('expected a topic page');
 
   return result;
@@ -62,6 +66,40 @@ describe(getTopicPageDocument, () => {
       slug: MOCK_TOPIC_SLUG,
       description: MOCK_TOPIC_DESCRIPTION,
     });
+  });
+
+  describe('a draft whose heading and SEO are not yet authored', () => {
+    it('maps a brand-new draft to an empty heading and SEO title', async () => {
+      const { headingBlock, seo } = await loadPage(
+        { headingBlock: null, seo: null },
+        MOCK_DRAFT_TENANT,
+      );
+
+      expect({ headingBlock, title: seo.title }).toEqual({
+        headingBlock: { heading: '', supportingText: undefined },
+        title: '',
+      });
+    });
+
+    it('titles a draft with no SEO after its heading', async () => {
+      const { seo } = await loadPage(
+        { headingBlock: mockRawHeadingBlock(MOCK_CURATED_HEADING), seo: null },
+        MOCK_DRAFT_TENANT,
+      );
+
+      expect(seo.title).toBe(MOCK_CURATED_HEADING);
+    });
+  });
+
+  it.each([
+    ['heading block', { headingBlock: null }],
+    ['SEO', { seo: null }],
+  ])('rejects a published topic page with no %s', async (_, overrides) => {
+    mockRun.mockResolvedValueOnce(mockRawTopicPage(overrides));
+
+    await expect(
+      getTopicPageDocument(MOCK_TOPIC_SLUG, tenant),
+    ).rejects.toThrow();
   });
 
   it('leaves the seo description unset when none is authored', async () => {

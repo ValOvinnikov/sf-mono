@@ -24,7 +24,10 @@ import {
   mockRawHeadingBlock,
   mockRawSeo,
 } from '@shinefold/service/testing/shared/fixtures';
-import { mockTenant } from '@shinefold/service/testing/tenant';
+import {
+  MOCK_DRAFT_TENANT,
+  mockTenant,
+} from '@shinefold/service/testing/tenant';
 
 import { getTagPageDocument } from './loader';
 import { tagPageQuery } from './query';
@@ -38,9 +41,12 @@ const MOCK_META_TITLE = faker.lorem.sentence();
 
 const tenant = mockTenant();
 
-async function loadPage(overrides: Parameters<typeof mockRawTagPage>[0] = {}) {
+async function loadPage(
+  overrides: Parameters<typeof mockRawTagPage>[0] = {},
+  readTenant = tenant,
+) {
   mockRun.mockResolvedValueOnce(mockRawTagPage(overrides));
-  const result = await getTagPageDocument(MOCK_TAG_SLUG, tenant);
+  const result = await getTagPageDocument(MOCK_TAG_SLUG, readTenant);
   if (!result) throw new Error('expected a tag page');
 
   return result;
@@ -60,6 +66,38 @@ describe(getTagPageDocument, () => {
       slug: MOCK_TAG_SLUG,
       description: MOCK_TAG_PAGE_DESCRIPTION,
     });
+  });
+
+  describe('a draft whose heading and SEO are not yet authored', () => {
+    it('maps a brand-new draft to an empty heading and SEO title', async () => {
+      const { headingBlock, seo } = await loadPage(
+        { headingBlock: null, seo: null },
+        MOCK_DRAFT_TENANT,
+      );
+
+      expect({ headingBlock, title: seo.title }).toEqual({
+        headingBlock: { heading: '', supportingText: undefined },
+        title: '',
+      });
+    });
+
+    it('titles a draft with no SEO after its heading', async () => {
+      const { seo } = await loadPage(
+        { headingBlock: mockRawHeadingBlock(MOCK_CURATED_HEADING), seo: null },
+        MOCK_DRAFT_TENANT,
+      );
+
+      expect(seo.title).toBe(MOCK_CURATED_HEADING);
+    });
+  });
+
+  it.each([
+    ['heading block', { headingBlock: null }],
+    ['SEO', { seo: null }],
+  ])('rejects a published tag page with no %s', async (_, overrides) => {
+    mockRun.mockResolvedValueOnce(mockRawTagPage(overrides));
+
+    await expect(getTagPageDocument(MOCK_TAG_SLUG, tenant)).rejects.toThrow();
   });
 
   it('leaves the seo description unset when none is authored', async () => {

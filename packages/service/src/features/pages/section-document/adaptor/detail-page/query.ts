@@ -2,7 +2,7 @@ import { q } from '@shinefold/service/sanity/query/query';
 import { pageHeadingBlockFragment } from '@shinefold/service/shared/fragments/heading-block/page-heading-block';
 import { moduleContentAlignmentLeftCenterFragment } from '@shinefold/service/shared/fragments/module/module-content-alignment';
 import { portableTextBodyItemFragment } from '@shinefold/service/shared/fragments/portable-text/portable-text-body-item';
-import { seoFragment } from '@shinefold/service/shared/fragments/seo/seo';
+import { seoDraftFragment } from '@shinefold/service/shared/fragments/seo/seo';
 import { translationsQuery } from '@shinefold/service/shared/localization/page-translations/translations';
 import type { TPageQueryParams } from '@shinefold/service/shared/types/page/page-query-params';
 import type { TSectionDocumentType } from '@shinefold/service/shared/types/page/section-document-type';
@@ -29,7 +29,7 @@ export const sectionDocumentPageQuery = q
       .field('content[]')
       .project(portableTextBodyItemFragment)
       .notNull(),
-    seo: sub.field('seo').project(seoFragment).notNull(),
+    seo: sub.field('seo').project(seoDraftFragment).nullable(true),
     translations: translationsQuery,
   }))
   .nullable(true);

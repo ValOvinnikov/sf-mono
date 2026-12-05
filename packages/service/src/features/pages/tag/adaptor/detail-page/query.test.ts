@@ -53,11 +53,10 @@ describe('tagPageQuery', () => {
     expect(() => tagPageQuery.parse(raw)).not.toThrow();
   });
 
-  it.each([
-    ['authored SEO', { ...mockRawTagPage(), seo: null }],
-    ['heading block', { ...mockRawTagPage(), headingBlock: null }],
-  ])('rejects a tag page with no %s', (_, raw) => {
-    expect(() => tagPageQuery.parse(raw)).toThrow();
+  it('parses a new draft with no heading block or SEO', () => {
+    const raw = mockRawTagPage({ headingBlock: null, seo: null });
+
+    expect(() => tagPageQuery.parse(raw)).not.toThrow();
   });
 
   it('parses null as no matching page_tag document', () => {
