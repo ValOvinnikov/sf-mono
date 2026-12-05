@@ -2135,10 +2135,10 @@
       "SANITY_MIGRATION": "Sanity-Migrationen",
       "ENV": "Umgebungsvariablen"
     },
-    "dbMigrations": "{count, plural, one {# Migration anzuwenden} other {# Migrationen anzuwenden}}",
-    "dbMigrationsMinimum": "Mindestens {count, plural, one {# Migration anzuwenden} other {# Migrationen anzuwenden}}",
-    "sanityMigrations": "{count, plural, one {# Migration} other {# Migrationen}} in {tenants, plural, one {# Projekt} other {# Projekten}}",
-    "sanityMigrationsMinimum": "Mindestens {count, plural, one {# Migration} other {# Migrationen}} in {tenants, plural, one {# Projekt} other {# Projekten}}"
+    "dbMigrations": "{count, plural, =0 {Keine Datenbankmigrationen anzuwenden} one {# Migration anzuwenden} other {# Migrationen anzuwenden}}",
+    "dbMigrationsMinimum": "{count, plural, =0 {Keine Datenbankmigrationen anzuwenden} one {Mindestens # Migration anzuwenden} other {Mindestens # Migrationen anzuwenden}}",
+    "sanityMigrations": "{count, plural, =0 {Keine Inhaltsmigrationen anzuwenden} one {# Migration in {tenants, plural, one {# Projekt} other {# Projekten}}} other {# Migrationen in {tenants, plural, one {# Projekt} other {# Projekten}}}}",
+    "sanityMigrationsMinimum": "{count, plural, =0 {Keine Inhaltsmigrationen anzuwenden} one {Mindestens # Migration in {tenants, plural, one {# Projekt} other {# Projekten}}} other {Mindestens # Migrationen in {tenants, plural, one {# Projekt} other {# Projekten}}}}"
   },
   "releaseContrastCard": {
     "title": "Kontrastprüfung",
@@ -3524,6 +3524,7 @@
       },
       "CANCEL_SCHEDULE": {
         "action": "Planung abbrechen",
+        "keep": "Planung behalten",
         "pending": "Wird abgebrochen…",
         "title": "Planung für „{title}“ abbrechen?",
         "description": "Es geht am {date} nicht online. Es bleibt hier als Entwurf.",

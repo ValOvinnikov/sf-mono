@@ -1,9 +1,6 @@
 'use server';
 
-import {
-  CONTENT_DOCUMENT_REFUSAL,
-  type TContentDocumentRefusal,
-} from '@platform/constants/content-list';
+import { CONTENT_DOCUMENT_REFUSAL } from '@platform/constants/content-list';
 import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import { POST_SUMMARY_LOG } from '@platform/constants/post-summary';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
@@ -17,35 +14,23 @@ import { findPostSummaryProblem } from '@platform/utils/post-summary-problem/pos
 import { postSummarySchema } from '@platform/utils/post-summary-schema/post-summary-schema';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
-import { ACTION_OUTCOME, type TActionResult } from '@shinefold/config';
-import { POST_PAGE_TYPE, type TContentRule } from '@shinefold/config/constants';
+import { ACTION_OUTCOME } from '@shinefold/config';
+import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import { POST_TAKEAWAYS_SUMMARY_FIELD } from '@shinefold/config/content-model';
-import type { TPostSummary } from '@shinefold/config/types';
-import { queries } from '@shinefold/db';
-import { CONTENT_COPY } from '@shinefold/db/constants';
 import { hasBlockText } from '@shinefold/utils/portable-text';
 import { toOutcome } from '@shinefold/utils/to-outcome';
-import { pick } from 'remeda';
 import { z } from 'zod';
 
-import { readStoredTakeaways } from './load-post-summary';
-
-export type TSavePostSummaryResult = TActionResult<
-  typeof ACTION_OUTCOME.REFUSED | typeof ACTION_OUTCOME.SERVER_ERROR,
-  typeof POST_TAKEAWAYS_SUMMARY_FIELD,
-  TContentRule,
-  TContentDocumentRefusal
->;
-
-type TSavePostSummaryInput = { summary: TPostSummary };
-
-export type TSavePostSummary = (
-  input: TSavePostSummaryInput,
-) => Promise<TSavePostSummaryResult>;
+import type {
+  TSavePostSummaryInput,
+  TSavePostSummaryResult,
+} from './save-post-summary-result';
+import { writePostSummaryDraft } from './write-post-summary-draft';
 
 const savePostSummaryInputSchema = z.object({
   tenantId: tenantIdSchema,
   postId: z.string().min(1),
+  revision: z.number().int().nonnegative(),
   summary: postSummarySchema.refine(hasBlockText),
 });
 
@@ -61,7 +46,9 @@ export const savePostSummaryAction = async (
   });
   if (!parsed.success) return invalidOutcome();
 
-  const { tenant, viewer } = await requireContentEditor(parsed.data.tenantId);
+  const { tenant, viewer, membership } = await requireContentEditor(
+    parsed.data.tenantId,
+  );
   if (tenant.isArchived) {
     return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.ARCHIVED);
   }
@@ -69,7 +56,7 @@ export const savePostSummaryAction = async (
     return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.OWNER_ONLY);
   }
 
-  const { summary } = parsed.data;
+  const { summary, revision } = parsed.data;
 
   try {
     const problem = findPostSummaryProblem(
@@ -88,25 +75,13 @@ export const savePostSummaryAction = async (
       };
     }
 
-    const draft = await queries.contentDocuments.getContentDocument(
-      tenant.id,
+    return await writePostSummaryDraft({
+      tenantId: tenant.id,
       postId,
-      CONTENT_COPY.DRAFT,
-    );
-    const stored = readStoredTakeaways(draft?.document);
-    const isWritten = await queries.contentDocuments.setPostSummaryDraft(
-      tenant.id,
-      postId,
-      {
-        _type: 'postTakeaways',
-        ...pick(stored ?? {}, ['generatedAt', 'model']),
-        summary,
-      },
-    );
-    if (isWritten) return toOutcome(ACTION_OUTCOME.SUCCESS);
-
-    logger.warn(POST_SUMMARY_LOG.SAVE_REFUSED, { tenantId: tenant.id, postId });
-    return refusedOutcome(CONTENT_DOCUMENT_REFUSAL.NOT_FOUND);
+      userId: membership.userId,
+      summary,
+      revision,
+    });
   } catch (error) {
     logger.error(POST_SUMMARY_LOG.SAVE_FAILED, {
       tenantId: tenant.id,

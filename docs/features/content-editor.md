@@ -722,8 +722,13 @@ and Publish as the standard view, laid out in two columns.
   refused and the rule's message shows under the field. The dialog and
   `save-post-summary-action.ts` both check through `findPostSummaryProblem`,
   which runs `validateContentValue`; the action also refuses an archived site
-  and writes through `setPostSummaryDraft`, keeping `generatedAt` and `model`,
+  and writes the summary into the draft at the editor's revision, as the
+  editor (`write-post-summary-draft.ts`), keeping `generatedAt` and `model`,
   so an edited generated summary stays Not published until the post is published.
+  The save runs in place of an autosave and the editor adopts the revision it
+  returns, so the next save or Publish raises no conflict; a later revision
+  saved by someone else refuses it as `CHANGED_ELSEWHERE`, which closes the
+  dialog and opens the "changed elsewhere" dialog.
   A save says "Summary saved." and turns a Published post Changed, and so does
   a generated summary arriving, so Publish can approve it.
 - The card also asks for a new summary (`write-summary-control/`): "Write
@@ -755,7 +760,10 @@ postId }` to the web app's `/api/generate-skim/regenerate`
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
-  card and focuses it (`POST_SIDE_PANEL_FIELDS`). From `lg` the same choice
+  card and focuses it (`POST_SIDE_PANEL_FIELDS`). A missing required object
+  (a post's SEO and social sharing) is reported as its required child fields
+  ("Meta title"), through `utils/required-child-problems/`, so the check names
+  the field and the field stays marked invalid until it is filled. From `lg` the same choice
   scrolls the Details column to the field and focuses it; the page itself
   stays where it is.
 - `ViewTabs` takes its pair of views from `useViewTabs({ views })`; Look and
@@ -1695,9 +1703,10 @@ for an array whose every member type is an object.
   ("Add a tag"), and "Add {type}" otherwise. Both share `fields/reference-combobox/`,
   and each option is `fields/reference-candidate-option/`: title over kind and
   status.
-- Candidates load once, when the list first opens, through
-  `listReferenceCandidatesAction` (`server/content/`), with a spinner
-  meanwhile. It re-runs `requireContentEditor`, lists the referenced types'
+- Candidates load each time the list opens, through
+  `listReferenceCandidatesAction` (`server/content/`), so a document created
+  since the editor opened is offered without a reload; the spinner shows
+  only on the first load, while the last list stays shown on later ones. It re-runs `requireContentEditor`, lists the referenced types'
   live rows for that tenant only, leaves out the document itself and applies
   the field's `REFERENCE_FILTER` (`utils/reference-filter/`): a published
   post; a module the plan allows; one page per translation group, its

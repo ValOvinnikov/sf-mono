@@ -825,7 +825,7 @@ Every key/value const an agent should reuse before writing a literal. The
 
 ### `@platform/constants/focus-ring` — `apps/platform/src/constants/focus-ring.ts`
 
-- **FOCUS_RING_GROUND**: `SIDE`, `BG`, `SURFACE`, `SURFACE_2`, `SURFACE_HEAD`, `POPOVER`, `POPOVER_HOVER`, `HOVER_TINT`, `THEME_TRACK`, `SELECTED_TINT`
+- **FOCUS_RING_GROUND**: `SIDE`, `BG`, `SURFACE`, `SURFACE_2`, `SURFACE_HEAD`, `POPOVER`, `POPOVER_HOVER`, `HOVER_TINT`, `THEME_TRACK`, `SELECTED_TINT`, `PILL_NEUTRAL`
 - **FOCUS_RING_TRIGGER**: `FOCUS_VISIBLE`, `LIST_HIGHLIGHTED`, `INNER_FOCUS_VISIBLE`, `EDITABLE_FOCUS_VISIBLE`
 
 ### `@platform/constants/get-started` — `apps/platform/src/constants/get-started.ts`
@@ -860,7 +860,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **ICON_SIZE**: `XXXS`, `XXS`, `XS`, `SM`, `MD`, `LG`, `XL`, `XXL`, `XXXL`
 - **ICON_STROKE_WIDTH**: `CONTROL`=`1.8`, `STATUS_LINE`=`2.2`, `CHIP_TICK`=`2.4`, `CHIP_ERROR`=`2.5`, `RAIL_BADGE`=`2.6`, `RADIO_TICK`=`3`
 - **PLATFORM_ICONS**: `LIST_BULLET`, `LIST_NUMBERED`
-- **ICON_SOLO_LOOK**: `TILE`, `BAR`, `PLAIN`, `PLAIN_IN_STACKED_ROW`
+- **ICON_SOLO_LOOK**: `TILE`, `BAR`, `PLAIN`, `PLAIN_IN_STACKED_ROW`, `COMPACT`
 
 ### `@platform/constants/input-type` — `apps/platform/src/constants/input-type.ts`
 

@@ -27,7 +27,7 @@ export const useReferenceCandidates = ({
   const [isFailed, setIsFailed] = useState(false);
 
   const load = () => {
-    if (candidates || isLoading) return;
+    if (isLoading) return;
 
     startLoading(async () => {
       const result = await listReferenceCandidatesAction({
