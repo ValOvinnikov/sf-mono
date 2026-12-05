@@ -1,7 +1,7 @@
 import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
-import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { WRITING_CHECK_LOG } from '@web/constants/writing-check';
-import { refuseUnlessAssistanceOn } from '@web/server/ai-suggestion/refuse-unless-assistance-on/refuse-unless-assistance-on';
+import { readPostOrRefusal } from '@web/server/ai-assistance/read-post-or-refusal/read-post-or-refusal';
+import { refuseUnlessAssistanceOn } from '@web/server/ai-assistance/refuse-unless-assistance-on/refuse-unless-assistance-on';
 import {
   gateSkimWrite,
   releaseSkimGeneration,
@@ -25,30 +25,6 @@ export type TCheckPostWritingResult =
   | { isChecked: true; fixes: TWritingFix[] }
   | ({ isChecked: false } & TSkimRefusal);
 
-const readSource = async (
-  request: TWritingCheckRequest,
-): Promise<TResult<TWritingSource, TSkimRefusal>> => {
-  const { tenantId, postId } = request;
-  try {
-    const source = await readWritingParagraphs(request);
-    if (source) return okResult(source);
-    return errorResult({
-      message: 'The post was not found.',
-      status: HTTP_STATUS.NOT_FOUND,
-    });
-  } catch (error) {
-    logger.error(WRITING_CHECK_LOG.SOURCE_READ_FAILED, {
-      tenantId,
-      postId,
-      error,
-    });
-    return errorResult({
-      message: 'Failed to read the post.',
-      status: HTTP_STATUS.INTERNAL_SERVER_ERROR,
-    });
-  }
-};
-
 const writeFixes = async (
   { tenantId, postId, editorLanguage }: TWritingCheckRequest,
   source: TWritingSource,
@@ -71,7 +47,11 @@ export const checkPostWriting = async (
   const modeRefusal = await refuseUnlessAssistanceOn(tenantId, postId);
   if (modeRefusal) return { isChecked: false, ...modeRefusal };
 
-  const read = await readSource(request);
+  const read = await readPostOrRefusal(
+    () => readWritingParagraphs(request),
+    WRITING_CHECK_LOG.SOURCE_READ_FAILED,
+    request,
+  );
   if (!read.ok) return { isChecked: false, ...read.error };
   const { data: source } = read;
 

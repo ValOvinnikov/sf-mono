@@ -4,6 +4,7 @@ import {
   HTTP_STATUS,
   SEO_META_TITLE_MAX_LENGTH,
 } from '@shinefold/config/constants';
+import { AI_ASSISTANCE_LOG } from '@web/constants/ai-assistance';
 import { AI_SUGGESTION_LOG } from '@web/constants/ai-suggestion';
 import { readSuggestionSource } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
 import { writeFieldSuggestions } from '@web/server/ai-suggestion/write-field-suggestions/write-field-suggestions';
@@ -236,7 +237,7 @@ describe(suggestPostFields, () => {
       status: HTTP_STATUS.SERVICE_UNAVAILABLE,
     });
     expect(logger.error).toHaveBeenCalledWith(
-      AI_SUGGESTION_LOG.MODE_LOOKUP_FAILED,
+      AI_ASSISTANCE_LOG.MODE_LOOKUP_FAILED,
       { ...MOCK_LOG_CONTEXT, error: MOCK_ERROR },
     );
     expect(claimAiAssistsMock).not.toHaveBeenCalled();

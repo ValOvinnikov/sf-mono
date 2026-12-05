@@ -5,7 +5,7 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import { toBlockText } from '@shinefold/utils/portable-text';
 import { countWords, hasLength } from '@shinefold/utils/primitives';
 import { WRITING_CHECK_WORDS_PER_ASSIST } from '@web/constants/writing-check';
-import { isStorePost } from '@web/server/ai-suggestion/read-suggestion-source/store-post';
+import { isStorePost } from '@web/server/ai-assistance/store-post/store-post';
 import type { TSkimPostRequest } from '@web/server/skim/go-live-request/go-live-request';
 import { sumBy } from 'remeda';
 

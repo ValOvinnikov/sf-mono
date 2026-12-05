@@ -4,7 +4,7 @@ import {
   type TMaybeUndefined,
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
-import { AI_SUGGESTION_LOG } from '@web/constants/ai-suggestion';
+import { AI_ASSISTANCE_LOG } from '@web/constants/ai-assistance';
 import type { TSkimRefusal } from '@web/server/skim/skim-write-gate/skim-write-gate';
 import { logger } from '@web/utils/logger/logger';
 
@@ -20,7 +20,7 @@ export const refuseUnlessAssistanceOn = async (
       status: HTTP_STATUS.FORBIDDEN,
     };
   } catch (error) {
-    logger.error(AI_SUGGESTION_LOG.MODE_LOOKUP_FAILED, {
+    logger.error(AI_ASSISTANCE_LOG.MODE_LOOKUP_FAILED, {
       tenantId,
       postId,
       error,

@@ -1,6 +1,9 @@
 import { AI_ASSISTANCE_MODE, HTTP_STATUS } from '@shinefold/config/constants';
-import { AI_SUGGESTION_LOG } from '@web/constants/ai-suggestion';
-import { WRITING_CHECK_LOG } from '@web/constants/writing-check';
+import { AI_ASSISTANCE_LOG } from '@web/constants/ai-assistance';
+import {
+  WRITING_CHECK_LOG,
+  WRITING_CHECK_WORDS_PER_ASSIST,
+} from '@web/constants/writing-check';
 import { readWritingParagraphs } from '@web/server/writing-check/read-writing-paragraphs/read-writing-paragraphs';
 import { writeWritingFixes } from '@web/server/writing-check/write-writing-fixes/write-writing-fixes';
 import { mockAiAssistsClaim } from '@web/testing/server/ai-assists/fixtures';
@@ -113,8 +116,12 @@ describe(checkPostWriting, () => {
     vi.mocked(readWritingParagraphs).mockResolvedValue(
       mockWritingSource({
         paragraphs: [
-          mockWritingParagraph({ text: mockWordsText(1501) }),
-          mockWritingParagraph({ text: mockWordsText(1499) }),
+          mockWritingParagraph({
+            text: mockWordsText(WRITING_CHECK_WORDS_PER_ASSIST + 1),
+          }),
+          mockWritingParagraph({
+            text: mockWordsText(WRITING_CHECK_WORDS_PER_ASSIST - 1),
+          }),
         ],
       }),
     );
@@ -216,7 +223,7 @@ describe(checkPostWriting, () => {
       status: HTTP_STATUS.SERVICE_UNAVAILABLE,
     });
     expect(logger.error).toHaveBeenCalledWith(
-      AI_SUGGESTION_LOG.MODE_LOOKUP_FAILED,
+      AI_ASSISTANCE_LOG.MODE_LOOKUP_FAILED,
       { ...MOCK_LOG_CONTEXT, error: MOCK_ERROR },
     );
     expect(readWritingParagraphs).not.toHaveBeenCalled();
