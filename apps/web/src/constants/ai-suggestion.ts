@@ -1,5 +1,4 @@
 export const AI_SUGGESTION_LOG = {
-  MODE_LOOKUP_FAILED: 'ai_suggestion.mode_lookup_failed',
   SOURCE_READ_FAILED: 'ai_suggestion.source_read_failed',
   GENERATION_FAILED: 'ai_suggestion.generation_failed',
 } as const;
