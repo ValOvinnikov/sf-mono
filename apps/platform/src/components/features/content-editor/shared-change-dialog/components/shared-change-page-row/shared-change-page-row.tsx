@@ -5,10 +5,9 @@ import { textLinkVariants } from '@platform/components/shared/text-link/text-lin
 import { usePathname } from '@platform/i18n/navigation';
 import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
 import {
-  contentEditorHref,
   contentSectionPathOf,
+  documentEditorHref,
 } from '@platform/utils/content-editor-routes/content-editor-routes';
-import { contentSectionOfType } from '@platform/utils/content-editor-section/content-editor-section';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
 import { untitledContentTitle } from '@platform/utils/untitled-content-title/untitled-content-title';
 import { useTranslations } from 'next-intl';
@@ -30,7 +29,7 @@ export const SharedChangePageRow = ({
   const tModel = useTranslations('contentModel');
   const sectionPath = contentSectionPathOf(usePathname());
   const titleId = useId();
-  const section = contentSectionOfType(type);
+  const href = documentEditorHref(sectionPath, { id, type });
   const { row, title: titleSlot, kind } = sharedChangePageRowVariants();
 
   return (
@@ -43,9 +42,9 @@ export const SharedChangePageRow = ({
           {tModel(contentModelCopy.typeTitle(type))}
         </span>
       )}
-      {section && (
+      {href && (
         <ExternalLink
-          href={contentEditorHref(sectionPath, section, id)}
+          href={href}
           className={textLinkVariants()}
           aria={{ describedBy: titleId }}
         >

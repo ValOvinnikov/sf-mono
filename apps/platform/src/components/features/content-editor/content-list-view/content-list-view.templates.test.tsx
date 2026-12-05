@@ -124,7 +124,7 @@ describe(`<${ContentListView.name}/> for templates`, () => {
         name: t('columnUsedFor'),
       });
       await user.click(kindFilter);
-      const homeKind = screen.getByRole('option', {
+      const homeKind = await screen.findByRole('option', {
         name: tKinds(`${MOCK_HOME_TEMPLATE_TYPE}.name`),
       });
 

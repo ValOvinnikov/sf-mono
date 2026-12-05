@@ -13,7 +13,11 @@ import {
 
 import { contentType } from './content-type';
 import { field } from './field';
-import { buildNewDocument } from './new-document';
+import {
+  buildNewDocument,
+  readFieldDefault,
+  readStaticFieldDefault,
+} from './new-document';
 
 faker.seed(8366);
 
@@ -21,6 +25,12 @@ const MOCK_TYPE_NAME = faker.lorem.word();
 const MOCK_TAGLINE_TYPE_NAME = faker.lorem.word();
 const MOCK_UNDESCRIBED_TYPE_NAME = faker.lorem.word();
 const MOCK_ROWS = faker.number.int({ min: 2, max: 9 });
+
+const MOCK_SWITCH_NAME = 'isShown';
+const MOCK_SWITCH_FIELD = field.boolean(MOCK_SWITCH_NAME, { default: true });
+const MOCK_LANGUAGE_FIELD = field.string('language', {
+  default: ({ defaultLanguage }) => defaultLanguage,
+});
 
 const MOCK_TAGLINE_TYPE = contentType({
   name: MOCK_TAGLINE_TYPE_NAME,
@@ -46,9 +56,7 @@ const MOCK_DOCUMENT_TYPE = contentType({
       default: HERO_VARIANT.STACKED,
     }),
     field.boolean('isWide', { default: false }),
-    field.string('language', {
-      default: ({ defaultLanguage }) => defaultLanguage,
-    }),
+    MOCK_LANGUAGE_FIELD,
     field.object('layout', {
       fields: [
         field.number('rows', { default: MOCK_ROWS }),
@@ -90,4 +98,37 @@ describe(buildNewDocument, () => {
       });
     },
   );
+});
+
+describe(readStaticFieldDefault, () => {
+  it('reads a plain default', () => {
+    expect(readStaticFieldDefault(MOCK_SWITCH_FIELD)).toBe(true);
+  });
+
+  it('reads nothing for a default that depends on context', () => {
+    expect(readStaticFieldDefault(MOCK_LANGUAGE_FIELD)).toBeUndefined();
+  });
+
+  it('reads nothing for a field with no default', () => {
+    expect(
+      readStaticFieldDefault(field.boolean(MOCK_SWITCH_NAME)),
+    ).toBeUndefined();
+  });
+});
+
+describe(readFieldDefault, () => {
+  it('works a context-dependent default out from the context', () => {
+    expect(
+      readFieldDefault(
+        MOCK_LANGUAGE_FIELD,
+        mockContentModelContext({ defaultLanguage: LOCALE_ISO_CODES.NL }),
+      ),
+    ).toBe(LOCALE_ISO_CODES.NL);
+  });
+
+  it('reads a plain default whatever the context', () => {
+    expect(readFieldDefault(MOCK_SWITCH_FIELD, mockContentModelContext())).toBe(
+      true,
+    );
+  });
 });

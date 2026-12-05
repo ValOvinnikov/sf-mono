@@ -5,10 +5,8 @@ import {
   MOCK_SECTION_ID,
   MOCK_SECTION_TITLE,
 } from '@platform/testing/content-editor/publish-set-fixtures';
-import {
-  mockSharedChange,
-  mockSharedChangePage,
-} from '@platform/testing/content-editor/shared-change-fixtures';
+import { mockSharedChange } from '@platform/testing/content-editor/shared-change-fixtures';
+import { mockSharedChangePage } from '@platform/testing/content-editor/shared-change-page-fixtures';
 import { customRender, screen, waitFor } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { contentEditorRoutes } from '@platform/utils/content-editor-routes/content-editor-routes';
