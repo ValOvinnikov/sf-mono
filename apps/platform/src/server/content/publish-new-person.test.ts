@@ -17,12 +17,14 @@ import { queries } from '@shinefold/db';
 import { errorResult, okResult } from '@shinefold/utils';
 
 import { publishNewPerson } from './publish-new-person';
+import { recordContentPublished } from './record-content-audit-event';
 import { revalidateContent } from './revalidate-content';
 
 vi.mock('@platform/server/content-editor/build-content-model-context', () => ({
   buildContentModelContext: vi.fn(async () => MOCK_CONTENT_MODEL_CONTEXT),
 }));
 vi.mock('./kind-template');
+vi.mock('./record-content-audit-event');
 vi.mock('./revalidate-content', () => ({ revalidateContent: vi.fn() }));
 vi.mock('@shinefold/db', () => ({
   queries: {
@@ -94,7 +96,7 @@ describe(publishNewPerson, () => {
     expect(saveDraft).not.toHaveBeenCalled();
   });
 
-  it('revalidates the site for the newly published person', async () => {
+  it('revalidates the site for, and records, the newly published person', async () => {
     await publishPerson();
 
     expect(revalidateContent).toHaveBeenCalledExactlyOnceWith({
@@ -103,6 +105,21 @@ describe(publishNewPerson, () => {
       before: null,
       after: MOCK_PUBLISHED_PERSON,
     });
+    expect(recordContentPublished).toHaveBeenCalledExactlyOnceWith(
+      MOCK_TENANT.id,
+      {
+        rootId: MOCK_NEW_DOCUMENT_ID,
+        documents: [
+          {
+            id: MOCK_NEW_DOCUMENT_ID,
+            revision: MOCK_NEXT_CONTENT_REVISION,
+            before: undefined,
+            after: MOCK_PUBLISHED_PERSON,
+          },
+        ],
+        redirects: [],
+      },
+    );
   });
 
   it('publishes nothing when the save fails', async () => {
@@ -121,5 +138,6 @@ describe(publishNewPerson, () => {
 
     expect(result).toEqual(errorResult(undefined));
     expect(revalidateContent).not.toHaveBeenCalled();
+    expect(recordContentPublished).not.toHaveBeenCalled();
   });
 });

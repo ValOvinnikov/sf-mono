@@ -6,6 +6,7 @@ import {
   CONTENT_TRASH_REFUSAL,
   type TContentTrashItemKind,
 } from '@platform/constants/content-trash';
+import { AUDIT_ACTION } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 
 import {
@@ -17,17 +18,26 @@ import {
   type TContentTrashResult,
 } from './content-trash-access';
 import { deleteTrashedFiles } from './delete-trashed-files';
+import { recordContentAuditEvent } from './record-content-audit-event';
 
 const deleteDocumentForever = async (
   tenantId: string,
   documentId: string,
-): Promise<TContentTrashResult> =>
-  (await queries.contentDocuments.deleteContentDocumentForever(
+): Promise<TContentTrashResult> => {
+  const deleted = await queries.contentDocuments.deleteContentDocumentForever(
     tenantId,
     documentId,
-  ))
-    ? contentTrashSuccess()
-    : contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
+  );
+  if (!deleted) return contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
+
+  await recordContentAuditEvent(
+    tenantId,
+    AUDIT_ACTION.CONTENT_DELETED_FOREVER,
+    { documentId, documentType: deleted.type },
+  );
+
+  return contentTrashSuccess();
+};
 
 const deleteImageForever = async (
   tenantId: string,

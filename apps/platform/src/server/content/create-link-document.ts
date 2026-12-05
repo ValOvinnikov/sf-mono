@@ -7,6 +7,7 @@ import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 
+import { recordContentPublished } from './record-content-audit-event';
 import type { TSaveRichTextLinkResult } from './rich-text-link-result';
 
 export const createLinkDocument = async (
@@ -36,6 +37,11 @@ export const createLinkDocument = async (
     });
     return toOutcome(ACTION_OUTCOME.SERVER_ERROR);
   }
+  await recordContentPublished(tenantId, {
+    rootId: documentId,
+    documents: [published.data],
+    redirects: [],
+  });
 
   return { outcome: ACTION_OUTCOME.SUCCESS, linkId: documentId };
 };
