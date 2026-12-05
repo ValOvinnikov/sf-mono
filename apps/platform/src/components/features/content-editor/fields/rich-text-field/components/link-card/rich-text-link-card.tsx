@@ -1,6 +1,7 @@
 'use client';
 
 import { Popover } from '@base-ui/react/popover';
+import { RichTextLinkAddress } from '@platform/components/features/content-editor/fields/rich-text-field/components/link-address/rich-text-link-address';
 import { useRichTextLinks } from '@platform/components/features/content-editor/fields/rich-text-field/components/links-provider/rich-text-links-provider';
 import type { TLinkCardTarget } from '@platform/components/features/content-editor/fields/rich-text-field/components/links-provider/use-link-card';
 import { Button } from '@platform/components/shared/button';
@@ -14,7 +15,6 @@ import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
 import { SIZE } from '@shinefold/config';
 import { useTranslations } from 'next-intl';
 
-import { RichTextLinkCardAddress } from './components/card-address/rich-text-link-card-address';
 import { richTextLinkCardVariants } from './rich-text-link-card-variants';
 import { useLinkCardActions } from './use-link-card-actions';
 import { useLinkCardDetails } from './use-link-card-details';
@@ -73,7 +73,7 @@ export const RichTextLinkCard = ({
                 {name}
               </Popover.Title>
             )}
-            {address && <RichTextLinkCardAddress address={address} />}
+            {address && <RichTextLinkAddress address={address} />}
             {opensInNewTab && (
               <span className={styles.note()}>{t('card.opensInNewTab')}</span>
             )}

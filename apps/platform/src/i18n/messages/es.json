@@ -3420,7 +3420,6 @@
         "findSavedLink": "Buscar un enlace guardado",
         "noPageMatch": "Ninguna página ni entrada coincide con «{search}».",
         "noSavedLinkMatch": "Ningún enlace guardado coincide con «{search}».",
-        "savedLinkMeta": "{kind} · {destination}",
         "addressHint": "Incluye https://",
         "openInNewTab": "Abrir en una pestaña nueva",
         "cookieInstead": "Enlazar a la configuración de cookies",

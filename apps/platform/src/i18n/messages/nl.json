@@ -3420,7 +3420,6 @@
         "findSavedLink": "Zoek een opgeslagen link",
         "noPageMatch": "Geen pagina of bericht komt overeen met ‘{search}’.",
         "noSavedLinkMatch": "Geen opgeslagen link komt overeen met ‘{search}’.",
-        "savedLinkMeta": "{kind} · {destination}",
         "addressHint": "Begin met https://",
         "openInNewTab": "Openen in een nieuw tabblad",
         "cookieInstead": "Liever naar de cookie-instellingen linken",

@@ -3420,7 +3420,6 @@
         "findSavedLink": "Find a saved link",
         "noPageMatch": "No page or post matches “{search}”.",
         "noSavedLinkMatch": "No saved link matches “{search}”.",
-        "savedLinkMeta": "{kind} · {destination}",
         "addressHint": "Include https://",
         "openInNewTab": "Open in a new tab",
         "cookieInstead": "Link to cookie settings instead",

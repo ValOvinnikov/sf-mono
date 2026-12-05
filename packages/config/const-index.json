@@ -1548,6 +1548,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/content-model.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_VALUE.SLUG",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-type-values",
+        "file": "apps/platform/src/constants/content-type-values.ts"
       }
     ],
     "URL": [

@@ -6,6 +6,7 @@ import { listContentRows } from '@platform/server/content-editor/list-content-ro
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
 import { logger } from '@platform/utils/logger/logger';
 import {
+  candidateAddressValues,
   type TReferenceCandidate,
   toReferenceCandidate,
 } from '@platform/utils/reference-candidate/reference-candidate';
@@ -37,7 +38,11 @@ export const listReferenceCandidatesAction = async (
   const { tenant } = await requireContentEditor(parsed.data.tenantId);
 
   try {
-    const rows = await listContentRows(tenant.id, types);
+    const rows = await listContentRows(
+      tenant.id,
+      types,
+      candidateAddressValues(types),
+    );
     const offered = filterReferenceRows(rows, filter, {
       documentId,
       defaultLanguage: tenant.locale,
