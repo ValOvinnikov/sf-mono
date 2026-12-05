@@ -18,11 +18,12 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { type ReactNode, useState } from 'react';
 
 import { PageEditorCards } from './components/page-editor-cards/page-editor-cards';
-import type { TPageTemplates } from './page-editor-types';
+import type { TModulePages, TPageTemplates } from './page-editor-types';
 
 type TPageEditorViewProps = TModuleSectionsSetup & {
   guideCard?: ReactNode;
   templates: TMaybeUndefined<TPageTemplates>;
+  modulePages: TModulePages;
   siteColorMode: TColorMode;
 };
 
@@ -30,6 +31,7 @@ export const PageEditorView = ({
   guideCard,
   templates,
   moduleUses,
+  modulePages,
   siteColorMode,
   inPlaceActions,
   pickerActions,
@@ -56,7 +58,13 @@ export const PageEditorView = ({
       <ModuleSectionFocusContext value={setFocusedModuleId}>
         <ViewSplit
           tabs={tabs}
-          edit={<PageEditorCards guideCard={guideCard} templates={templates} />}
+          edit={
+            <PageEditorCards
+              guideCard={guideCard}
+              templates={templates}
+              modulePages={modulePages}
+            />
+          }
           preview={
             <ContentPreviewPane
               tenantId={tenantId}

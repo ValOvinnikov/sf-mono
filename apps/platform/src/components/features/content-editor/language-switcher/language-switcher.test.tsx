@@ -1,7 +1,5 @@
-import {
-  CONTENT_EDITOR_SEARCH_PARAM,
-  CONTENT_SECTION,
-} from '@platform/constants/content-editor';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor-search-param';
 import {
   CONTENT_LANGUAGE_SEARCH_PARAM,
   TRANSLATION_STATE,

@@ -1,4 +1,4 @@
-import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor-search-param';
 import { revealedFieldPath } from '@platform/utils/content-field-reveal/content-field-reveal';
 import { fromContentPathKey } from '@platform/utils/content-path/content-path';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';

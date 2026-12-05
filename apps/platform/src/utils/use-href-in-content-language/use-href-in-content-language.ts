@@ -1,4 +1,4 @@
-import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor-search-param';
 import { useContentLanguage } from '@platform/context/content-language-provider';
 import { usePathname } from '@platform/i18n/navigation';
 import {

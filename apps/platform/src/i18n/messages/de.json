@@ -3894,16 +3894,19 @@
     "previewOn": "Vorschau auf"
   },
   "pageEditor": {
-    "templatePlacement": "Gilt für jede Seite, die diese Vorlage nutzt.",
     "pageCard": "Seite",
     "titleHint": "Der Name dieser Seite in deiner Seitenliste. Leser sehen ihn nie.",
-    "templateHint": "Ihr Hero und ihre Abschnitte stehen vor den eigenen Abschnitten dieser Seite.",
+    "templateHint": "Ihr Hero und ihre Abschnitte sind das, was diese Seite zeigt.",
     "editThisTemplate": "Diese Vorlage bearbeiten",
     "headingCoveredByHero": "Die Vorlage dieser Seite hat einen Hero, daher sehen Leser diesen statt dieser Überschrift.",
-    "sections": "Abschnitte auf dieser Seite",
-    "sectionsOptional": "Optional. Nur diese Seite zeigt sie, nach denen der Vorlage.",
-    "noSections": "Diese Seite hat keine eigenen Abschnitte. Sie zeigt die ihrer Vorlage.",
-    "searchAndSharing": "SEO und Teilen in sozialen Medien"
+    "searchAndSharing": "SEO und Teilen in sozialen Medien",
+    "heroAndSections": "Hero und Abschnitte",
+    "templateOnlyThisPage": "Aus {template}. Nur diese Seite nutzt sie.",
+    "templateShared": "Aus {template}. {count, plural, one {# weitere Seite nutzt sie und ändert sich mit.} other {# weitere Seiten nutzen sie und ändern sich mit.}}",
+    "editTemplate": "Vorlage bearbeiten",
+    "sharedModule": "{pages} zeigen diesen Abschnitt. Eine Änderung hier ändert sie alle.",
+    "removeFromTemplate": "Aus dieser Vorlage entfernen",
+    "done": "Fertig"
   },
   "moduleSectionsCard": {
     "sectionCount": "{count, plural, =0 {Keine Abschnitte} one {# Abschnitt} other {# Abschnitte}}"
@@ -3912,14 +3915,6 @@
     "paneHeading": "Vorschau · Entwurf",
     "frameTitle": "Vorschau von {title}",
     "note": "Die echte Website mit deinem Entwurf. Leser sehen ihn, sobald du veröffentlichst."
-  },
-  "templateSectionsCard": {
-    "title": "Aus der Vorlage",
-    "editTemplate": "Vorlage bearbeiten",
-    "hero": "Hero · {type}",
-    "fixed": "Fest",
-    "changed": "In der Vorlage geändert",
-    "empty": "Die Vorlage dieser Seite fügt noch nichts hinzu."
   },
   "templateEditor": {
     "kinds": {

@@ -5,7 +5,6 @@ import {
 import { GuideCard } from '@platform/components/features/content-editor/guide-card';
 import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
 import { PagesPanel } from '@platform/components/features/content-editor/pages-panel';
-import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
@@ -19,7 +18,6 @@ import { withContentLanguageParam } from '@platform/utils/content-language-param
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { getTranslations } from 'next-intl/server';
 
 type TPageEditorPageProps = {
   tenant: TPlatformTenant;
@@ -39,15 +37,20 @@ export const PageEditorPage = async ({
   viewProps,
 }: TPageEditorPageProps) => {
   const { setup } = viewProps;
-  const { publishSet, inPlaceActions, pickerActions } =
-    bindModuleSectionActions(tenant.id, section, documentId);
-  const [
-    { moduleUses, pageSite, guide, pagesPanelTop, templates, siteColorMode },
-    t,
-  ] = await Promise.all([
-    loadPageEditor(tenant, viewProps.loaded.document, listPath),
-    getTranslations('pageEditor'),
-  ]);
+  const {
+    publishSet: { publish },
+    inPlaceActions,
+    pickerActions,
+  } = bindModuleSectionActions(tenant.id, section, documentId);
+  const {
+    moduleUses,
+    modulePages,
+    pageSite,
+    guide,
+    pagesPanelTop,
+    templates,
+    siteColorMode,
+  } = await loadPageEditor(tenant, viewProps.loaded.document, listPath);
   const templatesPath = contentSectionPathOf(listPath)(
     CONTENT_SECTION.TEMPLATES,
   );
@@ -55,6 +58,7 @@ export const PageEditorPage = async ({
   const editor = (
     <PageEditorView
       moduleUses={moduleUses}
+      modulePages={modulePages}
       siteColorMode={siteColorMode}
       guideCard={
         guide && (
@@ -74,22 +78,11 @@ export const PageEditorPage = async ({
         templates && {
           type: templates.type,
           listPath: templatesPath,
-          options: templates.templates.map(({ sections, ...choice }) => {
-            const editHref = contentDocumentHref(templatesPath, choice.id);
-
-            return {
-              ...choice,
-              editHref,
-              hasHero: Boolean(sections?.hero),
-              sectionsCard: (
-                <TemplateSectionsCard
-                  sections={sections}
-                  placement={t('templatePlacement')}
-                  editHref={editHref}
-                />
-              ),
-            };
-          }),
+          options: templates.templates.map(({ sections, ...choice }) => ({
+            ...choice,
+            editHref: contentDocumentHref(templatesPath, choice.id),
+            hasHero: Boolean(sections?.hero),
+          })),
         }
       }
     />
@@ -102,7 +95,7 @@ export const PageEditorPage = async ({
       hasPreviewPane={true}
       actions={{
         ...viewProps.actions,
-        publishSet,
+        publishSet: { publish },
       }}
     >
       {pagesPanelTop ? (

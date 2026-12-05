@@ -19,9 +19,9 @@ export const mockPageTemplateOption = (
     id,
     title: pageTemplateFaker.lorem.words(2),
     useCount: 0,
+    otherPageCount: 0,
     editHref: contentDocumentHref(MOCK_TEMPLATE_LIST_PATH, id),
     hasHero: false,
-    sectionsCard: undefined,
     ...overrides,
   };
 };

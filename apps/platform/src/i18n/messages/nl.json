@@ -3894,16 +3894,19 @@
     "previewOn": "Voorbeeld op"
   },
   "pageEditor": {
-    "templatePlacement": "Gedeeld door elke pagina die deze sjabloon gebruikt.",
     "pageCard": "Pagina",
     "titleHint": "De naam van deze pagina in je lijst met pagina’s. Lezers zien hem nooit.",
-    "templateHint": "De hero en secties ervan staan vóór de eigen secties van deze pagina.",
+    "templateHint": "De hero en secties ervan zijn wat deze pagina toont.",
     "editThisTemplate": "Deze sjabloon bewerken",
     "headingCoveredByHero": "De sjabloon van deze pagina heeft een hero, dus lezers zien die in plaats van deze kop.",
-    "sections": "Secties op deze pagina",
-    "sectionsOptional": "Optioneel. Alleen deze pagina toont ze, na die van de sjabloon.",
-    "noSections": "Deze pagina heeft geen eigen secties. Ze toont die van haar sjabloon.",
-    "searchAndSharing": "SEO en delen op sociale media"
+    "searchAndSharing": "SEO en delen op sociale media",
+    "heroAndSections": "Hero en secties",
+    "templateOnlyThisPage": "Uit {template}. Alleen deze pagina gebruikt het.",
+    "templateShared": "Uit {template}. {count, plural, one {# andere pagina gebruikt het en verandert mee.} other {# andere pagina’s gebruiken het en veranderen mee.}}",
+    "editTemplate": "Sjabloon bewerken",
+    "sharedModule": "{pages} tonen deze sectie. Een wijziging hier wijzigt ze allemaal.",
+    "removeFromTemplate": "Uit dit sjabloon verwijderen",
+    "done": "Klaar"
   },
   "moduleSectionsCard": {
     "sectionCount": "{count, plural, =0 {Geen secties} one {# sectie} other {# secties}}"
@@ -3912,14 +3915,6 @@
     "paneHeading": "Voorbeeld · concept",
     "frameTitle": "Voorbeeld van {title}",
     "note": "De echte site, met je concept. Lezers zien het nadat je publiceert."
-  },
-  "templateSectionsCard": {
-    "title": "Uit de sjabloon",
-    "editTemplate": "Sjabloon bewerken",
-    "hero": "Hero · {type}",
-    "fixed": "Vast",
-    "changed": "Gewijzigd in de sjabloon",
-    "empty": "De sjabloon van deze pagina voegt nog niets toe."
   },
   "templateEditor": {
     "kinds": {

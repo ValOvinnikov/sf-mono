@@ -2,10 +2,10 @@ import 'server-only';
 
 import type { TContentEditorSite } from '@platform/components/features/content-editor/content-document-form/content-document-form-types';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
-import { loadModuleSectionUses } from '@platform/server/content-editor/load-module-section-uses';
 import { loadPageTemplates } from '@platform/server/content-editor/load-page-templates';
 import { buildTenantPageTree } from '@platform/server/content-editor/load-page-tree';
 import { loadSiteColorMode } from '@platform/server/content-editor/load-site-color-mode';
+import { loadTemplateModulePages } from '@platform/server/content-editor/load-template-module-pages';
 import { contentRowLanguage } from '@platform/utils/content-row-language/content-row-language';
 import { findGuideOf, findPagesPanelTop } from '@platform/utils/guide/guide';
 import { landingPageAddresses } from '@platform/utils/landing-page-addresses/landing-page-addresses';
@@ -48,16 +48,16 @@ export const loadPageEditor = async (
   document: TContentDocument,
   pagesPath: string,
 ) => {
-  const [moduleUses, place, templates, siteColorMode] = await Promise.all([
-    loadModuleSectionUses(tenant.id, document),
+  const [place, templates, siteColorMode] = await Promise.all([
     document._type === ADDED_PAGE_TYPE
       ? loadLandingPagePlace(tenant, document, pagesPath)
       : { pageSite: {}, guide: undefined, pagesPanelTop: undefined },
-    loadPageTemplates(tenant, document._type),
+    loadPageTemplates(tenant, document),
     loadSiteColorMode(tenant.id),
   ]);
+
   return {
-    moduleUses,
+    ...(await loadTemplateModulePages(tenant, templates?.templates ?? [])),
     ...place,
     templates,
     siteColorMode,

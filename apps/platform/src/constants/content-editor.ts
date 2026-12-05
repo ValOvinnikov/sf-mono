@@ -102,10 +102,6 @@ export const DOCUMENT_PROBLEM_ALERT_TEST_ID = 'document-problem-alert';
 export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
 export const TEMPLATE_USED_BY_TEST_ID = 'template-used-by';
 
-export const CONTENT_EDITOR_SEARCH_PARAM = {
-  FIELD: 'field',
-} as const;
-
 export const CONTENT_EDITOR_LOG = {
   PUBLISH_FAILED: 'content_editor.publish_failed',
   PUBLISH_CHECK_FAILED: 'content_editor.publish_check_failed',

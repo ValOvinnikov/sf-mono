@@ -15,6 +15,9 @@ import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { loadPageTemplates } from './load-page-templates';
 
 vi.mock('@platform/server/content-editor/list-content-rows');
+vi.mock('@platform/server/content-editor/load-module-section-uses', () => ({
+  loadOwnIds: vi.fn(async (_tenantId: string, id: string) => new Set([id])),
+}));
 vi.mock('@platform/server/content-editor/load-template-pages', () => ({
   loadTemplatePageGroups: vi.fn(),
 }));
@@ -25,6 +28,8 @@ vi.mock('@platform/server/content-editor/load-template-sections', () => ({
 const templatesFaker = createMockFaker(8996);
 
 const MOCK_HOME_PAGE_TYPE = 'page_home';
+const MOCK_PAGE_ID = mockPageId();
+const pageOf = (type: string) => ({ _id: MOCK_PAGE_ID, _type: type });
 const MOCK_TENANT = mockTenant();
 const MOCK_UNUSED_ID = mockPageId();
 const MOCK_USED_ID = mockPageId();
@@ -44,7 +49,7 @@ describe(loadPageTemplates, () => {
   it('reads nothing for a type with no template', async () => {
     const templates = await loadPageTemplates(
       MOCK_TENANT,
-      MOCK_CTA_MODULE_TYPE,
+      pageOf(MOCK_CTA_MODULE_TYPE),
     );
 
     expect(templates).toBeUndefined();
@@ -54,7 +59,10 @@ describe(loadPageTemplates, () => {
   it('gives nothing when the kind has no templates', async () => {
     vi.mocked(listContentRows).mockResolvedValueOnce([]);
 
-    const templates = await loadPageTemplates(MOCK_TENANT, ADDED_PAGE_TYPE);
+    const templates = await loadPageTemplates(
+      MOCK_TENANT,
+      pageOf(ADDED_PAGE_TYPE),
+    );
 
     expect(templates).toBeUndefined();
   });
@@ -65,14 +73,14 @@ describe(loadPageTemplates, () => {
   ])('lists only the templates made for %s', async (pageType, templateType) => {
     vi.mocked(listContentRows).mockResolvedValueOnce([]);
 
-    await loadPageTemplates(MOCK_TENANT, pageType);
+    await loadPageTemplates(MOCK_TENANT, pageOf(pageType));
 
     expect(listContentRows).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT.id, [
       templateType,
     ]);
   });
 
-  it('pairs each template with its own sections, most used first', async () => {
+  it('pairs each template with its sections and the other pages using it, most used first', async () => {
     vi.mocked(listContentRows).mockResolvedValueOnce([
       mockContentListRow({
         id: MOCK_UNUSED_ID,
@@ -87,14 +95,22 @@ describe(loadPageTemplates, () => {
     ]);
     vi.mocked(loadTemplatePageGroups).mockResolvedValueOnce((id) =>
       id === MOCK_USED_ID
-        ? Array.from({ length: MOCK_USE_COUNT }, () => [])
+        ? [
+            [mockContentListRow({ id: MOCK_PAGE_ID, type: ADDED_PAGE_TYPE })],
+            ...Array.from({ length: MOCK_USE_COUNT - 1 }, () => [
+              mockContentListRow({ type: ADDED_PAGE_TYPE }),
+            ]),
+          ]
         : [],
     );
     vi.mocked(loadTemplateSections).mockImplementation(async (_tenant, id) =>
       id === MOCK_USED_ID ? MOCK_USED_SECTIONS : MOCK_UNUSED_SECTIONS,
     );
 
-    const templates = await loadPageTemplates(MOCK_TENANT, ADDED_PAGE_TYPE);
+    const templates = await loadPageTemplates(
+      MOCK_TENANT,
+      pageOf(ADDED_PAGE_TYPE),
+    );
 
     expect(templates).toEqual({
       type: MOCK_LANDING_TEMPLATE_TYPE,
@@ -103,12 +119,14 @@ describe(loadPageTemplates, () => {
           id: MOCK_USED_ID,
           title: MOCK_USED_TITLE,
           useCount: MOCK_USE_COUNT,
+          otherPageCount: MOCK_USE_COUNT - 1,
           sections: MOCK_USED_SECTIONS,
         },
         {
           id: MOCK_UNUSED_ID,
           title: MOCK_UNUSED_TITLE,
           useCount: 0,
+          otherPageCount: 0,
           sections: MOCK_UNUSED_SECTIONS,
         },
       ],

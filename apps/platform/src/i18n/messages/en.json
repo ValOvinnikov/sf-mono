@@ -3894,16 +3894,19 @@
     "previewOn": "Preview on"
   },
   "pageEditor": {
-    "templatePlacement": "Shared by every page that uses this template.",
     "pageCard": "Page",
     "titleHint": "The name of this page in your Pages list. Readers never see it.",
-    "templateHint": "Its hero and sections come before this page’s own.",
+    "templateHint": "Its hero and sections are what this page shows.",
     "editThisTemplate": "Edit this template",
     "headingCoveredByHero": "This page’s template has a hero, so readers see that instead of this heading.",
-    "sections": "Sections on this page",
-    "sectionsOptional": "Optional. Only this page shows these, after the template’s.",
-    "noSections": "This page has no sections of its own. It shows its template’s.",
-    "searchAndSharing": "SEO and social sharing"
+    "searchAndSharing": "SEO and social sharing",
+    "heroAndSections": "Hero and sections",
+    "templateOnlyThisPage": "From {template}. Only this page uses it.",
+    "templateShared": "From {template}. {count, plural, one {# other page uses it, and it changes too.} other {# other pages use it, and they change too.}}",
+    "editTemplate": "Edit template",
+    "sharedModule": "{pages} show this section. A change here changes all of them.",
+    "removeFromTemplate": "Remove from this template",
+    "done": "Done"
   },
   "moduleSectionsCard": {
     "sectionCount": "{count, plural, =0 {No sections} one {# section} other {# sections}}"
@@ -3912,14 +3915,6 @@
     "paneHeading": "Preview · draft",
     "frameTitle": "Preview of {title}",
     "note": "The real site, reading your draft. Readers see it after you publish."
-  },
-  "templateSectionsCard": {
-    "title": "From the template",
-    "editTemplate": "Edit template",
-    "hero": "Hero · {type}",
-    "fixed": "Fixed",
-    "changed": "Changed in the template",
-    "empty": "This page’s template adds nothing yet."
   },
   "templateEditor": {
     "kinds": {

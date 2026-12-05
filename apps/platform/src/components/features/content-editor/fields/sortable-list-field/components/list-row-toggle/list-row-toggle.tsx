@@ -4,13 +4,13 @@ import { Button } from '@platform/components/shared/button';
 import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { ICONS, SIZE } from '@shinefold/config';
-import type { TMaybeNull } from '@shinefold/config/types';
+import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import type { RefObject } from 'react';
 
 type TListRowToggleProps = {
   title: string;
-  panelId: string;
+  panelId: TMaybeUndefined<string>;
   editKey: string;
   editRef: RefObject<TMaybeNull<HTMLButtonElement>>;
   disclosure: { isOpen: boolean; onOpenChange: (isOpen: boolean) => void };
@@ -41,7 +41,7 @@ export const ListRowToggle = ({
       >
         {t(editKey)}
       </Button>
-      {isOpen && (
+      {isOpen && panelId && (
         <IconSoloButton
           ariaLabel={t('closeItem', { title })}
           disclosure={{ isExpanded: isOpen, controls: panelId }}

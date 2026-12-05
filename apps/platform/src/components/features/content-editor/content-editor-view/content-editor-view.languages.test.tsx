@@ -1,8 +1,8 @@
 import {
   CONTENT_DOCUMENT_STATUS,
-  CONTENT_EDITOR_SEARCH_PARAM,
   CONTENT_SAVE_STATUS_TEST_ID,
 } from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor-search-param';
 import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
 import messages from '@platform/i18n/messages/en.json';
 import { mockPublishContent } from '@platform/testing/content-editor/action-fixtures';

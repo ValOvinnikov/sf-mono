@@ -9,7 +9,7 @@ import { FOCUSABLE_SELECTOR } from '@platform/constants/focusable';
 import { isOutcomeSuccess, type TMaybeNull } from '@shinefold/config';
 import type { TContentPath } from '@shinefold/config/content-model';
 import type { IWithChildren } from '@shinefold/config/react';
-import { useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
 
 import { InPlaceDocumentStatus } from './components/in-place-document-status/in-place-document-status';
 import { RevealInPlace } from './components/reveal-in-place/reveal-in-place';
@@ -19,11 +19,15 @@ import { useInPlaceDocument } from './use-in-place-document';
 type TInPlaceDocumentProps = Partial<IWithChildren> & {
   documentId: string;
   revealPath?: TContentPath;
+  form?: ReactNode;
+  isFocusedOnLoad?: boolean;
 };
 
 export const InPlaceDocument = ({
   documentId,
   revealPath,
+  form = <ContentDocumentForm />,
+  isFocusedOnLoad = true,
   children,
 }: TInPlaceDocumentProps) => {
   const { saveDraft, loadDocument } = useInPlaceDocuments();
@@ -38,10 +42,10 @@ export const InPlaceDocument = ({
   const isLoaded = Boolean(result && isOutcomeSuccess(result));
 
   useEffect(() => {
-    if (isLoaded) {
+    if (isLoaded && isFocusedOnLoad) {
       formRef.current?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR)?.focus();
     }
-  }, [isLoaded]);
+  }, [isLoaded, isFocusedOnLoad]);
 
   if (!result) {
     return <InPlaceDocumentStatus />;
@@ -66,7 +70,7 @@ export const InPlaceDocument = ({
         }}
         readOnlyNoticeId={readOnlyNoticeId}
       >
-        <ContentDocumentForm />
+        {form}
         <RevealInPlace path={revealPath} />
         {children}
       </EditorDocumentProvider>

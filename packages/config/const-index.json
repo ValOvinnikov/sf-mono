@@ -11558,6 +11558,22 @@
         "file": "apps/platform/src/constants/content-draft-save.ts"
       }
     ],
+    "field": [
+      {
+        "ref": "CONTENT_EDITOR_SEARCH_PARAM.FIELD",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor-search-param",
+        "file": "apps/platform/src/constants/content-editor-search-param.ts"
+      }
+    ],
+    "module": [
+      {
+        "ref": "CONTENT_EDITOR_SEARCH_PARAM.MODULE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor-search-param",
+        "file": "apps/platform/src/constants/content-editor-search-param.ts"
+      }
+    ],
     "pages": [
       {
         "ref": "CONTENT_SECTION.PAGES",
@@ -11835,14 +11851,6 @@
     "reference": [
       {
         "ref": "SANITY_BUILT_IN_TYPE.REFERENCE",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-editor",
-        "file": "apps/platform/src/constants/content-editor.ts"
-      }
-    ],
-    "field": [
-      {
-        "ref": "CONTENT_EDITOR_SEARCH_PARAM.FIELD",
         "scope": "app:platform",
         "from": "@platform/constants/content-editor",
         "file": "apps/platform/src/constants/content-editor.ts"
