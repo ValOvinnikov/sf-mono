@@ -24,6 +24,7 @@ import {
   type TContentTrashResult,
 } from './content-trash-access';
 import { findDocumentInUse } from './document-in-use/find-document-in-use';
+import { isLastTemplateOfKind } from './is-last-template-of-kind';
 import { recordContentAuditEvent } from './record-content-audit-event';
 import { revalidateContent } from './revalidate-content';
 
@@ -58,6 +59,9 @@ export const moveContentDocumentToTrashAction = async (
         { viewer, action: CONTENT_ACTION.MOVE_TO_TRASH },
       );
       if (typeRefusal) return contentTrashRefusal(typeRefusal);
+      if (await isLastTemplateOfKind(tenant.id, entry?.document._type)) {
+        return contentTrashRefusal(CONTENT_TRASH_REFUSAL.LAST_TEMPLATE);
+      }
 
       const places = await findDocumentInUse({
         tenantId: tenant.id,

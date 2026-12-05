@@ -5,6 +5,7 @@ import {
   MEDIA_BOARD_PARITY_NAME as NAME,
   PARITY_BOARD,
   PARITY_BOARD_PATH,
+  PARITY_WIDTH_PROPERTIES,
 } from '@platform/constants/parity';
 import {
   PREVIEW_DEVICE,
@@ -57,7 +58,6 @@ const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.MEDIA];
 const [OPEN_TILE, OTHER_TILE] = MOCK_MEDIA_BOARD_TILES;
 const OPEN_FILENAME = OPEN_TILE?.filename ?? '';
 const OTHER_FILENAME = OTHER_TILE?.filename ?? '';
-const WIDTH_PROPERTIES = ['left', 'width'] as const;
 const BELOW_FOCAL_POINT_PROPERTIES = ['top'] as const;
 const SELECTED_OUTLINE_PROPERTIES = [
   'border-top-color',
@@ -86,7 +86,7 @@ const gridElements = () => {
     {
       name: NAME.DROP_TILE,
       locator: dropTile,
-      skipped: WIDTH_PROPERTIES,
+      skipped: PARITY_WIDTH_PROPERTIES,
     },
     {
       name: NAME.DROP_TILE_ICON,
@@ -103,12 +103,12 @@ const gridElements = () => {
     {
       name: NAME.IMAGE_TILE,
       locator: imageTile,
-      skipped: WIDTH_PROPERTIES,
+      skipped: PARITY_WIDTH_PROPERTIES,
     },
     {
       name: NAME.IMAGE_NAME,
       locator: imageTile.getByText(OTHER_FILENAME),
-      skipped: WIDTH_PROPERTIES,
+      skipped: PARITY_WIDTH_PROPERTIES,
     },
   ].map((element) => ({ ...element, anchor }));
 };
@@ -123,7 +123,7 @@ const pageElements = () => [
     locator: page.getByRole('button', {
       name: t('upload'),
     }),
-    skipped: WIDTH_PROPERTIES,
+    skipped: PARITY_WIDTH_PROPERTIES,
   },
   ...gridElements(),
 ];
@@ -133,7 +133,7 @@ const panelElements = () => [
     name: NAME.SELECTED_TILE,
     locator: page.getByRole('link', { name: OPEN_FILENAME }),
     anchor: gridAnchor(),
-    skipped: [...WIDTH_PROPERTIES, ...SELECTED_OUTLINE_PROPERTIES],
+    skipped: [...PARITY_WIDTH_PROPERTIES, ...SELECTED_OUTLINE_PROPERTIES],
   },
   {
     name: NAME.CROP_PREVIEWS,

@@ -9,7 +9,10 @@ import {
 } from '@platform/utils/content-field-at/content-field-at';
 import { toContentFieldKind } from '@platform/utils/content-field-kind/content-field-kind';
 import { contentFieldLock } from '@platform/utils/content-field-lock/content-field-lock';
-import { findContentFieldProblem } from '@platform/utils/content-field-problem/content-field-problem';
+import {
+  fieldProblems,
+  findContentFieldProblem,
+} from '@platform/utils/content-field-problem/content-field-problem';
 import { readContentValueAt } from '@platform/utils/content-value-at/content-value-at';
 import { writeLocalizedFieldValue } from '@platform/utils/localized-field-value/localized-field-value';
 import {
@@ -21,6 +24,7 @@ import {
   findContentType,
   isFieldHidden,
   isFieldReadOnly,
+  LANGUAGE_FIELD,
   readLocalizedValue,
   readObject,
   type TContentPath,
@@ -30,6 +34,7 @@ import {
   toLocalizedValueTypeValue,
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import { isString } from '@shinefold/utils/primitives';
 
 import { useContentDocumentForm } from './content-document-form-context';
 
@@ -43,6 +48,7 @@ export type TContentFieldState = {
   kind: TContentFieldKind;
   valueField: TField;
   value: unknown;
+  isLocalized: boolean;
   lang: TMaybeUndefined<TLocaleBcp47Tag>;
   setValue: (value: unknown) => void;
   isHidden: boolean;
@@ -72,6 +78,7 @@ export const useContentField = (
   const kind = toContentFieldKind(field);
   const isLocalized = field.kind === FIELD_KIND.LOCALIZED;
   const valueField = isLocalized ? field.of : field;
+  const isInLanguage = isLocalized || isString(document[LANGUAGE_FIELD]);
 
   return {
     at,
@@ -80,7 +87,8 @@ export const useContentField = (
     value: isLocalized
       ? readLocalizedValue(storedValue, language)
       : storedValue,
-    lang: isLocalized ? LOCALE_BCP47_TAGS[language] : undefined,
+    isLocalized,
+    lang: isInLanguage ? LOCALE_BCP47_TAGS[language] : undefined,
     setValue: (value) =>
       form.setFieldValue(
         steps,
@@ -101,7 +109,13 @@ export const useContentField = (
     lock: contentFieldLock(field, context),
     problem: form.isFieldLeft(path)
       ? findContentFieldProblem(
-          form.problems,
+          fieldProblems(form.problems, {
+            path,
+            kind,
+            language: isLocalized ? language : undefined,
+            document,
+            defaultLanguage: context.defaultLanguage,
+          }),
           path,
           CONTAINER_KINDS.includes(kind),
         )

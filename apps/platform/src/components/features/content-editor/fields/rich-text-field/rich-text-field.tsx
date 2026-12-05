@@ -33,10 +33,18 @@ import { RichTextLinksProvider } from './components/links-provider/rich-text-lin
 import { toEditorSchema } from './to-editor-schema';
 import { toStoredRichText } from './to-stored-rich-text';
 
-export type TRichTextFieldProps = {
-  formField: Omit<TFormFieldProps, 'children' | 'actions' | 'label'> & {
-    label: string;
+type TRichTextFormField = Omit<
+  TFormFieldProps,
+  'children' | 'actions' | 'control' | 'label'
+> & {
+  label: string;
+  control?: NonNullable<TFormFieldProps['control']> & {
+    hasAutoFocus?: boolean;
   };
+};
+
+export type TRichTextFieldProps = {
+  formField: TRichTextFormField;
   shape: TRichTextShape;
   path: TContentPath;
   value: readonly unknown[];
@@ -74,6 +82,7 @@ export const RichTextField = ({
   const hasInserts = hasLength(inserts.inserts);
   const schema = useMemo(() => toEditorSchema(shape), [shape]);
   const { label, hint, error, control } = formField;
+  const { hasAutoFocus, ...formFieldControl } = control ?? {};
   const { annotations } = shape;
   const hasLink = annotations.includes(PORTABLE_TEXT_BLOCK_TYPE.LINK_REF);
   const canLinkCookieSettings = annotations.includes(
@@ -86,7 +95,7 @@ export const RichTextField = ({
         <FormField
           {...formField}
           hint={hint && <span id={hintId}>{hint}</span>}
-          control={{ ...control, hasOwnAccessibleName: true }}
+          control={{ ...formFieldControl, hasOwnAccessibleName: true }}
         >
           <PortableTextEditor<unknown>
             initialValue={[...value]}
@@ -95,6 +104,7 @@ export const RichTextField = ({
               label,
               id: control?.id,
               insetFocusRingGround: control?.insetFocusRingGround,
+              hasAutoFocus,
               lang: control?.lang,
               isInvalid: Boolean(error),
               describedBy: joinIds(

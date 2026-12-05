@@ -1726,6 +1726,12 @@
         "file": "packages/config/src/constants/content-model.ts"
       },
       {
+        "ref": "CONTENT_LIST_FILTER_CONTROL.SEGMENTED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      },
+      {
         "ref": "VIEW_TABS_VARIANT.SEGMENTED",
         "scope": "app:platform",
         "from": "@platform/constants/view-tabs",
@@ -12004,6 +12010,14 @@
         "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
+    "SELECT": [
+      {
+        "ref": "CONTENT_LIST_FILTER_CONTROL.SELECT",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
     "AT_CEILING": [
       {
         "ref": "CONTENT_DOCUMENT_REFUSAL.AT_CEILING",
@@ -12023,6 +12037,14 @@
     "content.duplicate_failed": [
       {
         "ref": "CONTENT_DOCUMENT_LOG.DUPLICATE_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "content.rename_failed": [
+      {
+        "ref": "CONTENT_DOCUMENT_LOG.RENAME_FAILED",
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
@@ -12107,6 +12129,14 @@
     "USED_ON": [
       {
         "ref": "CONTENT_LIST_COLUMN.USED_ON",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
+    "USED_BY": [
+      {
+        "ref": "CONTENT_LIST_COLUMN.USED_BY",
         "scope": "app:platform",
         "from": "@platform/constants/content-list",
         "file": "apps/platform/src/constants/content-list.ts"
@@ -12386,6 +12416,14 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-section-editors",
         "file": "apps/platform/src/constants/content-section-editors.ts"
+      }
+    ],
+    "LAST_TEMPLATE": [
+      {
+        "ref": "CONTENT_TRASH_REFUSAL.LAST_TEMPLATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-trash",
+        "file": "apps/platform/src/constants/content-trash.ts"
       }
     ],
     "content_trash.move_failed": [
@@ -14854,12 +14892,34 @@
         "file": "apps/platform/src/constants/parity.ts"
       }
     ],
+    "TEMPLATE_EDITOR": [
+      {
+        "ref": "PARITY_BOARD.TEMPLATE_EDITOR",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "TEMPLATE_FLOWS": [
+      {
+        "ref": "PARITY_BOARD.TEMPLATE_FLOWS",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
     "page-title": [
       {
         "ref": "MEDIA_BOARD_PARITY_NAME.PAGE_TITLE",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"
+      },
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.PAGE_TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
       }
     ],
     "upload-button": [
@@ -17274,6 +17334,148 @@
         "file": "apps/platform/src/constants/team-access.ts"
       }
     ],
+    "kind": [
+      {
+        "ref": "TEMPLATE_LIST_SEARCH_PARAM.KIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-list",
+        "file": "apps/platform/src/constants/template-list.ts"
+      }
+    ],
+    "new-template-button": [
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.NEW_TEMPLATE_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "kind-filter": [
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.KIND_FILTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "search": [
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.SEARCH",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      },
+      {
+        "ref": "TEXT_INPUT_TYPE.SEARCH",
+        "scope": "app:platform",
+        "from": "@platform/constants/text-input",
+        "file": "apps/platform/src/constants/text-input.ts"
+      }
+    ],
+    "template-row": [
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.TEMPLATE_ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "template-name": [
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.TEMPLATE_NAME",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "template-kind": [
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.TEMPLATE_KIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "template-used-by": [
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.TEMPLATE_USED_BY",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "row-menu-button": [
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.ROW_MENU_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "row-menu": [
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.ROW_MENU",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "list-count": [
+      {
+        "ref": "TEMPLATES_BOARD_PARITY_NAME.LIST_COUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "new-template-name": [
+      {
+        "ref": "TEMPLATE_FLOWS_BOARD_PARITY_NAME.NEW_TEMPLATE_NAME",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "new-template-kind": [
+      {
+        "ref": "TEMPLATE_FLOWS_BOARD_PARITY_NAME.NEW_TEMPLATE_KIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "new-template-start": [
+      {
+        "ref": "TEMPLATE_FLOWS_BOARD_PARITY_NAME.NEW_TEMPLATE_START",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "delete-refused-pages": [
+      {
+        "ref": "TEMPLATE_FLOWS_BOARD_PARITY_NAME.DELETE_REFUSED_PAGES",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "new-template": [
+      {
+        "ref": "TEMPLATE_FLOWS_BOARD_ANCHOR.NEW_TEMPLATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
+    "delete-refused": [
+      {
+        "ref": "TEMPLATE_FLOWS_BOARD_ANCHOR.DELETE_REFUSED",
+        "scope": "app:platform",
+        "from": "@platform/constants/template-parity",
+        "file": "apps/platform/src/constants/template-parity.ts"
+      }
+    ],
     "CONFIRM_REQUIRED": [
       {
         "ref": "TENANT_FIELD_ERROR.CONFIRM_REQUIRED",
@@ -17862,14 +18064,6 @@
         "file": "apps/platform/src/constants/text-input.ts"
       }
     ],
-    "search": [
-      {
-        "ref": "TEXT_INPUT_TYPE.SEARCH",
-        "scope": "app:platform",
-        "from": "@platform/constants/text-input",
-        "file": "apps/platform/src/constants/text-input.ts"
-      }
-    ],
     "SYSTEM": [
       {
         "ref": "THEME_PREFERENCE.SYSTEM",
@@ -18001,6 +18195,14 @@
     "STORAGE_FULL": [
       {
         "ref": "UPLOAD_REFUSAL.STORAGE_FULL",
+        "scope": "app:platform",
+        "from": "@platform/constants/upload",
+        "file": "apps/platform/src/constants/upload.ts"
+      }
+    ],
+    "NOT_ENOUGH_STORAGE": [
+      {
+        "ref": "UPLOAD_REFUSAL.NOT_ENOUGH_STORAGE",
         "scope": "app:platform",
         "from": "@platform/constants/upload",
         "file": "apps/platform/src/constants/upload.ts"

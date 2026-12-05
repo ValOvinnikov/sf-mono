@@ -2,6 +2,7 @@
 
 import { KeptLanguageNotice } from '@platform/components/features/content-editor/kept-language-notice';
 import { LanguageSwitcher } from '@platform/components/features/content-editor/language-switcher';
+import { ArchivedTenantNotice } from '@platform/components/shared/archived-tenant-notice';
 import { BackLink } from '@platform/components/shared/back-link';
 import { Button } from '@platform/components/shared/button';
 import { Card } from '@platform/components/shared/card';
@@ -21,6 +22,7 @@ import {
 } from '@platform/context/content-language-provider';
 import { usePathname } from '@platform/i18n/navigation';
 import { contentSectionPathOf } from '@platform/utils/content-editor-routes/content-editor-routes';
+import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 
 import { translationMissingVariants } from './translation-missing-variants';
@@ -49,7 +51,7 @@ export type TTranslationMissingProps = {
   title: string;
   source: TTranslationSource;
   state: TTranslationState;
-  isArchived: boolean;
+  archivedAt: TMaybeUndefined<Date>;
   back?: { href: string; label: string };
 };
 
@@ -57,7 +59,7 @@ export const TranslationMissing = ({
   title,
   source,
   state,
-  isArchived,
+  archivedAt,
   back,
 }: TTranslationMissingProps) => {
   const t = useTranslations('contentLanguage');
@@ -72,13 +74,17 @@ export const TranslationMissing = ({
   const { body } = translationMissingVariants();
   const name = tLanguage(language);
   const { title: titleKey, description: descriptionKey } = COPY_KEYS[state];
-  const canCreate = state === TRANSLATION_STATE.MISSING && !isArchived;
+  const canCreate = state === TRANSLATION_STATE.MISSING && !archivedAt;
 
   return (
     <PageStack>
       {back && <BackLink href={back.href}>{back.label}</BackLink>}
       <PageHeader title={title} actions={<LanguageSwitcher />} />
-      <KeptLanguageNotice />
+      {archivedAt ? (
+        <ArchivedTenantNotice archivedAt={archivedAt} />
+      ) : (
+        <KeptLanguageNotice />
+      )}
       <Card>
         <Card.Header
           title={t(titleKey, { language: name })}

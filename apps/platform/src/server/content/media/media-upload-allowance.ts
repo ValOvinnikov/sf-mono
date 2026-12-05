@@ -5,6 +5,7 @@ import type { TUploadFailure } from '@platform/server/uploads/upload-error';
 import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
+import { storageRefusal } from '@platform/utils/storage-refusal/storage-refusal';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { isStoredAssetFileUrl } from '@shinefold/db/queries/content-assets/stored-asset-file';
@@ -62,7 +63,8 @@ export const refuseMediaUploadSize = (
     };
   }
   if (sizeBytes > remainingBytes) {
-    return refusedOutcome(UPLOAD_REFUSAL.STORAGE_FULL);
+    const { reason, values } = storageRefusal(remainingBytes);
+    return refusedOutcome(reason, values);
   }
   return undefined;
 };
