@@ -5,12 +5,11 @@ import {
   POST_SUMMARY_MAX_BLOCKS,
   POST_SUMMARY_MAX_WORDS,
 } from '@shinefold/config';
-import { toBlockText } from '@shinefold/utils/portable-text';
-import { hasLength } from '@shinefold/utils/primitives';
 import {
   SKIM_GENERATION_DEADLINE_MS,
   SUMMARY_BLOCK_STYLE,
 } from '@web/constants/generate-skim';
+import { bodyToPlainText } from '@web/server/skim/body-to-plain-text/body-to-plain-text';
 import type { TGeneratedSummaryBlock } from '@web/server/skim/to-summary-portable-text/to-summary-portable-text';
 import { z } from 'zod';
 
@@ -28,13 +27,6 @@ const summarySchema = z.object({
     .min(1)
     .max(POST_SUMMARY_MAX_BLOCKS),
 });
-
-const bodyToPlainText = (body: ArticleText): string =>
-  body
-    .filter((block) => block._type === 'block')
-    .map(toBlockText)
-    .filter((text) => hasLength(text.trim()))
-    .join('\n\n');
 
 const buildPrompt = (plainText: string): string =>
   [

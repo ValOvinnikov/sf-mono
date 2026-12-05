@@ -14,6 +14,7 @@ import {
   SUMMARY_BLOCK_STYLE,
 } from '@web/constants/generate-skim';
 import { toSummaryPortableText } from '@web/server/skim/to-summary-portable-text/to-summary-portable-text';
+import { mockAiAssistsClaim } from '@web/testing/server/ai-assists/fixtures';
 import {
   MOCK_TENANT_ID,
   MOCK_TENANT_SANITY_CONTEXT,
@@ -118,11 +119,7 @@ const MOCK_ERROR = new Error(faker.lorem.sentence());
 const BODY_READ_FAILS = 'the post body cannot be read';
 const GENERATION_FAILS = 'generation fails';
 
-const MOCK_CLAIM = {
-  tenantId: MOCK_TENANT_ID,
-  month: '2026-11-01',
-  assists: 1,
-};
+const MOCK_CLAIM = mockAiAssistsClaim();
 
 const buildCredentials = () => ({
   projectId: faker.string.alphanumeric(8),
