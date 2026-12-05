@@ -1286,6 +1286,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/view-tabs` — `apps/platform/src/constants/view-tabs.ts`
 
 - **VIEW_TABS_VARIANT**: `SEGMENTED`, `UNDERLINE`
+- **VIEW_SPLIT_LAYOUT**: `EVEN`, `WIDE`, `PREVIEW_HIDDEN`
 
 ### `@platform/constants/voice` — `apps/platform/src/constants/voice.ts`
 

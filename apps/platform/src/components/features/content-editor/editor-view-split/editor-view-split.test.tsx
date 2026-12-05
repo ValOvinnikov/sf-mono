@@ -2,6 +2,7 @@ import { EditorPreviewMemoryProvider } from '@platform/components/features/conte
 import { PreviewToggleButton } from '@platform/components/features/content-editor/preview-toggle-button';
 import { CONTENT_PREVIEW_HIDDEN_COOKIE } from '@platform/constants/preview';
 import messages from '@platform/i18n/messages/en.json';
+import { clearCookie } from '@platform/testing/clear-cookie';
 import { renderWithIntl, screen } from '@platform/testing/custom-render';
 import { stubLgUpWindow } from '@platform/testing/match-media';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
@@ -38,7 +39,7 @@ beforeEach(() => {
 });
 
 afterEach(() => {
-  document.cookie = `${CONTENT_PREVIEW_HIDDEN_COOKIE}=; max-age=0; path=/; SameSite=Lax`;
+  clearCookie(CONTENT_PREVIEW_HIDDEN_COOKIE);
 });
 
 describe(`<${EditorViewSplit.name}/>`, () => {

@@ -8,7 +8,9 @@ import {
 import { SHELL_WIDE_CONTENT_ATTRIBUTE } from '@platform/constants/shell-frame';
 import {
   type TEditPreviewView,
+  type TViewSplitLayout,
   VIEW_SPLIT_EDIT_PANE_TEST_ID,
+  VIEW_SPLIT_LAYOUT,
 } from '@platform/constants/view-tabs';
 import { useIsNavigatingInPlace } from '@platform/context/unsaved-changes-provider';
 import { useTranslations } from 'next-intl';
@@ -21,8 +23,7 @@ type TViewSplitProps = {
   edit: ReactNode;
   preview: ReactNode;
   isPreviewSticky?: boolean;
-  isPreviewWide?: boolean;
-  isPreviewHidden?: boolean;
+  layout?: TViewSplitLayout;
 };
 
 export const ViewSplit = ({
@@ -30,8 +31,7 @@ export const ViewSplit = ({
   edit,
   preview,
   isPreviewSticky,
-  isPreviewWide = false,
-  isPreviewHidden = false,
+  layout = VIEW_SPLIT_LAYOUT.EVEN,
 }: TViewSplitProps) => {
   const t = useTranslations('viewTabs');
   const isEditLoading = useIsNavigatingInPlace();
@@ -39,14 +39,15 @@ export const ViewSplit = ({
     view,
     isPreviewSticky,
     isEditLoading,
-    isPreviewWide,
-    isPreviewHidden,
+    layout,
   });
 
   return (
     <div
       className={root()}
-      {...(isPreviewWide && { [SHELL_WIDE_CONTENT_ATTRIBUTE]: '' })}
+      {...(layout === VIEW_SPLIT_LAYOUT.WIDE && {
+        [SHELL_WIDE_CONTENT_ATTRIBUTE]: '',
+      })}
     >
       <ViewTabs {...tabsProps} />
       <div

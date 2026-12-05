@@ -61,7 +61,12 @@ export const adminRoutes = {
   tenantDraftPreviews: (tenantId: string) =>
     `/tenants/${tenantId}/${DRAFT_PREVIEW_SEGMENT}`,
   tenantDraftPreview: (tenantId: string, documentId: string) =>
-    `${adminRoutes.tenantDraftPreviews(tenantId)}/${encodeURIComponent(documentId)}`,
+    adminRoutes.draftPreview(
+      adminRoutes.tenantDraftPreviews(tenantId),
+      documentId,
+    ),
+  draftPreview: (previewBasePath: string, documentId: string) =>
+    `${previewBasePath}/${encodeURIComponent(documentId)}`,
   tenantHelp: (tenantId: string) => `/tenants/${tenantId}/help`,
   dashboard: () => '/dashboard',
   dashboardDomain: () => '/dashboard/domain',
@@ -83,7 +88,7 @@ export const adminRoutes = {
     `${adminRoutes.dashboardStudio()}/${STUDIO_STRUCTURE.TOOL}/${STUDIO_STRUCTURE.PAGES_PANE}`,
   dashboardDraftPreviews: () => `/dashboard/${DRAFT_PREVIEW_SEGMENT}`,
   dashboardDraftPreview: (documentId: string) =>
-    `${adminRoutes.dashboardDraftPreviews()}/${encodeURIComponent(documentId)}`,
+    adminRoutes.draftPreview(adminRoutes.dashboardDraftPreviews(), documentId),
   dashboardHelp: () => '/dashboard/help',
   dashboardSelectTenant: () => '/dashboard/select-tenant',
   dashboardSelectTenantHref: (tenantId: string) =>

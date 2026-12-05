@@ -12,7 +12,7 @@ export const contentEditorViewVariants = tv({
       true: {
         root: [
           'lg:max-w-3xl',
-          'lg:has-[[data-pages-panel-open]]:max-w-[calc(48rem+18.25rem+var(--spacing-platform-split))]',
+          'lg:has-[[data-pages-panel-open]]:max-w-[calc(var(--container-3xl)+var(--spacing-platform-pages-panel)+var(--spacing-platform-split))]',
         ],
       },
     },

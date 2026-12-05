@@ -1085,8 +1085,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   so the frame outlines that section and scrolls it into view, and closing
   it clears it.
 - In an editor with a preview, an icon button in the preview's header, "Open
-  the preview in a new tab", opens the preview page in a new tab
-  (`PreviewHrefContext`, from `ContentEditorView`'s `hasPreviewPane`); below
+  the preview in a new tab", opens the preview page of the page the frame
+  shows (`PreviewBasePathContext`, the drafts' base path the route passes as
+  `previewBasePath`, set by `ContentEditorView` with `hasPreviewPane`); below
   `md` the phone publish bar's "Open preview" does the same, where it and
   Publish are equal halves. That button, `content-editor/open-preview-button/`,
   is also the post editor's header link.

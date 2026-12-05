@@ -125,7 +125,7 @@ describe(`<${DashboardStudioPage.name}/>`, () => {
         projectId: MOCK_SANITY_PROJECT_ID,
         dataset: tenant.sanityDataset,
         basePath: adminRoutes.dashboardStudio(),
-        previewBasePath: adminRoutes.dashboardDraftPreviews(),
+        previewTarget: { basePath: adminRoutes.dashboardDraftPreviews() },
         title: MOCK_TENANT_NAME,
         enabledCapabilities: [],
         entitlements: MOCK_FREE_STUDIO_ENTITLEMENTS,

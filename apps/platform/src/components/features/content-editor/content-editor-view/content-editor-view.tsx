@@ -7,7 +7,7 @@ import {
   type TDocumentRevertActions,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
-import { PreviewHrefContext } from '@platform/components/features/content-editor/content-preview-pane';
+import { PreviewBasePathContext } from '@platform/components/features/content-editor/content-preview-pane';
 import { DocumentProblemAlert } from '@platform/components/features/content-editor/document-problem-alert';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
 import {
@@ -46,6 +46,7 @@ type TContentEditorLinks = {
   list: string;
   back?: { href: string; label: string };
   preview: TMaybeUndefined<string>;
+  previewBasePath?: string;
   heading?: TContentEditorHeading;
 };
 
@@ -67,7 +68,7 @@ export const ContentEditorView = ({
   actions,
   setup,
   archivedAt,
-  links: { list: listHref, back, preview, heading },
+  links: { list: listHref, back, preview, previewBasePath, heading },
   hasPreviewPane = false,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
@@ -140,9 +141,11 @@ export const ContentEditorView = ({
               description={t('automaticRedirectNotice')}
             />
           )}
-          <PreviewHrefContext value={hasPreviewPane ? preview : undefined}>
+          <PreviewBasePathContext
+            value={hasPreviewPane ? previewBasePath : undefined}
+          >
             {children}
-          </PreviewHrefContext>
+          </PreviewBasePathContext>
           {!viewOnlySection && (
             <PublishBar previewHref={hasPreviewPane ? preview : undefined} />
           )}

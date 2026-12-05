@@ -34,4 +34,12 @@ export type TEditPreviewView = (typeof EDIT_PREVIEW_VIEWS)[number];
 export const POST_DETAILS_VIEWS = ['post', 'details'] as const;
 
 export const MODULE_PICKER_VIEWS = ['module', 'library'] as const;
+export const VIEW_SPLIT_LAYOUT = {
+  EVEN: 'EVEN',
+  WIDE: 'WIDE',
+  PREVIEW_HIDDEN: 'PREVIEW_HIDDEN',
+} as const;
+
+export type TViewSplitLayout = TValueOf<typeof VIEW_SPLIT_LAYOUT>;
+
 export const VIEW_SPLIT_EDIT_PANE_TEST_ID = 'view-split-edit-pane';

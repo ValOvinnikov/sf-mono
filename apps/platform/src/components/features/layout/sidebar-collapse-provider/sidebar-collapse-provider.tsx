@@ -20,7 +20,6 @@ export type TSidebarCollapseProviderProps = {
   children: ReactNode;
 };
 
-// This state, not the cookie, is authoritative: a layout never re-renders on client navigation.
 export const SidebarCollapseProvider = ({
   isInitiallyCollapsed,
   children,

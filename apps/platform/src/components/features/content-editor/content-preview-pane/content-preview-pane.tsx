@@ -14,13 +14,14 @@ import {
   PREVIEW_MODE_COLOR_MODE,
   type TPreviewDevice,
 } from '@platform/constants/preview';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import { usePreviewColorScheme } from '@platform/utils/use-preview-color-scheme/use-preview-color-scheme';
 import { SIZE, type TColorMode } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, use, useRef, useState } from 'react';
 
-import { PreviewHrefContext } from './preview-href-context';
+import { PreviewBasePathContext } from './preview-base-path-context';
 import { useContentPreview } from './use-content-preview';
 import { usePreviewFrameMessages } from './use-preview-frame-messages';
 
@@ -61,7 +62,7 @@ export const ContentPreviewPane = ({
   framing,
 }: TContentPreviewPaneProps) => {
   const t = useTranslations('contentPreview');
-  const previewHref = use(PreviewHrefContext);
+  const previewBasePath = use(PreviewBasePathContext);
   const { preview, fetchFrameUrl } = useContentPreview(tenantId, documentId);
   const [device, setDevice] = useState<TPreviewDevice>(PREVIEW_DEVICE.DESKTOP);
   const colorScheme = usePreviewColorScheme(LOCKED_PREVIEW_MODE[siteColorMode]);
@@ -95,9 +96,9 @@ export const ContentPreviewPane = ({
             devices={CONTENT_PREVIEW_DEVICES}
             colorScheme={colorScheme}
           />
-          {previewHref && (
+          {previewBasePath && (
             <ExternalLinkButton
-              href={previewHref}
+              href={adminRoutes.draftPreview(previewBasePath, documentId)}
               variant={BUTTON_VARIANT.GHOST}
               size={SIZE.SM}
               ariaLabel={t('openInNewTab')}
