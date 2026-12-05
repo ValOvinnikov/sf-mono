@@ -1,8 +1,11 @@
 import { Card } from '@platform/components/shared/card';
+import { LinkButton } from '@platform/components/shared/link-button';
 import { Text } from '@platform/components/shared/text';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
+import { BUTTON_VARIANT } from '@platform/constants/button';
 import type { TTemplateSections } from '@platform/server/content-editor/load-template-sections';
 import { contentModelCopy } from '@platform/utils/content-model-copy/content-model-copy';
+import { SIZE } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
 import { getTranslations } from 'next-intl/server';
@@ -14,12 +17,14 @@ import { templateSectionsCardVariants } from './template-sections-card-variants'
 type TTemplateSectionsCardProps = {
   sections: TMaybeUndefined<TTemplateSections>;
   placement: string;
+  editHref?: string;
   emptyNote?: string;
 };
 
 export const TemplateSectionsCard = async ({
   sections,
   placement,
+  editHref,
   emptyNote,
 }: TTemplateSectionsCardProps) => {
   const [t, tModel] = await Promise.all([
@@ -43,7 +48,19 @@ export const TemplateSectionsCard = async ({
 
   return (
     <Card>
-      <Card.Header title={t('title')} />
+      <Card.Header
+        title={t('title')}
+        actions={
+          editHref && (
+            <LinkButton
+              href={editHref}
+              buttonStyle={{ variant: BUTTON_VARIANT.SECONDARY, size: SIZE.SM }}
+            >
+              {t('editTemplate')}
+            </LinkButton>
+          )
+        }
+      />
       <Card.Body className={body()}>
         {hasLength(rows) ? (
           <>

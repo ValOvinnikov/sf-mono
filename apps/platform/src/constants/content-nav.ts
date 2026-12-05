@@ -8,6 +8,7 @@ import { ICONS, type TIconName } from '@shinefold/config';
 export const CONTENT_NAV_SECTIONS = [
   { section: CONTENT_SECTION.PAGES, icon: ICONS.BOOK },
   { section: CONTENT_SECTION.POSTS, icon: ICONS.PEN },
+  { section: CONTENT_SECTION.TEMPLATES, icon: ICONS.GRID },
   { section: CONTENT_SECTION.MEDIA, icon: ICONS.CAMERA },
   { section: CONTENT_SECTION.NAVIGATION, icon: ICONS.MENU },
 ] as const;

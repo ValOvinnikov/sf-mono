@@ -3,6 +3,7 @@ import type {
   TPublishSetInput,
 } from '@platform/server/content/publish-set/publish-set-types';
 import {
+  MOCK_CONTENT_DOCUMENT_ID,
   MOCK_CONTENT_REVISION,
   mockPostDocument,
   mockStoredContentDocument,
@@ -10,6 +11,7 @@ import {
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_CTA_MODULE_TYPE,
+  MOCK_LANDING_TEMPLATE_TYPE,
   mockCtaModuleDocument,
   mockLandingPageDocument,
   mockModuleMember,
@@ -40,6 +42,11 @@ export const MOCK_SECTION_PAGE = mockLandingPageDocument({
 export const MOCK_SECTION_POST = mockPostDocument({
   modules: [MOCK_SECTION_MEMBER],
 });
+export const MOCK_SECTION_TEMPLATE: TContentDocument = {
+  _id: MOCK_CONTENT_DOCUMENT_ID,
+  _type: MOCK_LANDING_TEMPLATE_TYPE,
+  modules: [MOCK_SECTION_MEMBER],
+};
 export const MOCK_SECTION_DOCUMENT = mockCtaModuleDocument({
   _id: MOCK_SECTION_ID,
   title: MOCK_SECTION_TITLE,

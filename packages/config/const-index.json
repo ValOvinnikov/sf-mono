@@ -10050,6 +10050,20 @@
         "file": "apps/platform/src/constants/aria-attribute.ts"
       }
     ],
+    "page": [
+      {
+        "ref": "ARIA_CURRENT.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-current",
+        "file": "apps/platform/src/constants/aria-current.ts"
+      },
+      {
+        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
     "region": [
       {
         "ref": "ARIA_ROLE.REGION",
@@ -11094,6 +11108,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "templates": [
+      {
+        "ref": "CONTENT_SECTION.TEMPLATES",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "media": [
       {
         "ref": "CONTENT_SECTION.MEDIA",
@@ -11714,14 +11736,6 @@
         "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
-    "page": [
-      {
-        "ref": "CONTENT_LIST_SEARCH_PARAM.PAGE",
-        "scope": "app:platform",
-        "from": "@platform/constants/content-list",
-        "file": "apps/platform/src/constants/content-list.ts"
-      }
-    ],
     "AT_CEILING": [
       {
         "ref": "CONTENT_DOCUMENT_REFUSAL.AT_CEILING",
@@ -12063,6 +12077,26 @@
       },
       {
         "ref": "SAMPLE_KIND.PAGE",
+        "scope": "app:platform",
+        "from": "@platform/constants/sample-content",
+        "file": "apps/platform/src/constants/sample-content.ts"
+      }
+    ],
+    "TEMPLATE": [
+      {
+        "ref": "CONTENT_EDITOR_VIEW.TEMPLATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-section-editors",
+        "file": "apps/platform/src/constants/content-section-editors.ts"
+      },
+      {
+        "ref": "EMAIL_LOGO_KIND.TEMPLATE",
+        "scope": "app:platform",
+        "from": "@platform/constants/email-logo",
+        "file": "apps/platform/src/constants/email-logo.ts"
+      },
+      {
+        "ref": "SAMPLE_KIND.TEMPLATE",
         "scope": "app:platform",
         "from": "@platform/constants/sample-content",
         "file": "apps/platform/src/constants/sample-content.ts"
@@ -12904,20 +12938,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/email-logo",
         "file": "apps/platform/src/constants/email-logo.ts"
-      }
-    ],
-    "TEMPLATE": [
-      {
-        "ref": "EMAIL_LOGO_KIND.TEMPLATE",
-        "scope": "app:platform",
-        "from": "@platform/constants/email-logo",
-        "file": "apps/platform/src/constants/email-logo.ts"
-      },
-      {
-        "ref": "SAMPLE_KIND.TEMPLATE",
-        "scope": "app:platform",
-        "from": "@platform/constants/sample-content",
-        "file": "apps/platform/src/constants/sample-content.ts"
       }
     ],
     "email_logo.clear_audit_failed": [
