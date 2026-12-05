@@ -3697,6 +3697,8 @@
     "columnItem": "Item",
     "columnKind": "Kind",
     "kindImage": "Image",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Images in Trash use {size} of your storage.",
     "columnDeleted": "Deleted",
     "columnKeptFor": "Kept for",
     "columnActions": "Actions",

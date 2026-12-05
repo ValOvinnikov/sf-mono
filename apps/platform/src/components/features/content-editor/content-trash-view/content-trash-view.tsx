@@ -4,6 +4,7 @@ import { EmptyTrashControl } from '@platform/components/features/content-editor/
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { PageStack } from '@platform/components/shared/page-stack';
 import { Pagination } from '@platform/components/shared/pagination';
+import { Text } from '@platform/components/shared/text';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_LIST_PAGE_SIZE } from '@platform/constants/content-list';
 import {
@@ -15,13 +16,15 @@ import {
   DATA_TABLE_STACKING,
 } from '@platform/constants/data-table';
 import type { TContentTrashRow } from '@platform/server/content-editor/load-content-trash';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
 import {
   slicePage,
   toPageRange,
   type TPaging,
 } from '@platform/utils/pagination/pagination';
 import { hasLength } from '@shinefold/utils/primitives';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
+import { sumBy } from 'remeda';
 
 const { TITLE, DETAIL, ACTION } = DATA_TABLE_PHONE_ROLE;
 
@@ -45,6 +48,8 @@ export const ContentTrashView = ({
 }: TContentTrashViewProps) => {
   const t = useTranslations('contentTrash');
   const tList = useTranslations('contentList');
+  const locale = useLocale();
+  const trashedImageBytes = sumBy(rows, ({ sizeBytes }) => sizeBytes ?? 0);
   const { canManage, isArchived } = access;
   const canEmpty = canManage && !isArchived && hasLength(rows);
   const {
@@ -62,6 +67,13 @@ export const ContentTrashView = ({
   return (
     <PageStack>
       <ContentListHeader section={CONTENT_SECTION.TRASH} />
+      {trashedImageBytes > 0 && (
+        <Text variant="supporting">
+          {t('imagesStorage', {
+            size: formatByteSize(trashedImageBytes, locale),
+          })}
+        </Text>
+      )}
       <DataTableShell
         items={pageRows}
         ariaLabel={t('title')}
