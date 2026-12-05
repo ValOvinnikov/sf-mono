@@ -27,7 +27,7 @@ export const ctaTitleFor = (pageTitle: string) =>
 export const sectionPanel = (page: Page, title: string) =>
   page.getByRole('group', { name: title, exact: true });
 
-export const ctaHeadingField = (section: Locator) =>
+export const ctaHeadingField = (section: Page | Locator) =>
   headingBlockField(section, tCta('fields.headingBlock.label'));
 
 export const ctaTextField = (section: Locator) =>

@@ -2365,10 +2365,15 @@ Page with a title, an address and an English heading unique to the run until
 "Draft saved", then Publish. Choosing Dutch shows "There's no Dutch version
 yet."; "Create Dutch version" opens the copy still carrying the English
 heading, which takes a Dutch title and heading that a reload still shows, and
-is published. The site, reloaded for up to a minute, shows the Dutch heading at
-`/nl/{address}` and the English one at `/{address}`. It moves both versions to
-the trash and deletes them for good when it ends, so runs repeat. Its steps are
-in `e2e/helpers/pages.ts` and `e2e/helpers/content-language.ts`.
+is published. In Modules with Dutch chosen it opens "About the Author", the
+call to action the Dutch Home uses, notes its Dutch heading, types one unique to
+the run until "Draft saved", and publishes it, choosing "Publish everywhere" when asked. The site, reloaded for
+up to a minute, shows the page's Dutch heading at `/nl/{address}`, the module's
+at `/nl` and the page's English one at `/{address}`. When it ends it puts the
+module's Dutch heading back and moves both versions of the page to the trash
+and deletes them for good, so runs repeat. Its steps are in
+`e2e/helpers/pages.ts`, `e2e/helpers/content-language.ts` and
+`e2e/helpers/modules.ts`.
 
 ## Related
 
