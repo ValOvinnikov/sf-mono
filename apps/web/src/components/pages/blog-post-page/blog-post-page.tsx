@@ -7,10 +7,7 @@ import { POST_LOG } from '@web/constants/post';
 import { getPostPage } from '@web/server/post/get-post-page/get-post-page';
 import { guardPageLoaderResult } from '@web/utils/guard-page-loader-result';
 
-import {
-  BlogPostHero,
-  BlogPostModuleRenderer,
-} from './blog-post-module-renderer';
+import { BlogPostModuleRenderer } from './blog-post-module-renderer';
 import { blogPostPageVariants } from './blog-post-page-variants';
 
 type TBlogPostPageProps = { slug: string };
@@ -22,7 +19,7 @@ export const BlogPostPage = async ({ slug }: TBlogPostPageProps) => {
   const post = guardPageLoaderResult(result, POST_LOG.PAGE_FETCH_FAILED, {
     slug,
   });
-  const { id, hero, modules } = post;
+  const { id, modules } = post;
 
   return (
     <>
@@ -30,8 +27,6 @@ export const BlogPostPage = async ({ slug }: TBlogPostPageProps) => {
       <PostBreadcrumbs slug={slug} />
 
       <main className={s.root()}>
-        {hero && <BlogPostHero hero={hero} />}
-
         <div className={s.article()}>
           <PostArticle slug={slug} />
         </div>

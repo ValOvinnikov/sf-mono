@@ -25,7 +25,7 @@ A hero is the optional opening band of a page. It replaces the page's own headin
 ## Surfaces and routes
 
 - **Studio** — Modules → Heroes lists Blog Hero (`module_heroBlog`), Statement Hero (`module_heroStatement`) and Profile Hero (`module_heroProfile`). A template's **Hero** field is a single reference.
-- **Which pages accept which hero** — `template_home`, `template_landing` and `template_post`: Blog, Statement, Profile. `template_postIndex`, `template_topic`, `template_tag`, `template_topicIndex`, `template_tagIndex`: Blog only. A post shows its `template_post`'s hero, so every post using that template shows it.
+- **Which pages accept which hero** — `template_home`, `template_landing` and `template_post`: Blog, Statement, Profile. `template_postIndex`, `template_topic`, `template_tag`, `template_topicIndex`, `template_tagIndex`: Blog only. A post page renders no hero, so a hero set on `template_post` shows nowhere.
 - **Public site** — the top of `/`, landing pages, `/blog`, `/topics`, `/topics/[slug]`, `/tags`, `/tags/[slug]` and their paginated pages, and above the article on `/blog/{slug}`. On a landing page the hero is the layout's top block, above the section navigation.
 
 ## Data
