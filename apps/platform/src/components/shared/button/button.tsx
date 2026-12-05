@@ -19,7 +19,11 @@ export type TButtonProps = IWithClassName & {
   isDisabled?: boolean;
   isAriaDisabled?: boolean;
   isPending?: boolean;
+  hasPendingRoom?: boolean;
+  hasPendingSpark?: boolean;
+  hasMinWidth?: boolean;
   pendingLabel?: string;
+  hasPendingStatus?: boolean;
   onClick?: MouseEventHandler<HTMLButtonElement>;
   children?: ReactNode;
   'aria-describedby'?: AriaAttributes['aria-describedby'];
@@ -42,7 +46,11 @@ export const Button = ({
   isDisabled,
   isAriaDisabled = false,
   isPending = false,
+  hasPendingRoom = true,
+  hasPendingSpark = false,
+  hasMinWidth = false,
   pendingLabel,
+  hasPendingStatus = true,
   onClick,
   children,
   className,
@@ -57,7 +65,14 @@ export const Button = ({
   ref,
 }: TButtonProps) => {
   const { root, faces, idleFace, busyFace, busyGlyph, srOnlyStatus } =
-    buttonVariants({ variant, size, focusGround, isPending });
+    buttonVariants({
+      variant,
+      size,
+      focusGround,
+      isPending,
+      hasMinWidth,
+      hasPendingSpark,
+    });
   const hasPendingLabel = !isUndefined(pendingLabel);
   const isPendingWithLabel = isPending && hasPendingLabel;
   const isBlocked = isAriaDisabled || isPending;
@@ -86,6 +101,7 @@ export const Button = ({
           label=""
           size={SIZE.SM}
           tone={busyTone}
+          hasSpark={hasPendingSpark}
           className={busyGlyph()}
         />
       </span>
@@ -112,7 +128,7 @@ export const Button = ({
         aria-label={ariaLabel}
         title={title}
       >
-        {isUnstyled ? (
+        {isUnstyled || !hasPendingRoom ? (
           <>{isPending ? busyContent : children}</>
         ) : (
           <span className={faces()}>
@@ -126,7 +142,7 @@ export const Button = ({
         )}
         {hasArrow && <Icon name={ICONS.ARROW} />}
       </button>
-      {hasPendingLabel && (
+      {hasPendingLabel && hasPendingStatus && (
         <span
           role={ARIA_ROLE.STATUS}
           aria-live="polite"

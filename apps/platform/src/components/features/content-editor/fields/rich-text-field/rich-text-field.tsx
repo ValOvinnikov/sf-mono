@@ -35,8 +35,9 @@ import { toStoredRichText } from './to-stored-rich-text';
 
 type TRichTextFormField = Omit<
   TFormFieldProps,
-  'children' | 'actions' | 'control'
+  'children' | 'actions' | 'control' | 'label'
 > & {
+  label: string;
   control?: NonNullable<TFormFieldProps['control']> & {
     hasAutoFocus?: boolean;
   };

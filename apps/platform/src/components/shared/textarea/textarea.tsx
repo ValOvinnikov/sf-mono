@@ -14,6 +14,7 @@ export type TTextareaProps = IWithClassName & {
   placeholder?: string;
   rows?: number;
   isReadOnly?: TTextInputVariants['isReadOnly'];
+  tint?: TTextInputVariants['tint'];
 };
 
 export const Textarea = ({
@@ -22,6 +23,7 @@ export const Textarea = ({
   placeholder,
   rows,
   isReadOnly,
+  tint,
   className,
 }: TTextareaProps) => {
   const { id, describedBy, lang } = useFormFieldControl();
@@ -41,6 +43,7 @@ export const Textarea = ({
           isMultiline: true,
           isDisabled: disabled,
           isReadOnly,
+          tint,
           class: className,
         })
       }

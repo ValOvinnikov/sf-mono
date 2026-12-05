@@ -60,10 +60,10 @@ const CardRoot = ({
     >
       {Header && cloneElement(Header, { titleId, isDanger })}
       {slots.Body}
-      {slots.Footer}
       {unmatched.map((node, i) => (
         <Fragment key={i}>{node}</Fragment>
       ))}
+      {slots.Footer}
     </Root>
   );
 };

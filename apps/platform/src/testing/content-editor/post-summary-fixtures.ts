@@ -11,20 +11,13 @@ import {
   POST_SUMMARY_MAX_WORDS,
 } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
-import type { TPostSummary, TPostTakeaways } from '@shinefold/config/types';
-import { buildTestPostTakeaways } from '@shinefold/db/testing/content-documents/post-fixtures';
+import type { TPostSummary } from '@shinefold/config/types';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { times } from 'remeda';
 
 const summaryFaker = createMockFaker(8500);
 
 export const MOCK_SUMMARY_ALLOWANCE = { left: 17, total: 20 };
-
-export const MOCK_SUMMARY_GENERATED_AT = summaryFaker.date
-  .recent()
-  .toISOString();
-
-export const MOCK_SUMMARY_MODEL = summaryFaker.lorem.slug();
 
 export const mockPostSummaryRead = (
   overrides: Partial<TPostSummaryRead> = {},
@@ -45,12 +38,6 @@ export const mockPostSummarySetup = (loaded = mockPostSummaryRead()) => ({
   writeAgain: vi.fn<TWritePostSummaryAgain>(async () =>
     toOutcome(ACTION_OUTCOME.SUCCESS),
   ),
-});
-
-export const mockGeneratedPostTakeaways = (): TPostTakeaways => ({
-  ...buildTestPostTakeaways(),
-  generatedAt: MOCK_SUMMARY_GENERATED_AT,
-  model: MOCK_SUMMARY_MODEL,
 });
 
 export const mockSummaryOverWordLimit = (): TPostSummary =>

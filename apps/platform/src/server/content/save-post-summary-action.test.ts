@@ -12,12 +12,14 @@ import {
 } from '@platform/testing/content-editor/fixtures';
 import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
-  MOCK_SUMMARY_GENERATED_AT,
-  MOCK_SUMMARY_MODEL,
-  mockGeneratedPostTakeaways,
   mockSummaryOverBlockLimit,
   mockSummaryOverWordLimit,
 } from '@platform/testing/content-editor/post-summary-fixtures';
+import {
+  MOCK_SUMMARY_GENERATED_AT,
+  MOCK_SUMMARY_MODEL,
+  mockGeneratedPostTakeaways,
+} from '@platform/testing/content-editor/post-takeaways-fixtures';
 import { mockEditorMembershipContext } from '@platform/testing/memberships/fixtures';
 import { mockTextBlock } from '@platform/testing/portable-text-editor/fixtures';
 import {

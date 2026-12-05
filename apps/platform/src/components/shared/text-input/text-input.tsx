@@ -19,6 +19,7 @@ export type TTextInputProps = IWithClassName & {
   type?: string;
   placeholder?: string;
   isReadOnly?: TTextInputVariants['isReadOnly'];
+  tint?: TTextInputVariants['tint'];
   aria?: Pick<TControlAria, 'label'>;
   ref?: Ref<HTMLInputElement>;
 };
@@ -31,6 +32,7 @@ export const TextInput = ({
   type,
   placeholder,
   isReadOnly,
+  tint,
   aria,
   className,
   ref,
@@ -58,6 +60,7 @@ export const TextInput = ({
           appearance,
           isDisabled: disabled,
           isReadOnly: isInert,
+          tint,
           class: className,
         })
       }

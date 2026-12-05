@@ -9,6 +9,7 @@ import {
   mockPostDocument,
   mockStoredContentDocument,
 } from '@platform/testing/content-editor/fixtures';
+import { MOCK_POST_EDITOR_CONTEXT } from '@platform/testing/content-editor/post-summary-db';
 import {
   MOCK_REVALIDATE_SECRET,
   MOCK_WEB_APP_URL,
@@ -38,19 +39,14 @@ import { writePostSummaryAgainAction } from './write-post-summary-again-action';
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/env/env');
 
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    contentDocuments: { getContentDocument: vi.fn() },
-    aiAssists: { countAiAssistsThisMonth: vi.fn() },
-    settingsFeatures: { getAiAssistanceMode: vi.fn() },
-  },
-}));
+vi.mock('@shinefold/db', async () =>
+  (
+    await import('@platform/testing/content-editor/post-summary-db')
+  ).mockPostSummaryDb(),
+);
 
 const writeFaker = createMockFaker(8501);
-const MOCK_CONTEXT = mockEditorMembershipContext(
-  mockReadyTenant({ id: MOCK_TENANT_ID }),
-);
-const { aiAssistsPerMonth } = MOCK_CONTEXT.tenant.entitlements;
+const { aiAssistsPerMonth } = MOCK_POST_EDITOR_CONTEXT.tenant.entitlements;
 const MOCK_FUTURE = writeFaker.date.future().toISOString();
 const MOCK_FAILURE = new Error(writeFaker.lorem.words(3));
 const REGENERATE_URL = new URL(POST_SUMMARY_REGENERATE_PATH, MOCK_WEB_APP_URL);
@@ -74,7 +70,7 @@ const writeAgain = (tenantId = MOCK_TENANT_ID) =>
 
 describe(writePostSummaryAgainAction, () => {
   beforeEach(() => {
-    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
+    vi.mocked(requireContentEditor).mockResolvedValue(MOCK_POST_EDITOR_CONTEXT);
     getAiAssistanceMode.mockResolvedValue(AI_ASSISTANCE_MODE.ON_REQUEST);
     countAiAssistsThisMonth.mockResolvedValue(0);
     storePublished();
