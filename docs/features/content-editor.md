@@ -873,12 +873,14 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   left.
 - AI suggestions (`post-ai-assist-provider/`) reach Introduction, Meta
   title, Meta description, Social title and Social description
-  (`AI_TEXT_FIELDS`, located by `AI_TEXT_FIELD_PATH`). The provider hands
+  (`AI_TEXT_FIELDS`), and Topic and Tags (`AI_TERM_FIELDS`), each located
+  by `AI_SUGGEST_FIELD_PATH`. The provider hands
   each field its header action, mark, notes and control state through
-  `ContentFieldAssistContext`, which the string and text field kinds and
-  `HeadingTextField` read through `useContentFieldAssist(path)`; the
-  buttons and notes read `usePostAiAssist()`. The tint is `TextInput` and
-  `Textarea`'s `tint`, the busy look `Button`'s `isPending` with
+  `ContentFieldAssistContext`, which the string, text, reference and
+  array-of-references field kinds and `HeadingTextField` read through
+  `useContentFieldAssist(path)`; the buttons and notes read
+  `usePostAiAssist()`. The tint is the `tint` of `TextInput`, `Textarea`
+  and `ReferenceCombobox`, the busy look `Button`'s `isPending` with
   `hasPendingSpark`. Suggest shows only while the field is empty or
   still marked ("Suggest again"); a typed field has none. Writing keeps the
   button's place ("Writing…", its 104px floor from `md`; the field's own
@@ -917,7 +919,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   fills the topic picker as a draft change, tinted and marked like a text
   field, with Keep and Clear; choosing another topic drops the mark.
   Suggested tags never enter the field: they show after "Suggested:" as
-  dashed chips (`ai-suggested-tags/`), and pressing one adds that tag. When
+  dashed chips (`ai-suggested-tags/`), and pressing one adds that tag and
+  moves focus to the next chip, or to the Tags entry after the last. When
   none fits the field says "No existing tag fits this post." With the mode
   Off the card is as it was.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,

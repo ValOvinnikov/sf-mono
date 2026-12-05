@@ -17,6 +17,7 @@ import {
   mockReferenceCandidate,
 } from '@platform/testing/content-editor/reference-fixtures';
 import {
+  act,
   customRender,
   screen,
   waitFor,
@@ -25,7 +26,7 @@ import {
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { toReference } from '@platform/utils/reference-value/reference-value';
 import { LOCALE_ISO_CODES } from '@shinefold/config';
-import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
+import { AI_ASSIST_FIELD, POST_TAGS_MAX } from '@shinefold/config/constants';
 import { AI_SUGGESTED_FIELDS_FIELD } from '@shinefold/config/content-model/fields';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
@@ -56,6 +57,9 @@ const SUGGEST_TAGS = {
 };
 const TOPIC = {
   name: new RegExp(`^${messages.contentModel.blog_topic.title}`),
+};
+const TAGS = {
+  name: new RegExp(`^${messages.contentModel.page_post.fields.tags.label}`),
 };
 const SUGGESTED_TAGS = { name: t('suggestedTags') };
 const KEEP = { name: t('keep') };
@@ -152,6 +156,26 @@ describe(`<${PostEditorView.name}/> AI topic and tags`, () => {
       expect(otherChip).toBeVisible();
     });
 
+    describe('after a chip is pressed by keyboard', () => {
+      beforeEach(async () => {
+        act(() => addTagChip(MOCK_TAG.title!).focus());
+        await user.keyboard('{Enter}');
+      });
+
+      it('moves focus to the next chip', () => {
+        const otherChip = addTagChip(MOCK_OTHER_TAG.title!);
+
+        expect(otherChip).toHaveFocus();
+      });
+
+      it('moves focus to the Tags entry once the last chip is pressed', async () => {
+        await user.keyboard('{Enter}');
+        const tags = screen.getByRole('combobox', TAGS);
+
+        expect(tags).toHaveFocus();
+      });
+    });
+
     it('fills the topic with the suggested one, marked to keep or clear', async () => {
       const topic = screen.getByRole('combobox', TOPIC);
       const badge = screen.getByText(SUGGESTED);
@@ -176,6 +200,24 @@ describe(`<${PostEditorView.name}/> AI topic and tags`, () => {
       LOCALE_ISO_CODES.EN,
       [AI_ASSIST_FIELD.TAGS],
     );
+  });
+
+  it('offers no chips once the post holds the most tags it can', async () => {
+    setup({
+      document: mockPostDocument({
+        [POST_FIELD.TAGS]: Array.from({ length: POST_TAGS_MAX }, () => ({
+          ...toReference(organiseFaker.string.uuid()),
+          _key: organiseFaker.string.uuid(),
+        })),
+      }),
+    });
+
+    await suggestTags(user);
+    const topic = screen.getByRole('combobox', TOPIC);
+    await waitFor(() => expect(topic).toHaveValue(MOCK_TOPIC.title));
+    const chips = screen.queryByRole('group', SUGGESTED_TAGS);
+
+    expect(chips).not.toBeInTheDocument();
   });
 
   it('says so and adds nothing when no existing tag fits', async () => {

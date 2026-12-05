@@ -18,6 +18,7 @@ const TERM_TYPES: readonly [Blog_topic['_type'], Blog_tag['_type']] = [
   'blog_topic',
   'blog_tag',
 ];
+const [TOPIC_TYPE, TAG_TYPE] = TERM_TYPES;
 
 export const resolveSuggestedTerms = async (
   tenant: TPlatformTenant,
@@ -34,8 +35,10 @@ export const resolveSuggestedTerms = async (
   );
   const { [AI_ASSIST_FIELD.TOPIC]: topic, [AI_ASSIST_FIELD.TAGS]: tags } =
     suggestions;
-  const topicId = isString(topic) && known[topic] ? topic : null;
-  const tagIds = tags?.filter((id) => known[id]);
+  const isKnownAs = (type: string) => (id: string) => known[id]?.type === type;
+  const topicId =
+    isString(topic) && isKnownAs(TOPIC_TYPE)(topic) ? topic : null;
+  const tagIds = tags?.filter(isKnownAs(TAG_TYPE));
 
   return {
     suggestions: {

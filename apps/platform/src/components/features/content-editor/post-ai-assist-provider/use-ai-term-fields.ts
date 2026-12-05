@@ -9,10 +9,10 @@ import {
   readReferenceMemberFields,
   readReferenceMembers,
   toChosenReferences,
-  toReferenceMemberOf,
   toReferenceValue,
+  withReferenceMember,
 } from '@platform/utils/reference-value/reference-value';
-import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
+import { AI_ASSIST_FIELD, POST_TAGS_MAX } from '@shinefold/config/constants';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useState } from 'react';
@@ -25,6 +25,7 @@ export const useAiTermFields = () => {
     useState<TMaybeUndefined<readonly string[]>>();
   const members = readReferenceMembers(tags?.value);
   const chosenTagIds = toChosenReferences(members).map(({ id }) => id);
+  const isTagsFull = chosenTagIds.length >= POST_TAGS_MAX;
 
   return {
     topic: topic && {
@@ -42,18 +43,21 @@ export const useAiTermFields = () => {
       isReadOnly: tags.isReadOnly,
       isAnswered: Boolean(suggestedTagIds),
       isNoneFit: Boolean(suggestedTagIds && !hasLength(suggestedTagIds)),
-      suggested: (suggestedTagIds ?? []).filter(
-        (id) => !chosenTagIds.includes(id) && references.documents[id],
-      ),
+      suggested: isTagsFull
+        ? []
+        : (suggestedTagIds ?? []).filter(
+            (id) => !chosenTagIds.includes(id) && references.documents[id],
+          ),
       add: (id: string) => {
         const candidate = references.documents[id];
-        const member =
+        const next =
           candidate &&
-          toReferenceMemberOf(
+          withReferenceMember(
+            members,
             readReferenceMemberFields(tags.valueField),
             candidate,
           );
-        if (member) tags.setValue([...members, member]);
+        if (next) tags.setValue(next);
       },
     },
     setSuggestedTagIds,

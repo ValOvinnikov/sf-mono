@@ -90,10 +90,6 @@ describe(suggestPostFieldsAction, () => {
     stubWebRevalidateFetch(fetchMock);
   });
 
-  afterEach(() => {
-    vi.unstubAllGlobals();
-  });
-
   it('asks the web app for every field at once and returns its suggestions', async () => {
     answerWith(HTTP_STATUS.OK, {
       ok: true,
@@ -123,30 +119,55 @@ describe(suggestPostFieldsAction, () => {
     );
   });
 
-  it('names the suggested topic and tags, keeping only ones the site still has', async () => {
-    vi.mocked(listContentRows).mockResolvedValueOnce([
-      mockContentListRow({ id: MOCK_TOPIC_ID }),
-      mockContentListRow({ id: MOCK_TAG_ID }),
-    ]);
-    answerWith(HTTP_STATUS.OK, {
-      ok: true,
-      suggestions: {
-        [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
-        [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID, MOCK_UNKNOWN_TAG_ID],
-      },
-      unfilled: [],
+  describe('with a topic and a tag on the site', () => {
+    beforeEach(() => {
+      vi.mocked(listContentRows).mockResolvedValueOnce([
+        mockContentListRow({ id: MOCK_TOPIC_ID, type: 'blog_topic' }),
+        mockContentListRow({ id: MOCK_TAG_ID, type: 'blog_tag' }),
+      ]);
     });
 
-    await expect(suggestTerms()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.SUCCESS,
-      suggestions: {
-        [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
-        [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID],
-      },
-      terms: [
-        expect.objectContaining({ id: MOCK_TOPIC_ID }),
-        expect.objectContaining({ id: MOCK_TAG_ID }),
-      ],
+    it('names the suggested topic and tags, keeping only ones the site still has', async () => {
+      answerWith(HTTP_STATUS.OK, {
+        ok: true,
+        suggestions: {
+          [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
+          [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID, MOCK_UNKNOWN_TAG_ID],
+        },
+        unfilled: [],
+      });
+
+      await expect(suggestTerms()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.SUCCESS,
+        suggestions: {
+          [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
+          [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID],
+        },
+        terms: [
+          expect.objectContaining({ id: MOCK_TOPIC_ID }),
+          expect.objectContaining({ id: MOCK_TAG_ID }),
+        ],
+      });
+    });
+
+    it('drops a topic and tags returned as the other kind of term', async () => {
+      answerWith(HTTP_STATUS.OK, {
+        ok: true,
+        suggestions: {
+          [AI_ASSIST_FIELD.TOPIC]: MOCK_TAG_ID,
+          [AI_ASSIST_FIELD.TAGS]: [MOCK_TOPIC_ID],
+        },
+        unfilled: [],
+      });
+
+      await expect(suggestTerms()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.SUCCESS,
+        suggestions: {
+          [AI_ASSIST_FIELD.TOPIC]: null,
+          [AI_ASSIST_FIELD.TAGS]: [],
+        },
+        terms: [],
+      });
     });
   });
 

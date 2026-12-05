@@ -7,8 +7,8 @@ import {
   readReferenceMemberFields,
   readReferenceMembers,
   toChosenReferences,
-  toReferenceMemberOf,
   toReferenceSource,
+  withReferenceMember,
 } from '@platform/utils/reference-value/reference-value';
 
 export const ArrayOfReferencesKind = ({
@@ -28,8 +28,8 @@ export const ArrayOfReferencesKind = ({
       source={toReferenceSource(memberFields)}
       chosen={toChosenReferences(members)}
       onAdd={(choice) => {
-        const member = toReferenceMemberOf(memberFields, choice);
-        if (member) onChange([...members, member]);
+        const next = withReferenceMember(members, memberFields, choice);
+        if (next) onChange(next);
       }}
       onRemove={(key) =>
         onChange(members.filter(({ _key: memberKey }) => memberKey !== key))
