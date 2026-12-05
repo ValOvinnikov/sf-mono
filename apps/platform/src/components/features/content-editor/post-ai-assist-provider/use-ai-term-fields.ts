@@ -42,6 +42,7 @@ export const useAiTermFields = () => {
     tags: tags && {
       isReadOnly: tags.isReadOnly,
       isAnswered: Boolean(suggestedTagIds),
+      hasOnePlaceLeft: chosenTagIds.length === POST_TAGS_MAX - 1,
       isNoneFit: Boolean(suggestedTagIds && !hasLength(suggestedTagIds)),
       suggested: isTagsFull
         ? []

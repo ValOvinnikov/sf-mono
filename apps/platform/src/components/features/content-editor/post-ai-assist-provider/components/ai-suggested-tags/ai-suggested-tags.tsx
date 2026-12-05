@@ -16,10 +16,12 @@ import { useTranslations } from 'next-intl';
 
 import { aiSuggestedTagsVariants } from './ai-suggested-tags-variants';
 
-const focusAfterChip = (chip: HTMLElement) => {
-  const neighbour = [chip.nextElementSibling, chip.previousElementSibling].find(
-    (each) => each instanceof HTMLButtonElement,
-  );
+const focusAfterChip = (chip: HTMLElement, isLastPlace: boolean) => {
+  const neighbour =
+    !isLastPlace &&
+    [chip.nextElementSibling, chip.previousElementSibling].find(
+      (each) => each instanceof HTMLButtonElement,
+    );
   if (neighbour) neighbour.focus();
   else focusFieldEntry(chip);
 };
@@ -56,7 +58,7 @@ export const AiSuggestedTags = () => {
             variant={BUTTON_VARIANT.UNSTYLED}
             aria-label={t('addSuggestedTag', { title })}
             onClick={({ currentTarget }) => {
-              focusAfterChip(currentTarget);
+              focusAfterChip(currentTarget, tags.hasOnePlaceLeft);
               tags.add(id);
             }}
             className={chip()}

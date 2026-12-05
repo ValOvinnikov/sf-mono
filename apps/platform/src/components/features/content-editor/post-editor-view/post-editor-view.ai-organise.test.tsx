@@ -66,6 +66,14 @@ const KEEP = { name: t('keep') };
 const CLEAR = { name: t('clear') };
 const SUGGESTED = t('suggested');
 
+const mockTaggedPost = (count: number) =>
+  mockPostDocument({
+    [POST_FIELD.TAGS]: Array.from({ length: count }, () => ({
+      ...toReference(organiseFaker.string.uuid()),
+      _key: organiseFaker.string.uuid(),
+    })),
+  });
+
 const renderView = customRender(PostEditorView, mockPostEditorViewProps());
 
 const setup = ({
@@ -203,14 +211,7 @@ describe(`<${PostEditorView.name}/> AI topic and tags`, () => {
   });
 
   it('offers no chips once the post holds the most tags it can', async () => {
-    setup({
-      document: mockPostDocument({
-        [POST_FIELD.TAGS]: Array.from({ length: POST_TAGS_MAX }, () => ({
-          ...toReference(organiseFaker.string.uuid()),
-          _key: organiseFaker.string.uuid(),
-        })),
-      }),
-    });
+    setup({ document: mockTaggedPost(POST_TAGS_MAX) });
 
     await suggestTags(user);
     const topic = screen.getByRole('combobox', TOPIC);
@@ -218,6 +219,18 @@ describe(`<${PostEditorView.name}/> AI topic and tags`, () => {
     const chips = screen.queryByRole('group', SUGGESTED_TAGS);
 
     expect(chips).not.toBeInTheDocument();
+  });
+
+  it('moves focus to the Tags entry when a chip fills the last tag place', async () => {
+    setup({ document: mockTaggedPost(POST_TAGS_MAX - 1) });
+    await suggestTags(user);
+    await screen.findByRole('group', SUGGESTED_TAGS);
+
+    act(() => addTagChip(MOCK_TAG.title!).focus());
+    await user.keyboard('{Enter}');
+    const tags = screen.getByRole('combobox', TAGS);
+
+    expect(tags).toHaveFocus();
   });
 
   it('says so and adds nothing when no existing tag fits', async () => {

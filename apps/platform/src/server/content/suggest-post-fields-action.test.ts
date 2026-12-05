@@ -58,6 +58,10 @@ const MOCK_TOPIC_ID = suggestFaker.string.uuid();
 const MOCK_TAG_ID = suggestFaker.string.uuid();
 const MOCK_UNKNOWN_TAG_ID = suggestFaker.string.uuid();
 const MOCK_TERM_FIELDS = [AI_ASSIST_FIELD.TAGS, AI_ASSIST_FIELD.TOPIC];
+const MOCK_TERM_ROWS = [
+  mockContentListRow({ id: MOCK_TOPIC_ID, type: 'blog_topic' }),
+  mockContentListRow({ id: MOCK_TAG_ID, type: 'blog_tag' }),
+];
 const SUGGEST_URL = new URL(AI_SUGGEST_PATH, MOCK_WEB_APP_URL);
 const MOCK_LOG_CONTEXT = {
   tenantId: MOCK_TENANT_ID,
@@ -119,65 +123,50 @@ describe(suggestPostFieldsAction, () => {
     );
   });
 
-  describe('with a topic and a tag on the site', () => {
-    beforeEach(() => {
-      vi.mocked(listContentRows).mockResolvedValueOnce([
-        mockContentListRow({ id: MOCK_TOPIC_ID, type: 'blog_topic' }),
-        mockContentListRow({ id: MOCK_TAG_ID, type: 'blog_tag' }),
-      ]);
-    });
-
-    it('names the suggested topic and tags, keeping only ones the site still has', async () => {
-      answerWith(HTTP_STATUS.OK, {
-        ok: true,
-        suggestions: {
-          [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
-          [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID, MOCK_UNKNOWN_TAG_ID],
-        },
-        unfilled: [],
-      });
-
-      await expect(suggestTerms()).resolves.toEqual({
-        outcome: ACTION_OUTCOME.SUCCESS,
-        suggestions: {
-          [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
-          [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID],
-        },
-        terms: [
-          expect.objectContaining({ id: MOCK_TOPIC_ID }),
-          expect.objectContaining({ id: MOCK_TAG_ID }),
-        ],
-      });
-    });
-
-    it('drops a topic and tags returned as the other kind of term', async () => {
-      answerWith(HTTP_STATUS.OK, {
-        ok: true,
-        suggestions: {
-          [AI_ASSIST_FIELD.TOPIC]: MOCK_TAG_ID,
-          [AI_ASSIST_FIELD.TAGS]: [MOCK_TOPIC_ID],
-        },
-        unfilled: [],
-      });
-
-      await expect(suggestTerms()).resolves.toEqual({
-        outcome: ACTION_OUTCOME.SUCCESS,
-        suggestions: {
-          [AI_ASSIST_FIELD.TOPIC]: null,
-          [AI_ASSIST_FIELD.TAGS]: [],
-        },
-        terms: [],
-      });
-    });
-  });
-
-  it('reads a topic the site no longer has as none fitting', async () => {
-    vi.mocked(listContentRows).mockResolvedValueOnce([]);
+  it('names the suggested topic and tags, keeping only ones the site still has', async () => {
+    vi.mocked(listContentRows).mockResolvedValueOnce(MOCK_TERM_ROWS);
     answerWith(HTTP_STATUS.OK, {
       ok: true,
       suggestions: {
         [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
-        [AI_ASSIST_FIELD.TAGS]: [],
+        [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID, MOCK_UNKNOWN_TAG_ID],
+      },
+      unfilled: [],
+    });
+
+    await expect(suggestTerms()).resolves.toEqual({
+      outcome: ACTION_OUTCOME.SUCCESS,
+      suggestions: {
+        [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC_ID,
+        [AI_ASSIST_FIELD.TAGS]: [MOCK_TAG_ID],
+      },
+      terms: [
+        expect.objectContaining({ id: MOCK_TOPIC_ID }),
+        expect.objectContaining({ id: MOCK_TAG_ID }),
+      ],
+    });
+  });
+
+  it.each([
+    {
+      dropped: 'a topic the site no longer has',
+      rows: [],
+      topic: MOCK_TOPIC_ID,
+      tags: [],
+    },
+    {
+      dropped: 'a topic and tags returned as the other kind of term',
+      rows: MOCK_TERM_ROWS,
+      topic: MOCK_TAG_ID,
+      tags: [MOCK_TOPIC_ID],
+    },
+  ])('drops $dropped', async ({ rows, topic, tags }) => {
+    vi.mocked(listContentRows).mockResolvedValueOnce(rows);
+    answerWith(HTTP_STATUS.OK, {
+      ok: true,
+      suggestions: {
+        [AI_ASSIST_FIELD.TOPIC]: topic,
+        [AI_ASSIST_FIELD.TAGS]: tags,
       },
       unfilled: [],
     });

@@ -920,7 +920,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   field, with Keep and Clear; choosing another topic drops the mark.
   Suggested tags never enter the field: they show after "Suggested:" as
   dashed chips (`ai-suggested-tags/`), and pressing one adds that tag and
-  moves focus to the next chip, or to the Tags entry after the last. When
+  moves focus to the next chip, or to the Tags entry after the last or once
+  the post holds the most tags it can (`POST_TAGS_MAX`), when the chips hide. When
   none fits the field says "No existing tag fits this post." With the mode
   Off the card is as it was.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
