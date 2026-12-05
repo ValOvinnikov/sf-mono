@@ -22,6 +22,15 @@ describe(isFramingRoute.name, () => {
       CONTENT_SECTION.PAGES,
       MOCK_CONTENT_DOCUMENT_ID,
     ),
+    adminRoutes.dashboardContentDocument(
+      CONTENT_SECTION.MODULES,
+      MOCK_CONTENT_DOCUMENT_ID,
+    ),
+    adminRoutes.tenantContentDocument(
+      MOCK_TENANT_ID,
+      CONTENT_SECTION.MODULES,
+      MOCK_CONTENT_DOCUMENT_ID,
+    ),
     guideHref(
       adminRoutes.dashboardContent(CONTENT_SECTION.PAGES),
       MOCK_CONTENT_DOCUMENT_ID,
@@ -48,6 +57,7 @@ describe(isFramingRoute.name, () => {
       MOCK_CONTENT_DOCUMENT_ID,
     ),
     adminRoutes.dashboardContent(CONTENT_SECTION.PAGES),
+    adminRoutes.dashboardContent(CONTENT_SECTION.MODULES),
     adminRoutes.dashboardLook(),
   ])('keeps the site-wide framing policy on %s', (path) => {
     expect(isFramingRoute(path)).toBe(false);
