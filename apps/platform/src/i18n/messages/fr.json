@@ -3696,6 +3696,8 @@
     "columnItem": "Élément",
     "columnKind": "Type",
     "kindImage": "Image",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Les images de la corbeille occupent {size} de votre stockage.",
     "columnDeleted": "Supprimé",
     "columnKeptFor": "Conservé",
     "columnActions": "Actions",

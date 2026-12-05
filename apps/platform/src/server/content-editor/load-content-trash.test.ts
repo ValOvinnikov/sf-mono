@@ -59,11 +59,13 @@ describe(loadContentTrash, () => {
       itemKind: CONTENT_TRASH_ITEM_KIND.IMAGE,
       title: MOCK_MEDIA_FILENAME,
       kind: t('kindImage'),
+      sizeBytes: MOCK_TRASHED_IMAGE_BYTES,
       deletedAt: MOCK_LATER_DELETED_AT,
       deletedByName: MOCK_DELETED_BY,
     });
     expect(rows[1]).toMatchObject({
       itemKind: CONTENT_TRASH_ITEM_KIND.DOCUMENT,
+      sizeBytes: undefined,
     });
   });
 

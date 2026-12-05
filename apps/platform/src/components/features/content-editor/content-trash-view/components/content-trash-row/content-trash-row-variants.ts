@@ -5,6 +5,7 @@ export const contentTrashRowVariants = tv({
     deleter: ['block'],
     phoneDeleter: ['wrap-anywhere'],
     deletedAt: ['block text-platform-12 text-platform-muted'],
+    size: ['block text-platform-12 text-platform-muted'],
     keptFor: [],
   },
   variants: {

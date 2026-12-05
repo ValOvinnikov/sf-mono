@@ -3696,6 +3696,8 @@
     "columnItem": "Eintrag",
     "columnKind": "Art",
     "kindImage": "Bild",
+    "kindWithSize": "{kind}, {size}",
+    "imagesStorage": "Bilder im Papierkorb belegen {size} deines Speichers.",
     "columnDeleted": "Gelöscht",
     "columnKeptFor": "Aufbewahrt für",
     "columnActions": "Aktionen",

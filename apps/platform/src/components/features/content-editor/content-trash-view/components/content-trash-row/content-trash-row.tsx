@@ -6,7 +6,8 @@ import {
   CONTENT_TRASH_WARNING_DAYS,
 } from '@platform/constants/content-trash';
 import type { TContentTrashRow } from '@platform/server/content-editor/load-content-trash';
-import { useFormatter, useNow, useTranslations } from 'next-intl';
+import { formatByteSize } from '@platform/utils/format-byte-size/format-byte-size';
+import { useFormatter, useLocale, useNow, useTranslations } from 'next-intl';
 
 import { contentTrashRowVariants } from './content-trash-row-variants';
 
@@ -26,13 +27,25 @@ export const ContentTrashRow = ({
   const t = useTranslations('contentTrash');
   const format = useFormatter();
   const now = useNow();
-  const { id, itemKind, title, kind, deletedAt, deletedByName, daysLeft } = row;
+  const locale = useLocale();
+  const {
+    id,
+    itemKind,
+    title,
+    kind,
+    sizeBytes,
+    deletedAt,
+    deletedByName,
+    daysLeft,
+  } = row;
+  const size = sizeBytes === undefined ? undefined : formatByteSize(sizeBytes, locale);
   const time = format.relativeTime(deletedAt, now);
   const {
     deleter,
     phoneDeleter,
     deletedAt: deletedAtSlot,
     keptFor,
+    size: sizeSlot,
   } = contentTrashRowVariants({
     isEndingSoon: daysLeft <= CONTENT_TRASH_WARNING_DAYS,
   });
@@ -50,7 +63,14 @@ export const ContentTrashRow = ({
         {title}
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.KIND}>
-        {kind}
+        {size ? (
+          <TrashRowDetail phoneText={t('kindWithSize', { kind, size })}>
+            <span className={deleter()}>{kind}</span>
+            <span className={sizeSlot()}>{size}</span>
+          </TrashRowDetail>
+        ) : (
+          kind
+        )}
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_TRASH_COLUMN.DELETED}>
         <time dateTime={deletedAt.toISOString()}>

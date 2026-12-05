@@ -312,7 +312,11 @@ rest of epic #8390.
 - `ContentTrashView` lists deleted documents and images in one table, most
   recently deleted first (`loadContentTrash`; each row carries its
   `CONTENT_TRASH_ITEM_KIND`). An image's Item is its filename and its Kind
-  `contentTrash.kindImage`, "Image". The table shows Item, Kind, Deleted
+  `contentTrash.kindImage`, "Image", with its size below
+  (`formatByteSize`; "Image, 9 MB" on a phone row). When the trash holds
+  images, a line under the header says how much storage they use, "Images in
+  Trash use {size} of your storage.", summed over every trashed image, not only
+  the shown page. The table shows Item, Kind, Deleted
   ("By {name}", the account's email address when it has no name, over how long
   ago it was deleted, "2 days ago") and Kept
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer.
