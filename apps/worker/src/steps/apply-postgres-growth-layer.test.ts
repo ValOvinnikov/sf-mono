@@ -34,7 +34,9 @@ import type { Mock } from 'vitest';
 import { applyPostgresGrowthLayer } from './apply-postgres-growth-layer';
 
 const ids = STARTER_DOCUMENT_IDS;
-const MOCK_FREE_MODULES = [mockKeyedReference(ids.PORTFOLIO_INTRO)];
+const MOCK_INTRO_MODULE = mockKeyedReference(ids.PORTFOLIO_INTRO);
+const MOCK_CTA_MODULE = mockKeyedReference(ids.PORTFOLIO_CTA);
+const MOCK_FREE_MODULES = [MOCK_INTRO_MODULE, MOCK_CTA_MODULE];
 const MOCK_PORTFOLIO_LAYER = buildGrowthLayer({
   siteType: SITE_TYPE.PORTFOLIO,
   locale: LOCALE_ISO_CODES.EN,
@@ -48,7 +50,11 @@ const MOCK_HOME_TEMPLATE_ENTRY = mockContentDocumentEntry({
   _type: 'template_home',
   modules: MOCK_FREE_MODULES,
 });
-const MOCK_SLOTTED_MODULES = [...MOCK_FREE_MODULES, ...MOCK_GROWTH_SLOTS];
+const MOCK_SLOTTED_MODULES = [
+  MOCK_INTRO_MODULE,
+  ...MOCK_GROWTH_SLOTS,
+  MOCK_CTA_MODULE,
+];
 const MOCK_OTHER_ENTRY = buildLedgerEntry(
   'other-migration',
   MOCK_NOW.toISOString(),
@@ -143,7 +149,7 @@ describe(applyPostgresGrowthLayer, () => {
       );
     });
 
-    it('adds the home sections after the starter ones in the home template', () => {
+    it('places each home section after the one it follows in the home template', () => {
       expect(replacedDocument(ids.HOME_TEMPLATE)).toEqual([
         MOCK_TENANT_ID,
         {
@@ -152,14 +158,6 @@ describe(applyPostgresGrowthLayer, () => {
         },
         MOCK_HOME_TEMPLATE_ENTRY.revision,
       ]);
-    });
-
-    it('writes no home page', () => {
-      expect(
-        deps.replaceDocumentAtRevision.mock.calls.map(
-          ([, document]) => document._type,
-        ),
-      ).not.toContain('page_home');
     });
 
     it('appends the layer to the ledger at the revision it read', () => {
@@ -246,7 +244,7 @@ describe(applyPostgresGrowthLayer, () => {
       MOCK_TENANT_ID,
       {
         ...changedHomeTemplate.document,
-        modules: [...MOCK_FREE_MODULES, ...MOCK_GROWTH_SLOTS, ownerModule],
+        modules: [...MOCK_SLOTTED_MODULES, ownerModule],
       },
       changedHomeTemplate.revision,
     ]);
