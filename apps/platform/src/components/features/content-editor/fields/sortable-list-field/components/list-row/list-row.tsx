@@ -81,16 +81,20 @@ export const ListRow = ({
       <Collapsible.Root open={isOpen} onOpenChange={onOpenChange}>
         <div className={classes.head()}>
           {!isReadOnly && <SortableRowGrip title={title} {...sortable} />}
-          <span id={titleId} className={classes.title()}>
-            {title}
+          <span className={classes.label()}>
+            <span id={titleId} className={classes.title()}>
+              {title}
+            </span>
+            {status}
+            {badge && (
+              <StatusBadge tone={BADGE_TONE.BRAND}>{badge}</StatusBadge>
+            )}
+            <ListRowSummary
+              text={hasProblem ? problem : detail}
+              icon={hasProblem ? undefined : detailIcon}
+              className={classes.summary()}
+            />
           </span>
-          {status}
-          {badge && <StatusBadge tone={BADGE_TONE.BRAND}>{badge}</StatusBadge>}
-          <ListRowSummary
-            text={hasProblem ? problem : detail}
-            icon={hasProblem ? undefined : detailIcon}
-            className={classes.summary()}
-          />
           <div className={classes.actions()}>
             {!isReadOnly && (
               <SortableRowMoves id={key} title={title} position={position} />

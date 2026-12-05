@@ -105,6 +105,7 @@
   --platform-control-compact: 44px;
   --platform-view-tab: 44px;
   --platform-view-tab-border: 1px;
+  --platform-focus-ring-width: 5px;
   --platform-view-tabs: calc(
     var(--platform-view-tab) + var(--platform-view-tab-border)
   );
@@ -487,7 +488,8 @@
   /* `--platform-focus-ground` is set per element by `focusRingClasses` and `insetFocusRingClasses`. */
   --shadow-platform-focus-ring:
     0 0 0 2px var(--platform-focus-ground),
-    0 0 0 4px var(--platform-focus-ring), 0 0 0 5px var(--platform-focus-edge);
+    0 0 0 4px var(--platform-focus-ring),
+    0 0 0 var(--platform-focus-ring-width) var(--platform-focus-edge);
   --inset-shadow-platform-focus-ring:
     inset 0 0 0 2px var(--platform-focus-ground),
     inset 0 0 0 4px var(--platform-focus-ring),
@@ -575,6 +577,15 @@
 @custom-variant viewport-pinned {
   @media (width >= 64rem) and (height >= 42rem) {
     &:has([data-viewport-pinned]) {
+      @slot;
+    }
+  }
+}
+
+/* A sticky element inside a pinned column sticks to that column's top, which already sits under the topbar. */
+@custom-variant in-viewport-pinned {
+  @media (width >= 64rem) and (height >= 42rem) {
+    [data-viewport-pinned] & {
       @slot;
     }
   }

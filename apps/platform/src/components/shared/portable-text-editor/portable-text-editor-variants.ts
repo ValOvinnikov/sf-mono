@@ -5,6 +5,7 @@ import {
   FIELD_INPUT_PADDING_CLASSES,
   FIELD_SURFACE_CLASSES,
 } from '@platform/utils/field-surface-classes/field-surface-classes';
+import { SPLIT_FOCUS_RING_BOTTOM_CLASSES } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { INVALID_SURFACE_CLASSES } from '@platform/utils/invalid-state-classes/invalid-state-classes';
 import { tv } from '@platform/utils/tv/tv';
 import { SIZE } from '@shinefold/config';
@@ -12,7 +13,7 @@ import type { VariantProps } from 'tailwind-variants';
 
 export const portableTextEditorVariants = tv({
   slots: {
-    root: ['flex', 'flex-col'],
+    root: ['group/editor', 'flex', 'flex-col'],
     editable: [
       'w-full',
       '[&_p]:relative [&_p]:m-0',
@@ -67,9 +68,8 @@ export const portableTextEditorVariants = tv({
     },
     isLongForm: {
       true: {
-        root: ['min-h-0 flex-1'],
         editable: [
-          'flex-1 overflow-y-auto overscroll-contain',
+          'min-h-60',
           'text-platform-16 leading-relaxed md:text-platform-16 *:max-w-prose',
           '[&_h2]:text-platform-20 [&_h3]:text-platform-16 [&_h4]:text-platform-15',
           '[&_blockquote]:pl-4',
@@ -88,6 +88,12 @@ export const portableTextEditorVariants = tv({
       size: SIZE.MD,
       mode: CONTROL_MODE.EDITABLE,
       class: { editable: ['rounded-t-none border-t-0'] },
+    },
+    {
+      size: SIZE.MD,
+      mode: CONTROL_MODE.EDITABLE,
+      isLongForm: true,
+      class: { editable: [SPLIT_FOCUS_RING_BOTTOM_CLASSES] },
     },
   ],
   defaultVariants: {

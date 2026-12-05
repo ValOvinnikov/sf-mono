@@ -4,9 +4,15 @@ import { loadContentTrash } from '@platform/server/content-editor/load-content-t
 
 export type TContentTrashPageProps = {
   context: TTenantMembershipContext;
+  page: number;
+  listPath: string;
 };
 
-export const ContentTrashPage = async ({ context }: TContentTrashPageProps) => {
+export const ContentTrashPage = async ({
+  context,
+  page,
+  listPath,
+}: TContentTrashPageProps) => {
   const { tenant, viewer } = context;
   const rows = await loadContentTrash(tenant);
 
@@ -15,6 +21,7 @@ export const ContentTrashPage = async ({ context }: TContentTrashPageProps) => {
       tenantId={tenant.id}
       rows={rows}
       access={{ canManage: viewer.canManage, isArchived: tenant.isArchived }}
+      paging={{ page, listPath }}
     />
   );
 };

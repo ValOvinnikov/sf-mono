@@ -1,3 +1,4 @@
+import { SPLIT_FOCUS_RING_TOP_CLASSES } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { tv } from '@platform/utils/tv/tv';
 import { SIZE } from '@shinefold/config';
 
@@ -27,12 +28,21 @@ export const portableTextEditorToolbarVariants = tv({
     isLongForm: {
       true: {
         root: [
-          'sticky top-[calc(var(--spacing-platform-topbar)+var(--platform-sticky-view-tabs,0px))] z-3',
+          'sticky z-3 top-[calc(var(--spacing-platform-topbar)+var(--platform-sticky-view-tabs,0px))]',
+          'group-has-[[contenteditable]:focus-visible]/editor:top-[calc(var(--spacing-platform-topbar)+var(--platform-sticky-view-tabs,0px)+var(--platform-focus-ring-width))]',
+          'in-viewport-pinned:top-0 in-viewport-pinned:group-has-[[contenteditable]:focus-visible]/editor:top-(--platform-focus-ring-width)',
         ],
       },
       false: {},
     },
   },
+  compoundVariants: [
+    {
+      size: SIZE.MD,
+      isLongForm: true,
+      class: { root: [SPLIT_FOCUS_RING_TOP_CLASSES] },
+    },
+  ],
   defaultVariants: {
     size: SIZE.MD,
     isLongForm: false,

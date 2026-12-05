@@ -3675,7 +3675,7 @@
     "deletedBy": "By {name}",
     "keptFor": "{days, plural, one {# more day} other {# more days}}",
     "phoneDeleted": "Deleted {time}",
-    "phoneDeletedBy": "Deleted by {name}, {time}",
+    "phoneDeletedBy": "Deleted by <deleter>{name}</deleter>, {time}",
     "phoneKeptFor": "Kept {days, plural, one {# more day} other {# more days}}",
     "restore": "Restore",
     "restoreItem": "Restore {title}",

@@ -1,3 +1,4 @@
+import { CONTENT_LIST_PAGE_SIZE } from '@platform/constants/content-list';
 import { CONTENT_TRASH_ITEM_KIND } from '@platform/constants/content-trash';
 import { deleteContentTrashItemForeverAction } from '@platform/server/content/delete-content-trash-item-forever-action';
 import { emptyContentTrashAction } from '@platform/server/content/empty-content-trash-action';
@@ -6,6 +7,7 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
 } from '@platform/testing/content-editor/fixtures';
+import { MOCK_CONTENT_LIST_PATH } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_TRASH_DAYS_LEFT,
   MOCK_TRASH_DELETED_BY,
@@ -36,6 +38,7 @@ vi.mock('@platform/server/content/empty-content-trash-action', () => ({
 }));
 
 const t = makeEnTranslator('contentTrash');
+const tList = makeEnTranslator('contentList');
 const RESTORE = t('restoreItem', { title: MOCK_LINK_TITLE });
 const DELETE_FOREVER = t('deleteForever');
 const DELETE_ITEM_FOREVER = t('deleteForeverItem', { title: MOCK_LINK_TITLE });
@@ -47,6 +50,7 @@ const setup = customRender(ContentTrashView, {
   tenantId: MOCK_TENANT_ID,
   rows: [mockContentTrashRow()],
   access: MOCK_OWNER_ACCESS,
+  paging: { page: 1, listPath: MOCK_CONTENT_LIST_PATH },
 });
 
 describe(`<${ContentTrashView.name}/>`, () => {
@@ -229,5 +233,25 @@ describe(`<${ContentTrashView.name}/>`, () => {
 
     expect(empty).toBeInTheDocument();
     expect(emptyTrash).not.toBeInTheDocument();
+  });
+
+  it('pages a trash longer than one page and counts every item', () => {
+    const total = CONTENT_LIST_PAGE_SIZE + 1;
+    setup({
+      rows: Array.from({ length: total }, (_, index) =>
+        mockContentTrashRow({ id: String(index) }),
+      ),
+    });
+    const range = screen.getByText(
+      tList('showing', { from: 1, to: CONTENT_LIST_PAGE_SIZE, count: total }),
+    );
+    const count = screen.getByText(t('itemCount', { count: total }));
+    const next = screen.getByRole('link', {
+      name: makeEnTranslator('pagination')('next'),
+    });
+
+    expect(range).toBeInTheDocument();
+    expect(count).toBeInTheDocument();
+    expect(next).toHaveAttribute('href', `${MOCK_CONTENT_LIST_PATH}?page=2`);
   });
 });

@@ -60,6 +60,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
   const isEditable = mode === CONTROL_MODE.EDITABLE;
   const isLongForm = hasStyleMenu(schema);
   const appliedSize = isEditable ? size : SIZE.MD;
+  const hasSplitRing = isLongForm && isEditable && appliedSize === SIZE.MD;
   const {
     root,
     editable,
@@ -81,7 +82,9 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
 
   return (
     <div
-      className={root({ class: editorFocusRingClasses(insetFocusRingGround) })}
+      className={root({
+        class: editorFocusRingClasses(insetFocusRingGround, hasSplitRing),
+      })}
     >
       {!isHydrated ? (
         <div className={editable()} />
