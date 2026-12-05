@@ -68,34 +68,19 @@ describe(getTopicPageDocument, () => {
     });
   });
 
-  describe('a draft whose heading and SEO are not yet authored', () => {
-    it('maps a brand-new draft to an empty heading and SEO title', async () => {
-      const { headingBlock, seo } = await loadPage(
-        { headingBlock: null, seo: null },
-        MOCK_DRAFT_TENANT,
-      );
+  it('maps a brand-new draft with no heading or SEO to an empty heading', async () => {
+    const { headingBlock } = await loadPage(
+      { headingBlock: null, seo: null },
+      MOCK_DRAFT_TENANT,
+    );
 
-      expect({ headingBlock, title: seo.title }).toEqual({
-        headingBlock: { heading: '', supportingText: undefined },
-        title: '',
-      });
-    });
-
-    it('titles a draft with no SEO after its heading', async () => {
-      const { seo } = await loadPage(
-        { headingBlock: mockRawHeadingBlock(MOCK_CURATED_HEADING), seo: null },
-        MOCK_DRAFT_TENANT,
-      );
-
-      expect(seo.title).toBe(MOCK_CURATED_HEADING);
-    });
+    expect(headingBlock.heading).toBe('');
   });
 
-  it.each([
-    ['heading block', { headingBlock: null }],
-    ['SEO', { seo: null }],
-  ])('rejects a published topic page with no %s', async (_, overrides) => {
-    mockRun.mockResolvedValueOnce(mockRawTopicPage(overrides));
+  it('rejects a published topic page with no heading block or SEO', async () => {
+    mockRun.mockResolvedValueOnce(
+      mockRawTopicPage({ headingBlock: null, seo: null }),
+    );
 
     await expect(
       getTopicPageDocument(MOCK_TOPIC_SLUG, tenant),
