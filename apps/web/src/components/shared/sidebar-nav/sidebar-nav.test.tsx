@@ -104,6 +104,15 @@ describe(`<${SidebarNav.name}/>`, () => {
         expect(links).toHaveLength(ITEM_COUNT * 2);
       });
 
+      it('keeps a single heading naming the section', () => {
+        const headings = screen.getAllByRole('heading', {
+          level: 2,
+          name: MOCK_SIDEBAR_NAV_LABEL,
+        });
+
+        expect(headings).toHaveLength(1);
+      });
+
       it('never puts WAI-ARIA menu roles on either copy of the list', () => {
         const menu = screen.queryByRole('menu');
         const menuItem = screen.queryByRole('menuitem');
