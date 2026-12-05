@@ -3,6 +3,7 @@ import { expect, type Page } from '@playwright/test';
 
 import { expectDraftSaved, fieldByLabel, tEditor } from './content-editor';
 import { QA_FIXTURE_AUTHOR, QA_FIXTURE_TOPIC } from './qa-fixtures';
+import { chooseCandidate } from './reference-candidate';
 import { openSidebarPage } from './test';
 import { startsWith } from './text-match';
 
@@ -41,15 +42,6 @@ export const openPosts = async (page: Page) => {
       name: tEditor('sections.posts.name'),
     }),
   ).toBeVisible();
-};
-
-const chooseCandidate = async (page: Page, label: string, title: string) => {
-  await page.getByRole('combobox', { name: startsWith(label) }).click();
-  await page
-    .getByRole('listbox')
-    .getByRole('option')
-    .filter({ has: page.getByText(title, { exact: true }) })
-    .click();
 };
 
 const keepFromSubscribers = async (page: Page) => {
