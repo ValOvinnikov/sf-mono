@@ -8,6 +8,7 @@ import {
   getModulePack,
   MODULE_PACK,
   QA_FIXTURE,
+  TEMPLATE_TYPE_PREFIX,
   type TQaFixture,
 } from '@shinefold/config/constants';
 import { TRANSLATION_METADATA_TYPE } from '@shinefold/config/content-model';
@@ -25,7 +26,6 @@ vi.mock('@sanity/vision');
 faker.seed(8292);
 
 const MODULE_TYPE_PREFIX = 'module_';
-const TEMPLATE_TYPE_PREFIX = 'template_';
 
 const buildFixture = (fixture: TQaFixture) =>
   buildQaFixtureDocuments({
@@ -76,7 +76,7 @@ describe(buildQaFixtureDocuments, () => {
     },
   );
 
-  it('seeds a Growth-only module on a page of the Free fixture', () => {
+  it('seeds a Growth-only module on a template of the Free fixture', () => {
     const dataset = buildFixture(QA_FIXTURE.FREE);
     const referencedIds = new Set(
       dataset

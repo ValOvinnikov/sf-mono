@@ -347,9 +347,14 @@ describe(buildStarterDocuments, () => {
     },
   );
 
-  it('holds each Docs guide body on the guide page template', () => {
+  it.each(
+    STARTER_COPY_BY_LOCALE.EN.docs.pages.map((_page, index) => index + 1),
+  )('holds Docs guide %i body on its page template', (position) => {
     const documents = build(SITE_TYPE.DOCS);
-    const guide = byId(documents, `${STARTER_DOCUMENT_IDS.DOCS_GUIDE_PREFIX}1`);
+    const guide = byId(
+      documents,
+      `${STARTER_DOCUMENT_IDS.DOCS_GUIDE_PREFIX}${position}`,
+    );
     const template =
       guide && 'template' in guide
         ? byId(documents, guide.template?._ref)
