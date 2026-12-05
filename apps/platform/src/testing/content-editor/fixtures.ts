@@ -36,6 +36,8 @@ export const MOCK_CONTENT_REVISION = contentEditorFaker.number.int({
   max: 99,
 });
 export const MOCK_NEXT_CONTENT_REVISION = MOCK_CONTENT_REVISION + 1;
+
+export const MOCK_DISCARDED_REVISION = MOCK_NEXT_CONTENT_REVISION + 1;
 export const MOCK_STORED_AT = contentEditorFaker.date.past();
 
 export const MOCK_CONTENT_MODEL_CONTEXT: TContentModelContext = {

@@ -2137,10 +2137,10 @@
       "SANITY_MIGRATION": "Migraciones de Sanity",
       "ENV": "Variables de entorno"
     },
-    "dbMigrations": "{count, plural, one {# migración por aplicar} other {# migraciones por aplicar}}",
-    "dbMigrationsMinimum": "Al menos {count, plural, one {# migración por aplicar} other {# migraciones por aplicar}}",
-    "sanityMigrations": "{count, plural, one {# migración} other {# migraciones}} en {tenants, plural, one {# proyecto} other {# proyectos}}",
-    "sanityMigrationsMinimum": "Al menos {count, plural, one {# migración} other {# migraciones}} en {tenants, plural, one {# proyecto} other {# proyectos}}"
+    "dbMigrations": "{count, plural, =0 {No hay migraciones de base de datos por aplicar} one {# migración por aplicar} other {# migraciones por aplicar}}",
+    "dbMigrationsMinimum": "{count, plural, =0 {No hay migraciones de base de datos por aplicar} one {Al menos # migración por aplicar} other {Al menos # migraciones por aplicar}}",
+    "sanityMigrations": "{count, plural, =0 {No hay migraciones de contenido por aplicar} one {# migración en {tenants, plural, one {# proyecto} other {# proyectos}}} other {# migraciones en {tenants, plural, one {# proyecto} other {# proyectos}}}}",
+    "sanityMigrationsMinimum": "{count, plural, =0 {No hay migraciones de contenido por aplicar} one {Al menos # migración en {tenants, plural, one {# proyecto} other {# proyectos}}} other {Al menos # migraciones en {tenants, plural, one {# proyecto} other {# proyectos}}}}"
   },
   "releaseContrastCard": {
     "title": "Comprobación de contraste",
@@ -3530,6 +3530,7 @@
       },
       "CANCEL_SCHEDULE": {
         "action": "Cancelar programación",
+        "keep": "Mantener programación",
         "pending": "Cancelando…",
         "title": "¿Cancelar la programación de «{title}»?",
         "description": "No se publicará el {date}. Se queda aquí como borrador.",
@@ -3725,7 +3726,7 @@
       "remove": "Quitar {title}",
       "removeDeleted": "Quitar el elemento eliminado",
       "clear": "Borrar",
-      "noMatch": "Ningún resultado de {type} coincide con «{search}».",
+      "noMatch": "Ningún resultado de {typeInSentence} coincide con «{search}».",
       "noCandidates": "Todavía no hay nada para elegir ({type}).",
       "loading": "Cargando…",
       "loadFailed": "No se pudo cargar la lista. Ciérrala e inténtalo de nuevo.",

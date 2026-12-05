@@ -9,6 +9,7 @@ export const REQUEST_HEADER = {
 export const MEDIA_TYPE = {
   JSON: 'application/json',
   TEXT: 'text/plain',
+  HTML: 'text/html',
   SVG: 'image/svg+xml',
 } as const;
 

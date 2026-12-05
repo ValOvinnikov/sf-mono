@@ -8,7 +8,7 @@ import {
 } from '@platform/constants/post-summary';
 import type { TPostSummaryRead } from '@platform/server/content/load-post-summary';
 import type { TReadPostSummary } from '@platform/server/content/read-post-summary-action';
-import type { TSavePostSummary } from '@platform/server/content/save-post-summary-action';
+import type { TSavePostSummary } from '@platform/server/content/save-post-summary-result';
 import type { TWritePostSummaryAgain } from '@platform/server/content/write-post-summary-again-action';
 import { usePolledValue } from '@platform/utils/use-polled-value/use-polled-value';
 import { hasBlockText } from '@shinefold/utils/portable-text';

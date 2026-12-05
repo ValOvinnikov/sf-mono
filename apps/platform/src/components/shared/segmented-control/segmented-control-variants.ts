@@ -18,12 +18,17 @@ export const segmentedControlVariants = tv({
     ],
     option: [
       'flex min-h-11 items-center justify-start rounded-platform-control border px-3 text-left',
-      'text-platform-13-5 font-medium data-[pressed]:font-semibold',
+      'text-platform-13-5 font-medium tabular-nums data-[pressed]:font-semibold',
       'lg:h-[30px] lg:min-h-0 lg:justify-center lg:rounded-platform-3 lg:border-0 lg:bg-transparent lg:text-center lg:text-platform-13',
       'disabled:cursor-not-allowed',
       focusRingClasses(FOCUS_RING_GROUND.BG),
     ],
     glyph: ['flex'],
+    label: ['inline-flex flex-col'],
+    labelSizer: [
+      'invisible h-0 overflow-hidden font-semibold',
+      'before:content-[attr(data-label)]',
+    ],
     strip: [],
     fade: [
       'pointer-events-none absolute inset-y-px w-7 from-platform-bg to-platform-bg/0',
