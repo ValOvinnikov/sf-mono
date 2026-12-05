@@ -1,7 +1,7 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { FOOTER_TYPE } from '@platform/constants/content-permissions';
 import { MEDIA_LOG } from '@platform/constants/media';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
-import { MOCK_LANDING_TEMPLATE_TYPE } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
 import { mockContentAssetUse } from '@platform/testing/media/use-fixtures';
 import { mockContentEditorContext } from '@platform/testing/memberships/fixtures';
@@ -19,8 +19,8 @@ vi.mock('@shinefold/db');
 
 const CONTEXT = mockContentEditorContext();
 const MOCK_POST_USE = mockContentAssetUse();
-const MOCK_TEMPLATE_USE = mockContentAssetUse({
-  type: MOCK_LANDING_TEMPLATE_TYPE,
+const MOCK_FOOTER_USE = mockContentAssetUse({
+  type: FOOTER_TYPE,
   title: null,
   isUsedByPublishedCopy: false,
 });
@@ -33,7 +33,7 @@ const listUsers = () =>
 describe(listAssetUsersAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
-    listContentAssetUses.mockResolvedValue([MOCK_POST_USE, MOCK_TEMPLATE_USE]);
+    listContentAssetUses.mockResolvedValue([MOCK_POST_USE, MOCK_FOOTER_USE]);
   });
 
   it('lists each document using the image, with its section where it has one', async () => {
@@ -44,8 +44,8 @@ describe(listAssetUsersAction, () => {
         section: CONTENT_SECTION.POSTS,
       },
       {
-        id: MOCK_TEMPLATE_USE.id,
-        title: mockUntitledTitle(MOCK_LANDING_TEMPLATE_TYPE),
+        id: MOCK_FOOTER_USE.id,
+        title: mockUntitledTitle(FOOTER_TYPE),
         section: undefined,
       },
     ]);
