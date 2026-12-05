@@ -71,7 +71,7 @@ vi.mock('@web/modules/hero-blog/hero-blog-module');
 const getPostMock = vi.mocked(service.pages.post.v1.getPost);
 
 const MOCK_MISSING_SLUG = faker.lorem.slug();
-const MOCK_TEMPLATE_HERO = mockModule('module_heroBlog');
+const MOCK_STALE_HERO = mockModule('module_heroBlog');
 const setup = customRenderServerAsync(BlogPostPage, {
   slug: MOCK_POST_DETAIL.slug,
 });
@@ -136,49 +136,24 @@ describe(`<${BlogPostPage.name}/>`, () => {
       expect(h1Headings).toHaveLength(1);
       expect(titleHeading).toBeVisible();
     });
-
-    it('renders no hero when the post template has none', () => {
-      const hero = screen.queryByTestId(MOCK_HERO_STUB_TEST_ID);
-
-      expect(hero).not.toBeInTheDocument();
-    });
   });
 
-  describe('with a template hero', () => {
+  describe('with post data that still carries a hero', () => {
     beforeEach(async () => {
       getPostMock.mockResolvedValue(
         okResult({
           ...MOCK_POST_DETAIL,
-          hero: MOCK_TEMPLATE_HERO,
+          hero: MOCK_STALE_HERO,
           modules: [],
         }),
       );
       await setup();
     });
 
-    it('renders the hero inside main, above the post article', () => {
-      const main = screen.getByRole('main');
-      const hero = within(main).getByTestId(MOCK_HERO_STUB_TEST_ID);
-      const titleHeading = within(main).getByRole('heading', {
-        level: 1,
-        name: MOCK_POST_DETAIL.title,
-      });
+    it('renders no hero module', () => {
+      const hero = screen.queryByTestId(MOCK_HERO_STUB_TEST_ID);
 
-      expect(hero).toHaveTextContent(MOCK_TEMPLATE_HERO.id);
-      expect(hero.compareDocumentPosition(titleHeading)).toBe(
-        Node.DOCUMENT_POSITION_FOLLOWING,
-      );
-    });
-
-    it('keeps the post title as the only h1 and renders the hero heading as an h2', () => {
-      const h1Headings = screen.getAllByRole('heading', { level: 1 });
-      const heroHeading = screen.getByRole('heading', {
-        level: 2,
-        name: MOCK_TEMPLATE_HERO.id,
-      });
-
-      expect(h1Headings).toHaveLength(1);
-      expect(heroHeading).toBeVisible();
+      expect(hero).not.toBeInTheDocument();
     });
   });
 

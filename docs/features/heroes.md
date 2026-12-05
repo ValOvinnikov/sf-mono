@@ -20,13 +20,13 @@ epics: [5016, 5028, 2813, 3430, 3600, 3527]
 
 ## What it does
 
-A hero is the optional opening band of a page. It replaces the page's own heading and owns the page's `<h1>`; on a post it sits above the article as an `<h2>`, since the post title keeps the `<h1>`. Editors pick one of three kinds: a **Blog Hero** built around one post (pinned, or the newest marked Featured), a **Statement Hero** with a headline, a supporting line, up to two actions and an image they write themselves, and a **Profile Hero** that introduces a person from the People list. Each lays out as Split (image beside the copy), Stacked (image above or below) or Banner (image as a full-bleed background, with the copy held to the page column).
+A hero is the optional opening band of a page. It replaces the page's own heading and owns the page's `<h1>`. Editors pick one of three kinds: a **Blog Hero** built around one post (pinned, or the newest marked Featured), a **Statement Hero** with a headline, a supporting line, up to two actions and an image they write themselves, and a **Profile Hero** that introduces a person from the People list. Each lays out as Split (image beside the copy), Stacked (image above or below) or Banner (image as a full-bleed background, with the copy held to the page column).
 
 ## Surfaces and routes
 
 - **Studio** — Modules → Heroes lists Blog Hero (`module_heroBlog`), Statement Hero (`module_heroStatement`) and Profile Hero (`module_heroProfile`). A template's **Hero** field is a single reference.
-- **Which pages accept which hero** — `template_home`, `template_landing` and `template_post`: Blog, Statement, Profile. `template_postIndex`, `template_topic`, `template_tag`, `template_topicIndex`, `template_tagIndex`: Blog only. A post shows its `template_post`'s hero, so every post using that template shows it.
-- **Public site** — the top of `/`, landing pages, `/blog`, `/topics`, `/topics/[slug]`, `/tags`, `/tags/[slug]` and their paginated pages, and above the article on `/blog/{slug}`. On a landing page the hero is the layout's top block, above the section navigation.
+- **Which pages accept which hero** — `template_home`, `template_landing` and `template_post`: Blog, Statement, Profile. `template_postIndex`, `template_topic`, `template_tag`, `template_topicIndex`, `template_tagIndex`: Blog only. A post page renders no hero, so a hero set on `template_post` shows nowhere.
+- **Public site** — the top of `/`, landing pages, `/blog`, `/topics`, `/topics/[slug]`, `/tags`, `/tags/[slug]` and their paginated pages. On a landing page the hero is the layout's top block, above the section navigation.
 
 ## Data
 
