@@ -1,9 +1,10 @@
 'use client';
 
 import { Collapsible } from '@base-ui/react/collapsible';
+import { ListRowSummary } from '@platform/components/features/content-editor/fields/sortable-list-field/components/list-row-summary/list-row-summary';
+import { ListRowToggle } from '@platform/components/features/content-editor/fields/sortable-list-field/components/list-row-toggle/list-row-toggle';
 import { ParentMemberTitleContext } from '@platform/components/features/content-editor/fields/sortable-list-field/member-title-context';
 import { Button } from '@platform/components/shared/button';
-import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
 import {
   SortableRowGrip,
   SortableRowMoves,
@@ -12,12 +13,9 @@ import {
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import { ICONS, SIZE } from '@shinefold/config';
+import { SIZE } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
-import { useTranslations } from 'next-intl';
 import { useId } from 'react';
-
-import { ListRowSummary } from '../list-row-summary/list-row-summary';
 
 import type { TListRowMember } from './list-row-member';
 import { listRowVariants } from './list-row-variants';
@@ -28,13 +26,19 @@ type TListRowRemove = {
   onRemove: () => void;
 };
 
+type TListRowMode = {
+  isReadOnly: boolean;
+  isPanelKeptMounted?: boolean;
+  isReorderable?: boolean;
+  isOpenable?: boolean;
+};
+
 type TListRowProps = IWithChildren & {
   member: TListRowMember;
   position: { index: number; total: number };
   disclosure: { isOpen: boolean; onOpenChange: (isOpen: boolean) => void };
   remove: TListRowRemove;
-  isReadOnly: boolean;
-  isPanelKeptMounted?: boolean;
+  mode: TListRowMode;
 };
 
 export const ListRow = ({
@@ -51,11 +55,14 @@ export const ListRow = ({
   position,
   disclosure: { isOpen, onOpenChange },
   remove: { label: removeLabel, onRemove },
-  isReadOnly,
-  isPanelKeptMounted,
+  mode: {
+    isReadOnly,
+    isPanelKeptMounted,
+    isReorderable = true,
+    isOpenable = true,
+  },
   children,
 }: TListRowProps) => {
-  const t = useTranslations('sortableListField');
   const sortable = useSortableRow(key);
   const { rowRef, rowStyle, isPlaceholder, isHeld } = sortable;
   const { panelRef, editRef } = useListRowFocus(isOpen);
@@ -71,16 +78,14 @@ export const ListRow = ({
   });
   const editKey =
     (isOpen && 'close') || (hasProblem && !isProblemWarning && 'fix') || 'edit';
-  const toggle = {
-    'aria-expanded': isOpen,
-    'aria-controls': panelId,
-  };
 
   return (
     <li ref={rowRef} style={rowStyle} className={classes.row()}>
       <Collapsible.Root open={isOpen} onOpenChange={onOpenChange}>
         <div className={classes.head()}>
-          {!isReadOnly && <SortableRowGrip title={title} {...sortable} />}
+          {!isReadOnly && isReorderable && (
+            <SortableRowGrip title={title} {...sortable} />
+          )}
           <span id={titleId} className={classes.title()}>
             {title}
           </span>
@@ -92,27 +97,20 @@ export const ListRow = ({
             className={classes.summary()}
           />
           <div className={classes.actions()}>
-            {!isReadOnly && (
+            {!isReadOnly && isReorderable && (
               <SortableRowMoves id={key} title={title} position={position} />
             )}
-            <Button
-              ref={editRef}
-              size={SIZE.XS}
-              variant={BUTTON_VARIANT.SECONDARY}
-              {...toggle}
-              aria-label={t(`${editKey}Item`, { title })}
-              onClick={() => onOpenChange(!isOpen)}
-              className={classes.editButton()}
-            >
-              {t(editKey)}
-            </Button>
-            {isOpen && (
-              <IconSoloButton
-                ariaLabel={t('closeItem', { title })}
-                disclosure={{ isExpanded: isOpen, controls: panelId }}
-                icon={ICONS.X}
-                onClick={() => onOpenChange(false)}
-                className={classes.closeButton()}
+            {isOpenable && (
+              <ListRowToggle
+                title={title}
+                panelId={panelId}
+                editKey={editKey}
+                editRef={editRef}
+                disclosure={{ isOpen, onOpenChange }}
+                classNames={{
+                  edit: classes.editButton(),
+                  close: classes.closeButton(),
+                }}
               />
             )}
           </div>

@@ -1,4 +1,6 @@
 import {
+  FOOTER_LINK_GROUP_HEADING_FIELD,
+  FOOTER_LINK_GROUP_LINKS_FIELD,
   linkReferenceField,
   markerField,
   filledLocalizedStringField,
@@ -22,7 +24,9 @@ const linkRefsField = (name: string) =>
     rules: [rule.required(), rule.min(1)],
   });
 
-const footerHeadingField = filledLocalizedStringField('heading');
+const footerHeadingField = filledLocalizedStringField(
+  FOOTER_LINK_GROUP_HEADING_FIELD,
+);
 
 const logoNameField = field.string('name', { rules: [rule.required()] });
 
@@ -51,7 +55,7 @@ export const footerLinkGroupType = contentType({
   name: 'footerLinkGroup',
   kind: CONTENT_TYPE_KIND.OBJECT,
   preview: { title: footerHeadingField.name },
-  fields: [footerHeadingField, linkRefsField('links')],
+  fields: [footerHeadingField, linkRefsField(FOOTER_LINK_GROUP_LINKS_FIELD)],
 });
 
 export const cookieSettingsItemType = contentType({

@@ -8,7 +8,11 @@ import type {
 import { MOCK_NEXT_CONTENT_REVISION } from '@platform/testing/content-editor/fixtures';
 import { ACTION_OUTCOME } from '@shinefold/config';
 
-const savedAtNextRevision = async ({ revision }: { revision: number }) => ({
+export const savedAtNextRevision = async ({
+  revision,
+}: {
+  revision: number;
+}) => ({
   outcome: ACTION_OUTCOME.SUCCESS,
   revision: revision + 1,
 });

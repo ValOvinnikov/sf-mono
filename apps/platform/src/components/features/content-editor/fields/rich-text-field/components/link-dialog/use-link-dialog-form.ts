@@ -1,5 +1,6 @@
 'use client';
 
+import { linkSummary } from '@platform/components/features/content-editor/fields/rich-text-field/components/links-provider/link-summary';
 import {
   RICH_TEXT_LINK_TARGET,
   type TRichTextLinkTarget,
@@ -17,21 +18,6 @@ const initialTarget = (
   link?.linkType === LINK_TYPE.EXTERNAL
     ? RICH_TEXT_LINK_TARGET.ADDRESS
     : RICH_TEXT_LINK_TARGET.PAGE;
-
-const linkSummary = (
-  linkId: string,
-  fields: Partial<TRichTextLink>,
-): TRichTextLink => ({
-  id: linkId,
-  title: undefined,
-  linkType: LINK_TYPE.INTERNAL,
-  page: undefined,
-  url: undefined,
-  openInNewTab: false,
-  isPublished: true,
-  isPageDeleted: false,
-  ...fields,
-});
 
 type TLinkDialogFormInput = {
   tenantId: string;

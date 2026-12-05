@@ -63,7 +63,9 @@ rest of epic #8390.
 
 | Route                                       | Shows                                                   |
 | ------------------------------------------- | ------------------------------------------------------- |
+| `/dashboard/content/footer`                 | The site's `settings_footer` document in its editor     |
 | `/dashboard/content/media`                  | Media: the site's images, uploaded and opened           |
+| `/dashboard/content/modules`                | Modules: every module, grouped by kind, with its pages  |
 | `/dashboard/content/more`                   | The More page: one link row per section, with its blurb |
 | `/dashboard/content/navigation`             | The site's `settings_navigation` document in its editor |
 | `/dashboard/content/pages`                  | The site's pages as a tree                              |
@@ -71,25 +73,26 @@ rest of epic #8390.
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
+| `/dashboard/content/templates`              | The first kind's template, in the template editor       |
 | `/dashboard/content/trash`                  | Trash: deleted documents and images, kept for 30 days   |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
 - The sidebar's Content section on a Postgres site holds Pages (`BOOK`), Posts
-  (`PEN`), Media (`CAMERA`), Navigation (`MENU`) and then More, in the
-  expanded sidebar, the collapsed rail and the phone drawer alike; Media keeps
-  its place after Templates as those arrive. The sections with their own
+  (`PEN`), Modules (`LAYERS`), Templates (`GRID`), Media (`CAMERA`), Navigation
+  (`MENU`) and then More, in the expanded sidebar, the collapsed rail and the
+  phone drawer alike. The sections with their own
   sidebar row are `CONTENT_NAV_SECTIONS` (`constants/content-nav.ts`), in
   sidebar order. A Sanity site keeps its Studio item there instead, and has
   none of them.
 - More stays the current sidebar item on every content page except those
   sections and their editors, where the section's own row is current.
-- The More page lists Topics, Tags, People, Reusable blocks, Links,
+- The More page lists Topics, Tags, People, Reusable blocks, Links, Footer,
   Redirects, Site details and Trash, in that order (`MORE_CONTENT_SECTIONS`, `constants/content-nav.ts`),
   each 64px row led by its icon in a 32px `platform-pill-neutral` tile
   (`MORE_CONTENT_SECTION_ICONS`: `HASH`, `TAG`, `USER`, `LAYERS`, `LINK`,
-  `REDIRECT`, `BROWSER`, `TRASH`). The page is titled "More", described as
-  "The rest of your site's content, and what you deleted." Each row but Site
-  details shows, right of its text and before the chevron, how many items its
+  `MENU_ROWS`, `REDIRECT`, `BROWSER`, `TRASH`). The page is titled "More", described as
+  "The rest of your site's content, and what you deleted." Each row but Footer
+  and Site details shows, right of its text and before the chevron, how many items its
   section holds ("6 topics", "2 items"), in 12px `platform-muted`: Topics,
   Tags, People, Reusable blocks, Links and Redirects count their live
   (not trashed) documents in one grouped query per page load
@@ -98,17 +101,17 @@ rest of epic #8390.
   shows 0.
 - The lists under More (Topics, Tags, People, Reusable blocks, Links,
   Redirects) carry a back link, "← More", above their header, on the
-  dashboard and operator routes alike; Pages, Posts and Media do not.
+  dashboard and operator routes alike; Pages, Posts, Modules and Media do not.
 - The topbar breadcrumb carries the path, starting at Overview (the sidebar's name for the dashboard home): Overview / More on the More page,
   Overview / More / Topics on a section, with More linked, and Overview /
-  Pages, Overview / Posts or Overview / Media on a section with its own sidebar row. In a document's editor the
+  Pages, Overview / Posts, Overview / Modules or Overview / Media on a section with its own sidebar row. In a document's editor the
   section is linked and the document's title follows it (Overview / More /
   Links / "Instagram", Overview / Pages / "About"), the title tracking the
   title field as it is typed; the editor hands it to the topbar through
   `DocumentCrumbProvider` (`context/document-crumb-provider/`). On a phone the
   trail shortens to … / Links / "Instagram". The operator breadcrumb ends the
-  same way after the tenant's name. The Site details editor's title is the
-  section's name, "Site details".
+  same way after the tenant's name. The Site details and Footer editors' titles
+  are their section's name, "Site details" and "Footer".
 
 ## The content language
 
@@ -392,9 +395,9 @@ document still links to the one being removed.
   whenever the parameter appears, the same document included, then drops it
   from the address so a reload does not reveal it again. Following a link
   closes the dialog and leaves focus to the reveal; Close or Escape returns
-  focus to the More actions button that opened it. A menu place opens
-  Navigation with the item in view. A place whose document has no editor yet
-  (the footer) is plain text. Copy is
+  focus to the More actions button that opened it. A menu or footer place
+  opens Navigation or Footer with the item in view. A place whose document has
+  no editor yet (a template) is plain text. Copy is
   `contentEditor.inUse`.
 
 ## Pages
@@ -602,6 +605,50 @@ page's own language).
 - Not built yet: the "no version yet" state for a language the guide has no
   version in.
 
+## Modules
+
+`ContentListView` renders the Modules list through `ModuleListTable`
+(`content-list-view/components/module-list-table/`), on the shared toolbar,
+row and trash footer, and lists every module document of the 24 module types (`CONTENT_SECTION.MODULES`,
+whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
+"Write a section once, translate it once, and add it to any page."
+
+- "New module" opens the module picker on its new-module tiles alone, titled
+  "New module" with no Library tab (`ModulePicker` without `excludedIds`, its
+  `scope` holding no page title). The module is created by
+  `createModuleAction`, titled by its type name alone, and its editor opens.
+  A viewer who may create no module type sees no button.
+- The toolbar holds the list search and a usage filter, "All", "On several
+  pages", "On one page" and "Not used", each with its count over the searched
+  rows; the filter is the URL's `usage` (`parseModuleListQuery`,
+  `moduleListHref`). `ContentListToolbar` takes either list's filter — its
+  query parameter, options and value — and `listHref` writes both addresses.
+  The list is not paged.
+- Rows sit under a heading row per kind — Heroes, Explainers, Proof,
+  Conversion, Posts — in that order (`groupModuleTypesByKind`,
+  `DataTableShell.GroupRow`), stacked on every width. Columns: Name (the
+  type's glyph and the title, linked to the editor), Status, Type (the type's
+  name, with the Starter or Growth badge when the plan leaves it out,
+  `ModulePlanBadge`), Used on, Languages (a multilingual site only) and the
+  row menu (Duplicate, Delete). The row is `ContentListRow`, given the glyph
+  and the Type and Used on cells (`ModuleRowCells`); a module row has no
+  Updated cell.
+- Used on reads each module's places from `listContentDocumentUses` over the
+  draft-else-published copies (`loadModuleList`, `module-uses.ts`): a page and
+  its translations count once, by the shown language's title, and a page
+  built on a template counts as a page. A module on a template shows
+  "Template: {title}"; otherwise "{count} pages" over up to three page titles,
+  or "Not used". The usage filter counts pages and templates alike: "On one
+  page" is a module on one page or one template, and two templates make
+  "On several pages".
+- The module editor (`ModuleEditorPage`, `CONTENT_EDITOR_VIEW.MODULE`) shows
+  the form, then a "Used on" card linking each page to its editor (a template
+  is named, unlinked, until templates have an editor) or "Not used on any
+  page yet.". From `lg` the preview pane frames the module on one of its
+  pages, chosen in a "Preview on" select, with the module outlined; with no
+  page it shows "Not used on any page yet.". The header's Open preview opens
+  the first page's draft preview.
+
 ## The editor
 
 - A document opens in the view its section names in `CONTENT_SECTION_EDITORS`
@@ -722,8 +769,13 @@ and Publish as the standard view, laid out in two columns.
   refused and the rule's message shows under the field. The dialog and
   `save-post-summary-action.ts` both check through `findPostSummaryProblem`,
   which runs `validateContentValue`; the action also refuses an archived site
-  and writes through `setPostSummaryDraft`, keeping `generatedAt` and `model`,
+  and writes the summary into the draft at the editor's revision, as the
+  editor (`write-post-summary-draft.ts`), keeping `generatedAt` and `model`,
   so an edited generated summary stays Not published until the post is published.
+  The save runs in place of an autosave and the editor adopts the revision it
+  returns, so the next save or Publish raises no conflict; a later revision
+  saved by someone else refuses it as `CHANGED_ELSEWHERE`, which closes the
+  dialog and opens the "changed elsewhere" dialog.
   A save says "Summary saved." and turns a Published post Changed, and so does
   a generated summary arriving, so Publish can approve it.
 - The card also asks for a new summary (`write-summary-control/`): "Write
@@ -755,7 +807,10 @@ postId }` to the web app's `/api/generate-skim/regenerate`
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its
-  card and focuses it (`POST_SIDE_PANEL_FIELDS`). From `lg` the same choice
+  card and focuses it (`POST_SIDE_PANEL_FIELDS`). A missing required object
+  (a post's SEO and social sharing) is reported as its required child fields
+  ("Meta title"), through `utils/required-child-problems/`, so the check names
+  the field and the field stays marked invalid until it is filled. From `lg` the same choice
   scrolls the Details column to the field and focuses it; the page itself
   stays where it is.
 - `ViewTabs` takes its pair of views from `useViewTabs({ views })`; Look and
@@ -781,9 +836,10 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   no hero. The lines reach the fields through `ContentDocumentCard`'s and
   `ContentField`'s `notes`, keyed by field name and passed down into a group.
 - "From the template" (`template-sections-card/`, a server component taking
-  the template's sections, a placement line and an optional empty note, so
-  the post editor shows the same card; the link to edit the template arrives
-  with the Templates section): a fixed row for the hero ("Hero · {type}") and one per
+  the template's sections, a placement line, an optional empty note and an
+  optional edit link, so the post editor shows the same card), with "Edit
+  template" in its header on both editors opening the template in the
+  Templates section: a fixed row for the hero ("Hero · {type}") and one per
   template section, on `platform-surface-2` in `platform-muted` with a
   neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
   module has a draft, then the placement line ("Shared by every page that
@@ -909,6 +965,41 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   `loadDocument`, never `router.push`, after the guard has saved. Each refresh signs a token and makes one uncached draft
   render on the site: at most one every 2 seconds per open editor while
   someone types, none while idle.
+
+### The template editor
+
+- Templates (`/dashboard/content/templates`) opens the first kind that has a
+  template (`redirect-to-first-template.ts`); `templates/<documentId>` is the
+  editor, `CONTENT_EDITOR_VIEW.TEMPLATE` on `ContentEditorPage`, loaded by
+  `load-template-editor.ts`. Its header reads "Templates" with "The sections
+  every page of one kind shares. Change them here and every such page
+  follows." and the breadcrumb ends at the kind's name.
+- `TemplateEditorView` (`template-editor-view/`) leads with a row of kind tabs
+  in `TEMPLATE_KIND_TYPES` order — Home, Blog post, Blog index, Topic, Topics
+  index, Tag, Tags index, Page, Privacy, Legal — each linking to its kind's
+  most-used template and leaving out a kind with none, the open one marked
+  `aria-current="page"`; below `md` the row scrolls sideways. A kind with several templates adds a "Template" select
+  above the cards, each option with its "Used by" count.
+- The first card names the kind with "Used by {count} {kindPlural}" and the
+  placement line. "Hero" holds one row that opens in place, with Remove; a
+  kind with none reads "No hero on {kindPlural}." with "Choose one", which
+  opens "Add a section" offering only the template's hero types. The hero is
+  a one-row `ModuleSectionsField` with no reordering, its add control
+  replaced by that line. "Sections on
+  every {kind}" holds the `modules` field on the sortable list, as on a page.
+- Counts and sample pages come from `load-template-kinds.ts`: a template's
+  pages are those that use it, a page in several languages once.
+- The preview, "Preview · a sample {kind}", shows one of those pages, chosen
+  in a select, and dims everything but the template's hero and sections
+  (`keptModuleIds`, posted as `DIM_REST`), with "The {kind}'s own content is
+  dimmed. The template adds what follows it." A kind no page uses yet reads
+  "No {kindPlural} use this template yet, so there is nothing to preview." On
+  a phone it is the Preview tab.
+- Publish uses `publishWithSectionsAction` with the template's section, so the
+  hero and sections publish with it and every page of the kind changes. The
+  shared-change dialog lists the pages outside this template that use a
+  changed section — a page reached only through this template is left out
+  (`otherPageGroups`) — and offers no copy.
 
 ### Saving
 
@@ -1054,8 +1145,9 @@ publishes a document together with others can pass its own.
 The Navigation section (`CONTENT_SECTION.NAVIGATION`) opens the site's one
 `settings_navigation` document directly, like Site details
 (`SINGLETON_EDITORS`); it has no list and no back link. Its editor is
-`NavigationEditorPage` → `NavigationEditorView`, titled "Menu", with the home
-page in the preview pane, and three cards:
+`LinkSetEditorPage` → `LinkSetEditorView` with `NavigationEditorCards`, titled
+"Menu", with the home page in the preview pane (`HOME_PREVIEW_DOCUMENT_ID`),
+and three cards:
 
 - **Menu:** the menu items as a sortable list (`MenuItemsField`,
   `MenuEntryList`). A `linkRef` and a `linkRefWithSubItems` are both one menu
@@ -1079,12 +1171,43 @@ page in the preview pane, and three cards:
 Rows read each link's draft and its page from `loadMenuLinks`, and an open
 link form reports its edits back (`MenuLinksContext`) so the row follows the
 form. Publish publishes the navigation and every changed link in it
-(`publishNavigationAction`, through `publishSetCheckedBy`; the members come
-from `menuLinkMembers`). Before it writes, a changed link used by any other
+(`publishLinkSetAction` bound to the section, through `publishSetCheckedBy`;
+the members come from `linkSetMembers`). Before it writes, a changed link used by any other
 published document asks first: the shared-change dialog says "This link is
 also used in {count} other places" and lists each document with its kind
 (`sharedLinkChangesCheck`); it offers no copy. A problem in a link is named
 "{link label} · {field}" and opens that item in place at the field.
+
+### Footer
+
+The Footer section (`CONTENT_SECTION.FOOTER`) opens the site's one
+`settings_footer` document directly from its row on More, which its back link
+returns to. It is the same link-set editor as Navigation (`LinkSetEditorPage`
+with `FooterEditorCards`), titled "Footer", with the home page in the preview
+pane, and four cards:
+
+- **Link groups:** the groups as a sortable list (`LinkGroupsField`). A row
+  shows the group's heading (or "Untitled link group") and "{count} links".
+  Opening a group shows its heading field, then its links as a nested sortable
+  list named "Links in {heading}" with "+ Add a link to {heading}"; each link
+  is a menu-style row edited in place, the deleted-page row included. "+ Add a
+  link group" adds an empty group and opens it.
+- **Social profiles:** one row per profile (`SocialProfilesField`), titled by
+  its platform's name, showing where its link goes. Opening it shows the
+  platform choice and the link's form in place. "+ Add a social profile"
+  creates a new `link` draft and adds a `socialProfile` pointing at it.
+- **Small print:** links and the cookie-settings item in one sortable list
+  (`FinePrintField`). "+ Add a link" opens a menu with "Add a link" and "Add the
+  cookie settings link"; the second adds a `cookieSettingsItem` without making
+  a link, and leaves the menu once the list holds one (`readOnceMemberTypes`
+  reads the type's at-most-once rule), so the add row becomes a plain "+ Add a
+  link". The cookie row is titled "Cookie settings" and has nothing to edit.
+- **About:** About, Address and Copyright name, then "Show the language
+  switcher" and "Show the RSS feed link".
+
+Rows, in-place link forms and Publish work as in Navigation: Publish puts the
+footer and its changed links live together, and a link also used elsewhere is
+named first in the shared-change dialog.
 
 ### Publishing a page with its sections
 
@@ -1092,7 +1215,9 @@ A page's or post's sections are their own module documents, so the page and
 post editors hand `PublishAction` a publish set (`actions.publishSet`, read
 through `PublishSetContext`): `publishWithSectionsAction` and
 `copySectionsForPageAction` (`server/content/`), bound to the editor's
-section, which admits only that section's document types. The post editor
+section, which admits only that section's document types
+(`bindModuleSectionActions`). The template editor takes only the publish,
+since a template has no "copy for this page". The post editor
 wraps both so a successful publish reads the post's summary again, and keeps
 its publish-date stamping and scheduling: a scheduled post's changed
 sections publish with it.
@@ -1145,6 +1270,18 @@ sections publish with it.
   copies, keeping their keys; then publishes as above with the copies in
   place. The originals and their drafts are untouched. The editor reloads
   the page and shows "Made a copy for this page and published."
+
+### Publishing a module
+
+A module is published through `publishModuleAction`, on the page publish
+path (`runPagePublishSet` with `CONTENT_SECTION.MODULES`) as a set of the
+module alone, so the same admission, problem and changed-elsewhere refusals
+apply. Its check, `moduleUsesCheck` beside `sharedChangesCheck`, reads the
+module's pages over the published copies; when any is live, it returns
+`REFUSED` `SHARED_CHANGES` and the same `SharedChangeDialog` asks
+"This changes {count} pages" with "Publish everywhere" and "Cancel" — no copy,
+since the module is the thing being published (`copyForThisPage` is absent
+from its publish set). Publish everywhere publishes the module alone.
 
 ### Per-language fields
 
@@ -1567,6 +1704,18 @@ a `CHANGED_ELSEWHERE` refusal from a save or a publish.
   destination deleted", and its dialog says which was deleted. The dialog
   renders beside the field's `FormField`, not inside it, so its own fields
   do not inherit the text's hint.
+- Pasting HTML into a field that allows text links (`link-paste/`, a
+  `deserialize.data` behaviour the Link toggle registers) keeps every `<a>`
+  with an `http:` or `https:` address as a `linkRef` mark: the paste waits for
+  one `save-pasted-rich-text-links-action.ts` request, however many links it
+  holds, which saves each distinct address as a web link that opens in the
+  same tab, through the same reuse-or-create path as the dialog, and the
+  card shows each address straight away. Any other `href` (`mailto:`,
+  `javascript:`, a relative path), and an address the `link` type refuses,
+  arrives as plain text with no "(url)" after it. If the save fails the text
+  is pasted unlinked and the toast reads "Couldn't save the link. Try
+  again.". A paste with no web link makes no request; a read-only field
+  takes no paste.
 - A link's card (`link-card/`, a non-modal Base UI `Popover` anchored under
   the linked text) shows after the pointer rests on a link
   (`RICH_TEXT_LINK_CARD_OPEN_DELAY_MS`), or while the text cursor is in one,
@@ -1683,9 +1832,10 @@ for an array whose every member type is an object.
   ("Add a tag"), and "Add {type}" otherwise. Both share `fields/reference-combobox/`,
   and each option is `fields/reference-candidate-option/`: title over kind and
   status.
-- Candidates load once, when the list first opens, through
-  `listReferenceCandidatesAction` (`server/content/`), with a spinner
-  meanwhile. It re-runs `requireContentEditor`, lists the referenced types'
+- Candidates load each time the list opens, through
+  `listReferenceCandidatesAction` (`server/content/`), so a document created
+  since the editor opened is offered without a reload; the spinner shows
+  only on the first load, while the last list stays shown on later ones. It re-runs `requireContentEditor`, lists the referenced types'
   live rows for that tenant only, leaves out the document itself and applies
   the field's `REFERENCE_FILTER` (`utils/reference-filter/`): a published
   post; a module the plan allows; one page per translation group, its
@@ -2027,8 +2177,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   (Redirects) an Editor gets no New and no row menu, and on its document (a
   redirect, Site details) every control in its read-only look, with no Publish,
   phone publish bar, More actions, save status or "Add section", and no
-  autosave. Templates, Navigation, Footer and the template page have no editor
-  screen yet; they follow on the same provider. Both carry an info `Alert` under
+  autosave; Navigation, Footer and a template show the same way, and a
+  template's hero and sections are listed with no Edit to open them in place
+  (`ModuleSectionsField` drops `ListRow`'s toggle). Both carry an info `Alert` under
   the header: "Only the site owner can change {section}." On a page's editor
   and in the page tree's row menu an Editor gets no Delete or Unpublish, and
   More actions ends with "Only the site owner can delete or unpublish pages."

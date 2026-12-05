@@ -97,6 +97,7 @@ export const DataTableShellTable = <TItem,>({
             stacked={{
               columns: stackedColumns,
               hasPhoneTitle,
+              columnCount: columns.length,
               hasPhoneRowLink,
             }}
           >

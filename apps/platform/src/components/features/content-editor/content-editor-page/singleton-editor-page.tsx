@@ -1,7 +1,7 @@
 import {
   SINGLETON_EDITORS,
   type TSingletonContentSection,
-} from '@platform/constants/content-section-editors';
+} from '@platform/constants/singleton-editors';
 import {
   requireContentEditor,
   requireDashboardContentEditor,
@@ -42,9 +42,10 @@ const SingletonEditorPage = ({
     documentId,
     listPath,
     listHref: listPath,
-    previewHref: tenantId
-      ? adminRoutes.tenantDraftPreview(tenantId, previewDocumentId)
-      : adminRoutes.dashboardDraftPreview(previewDocumentId),
+    previewHrefOf: () =>
+      tenantId
+        ? adminRoutes.tenantDraftPreview(tenantId, previewDocumentId)
+        : adminRoutes.dashboardDraftPreview(previewDocumentId),
   });
 };
 

@@ -17,6 +17,8 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength, isString } from '@shinefold/utils/primitives';
 import { omit } from 'remeda';
 
+import { COOKIE_SETTINGS_ITEM_TYPE } from './footer-fields';
+
 export const MENU_ITEMS_FIELD: keyof Settings_navigation = 'items';
 
 export const HEADER_ACTION_FIELD: keyof Settings_navigation = 'headerAction';
@@ -28,7 +30,11 @@ export const SUB_ITEMS_FIELD: keyof LinkRefWithSubItems = 'subItems';
 export const MENU_ITEM_WITH_SUB_ITEMS_TYPE: LinkRefWithSubItems['_type'] =
   'linkRefWithSubItems';
 
-type TMenuEntry = { key: string; linkId: TMaybeUndefined<string> };
+type TMenuEntry = {
+  key: string;
+  type: TMaybeUndefined<string>;
+  linkId: TMaybeUndefined<string>;
+};
 
 export type TMenuItem = TMenuEntry & {
   subItems: TMaybeUndefined<TMenuEntry[]>;
@@ -36,7 +42,11 @@ export type TMenuItem = TMenuEntry & {
 
 const toEntry = (member: TContentValue): TMaybeUndefined<TMenuEntry> =>
   isString(member._key)
-    ? { key: member._key, linkId: readReferenceId(member[MENU_LINK_FIELD]) }
+    ? {
+        key: member._key,
+        type: isString(member._type) ? member._type : undefined,
+        linkId: readReferenceId(member[MENU_LINK_FIELD]),
+      }
     : undefined;
 
 const readMenuEntries = (value: unknown): TMenuEntry[] =>
@@ -58,11 +68,22 @@ export const readMenuItems = (value: unknown): TMenuItem[] =>
     ];
   });
 
-export const toMenuEntryValue = (linkId: string): TContentValue => ({
+export const toMenuEntryValue = (
+  linkId: string,
+  type: string = PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
+): TContentValue => ({
   _key: crypto.randomUUID(),
-  _type: PORTABLE_TEXT_BLOCK_TYPE.LINK_REF,
+  _type: type,
   [MENU_LINK_FIELD]: toReference(linkId),
 });
+
+export const toKeyedValue = (type: string): TContentValue => ({
+  _key: crypto.randomUUID(),
+  _type: type,
+});
+
+export const isLinkMemberType = (type: string) =>
+  type !== COOKIE_SETTINGS_ITEM_TYPE;
 
 export const withSubItems = (
   member: TContentValue,

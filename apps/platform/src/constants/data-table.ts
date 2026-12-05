@@ -21,3 +21,7 @@ export const DATA_TABLE_STACKING = {
 export type TDataTableStacking = TValueOf<typeof DATA_TABLE_STACKING>;
 
 export const DATA_TABLE_SHELL_ROWS_TEST_ID = 'data-table-shell-rows';
+
+export const TABLE_HEADER_SCOPE = {
+  ROW: 'row',
+} as const;

@@ -2,7 +2,9 @@ import { arrayMove } from '@dnd-kit/sortable';
 import { useOpenListRows } from '@platform/components/features/content-editor/fields/sortable-list-field';
 import { isMemberSegment } from '@platform/utils/content-path/content-path';
 import {
+  isLinkMemberType,
   splitMenuEntryReveal,
+  toKeyedValue,
   toMenuEntryValue,
   withSubItems,
 } from '@platform/utils/menu-items/menu-items';
@@ -49,14 +51,20 @@ export const useMenuEntryList = ({
     openKey: rows.openKey,
     hasOpened: rows.hasOpened,
     open: rows.open,
+    revealedPathOf: (key: string) =>
+      revealed?.key === key ? revealed.path : undefined,
     revealOf: (key: string) =>
       revealed?.key === key ? splitMenuEntryReveal(revealed.path) : undefined,
     move: (from: number, to: number) =>
       onChange(arrayMove([...members], from, to)),
-    add: async () => {
+    add: async (type: string) => {
+      if (!isLinkMemberType(type)) {
+        onChange([...members, toKeyedValue(type)]);
+        return;
+      }
       const linkId = await createLink();
       if (!linkId) return;
-      const member = toMenuEntryValue(linkId);
+      const member = toMenuEntryValue(linkId, type);
       onChange([...members, member]);
       if (!isSingle) rows.open(String(member._key));
     },

@@ -7,6 +7,7 @@ import {
 import * as schema from '@shinefold/db/schema';
 import { insertTestTenant } from '@shinefold/db/testing/fixtures';
 import { useQueryTestDb } from '@shinefold/db/testing/query-test-db';
+import { MOCK_SANITY_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
 import { MOCK_DEPROVISIONED_AT } from '@shinefold/db/testing/tenants/fixtures';
 
 import { listTenantsPendingOwnerElevation } from './list-tenants-pending-owner-elevation';
@@ -24,6 +25,7 @@ describe(listTenantsPendingOwnerElevation, () => {
     'includes a %s, READY tenant',
     async (status) => {
       const tenant = await insertTestTenant(db(), {
+        ...MOCK_SANITY_CONTENT_STORE,
         status,
         provisioningStatus: TENANT_PROVISIONING_STATUS.READY,
       });
@@ -61,6 +63,7 @@ describe(listTenantsPendingOwnerElevation, () => {
     ],
   ])('excludes %s', async (_description, overrides) => {
     await insertTestTenant(db(), {
+      ...MOCK_SANITY_CONTENT_STORE,
       provisioningStatus: TENANT_PROVISIONING_STATUS.READY,
       ...overrides,
     });

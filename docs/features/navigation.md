@@ -13,7 +13,8 @@ code:
   - apps/web/src/hooks/use-mobile-nav-toggle/**
   - apps/web/src/server/site-config/get-header-style/**
   - apps/web/src/server/site-config/get-header-action-look/**
-  - apps/platform/src/components/features/content-editor/navigation-editor-view/**
+  - apps/platform/src/components/features/content-editor/link-set-editor-view/**
+  - apps/platform/src/components/features/content-editor/navigation-editor-cards/**
   - apps/platform/src/components/features/content-editor/fields/menu-links/**
   - apps/platform/src/utils/menu-items/**
 epics: [4987, 4995, 4998, 5459, 8488]
@@ -73,7 +74,7 @@ The site header: the brand lockup with the header tagline, top-level links an ed
 ## Entry points
 
 - `packages/studio/src/schema-types/documents/settings/navigation/navigation.ts`
-- `apps/platform/src/components/features/content-editor/navigation-editor-page/navigation-editor-page.tsx`, `navigation-editor-view/navigation-editor-view.tsx`
+- `apps/platform/src/components/features/content-editor/link-set-editor-page/link-set-editor-page.tsx`, `link-set-editor-view/link-set-editor-view.tsx`, `navigation-editor-cards/navigation-editor-cards.tsx`
 - `packages/service/src/features/global/navigation/adaptor/query.ts`, `transformer.ts`
 - `apps/web/src/components/shared/site-header/site-header.tsx`
 - `apps/web/src/components/shared/site-navigation/site-navigation.tsx`

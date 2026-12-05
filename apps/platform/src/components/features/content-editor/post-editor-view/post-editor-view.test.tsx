@@ -47,6 +47,7 @@ vi.mock('@platform/i18n/base-navigation');
 const COPY = messages.postEditor;
 const POST_FIELDS = messages.contentModel.page_post.fields;
 const PUBLISH_ACTION = messages.contentEditor.publish.publishAction;
+const META_TITLE_LABEL = messages.contentModel.seo.fields.metaTitle.label;
 const OPEN_PREVIEW_NAME = `${messages.contentEditor.openPreview} ${messages.externalLink.newTabHint}`;
 const postEditorFaker = createMockFaker(8498);
 const MOCK_HEADING = postEditorFaker.lorem.words(3);
@@ -365,20 +366,19 @@ describe(`<${PostEditorView.name}/>`, () => {
     });
   });
 
-  describe('choosing an SEO and social sharing problem', () => {
+  describe('choosing the problem of a post with no SEO and social sharing yet', () => {
     beforeEach(async () => {
-      await chooseProblem(user, POST_FIELD.SEO, POST_FIELDS.seo.label);
+      await chooseProblem(user, POST_FIELD.SEO, META_TITLE_LABEL);
     });
 
-    it('opens the folded card and puts the cursor in its first field', async () => {
+    it('opens the folded card, marks Meta title and puts the cursor in it', async () => {
       const header = screen.getByRole('button', {
         name: COPY.searchAndSharing,
       });
-      const metaTitle = screen.getByRole('textbox', {
-        name: messages.contentModel.seo.fields.metaTitle.label,
-      });
+      const metaTitle = screen.getByRole('textbox', { name: META_TITLE_LABEL });
 
       expect(header).toHaveAttribute(ARIA_ATTRIBUTE.EXPANDED, String(true));
+      expect(metaTitle).toHaveAttribute(ARIA_ATTRIBUTE.INVALID, String(true));
       await waitForExpect(() => expect(metaTitle).toHaveFocus());
     });
   });

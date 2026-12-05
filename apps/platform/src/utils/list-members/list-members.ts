@@ -12,6 +12,7 @@ import {
   type TField,
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import { isString } from '@shinefold/utils/primitives';
 import { isDefined } from 'remeda';
 
 export type TListMemberType = {
@@ -63,3 +64,14 @@ export const readMaxMembers = (field: TField): TMaybeUndefined<number> => {
 
   return max && 'limit' in max ? max.limit : undefined;
 };
+
+export const readOnceMemberTypes = (field: TField): string[] =>
+  (field.rules ?? []).flatMap((description) => {
+    const type =
+      'params' in description &&
+      description.code === CONTENT_RULE.ARRAY_TYPE_AT_MOST_ONCE
+        ? description.params?.type
+        : undefined;
+
+    return isString(type) ? [type] : [];
+  });

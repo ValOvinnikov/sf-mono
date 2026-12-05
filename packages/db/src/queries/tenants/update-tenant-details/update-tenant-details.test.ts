@@ -138,7 +138,7 @@ async function insertTenantWithDomain(overrides?: {
     name: MOCK_TENANT_NAME,
     primaryDomain: domain,
     sanityProjectId: overrides?.sanityProjectId,
-    contentSource: overrides?.contentSource,
+    contentSource: overrides?.contentSource ?? CONTENT_SOURCE.SANITY,
     provisioningStatus: overrides?.provisioningStatus,
     provisioningSteps: overrides?.provisioningSteps,
   });

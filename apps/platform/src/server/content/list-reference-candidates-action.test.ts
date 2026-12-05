@@ -23,9 +23,7 @@ import { listReferenceCandidatesAction } from './list-reference-candidates-actio
 vi.mock('@platform/server/auth/require-content-editor', () => ({
   requireContentEditor: vi.fn(),
 }));
-vi.mock('@platform/server/content-editor/list-content-rows', () => ({
-  listContentRows: vi.fn(),
-}));
+vi.mock('@platform/server/content-editor/list-content-rows');
 vi.mock('@platform/utils/logger/logger');
 
 const candidatesFaker = createMockFaker(8422);

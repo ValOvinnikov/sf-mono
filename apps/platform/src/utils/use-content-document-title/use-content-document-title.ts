@@ -8,8 +8,10 @@ import type { TContentDocument } from '@shinefold/config/types';
 import { isOneOf } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
-const SITE_DETAILS_TYPES =
-  CONTENT_SECTION_EDITORS[CONTENT_SECTION.SITE_DETAILS].types;
+const NAMED_BY_SECTION = [
+  CONTENT_SECTION.SITE_DETAILS,
+  CONTENT_SECTION.FOOTER,
+] as const;
 
 const NAVIGATION_TYPES =
   CONTENT_SECTION_EDITORS[CONTENT_SECTION.NAVIGATION].types;
@@ -21,9 +23,10 @@ export const useContentDocumentTitle = (
   const tEditor = useTranslations('contentEditor');
   const tModel = useTranslations('contentModel');
 
-  if (isOneOf(SITE_DETAILS_TYPES, document._type)) {
-    return contentSectionName(tEditor, CONTENT_SECTION.SITE_DETAILS);
-  }
+  const namingSection = NAMED_BY_SECTION.find((section) =>
+    isOneOf(CONTENT_SECTION_EDITORS[section].types, document._type),
+  );
+  if (namingSection) return contentSectionName(tEditor, namingSection);
 
   if (isOneOf(NAVIGATION_TYPES, document._type)) {
     return tEditor('navigation.title');

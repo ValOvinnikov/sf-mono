@@ -1,15 +1,21 @@
 'use client';
 
+import { ContentField } from '@platform/components/features/content-editor/content-document-form';
 import {
   ListAdd,
   ListRow,
   ListRowOverlay,
+  type TListAddOption,
 } from '@platform/components/features/content-editor/fields/sortable-list-field';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
-import { MENU_ENTRY_LIST_SHAPE } from '@platform/constants/menu-items';
 import {
-  readMenuItems,
+  MENU_ENTRY_ADD_TYPE,
+  MENU_ENTRY_LIST_SHAPE,
+  type TMenuEntryListShape,
+} from '@platform/constants/menu-items';
+import { SOCIAL_PLATFORM_FIELD } from '@platform/utils/menu-items/footer-fields';
+import {
   SUB_ITEMS_FIELD,
   subItemMembersOf,
 } from '@platform/utils/menu-items/menu-items';
@@ -18,20 +24,25 @@ import type {
   TContentValue,
 } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import type { TValueOf } from '@shinefold/config/utils';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
-import { useMenuEntryMember } from '../../use-menu-entry-member';
 import { MenuEntryPanel } from '../menu-entry-panel/menu-entry-panel';
 
 import { menuEntryListVariants } from './menu-entry-list-variants';
 import { useMenuEntryList } from './use-menu-entry-list';
+import { useMenuEntryRows } from './use-menu-entry-rows';
+
+type TMenuEntryListCopy = {
+  label: string;
+  addLabel: string;
+  addOptions?: readonly TListAddOption[];
+};
 
 type TMenuEntryListProps = {
   path: TContentPath;
-  shape: TValueOf<typeof MENU_ENTRY_LIST_SHAPE>;
-  copy: { label: string; addLabel: string };
+  shape: TMenuEntryListShape;
+  copy: TMenuEntryListCopy;
   members: readonly TContentValue[];
   onChange: (members: TContentValue[]) => void;
   revealPath: TMaybeUndefined<TContentPath>;
@@ -41,7 +52,7 @@ type TMenuEntryListProps = {
 export const MenuEntryList = ({
   path,
   shape,
-  copy: { label, addLabel },
+  copy: { label, addLabel, addOptions },
   members,
   onChange,
   revealPath,
@@ -51,31 +62,16 @@ export const MenuEntryList = ({
   const tNavigation = useTranslations('navigationEditor');
   const isNestable = shape === MENU_ENTRY_LIST_SHAPE.MENU;
   const isSingle = shape === MENU_ENTRY_LIST_SHAPE.SINGLE;
-  const toRowMember = useMenuEntryMember((key) =>
-    isSingle ? path : [...path, { _key: key }],
-  );
-  const {
-    openKey,
-    hasOpened,
-    open,
-    revealOf,
-    move,
-    add,
-    remove,
-    changeSubItems,
-  } = useMenuEntryList({ members, onChange, revealPath, isSingle });
-  const entries = readMenuItems(members);
-  const rows = entries.map(toRowMember);
-  const keys = entries.map(({ key }) => key);
-  const titleOf = (key: string) =>
-    rows.find((row) => row.key === key)?.title ?? '';
+  const { entries, rows, titleOf } = useMenuEntryRows(path, isSingle, members);
+  const { openKey, hasOpened, open, revealOf, move, add, remove, ...state } =
+    useMenuEntryList({ members, onChange, revealPath, isSingle });
   const { root, list } = menuEntryListVariants();
 
   return (
     <div className={root()}>
       {hasLength(entries) && (
         <SortableRows
-          ids={keys}
+          ids={entries.map(({ key }) => key)}
           titleOf={titleOf}
           onMove={move}
           renderOverlay={(key) => <ListRowOverlay title={titleOf(key)} />}
@@ -99,12 +95,22 @@ export const MenuEntryList = ({
                       label: t('remove'),
                       onRemove: () => void remove(key),
                     }}
-                    isReadOnly={isReadOnly}
-                    isPanelKeptMounted={true}
+                    mode={{ isReadOnly, isPanelKeptMounted: true }}
                   >
                     {hasOpened(key) && (
                       <MenuEntryPanel
                         linkId={linkId}
+                        fields={
+                          shape === MENU_ENTRY_LIST_SHAPE.SOCIAL && (
+                            <ContentField
+                              path={[
+                                ...path,
+                                { _key: key },
+                                SOCIAL_PLATFORM_FIELD,
+                              ]}
+                            />
+                          )
+                        }
                         revealPath={reveal?.link}
                         subItems={
                           isNestable && (
@@ -119,7 +125,7 @@ export const MenuEntryList = ({
                               }}
                               members={subItemMembersOf(members, key)}
                               onChange={(subItems) =>
-                                changeSubItems(key, subItems)
+                                state.changeSubItems(key, subItems)
                               }
                               revealPath={reveal?.subItems}
                               isReadOnly={isReadOnly}
@@ -138,8 +144,10 @@ export const MenuEntryList = ({
       {!isReadOnly && !(isSingle && hasLength(entries)) && (
         <ListAdd
           label={addLabel}
-          options={[{ type: label, name: label }]}
-          onAdd={() => void add()}
+          options={
+            addOptions ?? [{ type: MENU_ENTRY_ADD_TYPE[shape], name: label }]
+          }
+          onAdd={(type) => void add(type)}
           lockReason={undefined}
           isLink={shape === MENU_ENTRY_LIST_SHAPE.SUB_ITEMS}
         />

@@ -1,96 +1,73 @@
 'use client';
 
 import {
+  useContentDocumentForm,
   useEditorDraftSave,
-  useRevealOpen,
 } from '@platform/components/features/content-editor/content-document-form';
 import { InPlaceDocument } from '@platform/components/features/content-editor/fields/in-place-document';
 import {
   ListRow,
   ListRowOverlay,
-  useOpenListRows,
 } from '@platform/components/features/content-editor/fields/sortable-list-field';
 import type { TModulePickerChoice } from '@platform/components/features/content-editor/module-picker';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
-import {
-  isMemberSegment,
-  toContentPathKey,
-} from '@platform/utils/content-path/content-path';
+import { useViewOnlySection } from '@platform/context/content-viewer-provider';
 import type { TContentPath } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useContext, useState } from 'react';
 
 import {
   ModuleSectionAdd,
   type TModuleSectionAddProps,
 } from './components/module-section-add/module-section-add';
 import type { TModuleSection } from './module-section';
-import { ModuleSectionFocusContext } from './module-section-focus-context';
 import { moduleSectionRowMember } from './module-section-row-member';
 import { moduleSectionsFieldVariants } from './module-sections-field-variants';
-
-type TRevealedSection = { key: string; path: TContentPath };
+import { useOpenModuleSection } from './use-open-module-section';
 
 type TModuleSectionsFieldProps = {
   path: TContentPath;
   label: string;
   sections: readonly TModuleSection[];
-  onMove: (from: number, to: number) => void;
-  onRemove: (key: string) => void;
-  add: Pick<TModuleSectionAddProps, 'types' | 'placedOnceTypes'> & {
+  onMove?: (from: number, to: number) => void;
+  remove: { label: string; onRemove: (key: string) => void };
+  add?: Pick<
+    TModuleSectionAddProps,
+    'types' | 'placedOnceTypes' | 'trigger'
+  > & {
     onAdd: (choice: TModulePickerChoice) => TMaybeUndefined<string>;
   };
   isReadOnly: boolean;
 };
+
+const keepOrder = () => undefined;
 
 export const ModuleSectionsField = ({
   path,
   label,
   sections,
   onMove,
-  onRemove,
+  remove,
   add,
   isReadOnly,
 }: TModuleSectionsFieldProps) => {
   const t = useTranslations('moduleSectionsField');
   const { statuses } = useEditorDraftSave();
-  const focusModule = useContext(ModuleSectionFocusContext);
-  const rows = useOpenListRows(() => focusModule(undefined));
-  const [revealed, setRevealed] = useState<TMaybeUndefined<TRevealedSection>>();
+  const { document } = useContentDocumentForm();
+  const isViewOnly = Boolean(useViewOnlySection(document._type));
+  const { rows, revealed, open } = useOpenModuleSection(path, sections);
   const { root, list } = moduleSectionsFieldVariants();
 
   const titleOf = (key: string) =>
     sections.find((section) => section.key === key)?.title ?? '';
 
-  const open = (
-    section: TMaybeUndefined<Pick<TModuleSection, 'key' | 'id'>>,
-  ) => {
-    rows.open(section?.key);
-    focusModule(section?.id);
-  };
-
-  useRevealOpen((fieldPath, innerPath) => {
-    const [member, ...inner] = innerPath;
-    const isOwnMember =
-      member &&
-      isMemberSegment(member) &&
-      toContentPathKey(fieldPath) === toContentPathKey(path);
-    const section = isOwnMember
-      ? sections.find(({ key }) => member._key === key)
-      : undefined;
-    if (!section) return;
-    open(section);
-    setRevealed({ key: section.key, path: inner });
-  });
-
   const removeSection = ({ key }: TModuleSection) =>
-    rows.removeAfterSaving(key, () => onRemove(key));
+    rows.removeAfterSaving(key, () => remove.onRemove(key));
 
   const addSection = (choice: TModulePickerChoice) => {
-    const key = add.onAdd(choice);
+    const key = add?.onAdd(choice);
     if (key) open({ key, id: choice.id });
   };
 
@@ -100,7 +77,7 @@ export const ModuleSectionsField = ({
         <SortableRows
           ids={sections.map(({ key }) => key)}
           titleOf={titleOf}
-          onMove={onMove}
+          onMove={onMove ?? keepOrder}
           renderOverlay={(key) => <ListRowOverlay title={titleOf(key)} />}
         >
           <ul role={ARIA_ROLE.LIST} aria-label={label} className={list()}>
@@ -118,11 +95,15 @@ export const ModuleSectionsField = ({
                   onOpenChange: (isOpen) => open(isOpen ? section : undefined),
                 }}
                 remove={{
-                  label: t('remove'),
+                  label: remove.label,
                   onRemove: () => void removeSection(section),
                 }}
-                isReadOnly={isReadOnly}
-                isPanelKeptMounted={true}
+                mode={{
+                  isReadOnly,
+                  isReorderable: Boolean(onMove),
+                  isPanelKeptMounted: true,
+                  isOpenable: !isViewOnly,
+                }}
               >
                 {rows.hasOpened(section.key) && (
                   <InPlaceDocument
@@ -137,11 +118,12 @@ export const ModuleSectionsField = ({
           </ul>
         </SortableRows>
       )}
-      {!isReadOnly && (
+      {add && !isReadOnly && (
         <ModuleSectionAdd
           types={add.types}
           placedOnceTypes={add.placedOnceTypes}
           excludedIds={new Set(sections.map(({ id }) => id))}
+          trigger={add.trigger}
           onAdd={addSection}
         />
       )}

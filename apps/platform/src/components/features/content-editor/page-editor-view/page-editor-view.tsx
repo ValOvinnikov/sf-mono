@@ -70,7 +70,7 @@ export const PageEditorView = ({
               documentId={document._id}
               pageTitle={pageTitle}
               siteColorMode={siteColorMode}
-              focusedModuleId={focusedModuleId}
+              focus={{ moduleId: focusedModuleId }}
               savedAt={savedAt}
             />
           }

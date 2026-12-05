@@ -13,6 +13,7 @@ import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { CONTENT_ACTION } from '@platform/constants/content-permissions';
 import {
   CONTENT_REVERT,
+  CONTENT_REVERT_COPY,
   DOCUMENT_IN_USE_ACTION,
   type TContentRevert,
 } from '@platform/constants/content-revert';
@@ -107,6 +108,11 @@ export const MoreActions = ({
           )}
           confirmButtonLabel={tRevert(`${copyKey}.action`)}
           confirmingButtonLabel={tRevert(`${copyKey}.pending`)}
+          keepButtonLabel={
+            copyKey === CONTENT_REVERT_COPY.CANCEL_SCHEDULE
+              ? tRevert(`${copyKey}.keep`)
+              : undefined
+          }
         />
       </ConfirmDialog>
       <DocumentInUseDialog

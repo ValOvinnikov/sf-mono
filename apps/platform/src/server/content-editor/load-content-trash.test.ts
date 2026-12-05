@@ -2,6 +2,7 @@ import { CONTENT_TRASH_ITEM_KIND } from '@platform/constants/content-trash';
 import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { MOCK_MEDIA_FILENAME } from '@platform/testing/media/fixtures';
+import { MOCK_TRASHED_IMAGE_BYTES } from '@platform/testing/media/storage';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import { queries } from '@shinefold/db';
@@ -40,6 +41,7 @@ describe(loadContentTrash, () => {
       {
         id: MOCK_CONTENT_ASSET_ID,
         filename: MOCK_MEDIA_FILENAME,
+        sizeBytes: MOCK_TRASHED_IMAGE_BYTES,
         deletedAt: MOCK_LATER_DELETED_AT,
         deletedByName: MOCK_DELETED_BY,
       },

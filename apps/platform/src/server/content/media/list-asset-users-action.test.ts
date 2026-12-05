@@ -1,4 +1,7 @@
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import {
+  CONTENT_SECTION,
+  FOOTER_TYPE,
+} from '@platform/constants/content-editor';
 import { MEDIA_LOG } from '@platform/constants/media';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { mockUntitledTitle } from '@platform/testing/content-editor/untitled-title';
@@ -14,15 +17,12 @@ import { listAssetUsersAction } from './list-asset-users-action';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
-vi.mock('@shinefold/db', () => ({
-  queries: { contentAssets: { listContentAssetUses: vi.fn() } },
-}));
+vi.mock('@shinefold/db');
 
 const CONTEXT = mockContentEditorContext();
-const MOCK_MODULE_TYPE = 'module_cta';
 const MOCK_POST_USE = mockContentAssetUse();
-const MOCK_MODULE_USE = mockContentAssetUse({
-  type: MOCK_MODULE_TYPE,
+const MOCK_FOOTER_USE = mockContentAssetUse({
+  type: FOOTER_TYPE,
   title: null,
   isUsedByPublishedCopy: false,
 });
@@ -35,10 +35,10 @@ const listUsers = () =>
 describe(listAssetUsersAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(CONTEXT);
-    listContentAssetUses.mockResolvedValue([MOCK_POST_USE, MOCK_MODULE_USE]);
+    listContentAssetUses.mockResolvedValue([MOCK_POST_USE, MOCK_FOOTER_USE]);
   });
 
-  it('lists each document using the image, with its section where it has one', async () => {
+  it('lists each document using the image, with its section', async () => {
     await expect(listUsers()).resolves.toEqual([
       {
         id: MOCK_POST_USE.id,
@@ -46,9 +46,9 @@ describe(listAssetUsersAction, () => {
         section: CONTENT_SECTION.POSTS,
       },
       {
-        id: MOCK_MODULE_USE.id,
-        title: mockUntitledTitle(MOCK_MODULE_TYPE),
-        section: undefined,
+        id: MOCK_FOOTER_USE.id,
+        title: mockUntitledTitle(FOOTER_TYPE),
+        section: CONTENT_SECTION.FOOTER,
       },
     ]);
     expect(requireContentEditor).toHaveBeenCalledWith(MOCK_TENANT_ID);
