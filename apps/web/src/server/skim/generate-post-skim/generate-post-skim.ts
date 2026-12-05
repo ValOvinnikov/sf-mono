@@ -8,6 +8,7 @@ import {
   GENERATE_SKIM_LOG,
   SKIM_GENERATION_MODEL,
 } from '@web/constants/generate-skim';
+import { refuseUnlessAssistanceOn } from '@web/server/ai-assistance/refuse-unless-assistance-on/refuse-unless-assistance-on';
 import { draftSummary } from '@web/server/skim/draft-summary/draft-summary';
 import { saveSummaryDraft } from '@web/server/skim/save-summary-draft/save-summary-draft';
 import {
@@ -47,6 +48,10 @@ export const generatePostSkim = async ({
   writeContext,
 }: TGeneratePostSkimInput): Promise<TGeneratePostSkimResult> => {
   const { tenantId } = writeContext;
+  const modeRefusal =
+    tenantId && (await refuseUnlessAssistanceOn(tenantId, postId));
+  if (modeRefusal) return { isGenerated: false, ...modeRefusal };
+
   const gate = await gateSkimWrite(postId, writeContext);
   if (!gate.isAllowed) {
     return { isGenerated: false, ...gate.refusal };
