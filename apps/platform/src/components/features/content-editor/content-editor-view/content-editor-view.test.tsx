@@ -74,6 +74,7 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { createTranslator } from 'next-intl';
 import type { Mock } from 'vitest';
 
+import type { TContentEditorHeading } from './content-editor-heading';
 import { ContentEditorView } from './content-editor-view';
 
 vi.mock('@platform/i18n/base-navigation');
@@ -121,14 +122,16 @@ type TSetupOptions = {
   moveToTrash?: () => Promise<TContentTrashResult>;
   archivedAt?: Date;
   hasPreviewPane?: boolean;
+  heading?: TContentEditorHeading;
 };
 
 const MOCK_VIEW_PROPS = mockContentEditorViewProps();
+const MOCK_HEADING = {
+  badge: editorViewFaker.lorem.word(),
+  description: editorViewFaker.lorem.sentence(),
+};
 
-const renderView = customRender(ContentEditorView, {
-  ...MOCK_VIEW_PROPS,
-  links: { list: MOCK_BACK.href, back: MOCK_BACK, preview: MOCK_PREVIEW_HREF },
-});
+const renderView = customRender(ContentEditorView, MOCK_VIEW_PROPS);
 
 const setup = ({
   document = mockLinkDocument(),
@@ -138,6 +141,7 @@ const setup = ({
   moveToTrash,
   archivedAt,
   hasPreviewPane,
+  heading,
 }: TSetupOptions = {}) =>
   renderView({
     loaded: { document, revision: MOCK_CONTENT_REVISION, status },
@@ -151,6 +155,12 @@ const setup = ({
     },
     archivedAt,
     hasPreviewPane,
+    links: {
+      list: MOCK_BACK.href,
+      back: MOCK_BACK,
+      preview: MOCK_PREVIEW_HREF,
+      heading,
+    },
   });
 
 describe(`<${ContentEditorView.name}/>`, () => {
@@ -202,6 +212,15 @@ describe(`<${ContentEditorView.name}/>`, () => {
     const link = screen.queryByRole('link', OPEN_PREVIEW_NAME);
 
     expect(link).not.toBeInTheDocument();
+  });
+
+  it('marks the document with its heading’s badge and description', () => {
+    setup({ heading: MOCK_HEADING });
+    const badge = screen.getByText(MOCK_HEADING.badge);
+    const description = screen.getByText(MOCK_HEADING.description);
+
+    expect(badge).toBeVisible();
+    expect(description).toBeVisible();
   });
 
   it('titles an untitled document by its type', () => {

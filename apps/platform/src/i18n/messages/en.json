@@ -3916,9 +3916,6 @@
     "empty": "This page’s template adds nothing yet."
   },
   "templateEditor": {
-    "title": "Templates",
-    "description": "The sections every page of one kind shares. Change them here and every such page follows.",
-    "tabsLabel": "Kinds of page",
     "kinds": {
       "template_home": {
         "name": "Home",
@@ -3971,7 +3968,6 @@
         "other": "legal pages"
       }
     },
-    "usedBy": "Used by {count, plural, one {# {kind}} other {# {kindPlural}}}",
     "postPlacement": "Each post’s own title and body always come first. These sections follow them on every post.",
     "pagePlacement": "These sections come before each page’s own sections.",
     "hero": "Hero",
@@ -3980,12 +3976,13 @@
     "removeHero": "Remove",
     "sections": "Sections on every {kind}",
     "sectionCount": "{count, plural, =0 {No sections} one {# section} other {# sections}}",
+    "morePages": "{count, plural, one {# more page} other {# more pages}}",
     "template": "Template",
-    "templateOption": "{title} · {usedBy}",
-    "previewHeading": "Preview · a sample {kind}",
-    "samplePage": "Sample page",
+    "headingDescription": "For {kindPlural} · {count, plural, =0 {not used yet} one {used by # {kind}} other {used by # {kindPlural}}}. Change it here and every {kind} that uses it follows.",
+    "previewHeading": "Preview",
+    "previewWith": "Preview with",
     "dimmedNote": "The {kind}’s own content is dimmed. The template adds what follows it.",
-    "noSamplePage": "No {kindPlural} use this template yet, so there is nothing to preview."
+    "noPage": "No page uses this template yet."
   },
   "contentModel": {
     "blog_topic": {
@@ -5478,7 +5475,8 @@
       "title": "Post template",
       "fields": {
         "title": {
-          "label": "Title"
+          "label": "Name",
+          "help": "Only you see it, when you choose a template on a page."
         },
         "hero": {
           "label": "Hero"
@@ -5865,7 +5863,8 @@
       "title": "Home template",
       "fields": {
         "title": {
-          "label": "Title"
+          "label": "Name",
+          "help": "Only you see it, when you choose a template on a page."
         },
         "hero": {
           "label": "Hero"
@@ -6477,7 +6476,8 @@
       "title": "Landing template",
       "fields": {
         "title": {
-          "label": "Title"
+          "label": "Name",
+          "help": "Only you see it, when you choose a template on a page."
         },
         "hero": {
           "label": "Hero"
@@ -6559,7 +6559,8 @@
       "title": "Post index template",
       "fields": {
         "title": {
-          "label": "Title"
+          "label": "Name",
+          "help": "Only you see it, when you choose a template on a page."
         },
         "hero": {
           "label": "Hero"
@@ -6647,7 +6648,8 @@
       "title": "Topic template",
       "fields": {
         "title": {
-          "label": "Title"
+          "label": "Name",
+          "help": "Only you see it, when you choose a template on a page."
         },
         "hero": {
           "label": "Hero"
@@ -6661,7 +6663,8 @@
       "title": "Topic index template",
       "fields": {
         "title": {
-          "label": "Title"
+          "label": "Name",
+          "help": "Only you see it, when you choose a template on a page."
         },
         "hero": {
           "label": "Hero"
@@ -6675,7 +6678,8 @@
       "title": "Tag template",
       "fields": {
         "title": {
-          "label": "Title"
+          "label": "Name",
+          "help": "Only you see it, when you choose a template on a page."
         },
         "hero": {
           "label": "Hero"
@@ -6689,7 +6693,8 @@
       "title": "Tag index template",
       "fields": {
         "title": {
-          "label": "Title"
+          "label": "Name",
+          "help": "Only you see it, when you choose a template on a page."
         },
         "hero": {
           "label": "Hero"
@@ -6703,7 +6708,8 @@
       "title": "Privacy index template",
       "fields": {
         "title": {
-          "label": "Title"
+          "label": "Name",
+          "help": "Only you see it, when you choose a template on a page."
         },
         "hero": {
           "label": "Hero"
@@ -6717,7 +6723,8 @@
       "title": "Legal index template",
       "fields": {
         "title": {
-          "label": "Title"
+          "label": "Name",
+          "help": "Only you see it, when you choose a template on a page."
         },
         "hero": {
           "label": "Hero"

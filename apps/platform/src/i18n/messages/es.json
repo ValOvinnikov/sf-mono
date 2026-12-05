@@ -3916,9 +3916,6 @@
     "empty": "La plantilla de esta página aún no añade nada."
   },
   "templateEditor": {
-    "title": "Plantillas",
-    "description": "Las secciones que comparten todas las páginas de un tipo. Cámbialas aquí y todas esas páginas se actualizan.",
-    "tabsLabel": "Tipos de página",
     "kinds": {
       "template_home": {
         "name": "Inicio",
@@ -3971,7 +3968,6 @@
         "other": "páginas legales"
       }
     },
-    "usedBy": "Usada en {count, plural, one {# {kind}} other {# {kindPlural}}}",
     "postPlacement": "El título y el cuerpo de cada entrada siempre van primero. Estas secciones los siguen en cada entrada.",
     "pagePlacement": "Estas secciones van antes de las secciones propias de cada página.",
     "hero": "Cabecera",
@@ -3980,12 +3976,13 @@
     "removeHero": "Quitar",
     "sections": "Secciones en cada {kind}",
     "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}",
+    "morePages": "{count, plural, one {# página más} other {# páginas más}}",
     "template": "Plantilla",
-    "templateOption": "{title} · {usedBy}",
-    "previewHeading": "Vista previa · ejemplo de {kind}",
-    "samplePage": "Página de ejemplo",
+    "headingDescription": "Para {kindPlural} · {count, plural, =0 {aún sin usar} one {usada en # {kind}} other {usada en # {kindPlural}}}. Cámbiala aquí y todo lo que la usa se actualiza.",
+    "previewHeading": "Vista previa",
+    "previewWith": "Vista previa con",
     "dimmedNote": "El contenido propio ({kind}) aparece atenuado. La plantilla añade lo que sigue.",
-    "noSamplePage": "Aún no hay {kindPlural} que usen esta plantilla, así que no hay nada que previsualizar."
+    "noPage": "Ninguna página usa esta plantilla todavía."
   },
   "contentModel": {
     "blog_topic": {
@@ -5478,7 +5475,8 @@
       "title": "Plantilla de entrada",
       "fields": {
         "title": {
-          "label": "Título"
+          "label": "Nombre",
+          "help": "Solo tú lo ves, al elegir una plantilla en una página."
         },
         "hero": {
           "label": "Cabecera"
@@ -5865,7 +5863,8 @@
       "title": "Plantilla de inicio",
       "fields": {
         "title": {
-          "label": "Título"
+          "label": "Nombre",
+          "help": "Solo tú lo ves, al elegir una plantilla en una página."
         },
         "hero": {
           "label": "Cabecera"
@@ -6477,7 +6476,8 @@
       "title": "Plantilla de destino",
       "fields": {
         "title": {
-          "label": "Título"
+          "label": "Nombre",
+          "help": "Solo tú lo ves, al elegir una plantilla en una página."
         },
         "hero": {
           "label": "Cabecera"
@@ -6559,7 +6559,8 @@
       "title": "Plantilla del índice de entradas",
       "fields": {
         "title": {
-          "label": "Título"
+          "label": "Nombre",
+          "help": "Solo tú lo ves, al elegir una plantilla en una página."
         },
         "hero": {
           "label": "Cabecera"
@@ -6647,7 +6648,8 @@
       "title": "Plantilla de tema",
       "fields": {
         "title": {
-          "label": "Título"
+          "label": "Nombre",
+          "help": "Solo tú lo ves, al elegir una plantilla en una página."
         },
         "hero": {
           "label": "Cabecera"
@@ -6661,7 +6663,8 @@
       "title": "Plantilla del índice de temas",
       "fields": {
         "title": {
-          "label": "Título"
+          "label": "Nombre",
+          "help": "Solo tú lo ves, al elegir una plantilla en una página."
         },
         "hero": {
           "label": "Cabecera"
@@ -6675,7 +6678,8 @@
       "title": "Plantilla de etiqueta",
       "fields": {
         "title": {
-          "label": "Título"
+          "label": "Nombre",
+          "help": "Solo tú lo ves, al elegir una plantilla en una página."
         },
         "hero": {
           "label": "Cabecera"
@@ -6689,7 +6693,8 @@
       "title": "Plantilla del índice de etiquetas",
       "fields": {
         "title": {
-          "label": "Título"
+          "label": "Nombre",
+          "help": "Solo tú lo ves, al elegir una plantilla en una página."
         },
         "hero": {
           "label": "Cabecera"
@@ -6703,7 +6708,8 @@
       "title": "Plantilla del índice de privacidad",
       "fields": {
         "title": {
-          "label": "Título"
+          "label": "Nombre",
+          "help": "Solo tú lo ves, al elegir una plantilla en una página."
         },
         "hero": {
           "label": "Cabecera"
@@ -6717,7 +6723,8 @@
       "title": "Plantilla del índice legal",
       "fields": {
         "title": {
-          "label": "Título"
+          "label": "Nombre",
+          "help": "Solo tú lo ves, al elegir una plantilla en una página."
         },
         "hero": {
           "label": "Cabecera"

@@ -1,5 +1,7 @@
+const PAGE_TITLE_PARITY_NAME = 'page-title';
+
 export const TEMPLATES_BOARD_PARITY_NAME = {
-  PAGE_TITLE: 'page-title',
+  PAGE_TITLE: PAGE_TITLE_PARITY_NAME,
   NEW_TEMPLATE_BUTTON: 'new-template-button',
   KIND_FILTER: 'kind-filter',
   SEARCH: 'search',
@@ -22,4 +24,13 @@ export const TEMPLATE_FLOWS_BOARD_PARITY_NAME = {
 export const TEMPLATE_FLOWS_BOARD_ANCHOR = {
   NEW_TEMPLATE: 'new-template',
   DELETE_REFUSED: 'delete-refused',
+} as const;
+
+export const TEMPLATE_EDITOR_BOARD_PARITY_NAME = {
+  PAGE_TITLE: PAGE_TITLE_PARITY_NAME,
+  NAME_FIELD: 'name-field',
+  USED_BY: 'used-by',
+  HERO_ROW: 'hero-row',
+  PREVIEW_WITH: 'preview-with',
+  PREVIEW_NOTE: 'preview-note',
 } as const;

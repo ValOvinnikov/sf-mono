@@ -100,6 +100,7 @@ export const CONTENT_PUBLISH_BAR_TEST_ID = 'content-publish-bar';
 export const CONTENT_SAVE_STATUS_TEST_ID = 'content-save-status';
 export const DOCUMENT_PROBLEM_ALERT_TEST_ID = 'document-problem-alert';
 export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
+export const TEMPLATE_USED_BY_TEST_ID = 'template-used-by';
 
 export const CONTENT_EDITOR_SEARCH_PARAM = {
   FIELD: 'field',
@@ -139,3 +140,5 @@ export const CONTENT_EDITOR_LOG = {
 } as const;
 
 export const NO_IDS: ReadonlySet<string> = new Set();
+
+export const USED_ON_SHOWN_TITLES = 3;
