@@ -4,10 +4,12 @@ import { customRenderAsync, screen } from '@platform/testing/custom-render';
 import { mockMembershipWithTenant } from '@platform/testing/memberships/membership-with-tenant';
 import { mockDbConstants } from '@platform/testing/mock-db-constants';
 import { mockUnsavedSettingsFeaturesAndPreset } from '@platform/testing/settings-features/fixtures';
-import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { MOCK_TENANT_ID, mockTenant } from '@platform/testing/tenants/fixtures';
 import { noEntitlementGrantQueries } from '@platform/testing/tenants/no-entitlement-grant-queries';
+import { withinPlanPageAccessQueries } from '@platform/testing/tenants/within-plan-page-access-queries';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { NEXT_NAVIGATION_ERROR, type TMaybeNull } from '@shinefold/config';
+import { MEMBERSHIP_ROLE } from '@shinefold/db/constants';
 import type { getSettingsFeaturesAndPreset } from '@shinefold/db/queries/settings-features';
 import { redirect } from 'next/navigation';
 import type { Session } from 'next-auth';
@@ -29,6 +31,7 @@ vi.mock('@shinefold/db', async () => ({
   ...(await mockDbConstants()),
   queries: {
     ...noEntitlementGrantQueries(),
+    ...withinPlanPageAccessQueries(),
     memberships: {
       listMembershipsWithTenantsForUser: listMembershipsWithTenantsForUserMock,
     },
@@ -74,5 +77,15 @@ describe(`<${DashboardFeaturesPage.name}/>`, () => {
     expect(getSettingsFeaturesAndPresetMock).toHaveBeenCalledWith(
       MOCK_TENANT_ID,
     );
+  });
+
+  it('turns an editor away with the not-found page', async () => {
+    listMembershipsWithTenantsForUserMock.mockResolvedValue([
+      mockMembershipWithTenant(mockTenant(), MEMBERSHIP_ROLE.EDITOR),
+    ]);
+
+    await expect(setup()).rejects.toThrow(NEXT_NAVIGATION_ERROR.NEXT_NOT_FOUND);
+
+    expect(getSettingsFeaturesAndPresetMock).not.toHaveBeenCalled();
   });
 });

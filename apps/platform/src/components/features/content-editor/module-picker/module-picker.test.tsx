@@ -1,6 +1,8 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { MODULE_PICKER_REFUSAL } from '@platform/constants/module-picker';
+import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
 import messages from '@platform/i18n/messages/en.json';
+import { EDITOR_CONTENT_VIEWER } from '@platform/testing/content-editor/content-viewers';
 import { MOCK_CONTENT_MODEL_CONTEXT } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CTA_MODULE_TYPE,
@@ -15,6 +17,7 @@ import { renderInContentDocumentForm } from '@platform/testing/content-editor/re
 import { screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
+import type { TContentViewer } from '@platform/utils/content-permissions/content-permissions';
 import { adminRoutes } from '@platform/utils/routes/routes';
 import { ACTION_OUTCOME } from '@shinefold/config';
 import {
@@ -76,18 +79,23 @@ let actions: TModulePickerActions;
 let handleAdd: Mock<(choice: TModulePickerChoice) => void>;
 let handleClose: Mock<() => void>;
 
-const renderPicker = (placedOnceTypes: ReadonlySet<string> = new Set()) =>
+const renderPicker = (
+  placedOnceTypes: ReadonlySet<string> = new Set(),
+  viewer: TContentViewer = { canManage: true },
+) =>
   renderInContentDocumentForm(
-    <ModulePickerActionsContext value={actions}>
-      <ModulePicker
-        isOpen={true}
-        onClose={handleClose}
-        acceptedTypes={MOCK_ACCEPTED_TYPES}
-        excludedIds={new Set([MOCK_PLACED_MODULE.id])}
-        placedOnceTypes={placedOnceTypes}
-        onAdd={handleAdd}
-      />
-    </ModulePickerActionsContext>,
+    <ContentViewerProvider value={viewer}>
+      <ModulePickerActionsContext value={actions}>
+        <ModulePicker
+          isOpen={true}
+          onClose={handleClose}
+          acceptedTypes={MOCK_ACCEPTED_TYPES}
+          excludedIds={new Set([MOCK_PLACED_MODULE.id])}
+          placedOnceTypes={placedOnceTypes}
+          onAdd={handleAdd}
+        />
+      </ModulePickerActionsContext>
+    </ContentViewerProvider>,
     {
       document: mockLandingPageDocument({ title: MOCK_PAGE_TITLE }),
       context: {
@@ -166,6 +174,19 @@ describe(`<${ModulePicker.name}/>`, () => {
 
       expect(handleClose).toHaveBeenCalledOnce();
     });
+  });
+
+  it('gives an editor no link to Features for a module type whose feature is off', async () => {
+    renderPicker(new Set(), EDITOR_CONTENT_VIEWER);
+    await findLoadedLibraryTab();
+
+    const featureLink = screen.queryByRole('link', {
+      name: t('featureOff', {
+        feature: messages.featuresSettings.toggleLabel[CAPABILITY.NEWSLETTER],
+      }),
+    });
+
+    expect(featureLink).not.toBeInTheDocument();
   });
 
   describe('adding a new module', () => {

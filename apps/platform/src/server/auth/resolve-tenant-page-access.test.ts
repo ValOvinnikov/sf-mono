@@ -60,6 +60,39 @@ const resolveAsOperator = (
     ),
   );
 
+const VIEWER_ACCESS = [
+  {
+    label: 'the real owner',
+    resolve: () => resolveFor(TENANT_PLAN.FREE, MEMBERSHIP_ROLE.OWNER),
+    billing: true,
+    settings: true,
+  },
+  {
+    label: 'an editor',
+    resolve: () => resolveFor(TENANT_PLAN.GROWTH, MEMBERSHIP_ROLE.EDITOR),
+    billing: false,
+    settings: false,
+  },
+  {
+    label: 'an admin',
+    resolve: () => resolveAsOperator(ADMIN_ROLE.ADMIN),
+    billing: false,
+    settings: true,
+  },
+  {
+    label: 'a super admin',
+    resolve: () => resolveAsOperator(ADMIN_ROLE.SUPERADMIN),
+    billing: true,
+    settings: true,
+  },
+  {
+    label: 'a moderator',
+    resolve: () => resolveAsOperator(ADMIN_ROLE.MODERATOR),
+    billing: false,
+    settings: true,
+  },
+];
+
 describe(resolveTenantPageAccess, () => {
   beforeEach(() => {
     countLeadsForTenant.mockReset();
@@ -137,24 +170,14 @@ describe(resolveTenantPageAccess, () => {
     expect(leads).toBe(true);
   });
 
-  it.each([
-    [
-      'the real owner',
-      () => resolveFor(TENANT_PLAN.FREE, MEMBERSHIP_ROLE.OWNER),
-      true,
-    ],
-    [
-      'an editor',
-      () => resolveFor(TENANT_PLAN.FREE, MEMBERSHIP_ROLE.EDITOR),
-      false,
-    ],
-    ['a super admin', () => resolveAsOperator(ADMIN_ROLE.SUPERADMIN), true],
-    ['a moderator', () => resolveAsOperator(ADMIN_ROLE.MODERATOR), false],
-  ])('opens Billing to %s: %s', async (_label, resolve, isOpen) => {
-    const { billing } = await resolve();
+  it.each(VIEWER_ACCESS)(
+    'opens Billing to $label: $billing',
+    async ({ resolve, billing: isOpen }) => {
+      const { billing } = await resolve();
 
-    expect(billing).toBe(isOpen);
-  });
+      expect(billing).toBe(isOpen);
+    },
+  );
 
   it.each([
     ['an owner on Growth', TENANT_PLAN.GROWTH, MEMBERSHIP_ROLE.OWNER, true],
@@ -195,6 +218,15 @@ describe(resolveTenantPageAccess, () => {
       const { team } = await resolveFor(TENANT_PLAN.FREE, role);
 
       expect(team).toBe(isOpen);
+    },
+  );
+
+  it.each(VIEWER_ACCESS)(
+    'opens Look, Voice and Features to $label: $settings',
+    async ({ resolve, settings }) => {
+      const { look, voice, features } = await resolve();
+
+      expect([look, voice, features]).toEqual([settings, settings, settings]);
     },
   );
 

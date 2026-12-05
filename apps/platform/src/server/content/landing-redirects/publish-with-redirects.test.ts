@@ -71,9 +71,7 @@ describe(publishWithRedirects, () => {
   });
 
   it('publishes the documents and the redirect writes in one statement', async () => {
-    await expect(publish(REDIRECT_WRITES)).resolves.toEqual(
-      okResult([PUBLISHED]),
-    );
+    await expect(publish(REDIRECT_WRITES)).resolves.toEqual(publishedWith([]));
     expect(publishContentDocuments).toHaveBeenCalledExactlyOnceWith(
       MOCK_TENANT_ID,
       LISTED,

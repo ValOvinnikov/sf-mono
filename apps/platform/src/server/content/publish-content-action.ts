@@ -90,12 +90,13 @@ export const publishContentAction = async (
       tenant.id,
       draft ? [draft.document] : [],
     );
-    const published = await publishListedDocuments(
-      tenant.id,
-      membership.userId,
-      [{ id: documentId, revision }],
+    const published = await publishListedDocuments({
+      tenantId: tenant.id,
+      userId: membership.userId,
+      rootId: documentId,
+      listed: [{ id: documentId, revision }],
       redirects,
-    );
+    });
     if (!published.ok) return published.error;
     const [publishedDocument] = published.data;
     if (!publishedDocument) {

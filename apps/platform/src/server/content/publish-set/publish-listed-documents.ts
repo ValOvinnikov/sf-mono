@@ -4,6 +4,7 @@ import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { changedElsewhereValues } from '@platform/server/content/changed-elsewhere-values';
 import { publishWithRedirects } from '@platform/server/content/landing-redirects/publish-with-redirects';
 import type { TPublishRedirectFailure } from '@platform/server/content/publish-content-result';
+import { recordContentPublished } from '@platform/server/content/record-content-audit-event';
 import { revalidatePublished } from '@platform/server/content/revalidate-published';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
@@ -28,12 +29,21 @@ export const writeRefusal = (refusals: readonly TContentWriteRefusal[]) => {
     : refusedOutcome(CONTENT_PUBLISH_REFUSAL.NOTHING_TO_PUBLISH);
 };
 
-export const publishListedDocuments = async (
-  tenantId: string,
-  userId: string,
-  listed: readonly TPublishedSetDocument[],
-  redirects?: TRedirectWrites,
-): Promise<
+type TListedDocumentsPublish = {
+  tenantId: string;
+  userId: string;
+  rootId: string;
+  listed: readonly TPublishedSetDocument[];
+  redirects?: TRedirectWrites;
+};
+
+export const publishListedDocuments = async ({
+  tenantId,
+  userId,
+  rootId,
+  listed,
+  redirects: redirectWrites,
+}: TListedDocumentsPublish): Promise<
   TResult<
     TPublishedSetDocument[],
     ReturnType<typeof writeRefusal> | TPublishRedirectFailure
@@ -43,16 +53,17 @@ export const publishListedDocuments = async (
     tenantId,
     userId,
     listed,
-    redirects,
+    redirectWrites,
   );
   if (!published.ok) {
     const { error } = published;
     return errorResult(Array.isArray(error) ? writeRefusal(error) : error);
   }
 
-  const documents = published.data;
+  const { documents, redirects } = published.data;
   await Promise.all(
     documents.map((document) => revalidatePublished(tenantId, document)),
   );
+  await recordContentPublished(tenantId, { rootId, documents, redirects });
   return okResult(documents.map(({ id, revision }) => ({ id, revision })));
 };

@@ -1,6 +1,7 @@
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { GUIDE_PUBLISH_HOLD } from '@platform/constants/guide';
+import { recordAuditEvent } from '@platform/server/audit/record-audit-event';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { loadGuide } from '@platform/server/content-editor/load-guide';
 import {
@@ -30,7 +31,7 @@ import {
   mockReadyTenant,
 } from '@platform/testing/tenants/fixtures';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
-import { ACTION_OUTCOME } from '@shinefold/config';
+import { ACTION_OUTCOME, AUDIT_ACTION } from '@shinefold/config';
 import {
   TITLE_FIELD,
   validateContentDocument,
@@ -44,6 +45,7 @@ import { lookupProblems } from './publish-checks/lookup-problems';
 import { publishGuideAction } from './publish-guide-action';
 import { revalidateContent } from './revalidate-content';
 
+vi.mock('@platform/server/audit/record-audit-event');
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/server/content-editor/load-guide');
@@ -167,10 +169,14 @@ describe(publishGuideAction, () => {
     );
   });
 
-  it('tells the site once for each published document', async () => {
+  it('tells the site and records a published event once for each document', async () => {
     await publish();
 
     expect(revalidateContent).toHaveBeenCalledTimes(3);
+    expect(recordAuditEvent).toHaveBeenCalledTimes(3);
+    expect(recordAuditEvent).toHaveBeenCalledWith(
+      expect.objectContaining({ action: AUDIT_ACTION.CONTENT_PUBLISHED }),
+    );
   });
 
   it('leaves a page with problems as a draft and publishes the others', async () => {
@@ -241,6 +247,7 @@ describe(publishGuideAction, () => {
       values: { documentId: MOCK_PAGE._id },
     });
     expect(contentDocuments.publishContentDocuments).not.toHaveBeenCalled();
+    expect(recordAuditEvent).not.toHaveBeenCalled();
   });
 
   it('counts a problem in a section against its page', async () => {

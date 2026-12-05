@@ -1,6 +1,7 @@
 export * as account from './account';
 export * as adminInvites from './admin-invites';
 export * as admins from './admins';
+export * as aiAssists from './ai-assists';
 export * as auditEvents from './audit-events';
 export * as blockedSignupIdentities from './blocked-signup-identities';
 export * as bookmarks from './bookmarks';
@@ -27,7 +28,6 @@ export * as siteConfig from './site-config';
 export * as stripeCatalogue from './stripe-catalogue';
 export * as stripeWebhookEvents from './stripe-webhook-events';
 export * as subscribers from './subscribers';
-export * as takeawayGenerations from './takeaway-generations';
 export * as tenantAnalytics from './tenant-analytics';
 export * as tenantDomains from './tenant-domains';
 export * as tenantEntitlementGrants from './tenant-entitlement-grants';

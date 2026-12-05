@@ -83,16 +83,16 @@ export const publishDocumentSet = async ({
   );
   if (refusal) return refusal;
 
-  const redirects = await planLandingRedirectWrites(
-    tenantId,
-    publishedDocuments(set),
-  );
-  const published = await publishListedDocuments(
+  const published = await publishListedDocuments({
     tenantId,
     userId,
+    rootId: set.root.id,
     listed,
-    redirects,
-  );
+    redirects: await planLandingRedirectWrites(
+      tenantId,
+      publishedDocuments(set),
+    ),
+  });
   if (!published.ok) return published.error;
 
   const documents = published.data;

@@ -13,11 +13,15 @@ import type {
   TContentDocumentAtRevision,
   TContentWriteRefusal,
   TPublishContentDocumentsResult,
-  TPublishedContentDocument,
   TRedirectWrites,
   TWrittenRedirect,
 } from '@shinefold/db/queries/content-documents';
 import { errorResult, okResult, type TResult } from '@shinefold/utils';
+
+type TPublishedContent = Extract<
+  TPublishContentDocumentsResult,
+  { ok: true }
+>['data'];
 
 const PUBLISH_REDIRECT_FAILURE: TPublishRedirectFailure = {
   outcome: ACTION_OUTCOME.SERVER_ERROR,
@@ -61,10 +65,7 @@ export const publishWithRedirects = async (
   listed: readonly TContentDocumentAtRevision[],
   redirects?: TRedirectWrites,
 ): Promise<
-  TResult<
-    TPublishedContentDocument[],
-    TContentWriteRefusal[] | TPublishRedirectFailure
-  >
+  TResult<TPublishedContent, TContentWriteRefusal[] | TPublishRedirectFailure>
 > => {
   const redirectIds = redirectIdsOf(redirects);
   const logContext = { tenantId, documentIds: listed.map(({ id }) => id) };
@@ -95,5 +96,5 @@ export const publishWithRedirects = async (
   }
 
   await revalidateRedirects(tenantId, published.data.redirects);
-  return okResult(published.data.documents);
+  return okResult(published.data);
 };

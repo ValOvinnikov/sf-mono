@@ -2880,7 +2880,7 @@
     "title": "Gebruik",
     "description": "Wat je abonnement bevat en hoeveel ervan gebruikt is.",
     "labels": {
-      "TAKEAWAYS": "AI-kernpunten deze maand",
+      "AI_ASSISTS": "AI-hulp deze maand",
       "EMAILS": "Deze maand verzonden e-mails",
       "SEATS": "Teamplaatsen",
       "LANGUAGES": "Extra talen",
@@ -2900,10 +2900,10 @@
       "plansLink": "Bekijk wat elk abonnement bevat"
     },
     "notes": {
-      "TAKEAWAYS": {
+      "AI_ASSISTS": {
         "UNDER": "Wordt op {date} gereset",
         "NEAR": "{percent}% gebruikt — nog {left, number} over<separator>·</separator><reset>Wordt op {date} gereset</reset>",
-        "FULL": "Alles gebruikt. Nieuwe berichten krijgen tot {date} geen kernpunten."
+        "FULL": "Alles gebruikt. AI-hulp is er weer vanaf {date}."
       },
       "EMAILS": {
         "UNDER": "Wordt op {date} gereset",
