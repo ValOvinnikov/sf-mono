@@ -1,5 +1,5 @@
 import { toContentStatusFilter } from '@platform/components/features/content-editor/content-list-filter';
-import { ContentListFooterEnd } from '@platform/components/features/content-editor/content-list-view/components/content-list-footer-end/content-list-footer-end';
+import { ContentListFooterEnd } from '@platform/components/features/content-editor/content-list-footer-end';
 import { ContentListRow } from '@platform/components/features/content-editor/content-list-view/components/content-list-row/content-list-row';
 import { ContentListToolbar } from '@platform/components/features/content-editor/content-list-view/components/content-list-toolbar/content-list-toolbar';
 import { RedirectListRow } from '@platform/components/features/content-editor/content-list-view/components/redirect-list-row/redirect-list-row';

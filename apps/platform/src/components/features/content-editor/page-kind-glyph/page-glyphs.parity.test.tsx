@@ -8,6 +8,7 @@ import {
   CONTENT_GLYPH_SIZE,
   CONTENT_GLYPH_TEST_ID,
 } from '@platform/constants/content-glyph';
+import { PAGE_TREE_GROUP } from '@platform/constants/page-tree';
 import {
   PAGE_GLYPHS_BOARD_PARITY_NAME as NAME,
   PARITY_BOARD,
@@ -17,6 +18,7 @@ import { PARITY_POSITION_PROPERTIES } from '@platform/constants/parity-propertie
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { mockContentTrashLink } from '@platform/testing/content-editor/list-fixtures';
 import {
+  mockPageTreeInitial,
   mockPageTreeRow,
   mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
@@ -57,6 +59,8 @@ describe('Page and module icons against the PageGlyphs board', () => {
           <PageTreeView
             target={mockPageTreeViewTarget()}
             tree={MOCK_HOME_TREE}
+            initial={mockPageTreeInitial({ group: PAGE_TREE_GROUP.SITE })}
+            translationLanguage={undefined}
             trash={mockContentTrashLink()}
           />
         </Specimen>

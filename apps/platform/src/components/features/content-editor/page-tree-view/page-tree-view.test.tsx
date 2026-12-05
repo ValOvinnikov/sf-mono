@@ -1,4 +1,5 @@
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import { PAGE_TREE_GROUP } from '@platform/constants/page-tree';
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import { movePageAction } from '@platform/server/content/move-page-action';
 import { reorderSectionPagesAction } from '@platform/server/content/reorder-section-pages-action';
@@ -20,6 +21,7 @@ import {
   MOCK_SUB_PAGE_TITLE,
   mockPageHref,
   mockPageId,
+  mockPageTreeInitial,
   mockPageTreeRow,
   mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
@@ -80,6 +82,8 @@ const setup = customRender(PageTreeView, {
     added: [MOCK_ABOUT, MOCK_CONTACT],
     legal: [MOCK_COOKIES],
   },
+  initial: mockPageTreeInitial(),
+  translationLanguage: undefined,
   trash: mockContentTrashLink(),
 });
 
@@ -115,6 +119,7 @@ describe(`<${PageTreeView.name}/>`, () => {
 
   beforeEach(() => {
     user = userEvent.setup();
+    localStorage.clear();
     arrangePageTreeActions();
   });
 
@@ -123,27 +128,20 @@ describe(`<${PageTreeView.name}/>`, () => {
       setup();
     });
 
-    it('shows the three groups with the fixed pages’ own titles', () => {
-      const topicsLink = screen.getByRole('link', {
-        name: MOCK_TOPICS_TITLE,
+    it('shows the pages added, not the fixed pages, until another kind is chosen', async () => {
+      const added = screen.getByRole('link', { name: MOCK_ADDED_PAGE_TITLE });
+      const topics = screen.queryByRole('link', { name: MOCK_TOPICS_TITLE });
+
+      const legalTab = screen.getByRole('tab', {
+        name: new RegExp(`^${t('groups.LEGAL')}`),
       });
-      const addedGroup = screen.getByText(t('groups.ADDED'));
-      const legalGroup = screen.getByText(t('groups.LEGAL'));
-      const lockedBadge = screen.getByText(t('locked'));
 
-      expect(topicsLink).toBeVisible();
-      expect(addedGroup).toBeVisible();
-      expect(legalGroup).toBeVisible();
-      expect(lockedBadge).toBeVisible();
-    });
+      await user.click(legalTab);
 
-    it('expands an index to show its child pages', async () => {
-      const toggle = button(t('showChildren', { title: MOCK_TOPICS_TITLE }));
-
-      await user.click(toggle);
-
-      const topicLink = screen.getByRole('link', { name: MOCK_TOPIC_TITLE });
-      expect(topicLink).toHaveAttribute('href', mockPageHref(MOCK_TOPIC.id));
+      const locked = screen.getByText(t('locked'));
+      expect(added).not.toBeInTheDocument();
+      expect(topics).not.toBeInTheDocument();
+      expect(locked).toBeVisible();
     });
 
     it('offers no grip and no Move up or Move down on a top-level page', () => {
@@ -335,9 +333,24 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
   });
 
-  it('counts every page and links to the trash under the tree', () => {
+  it('expands an index to show its child pages, and keeps it open on the next visit', async () => {
+    const view = setup({
+      initial: mockPageTreeInitial({ group: PAGE_TREE_GROUP.SITE }),
+    });
+
+    await user.click(button(t('showChildren', { title: MOCK_TOPICS_TITLE })));
+    view.unmount();
+    setup({ initial: mockPageTreeInitial({ group: PAGE_TREE_GROUP.SITE }) });
+
+    const topicLink = screen.getByRole('link', { name: MOCK_TOPIC_TITLE });
+    expect(topicLink).toHaveAttribute('href', mockPageHref(MOCK_TOPIC.id));
+  });
+
+  it('counts the pages shown and links to the trash under the list', () => {
     setup();
-    const count = screen.getByText(tGuide('pageCount', { count: 5 }));
+    const count = screen.getByText(
+      tList('showing', { from: 1, to: 2, count: 2 }),
+    );
     const trash = screen.getByRole('link', {
       name: tList('trashLink', { count: MOCK_TRASH_COUNT }),
     });

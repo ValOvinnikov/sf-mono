@@ -7411,7 +7411,26 @@
     "movedUnder": "{title} déplacée sous {parent}.",
     "movedToTopLevel": "{title} déplacée au premier niveau.",
     "moveFailed": "Le déplacement a échoué. Réessayez.",
-    "changedElsewhere": "Cette page a été modifiée ailleurs. Rechargez la page pour voir la dernière version."
+    "changedElsewhere": "Cette page a été modifiée ailleurs. Rechargez la page pour voir la dernière version.",
+    "groupsLabel": "Types de page",
+    "attention": {
+      "DRAFT": "{count, plural, one {# brouillon} other {# brouillons}}",
+      "CHANGED": "{count, plural, one {# modifiée} other {# modifiées}}"
+    },
+    "groupSummary": "{pages}. {attention}",
+    "nothingWaiting": "Rien en attente de publication",
+    "findLabel": "Trouver une page",
+    "findPlaceholder": "Rechercher par titre ou adresse",
+    "sortLabel": "Trier les pages que vous avez ajoutées : {sort}",
+    "sort": {
+      "UPDATED": "Dernière modification",
+      "TITLE": "Titre"
+    },
+    "showMore": "Afficher plus",
+    "matches": "{count, plural, one {# page correspond à « {search} »} other {# pages correspondent à « {search} »}}",
+    "noMatches": "Aucune page ne correspond à « {search} ».",
+    "noStatusMatches": "Aucune page n’a ce statut.",
+    "clear": "Effacer"
   },
   "guide": {
     "sidebar": "Barre latérale",

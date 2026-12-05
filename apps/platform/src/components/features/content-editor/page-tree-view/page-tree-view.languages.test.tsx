@@ -1,8 +1,4 @@
-import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
-import {
-  CONTENT_LIST_SEARCH_PARAM,
-  CONTENT_LIST_STATUS,
-} from '@platform/constants/content-list';
+import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import { reorderSectionPagesAction } from '@platform/server/content/reorder-section-pages-action';
 import {
   arrangePageTreeActions,
@@ -15,11 +11,11 @@ import {
 import { mockContentTrashLink } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_ADDED_PAGE_TITLE,
-  MOCK_PAGE_TREE_PATH,
   MOCK_SECOND_ADDED_PAGE_TITLE,
   MOCK_SUB_PAGE_TITLE,
   mockPageHref,
   mockPageId,
+  mockPageTreeInitial,
   mockPageTreeRow,
   mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
@@ -27,16 +23,11 @@ import { renderInContentLanguage } from '@platform/testing/content-editor/render
 import { screen } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
-import { mockLocaleRouter } from '@platform/testing/mock-locale-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import type { TPageTree } from '@platform/utils/page-tree/page-tree';
-import {
-  LOCALE_BCP47_TAGS,
-  LOCALE_ISO_CODES,
-} from '@shinefold/config/constants';
+import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { ComponentProps } from 'react';
-import type { Mock } from 'vitest';
 
 import { PageTreeView } from './page-tree-view';
 
@@ -53,7 +44,6 @@ const tEditor = makeEnTranslator('contentEditor');
 const tLanguage = makeEnTranslator('languageNames');
 const tGuide = makeEnTranslator('guide');
 const DUTCH_MISSING = tList('languageMissing', { language: tLanguage(NL) });
-const MOCK_ALL_COUNT = 4;
 const MOCK_UNTRANSLATED_COUNT = 1;
 const UNTRANSLATED_FILTER = tList(
   `status.${CONTENT_LIST_STATUS.UNTRANSLATED}`,
@@ -101,13 +91,8 @@ const renderTree = (props: Partial<ComponentProps<typeof PageTreeView>> = {}) =>
       target={mockPageTreeViewTarget()}
       tree={MOCK_DUTCH_TREE}
       trash={mockContentTrashLink()}
-      filter={{
-        status: CONTENT_LIST_STATUS.ALL,
-        counts: {
-          [CONTENT_LIST_STATUS.ALL]: MOCK_ALL_COUNT,
-          [CONTENT_LIST_STATUS.UNTRANSLATED]: MOCK_UNTRANSLATED_COUNT,
-        },
-      }}
+      initial={mockPageTreeInitial()}
+      translationLanguage={NL}
       {...props}
     />,
     mockContentLanguageState({ current: NL }),
@@ -117,11 +102,10 @@ const button = (name: string) => screen.getByRole('button', { name });
 
 describe(`<${PageTreeView.name}/> with a language other than the default chosen`, () => {
   let user: UserEvent;
-  let push: Mock;
 
   beforeEach(() => {
     user = userEvent.setup();
-    ({ push } = mockLocaleRouter());
+    localStorage.clear();
     arrangePageTreeActions();
   });
 
@@ -177,30 +161,37 @@ describe(`<${PageTreeView.name}/> with a language other than the default chosen`
     it('narrows to the untranslated pages when Not translated is chosen', async () => {
       await user.click(button(UNTRANSLATED_FILTER));
 
-      expect(push).toHaveBeenCalledExactlyOnceWith(
-        `${MOCK_PAGE_TREE_PATH}?${CONTENT_LIST_SEARCH_PARAM.STATUS}=${CONTENT_LIST_STATUS.UNTRANSLATED}&${CONTENT_LANGUAGE_SEARCH_PARAM.LANGUAGE}=${LOCALE_BCP47_TAGS.NL}`,
-      );
+      const untranslated = screen.getByRole('link', {
+        name: MOCK_SECOND_ADDED_PAGE_TITLE,
+      });
+      const translated = screen.queryByRole('link', {
+        name: MOCK_SUB_PAGE_TITLE,
+      });
+      expect(untranslated).toBeVisible();
+      expect(translated).not.toBeInTheDocument();
     });
   });
 
   describe('narrowed to the untranslated pages', () => {
     beforeEach(() => {
-      renderTree({ target: mockPageTreeViewTarget({ isFiltered: true }) });
+      renderTree({
+        initial: mockPageTreeInitial({
+          status: CONTENT_LIST_STATUS.UNTRANSLATED,
+        }),
+      });
     });
 
-    it('offers no reordering', async () => {
-      await user.click(
-        button(t('showChildren', { title: MOCK_ADDED_PAGE_TITLE })),
-      );
-
+    it('lists them flat, with where each lives and no reordering', () => {
+      const path = screen.getByText(MOCK_ADDED_PAGE_TITLE);
       const grip = screen.queryByRole('button', {
-        name: tRows('reorder', { title: MOCK_SUB_PAGE_TITLE }),
+        name: tRows('reorder', { title: MOCK_SECOND_ADDED_PAGE_TITLE }),
       });
 
+      expect(path).toBeVisible();
       expect(grip).not.toBeInTheDocument();
     });
 
-    it('counts the untranslated pages under the tree', () => {
+    it('counts the untranslated pages under the list', () => {
       const count = screen.getByText(
         tGuide('pageCount', { count: MOCK_UNTRANSLATED_COUNT }),
       );
@@ -211,28 +202,21 @@ describe(`<${PageTreeView.name}/> with a language other than the default chosen`
 
   it('says everything is translated when nothing is left to narrow to', () => {
     renderTree({
-      target: mockPageTreeViewTarget({ isFiltered: true }),
-      tree: { site: [], added: [], legal: [] },
-      filter: {
+      tree: { site: [], added: [MOCK_DUTCH_SUB_PAGE], legal: [] },
+      initial: mockPageTreeInitial({
         status: CONTENT_LIST_STATUS.UNTRANSLATED,
-        counts: {
-          [CONTENT_LIST_STATUS.ALL]: MOCK_ALL_COUNT,
-          [CONTENT_LIST_STATUS.UNTRANSLATED]: 0,
-        },
-      },
+      }),
     });
 
     const message = screen.getByText(
       tEditor('everythingTranslated', { language: tLanguage(NL) }),
     );
-    const addedGroup = screen.queryByText(t('groups.ADDED'));
 
     expect(message).toBeVisible();
-    expect(addedGroup).not.toBeInTheDocument();
   });
 
   it('offers no Not translated filter without one to show', () => {
-    renderTree({ filter: undefined });
+    renderTree({ translationLanguage: undefined });
 
     const untranslated = screen.queryByRole('button', {
       name: UNTRANSLATED_FILTER,

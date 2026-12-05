@@ -7411,7 +7411,26 @@
     "movedUnder": "{title} moved under {parent}.",
     "movedToTopLevel": "{title} moved to the top level.",
     "moveFailed": "It couldn’t be moved. Try again.",
-    "changedElsewhere": "This page was changed elsewhere. Reload the page to see the latest."
+    "changedElsewhere": "This page was changed elsewhere. Reload the page to see the latest.",
+    "groupsLabel": "Kinds of page",
+    "attention": {
+      "DRAFT": "{count, plural, one {# draft} other {# drafts}}",
+      "CHANGED": "{count, number} changed"
+    },
+    "groupSummary": "{pages}. {attention}",
+    "nothingWaiting": "Nothing waiting to publish",
+    "findLabel": "Find a page",
+    "findPlaceholder": "Search by title or address",
+    "sortLabel": "Sort pages you added: {sort}",
+    "sort": {
+      "UPDATED": "Last edited",
+      "TITLE": "Title"
+    },
+    "showMore": "Show more",
+    "matches": "{count, plural, one {# page matches “{search}”} other {# pages match “{search}”}}",
+    "noMatches": "No pages match “{search}”.",
+    "noStatusMatches": "No pages have this status.",
+    "clear": "Clear"
   },
   "guide": {
     "sidebar": "Sidebar",
