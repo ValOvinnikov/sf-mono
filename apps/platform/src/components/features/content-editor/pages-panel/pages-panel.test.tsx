@@ -27,6 +27,7 @@ import { inContentDocumentForm } from '@platform/testing/content-editor/render-i
 import {
   renderWithIntl,
   screen,
+  waitFor,
   within,
 } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
@@ -116,7 +117,7 @@ const pageLink = (title: string) =>
 
 const chapterToggle = (isOpen: boolean) =>
   panel().getByRole('button', {
-    name: t(isOpen ? 'hidePagesOf' : 'showPagesOf', {
+    name: tGuide(isOpen ? 'hidePagesOf' : 'showPagesOf', {
       title: MOCK_CHAPTER_TITLE,
     }),
   });
@@ -168,7 +169,7 @@ describe(`<${PagesPanel.name}/>`, () => {
 
     it('adds a draft page under a chapter from its + and stays on the open page', async () => {
       const add = panel().getByRole('button', {
-        name: t('addPageUnder', { title: MOCK_CHAPTER_TITLE }),
+        name: tGuide('addPageUnder', { title: MOCK_CHAPTER_TITLE }),
       });
       await user.click(add);
       const input = panel().getByRole('textbox', {
@@ -234,7 +235,10 @@ describe(`<${PagesPanel.name}/>`, () => {
     });
 
     it('opens with only the open page’s chapter unfolded', () => {
-      expect(chapterToggle(false)).toHaveAttribute('aria-expanded', 'false');
+      expect(chapterToggle(false)).toHaveAttribute(
+        ARIA_ATTRIBUTE.EXPANDED,
+        String(false),
+      );
       expect(pageLink(MOCK_SUB_PAGE_TITLE)).not.toBeInTheDocument();
     });
 
@@ -267,13 +271,27 @@ describe(`<${PagesPanel.name}/>`, () => {
       expect(document.cookie).toContain(`${PAGES_PANEL_HIDDEN_COOKIE}=true`);
     });
 
-    it('shows the hidden panel again from its button', async () => {
+    it('moves focus to the show button once the panel hides', async () => {
+      setup();
+      const hide = panel().getByRole('button', { name: t('hide') });
+
+      await user.click(hide);
+
+      const show = screen.getByRole('button', { name: t('show') });
+
+      expect(show).toHaveFocus();
+    });
+
+    it('shows the hidden panel again from its button and focuses its hide button', async () => {
       renderWithIntl(inMemory(panelOf(MOCK_GUIDE, MOCK_PAGE.id), true));
       const show = screen.getByRole('button', { name: t('show') });
 
       await user.click(show);
 
-      expect(panel().getByRole('button', { name: t('hide') })).toBeVisible();
+      const hide = panel().getByRole('button', { name: t('hide') });
+
+      expect(hide).toBeVisible();
+      expect(hide).toHaveFocus();
     });
   });
 
@@ -285,8 +303,10 @@ describe(`<${PagesPanel.name}/>`, () => {
 
     await user.type(find, MOCK_FOUND_TITLE);
 
+    await waitFor(() => {
+      expect(panel().getAllByRole('link')).toHaveLength(3);
+    });
     expect(pageLink(MOCK_FOUND_TITLE)).toBeInTheDocument();
-    expect(panel().getAllByRole('link')).toHaveLength(3);
   });
 
   it('offers no Publish all while only the open page has changes', () => {

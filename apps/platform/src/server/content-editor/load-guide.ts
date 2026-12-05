@@ -1,11 +1,10 @@
 import 'server-only';
 
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
-import { buildTenantPageTree } from '@platform/server/content-editor/load-page-tree';
+import { pageFamilyOf } from '@platform/server/content-editor/load-page-family';
 import { contentRowLanguage } from '@platform/utils/content-row-language/content-row-language';
 import { isGuideTop } from '@platform/utils/guide/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
-import { findPageRow } from '@platform/utils/page-tree-placement/page-tree-placement';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -39,14 +38,7 @@ export const loadGuide = async (
         row.translationGroupId === opened.translationGroupId &&
         rowLanguage(row) === language,
     ) ?? opened;
-  const { added } = buildTenantPageTree(
-    tenant,
-    pageRows,
-    pagesPath,
-    rowLanguage(top),
-    { listsUntranslated: true },
-  );
-  const guide = findPageRow(added, top.id);
+  const guide = pageFamilyOf(tenant, pageRows, top.id, pagesPath);
 
   return guide && isGuideTop(guide) ? guide : undefined;
 };

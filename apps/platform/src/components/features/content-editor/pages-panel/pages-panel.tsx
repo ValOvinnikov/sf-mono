@@ -3,11 +3,10 @@
 import { Button } from '@platform/components/shared/button';
 import { Card } from '@platform/components/shared/card';
 import { Dialog } from '@platform/components/shared/dialog';
-import { IconSoloButton } from '@platform/components/shared/icon-solo-button';
+import { IconSoloToggle } from '@platform/components/shared/icon-solo-toggle';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
-import { MEDIA_QUERY } from '@platform/constants/media-query';
 import { GuideTreeContext } from '@platform/context/guide-tree-context';
 import type {
   TPageTreeRow,
@@ -18,13 +17,12 @@ import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-t
 import { ICONS } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
-import { useId, useState } from 'react';
 
 import { PagesPanelContent } from './components/pages-panel-content/pages-panel-content';
 import { PagesPanelPath } from './components/pages-panel-path/pages-panel-path';
-import { PagesPanelContext } from './pages-panel-context';
 import { pagesPanelVariants } from './pages-panel-variants';
 import { usePagesPanel } from './use-pages-panel';
+import { usePagesPanelToggle } from './use-pages-panel-toggle';
 
 export type TPagesPanelProps = IWithChildren & {
   top: TPageTreeRow;
@@ -41,94 +39,87 @@ export const PagesPanel = ({
   const t = useTranslations('pagesPanel');
   const tTree = useTranslations('pageTree');
   const { root: treeTop, context: treeContext } = useGuideTree(top, target);
-  const { context, pageCount, shownTop, find, scroll, isHidden, setIsHidden } =
-    usePagesPanel(treeTop, openId);
-  const [isSheetOpen, setIsSheetOpen] = useState(false);
-  const panelId = useId();
+  const { isHidden, setIsHidden, pageCount, ...panel } = usePagesPanel(
+    treeTop,
+    openId,
+  );
+  const { hideRef, showRef, hide, show, isSheetOpen, setIsSheetOpen } =
+    usePagesPanelToggle(isHidden, setIsHidden);
   const title = usePageTreeTitle()(treeTop);
   const label = t('label', { title });
   const slots = pagesPanelVariants({ isHidden });
 
-  const show = () => {
-    if (window.matchMedia(MEDIA_QUERY.LG_UP).matches) setIsHidden(false);
-    else setIsSheetOpen(true);
-  };
-
   const content = (isInSheet: boolean) => (
     <PagesPanelContent
+      {...panel}
       top={treeTop}
-      shownTop={shownTop}
-      topTitle={title}
-      find={find}
-      scroll={isInSheet ? undefined : scroll}
+      openId={openId}
+      scroll={isInSheet ? undefined : panel.scroll}
     />
   );
 
   return (
     <GuideTreeContext value={treeContext}>
-      <PagesPanelContext value={context}>
-        <LiveRegionProvider>
-          <div className={slots.root()}>
-            {!isHidden && (
-              <nav id={panelId} aria-label={label} className={slots.column()}>
-                <Card className={slots.card()}>
-                  <Card.Header
-                    title={
-                      <span className={slots.title()}>
-                        {title}
-                        {treeTop.isGuide && (
-                          <StatusBadge tone={BADGE_TONE.NEUTRAL} hasDot={false}>
-                            {tTree('guide')}
-                          </StatusBadge>
-                        )}
-                      </span>
-                    }
-                    supportingText={t(
-                      treeContext.canEdit ? 'summary' : 'pageCount',
-                      { count: pageCount },
-                    )}
-                    actions={
-                      <IconSoloButton
-                        icon={ICONS.SIDEBAR}
-                        ariaLabel={t('hide')}
-                        className={slots.hideButton()}
-                        disclosure={{ isExpanded: true, controls: panelId }}
-                        onClick={() => setIsHidden(true)}
-                      />
-                    }
-                  />
-                  {content(false)}
-                </Card>
-              </nav>
-            )}
-            <div className={slots.main()}>
-              <div className={slots.shownRow()}>
-                <IconSoloButton
-                  icon={ICONS.SIDEBAR}
-                  ariaLabel={t('show')}
-                  disclosure={{ isExpanded: false, controls: panelId }}
-                  onClick={show}
+      <LiveRegionProvider>
+        <div className={slots.root()}>
+          {!isHidden && (
+            <nav aria-label={label} className={slots.column()}>
+              <Card className={slots.card()}>
+                <Card.Header
+                  title={
+                    <span className={slots.title()}>
+                      {title}
+                      {treeTop.isGuide && (
+                        <StatusBadge tone={BADGE_TONE.NEUTRAL} hasDot={false}>
+                          {tTree('guide')}
+                        </StatusBadge>
+                      )}
+                    </span>
+                  }
+                  supportingText={t(
+                    treeContext.canEdit ? 'summary' : 'pageCount',
+                    { count: pageCount },
+                  )}
+                  actions={
+                    <IconSoloToggle
+                      ref={hideRef}
+                      icon={ICONS.SIDEBAR}
+                      ariaLabel={t('hide')}
+                      isPressed={true}
+                      onPressedChange={hide}
+                    />
+                  }
                 />
-                <PagesPanelPath top={treeTop} openId={openId} />
-              </div>
-              {children}
+                {content(false)}
+              </Card>
+            </nav>
+          )}
+          <div className={slots.main()}>
+            <div className={slots.shownRow()}>
+              <IconSoloToggle
+                ref={showRef}
+                icon={ICONS.SIDEBAR}
+                ariaLabel={t('show')}
+                isPressed={isSheetOpen}
+                onPressedChange={show}
+              />
+              <PagesPanelPath top={treeTop} openId={openId} />
             </div>
+            {children}
           </div>
-          <Dialog
-            isOpen={isSheetOpen}
-            onOpenChange={setIsSheetOpen}
-            heading={{ title: label }}
-            popup={{ isPhoneSheet: true }}
-            footer={
-              <Button onClick={() => setIsSheetOpen(false)}>
-                {t('close')}
-              </Button>
-            }
-          >
-            {content(true)}
-          </Dialog>
-        </LiveRegionProvider>
-      </PagesPanelContext>
+        </div>
+        <Dialog
+          isOpen={isSheetOpen}
+          onOpenChange={setIsSheetOpen}
+          heading={{ title: label }}
+          popup={{ isPhoneSheet: true }}
+          footer={
+            <Button onClick={() => setIsSheetOpen(false)}>{t('close')}</Button>
+          }
+        >
+          {content(true)}
+        </Dialog>
+      </LiveRegionProvider>
     </GuideTreeContext>
   );
 };

@@ -2,7 +2,10 @@ import { faker } from '@faker-js/faker';
 import { Spinner } from '@platform/components/shared/spinner';
 import type { TSpinnerVariants } from '@platform/components/shared/spinner/spinner-variants';
 import { AI_MARK_TEST_ID } from '@platform/constants/ai-mark';
-import { AI_MARK_BOARD_PARITY_NAME as NAME } from '@platform/constants/parity';
+import {
+  AI_MARK_BOARD_PARITY_NAME as NAME,
+  PARITY_POSITION_PROPERTIES,
+} from '@platform/constants/parity';
 import {
   PARITY_BOARD,
   PARITY_BOARD_PATH,
@@ -24,7 +27,6 @@ faker.seed(8906);
 
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.AI_MARK];
 const DEVICE = PREVIEW_DEVICE.DESKTOP;
-const SPECIMEN_POSITION = ['left', 'top'] as const;
 const MOCK_WORD = faker.lorem.word();
 const MOCK_SPINNER_LABEL = faker.lorem.words(2);
 
@@ -151,7 +153,7 @@ describe(`<${AiMark.name}/> against the AiMark board`, () => {
         elements: names.map((name) => ({
           name,
           locator: locate(name),
-          skipped: SPECIMEN_POSITION,
+          skipped: PARITY_POSITION_PROPERTIES,
         })),
       });
     },

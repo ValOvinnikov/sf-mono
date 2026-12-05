@@ -75,6 +75,13 @@ export const PARITY_GEOMETRY_PROPERTIES = [
 
 export const PARITY_WIDTH_PROPERTIES = ['left', 'width'] as const;
 
+export const PARITY_POSITION_PROPERTIES = ['left', 'top'] as const;
+
+export const PARITY_INLINE_PADDING_PROPERTIES = [
+  'padding-left',
+  'padding-right',
+] as const;
+
 export const PARITY_STYLE_PROPERTIES = [
   'font-size',
   'font-weight',
@@ -94,7 +101,6 @@ export const PARITY_STYLE_PROPERTIES = [
   'border-bottom-right-radius',
   'border-bottom-left-radius',
   'padding-top',
-  'padding-right',
   'padding-bottom',
-  'padding-left',
+  ...PARITY_INLINE_PADDING_PROPERTIES,
 ] as const;

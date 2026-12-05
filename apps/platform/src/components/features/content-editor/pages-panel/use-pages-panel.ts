@@ -1,3 +1,4 @@
+import type { TGuideTreeFolding } from '@platform/components/features/content-editor/guide-tree';
 import { PAGES_PANEL_FIND_FROM_PAGE_COUNT } from '@platform/constants/pages-panel';
 import { filterPageTree } from '@platform/utils/filter-page-tree/filter-page-tree';
 import { guidePages } from '@platform/utils/guide/guide';
@@ -10,7 +11,6 @@ import { useLocale } from 'next-intl';
 import { type UIEvent, useLayoutEffect, useRef, useState } from 'react';
 import { unique } from 'remeda';
 
-import type { TPagesPanelContext } from './pages-panel-context';
 import { usePagesPanelMemory } from './pages-panel-memory';
 
 const chapterOf = (top: TPageTreeRow, openId: string) =>
@@ -53,9 +53,7 @@ export const usePagesPanel = (top: TPageTreeRow, openId: string) => {
       ...next,
     });
 
-  const context: TPagesPanelContext = {
-    openId,
-    isFinding,
+  const folding: TGuideTreeFolding = {
     isChapterOpen: (id) => isFinding || openChapterIds.includes(id),
     setChapterOpen: (id, isOpen) => {
       const next = isOpen
@@ -67,7 +65,8 @@ export const usePagesPanel = (top: TPageTreeRow, openId: string) => {
   };
 
   return {
-    context,
+    isFinding,
+    folding,
     pageCount,
     shownTop: isFinding
       ? filterPageTree(top, (row) =>
@@ -93,3 +92,7 @@ export const usePagesPanel = (top: TPageTreeRow, openId: string) => {
     setIsHidden: rememberHidden,
   };
 };
+
+export type TPagesPanelFind = ReturnType<typeof usePagesPanel>['find'];
+
+export type TPagesPanelScroll = ReturnType<typeof usePagesPanel>['scroll'];

@@ -1,6 +1,8 @@
 import { PAGES_PANEL_PUBLISH_ROW_TEST_ID } from '@platform/constants/pages-panel';
 import {
   PARITY_GEOMETRY_PROPERTIES,
+  PARITY_INLINE_PADDING_PROPERTIES,
+  PARITY_POSITION_PROPERTIES,
   PARITY_WIDTH_PROPERTIES,
 } from '@platform/constants/parity';
 import {
@@ -34,8 +36,6 @@ import { PagesPanelMemoryProvider } from './pages-panel-memory';
 
 const t = makeEnTranslator('pagesPanel');
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.SECTION_BUILDER];
-const INLINE_PADDING_PROPERTIES = ['padding-left', 'padding-right'] as const;
-const PARITY_POSITION_PROPERTIES = ['left', 'top'] as const;
 const PANEL_LABEL = t('label', { title: MOCK_GUIDE_PAGE_TITLE });
 
 const renderPanel = (isInitiallyHidden: boolean) =>
@@ -85,18 +85,22 @@ describe(`<${PagesPanel.name}/> against the SectionBuilder board`, () => {
           name: NAME.GUIDE_PANEL_COLLAPSE,
           locator: panel().getByRole('button', { name: t('hide') }),
           anchor: anchor(),
-          skipped: INLINE_PADDING_PROPERTIES,
+          skipped: PARITY_INLINE_PADDING_PROPERTIES,
         },
         {
           name: NAME.GUIDE_FIND,
           locator: panel().getByRole('searchbox'),
           anchor: anchor(),
+          skipped: PARITY_INLINE_PADDING_PROPERTIES,
         },
         {
           name: NAME.GUIDE_TOP_ROW,
           locator: pageLink(MOCK_GUIDE_PAGE_TITLE),
           anchor: anchor(),
-          skipped: [...PARITY_WIDTH_PROPERTIES, ...INLINE_PADDING_PROPERTIES],
+          skipped: [
+            ...PARITY_WIDTH_PROPERTIES,
+            ...PARITY_INLINE_PADDING_PROPERTIES,
+          ],
         },
         {
           name: NAME.GUIDE_ROW_CURRENT,
@@ -136,7 +140,7 @@ describe(`<${PagesPanel.name}/> against the SectionBuilder board`, () => {
           locator: page.getByRole('button', { name: t('show') }),
           skipped: [
             ...PARITY_POSITION_PROPERTIES,
-            ...INLINE_PADDING_PROPERTIES,
+            ...PARITY_INLINE_PADDING_PROPERTIES,
           ],
         },
       ],

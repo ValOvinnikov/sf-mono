@@ -13714,11 +13714,25 @@
         "scope": "app:platform",
         "from": "@platform/constants/guide",
         "file": "apps/platform/src/constants/guide.ts"
+      },
+      {
+        "ref": "GUIDE_TREE_ADD_PLACE.CHAPTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
       }
     ],
     "PROBLEMS": [
       {
         "ref": "GUIDE_PUBLISH_HOLD.PROBLEMS",
+        "scope": "app:platform",
+        "from": "@platform/constants/guide",
+        "file": "apps/platform/src/constants/guide.ts"
+      }
+    ],
+    "LIST_END": [
+      {
+        "ref": "GUIDE_TREE_ADD_PLACE.LIST_END",
         "scope": "app:platform",
         "from": "@platform/constants/guide",
         "file": "apps/platform/src/constants/guide.ts"

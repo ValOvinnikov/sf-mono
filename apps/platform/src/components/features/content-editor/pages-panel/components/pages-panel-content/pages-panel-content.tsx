@@ -1,52 +1,59 @@
+import {
+  GuideTree,
+  type TGuideTreeFolding,
+} from '@platform/components/features/content-editor/guide-tree';
+import { PagesPanelFind } from '@platform/components/features/content-editor/pages-panel/components/pages-panel-find/pages-panel-find';
+import { PagesPanelFooter } from '@platform/components/features/content-editor/pages-panel/components/pages-panel-footer/pages-panel-footer';
+import type {
+  TPagesPanelFind,
+  TPagesPanelScroll,
+} from '@platform/components/features/content-editor/pages-panel/use-pages-panel';
+import { Text } from '@platform/components/shared/text';
+import { GUIDE_TREE_ADD_PLACE } from '@platform/constants/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
-import type { TMaybeNull } from '@shinefold/config/types';
-import type { RefObject, UIEvent } from 'react';
-
-import { PagesPanelFind } from '../pages-panel-find/pages-panel-find';
-import { PagesPanelFooter } from '../pages-panel-footer/pages-panel-footer';
-import { PagesPanelTree } from '../pages-panel-tree/pages-panel-tree';
+import { useTranslations } from 'next-intl';
 
 import { pagesPanelContentVariants } from './pages-panel-content-variants';
-
-type TPagesPanelContentFind = {
-  isShown: boolean;
-  query: string;
-  onQueryChange: (query: string) => void;
-};
-
-type TPagesPanelContentScroll = {
-  ref: RefObject<TMaybeNull<HTMLDivElement>>;
-  onScroll: (event: UIEvent<HTMLDivElement>) => void;
-};
 
 export type TPagesPanelContentProps = {
   top: TPageTreeRow;
   shownTop: TPageTreeRow;
-  topTitle: string;
-  find: TPagesPanelContentFind;
-  scroll?: TPagesPanelContentScroll;
+  openId: string;
+  isFinding: boolean;
+  folding: TGuideTreeFolding;
+  find: TPagesPanelFind;
+  scroll?: TPagesPanelScroll;
 };
 
 export const PagesPanelContent = ({
   top,
   shownTop,
-  topTitle,
-  find: { isShown: isFindShown, query, onQueryChange },
+  openId,
+  isFinding,
+  folding,
+  find,
   scroll,
 }: TPagesPanelContentProps) => {
+  const t = useTranslations('pagesPanel');
   const { body } = pagesPanelContentVariants();
 
   return (
     <>
       <div ref={scroll?.ref} onScroll={scroll?.onScroll} className={body()}>
-        {isFindShown && (
-          <PagesPanelFind
-            topTitle={topTitle}
-            query={query}
-            onQueryChange={onQueryChange}
-          />
-        )}
-        <PagesPanelTree top={shownTop} />
+        {find.isShown && <PagesPanelFind top={top} find={find} />}
+        <GuideTree
+          top={shownTop}
+          view={{
+            chosenId: openId,
+            addPlace: GUIDE_TREE_ADD_PLACE.CHAPTER,
+            isCompact: true,
+            isReadOnly: isFinding,
+            folding,
+          }}
+          emptyNote={
+            isFinding && <Text variant="supporting">{t('noMatch')}</Text>
+          }
+        />
       </div>
       <PagesPanelFooter top={top} />
     </>

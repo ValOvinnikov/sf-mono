@@ -8,22 +8,34 @@ import { findPageRow } from '@platform/utils/page-tree-placement/page-tree-place
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
+import type { TPageListRow } from '@shinefold/db/queries/content-documents/list-page-rows';
 
-export const loadPageFamily = async (
+export const pageFamilyOf = (
   tenant: TPlatformTenant,
+  pageRows: readonly TPageListRow[],
   topId: string,
-): Promise<TMaybeUndefined<TPageTreeRow>> => {
-  const pageRows = await queries.contentDocuments.listPageRows(tenant.id);
+  pagesPath = '',
+): TMaybeUndefined<TPageTreeRow> => {
   const top = pageRows.find(({ id }) => id === topId);
   if (top?.type !== ADDED_PAGE_TYPE) return undefined;
 
   const { added } = buildTenantPageTree(
     tenant,
     pageRows,
-    '',
+    pagesPath,
     contentRowLanguage(top.language, tenant.locale),
     { listsUntranslated: true },
   );
 
   return findPageRow(added, topId);
 };
+
+export const loadPageFamily = async (
+  tenant: TPlatformTenant,
+  topId: string,
+): Promise<TMaybeUndefined<TPageTreeRow>> =>
+  pageFamilyOf(
+    tenant,
+    await queries.contentDocuments.listPageRows(tenant.id),
+    topId,
+  );

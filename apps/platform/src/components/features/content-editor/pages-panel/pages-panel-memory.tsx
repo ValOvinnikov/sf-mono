@@ -2,8 +2,9 @@
 
 import { PAGES_PANEL_HIDDEN_COOKIE } from '@platform/constants/pages-panel';
 import { setPersistentCookie } from '@platform/utils/persistent-cookie/persistent-cookie';
+import type { IWithChildren } from '@shinefold/config/react';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { createContext, type ReactNode, use, useRef, useState } from 'react';
+import { createContext, use, useRef, useState } from 'react';
 
 export type TPagesPanelPlace = {
   openChapterIds: readonly string[];
@@ -25,9 +26,8 @@ const PagesPanelMemoryContext = createContext<TPagesPanelMemory>({
   rememberPlace: () => undefined,
 });
 
-type TPagesPanelMemoryProviderProps = {
+type TPagesPanelMemoryProviderProps = IWithChildren & {
   isInitiallyHidden: boolean;
-  children: ReactNode;
 };
 
 // Each page editor mounts afresh, so the panel's place lives in the layout above them.

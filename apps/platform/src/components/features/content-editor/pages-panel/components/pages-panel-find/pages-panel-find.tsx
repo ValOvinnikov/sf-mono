@@ -1,42 +1,36 @@
-import { FormField } from '@platform/components/shared/form-field';
-import { Icon } from '@platform/components/shared/icon';
-import { TextInput } from '@platform/components/shared/text-input';
-import { ICON_SIZE } from '@platform/constants/icon';
-import { TEXT_INPUT_TYPE } from '@platform/constants/text-input';
-import { ICONS } from '@shinefold/config';
+import type { TPagesPanelFind } from '@platform/components/features/content-editor/pages-panel/use-pages-panel';
+import { ListSearch } from '@platform/components/shared/list-search';
+import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import { useTranslations } from 'next-intl';
+import { useId } from 'react';
 
 import { pagesPanelFindVariants } from './pages-panel-find-variants';
 
 export type TPagesPanelFindProps = {
-  topTitle: string;
-  query: string;
-  onQueryChange: (query: string) => void;
+  top: TPageTreeRow;
+  find: TPagesPanelFind;
 };
 
 export const PagesPanelFind = ({
-  topTitle,
-  query,
-  onQueryChange,
+  top,
+  find: { query, onQueryChange },
 }: TPagesPanelFindProps) => {
   const t = useTranslations('pagesPanel');
-  const { control, icon, input } = pagesPanelFindVariants();
+  const inputId = useId();
+  const title = usePageTreeTitle()(top);
 
   return (
-    <FormField
-      label={t('findLabel', { title: topTitle })}
-      control={{ isLabelHidden: true }}
-    >
-      <div className={control()}>
-        <Icon name={ICONS.SEARCH} size={ICON_SIZE.SM} className={icon()} />
-        <TextInput
-          type={TEXT_INPUT_TYPE.SEARCH}
-          value={query}
-          placeholder={t('findPlaceholder')}
-          onChange={onQueryChange}
-          className={input()}
-        />
-      </div>
-    </FormField>
+    <div className={pagesPanelFindVariants()}>
+      <ListSearch
+        inputId={inputId}
+        label={t('findLabel', { title })}
+        placeholder={t('findPlaceholder')}
+        search={query}
+        onSearch={onQueryChange}
+        isLabelHidden={true}
+        hasSearchIcon={true}
+      />
+    </div>
   );
 };

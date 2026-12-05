@@ -4,6 +4,7 @@ import {
 } from '@platform/components/features/content-editor/content-editor-view/content-editor-view';
 import { GuideCard } from '@platform/components/features/content-editor/guide-card';
 import { PageEditorView } from '@platform/components/features/content-editor/page-editor-view';
+import { PagesPanel } from '@platform/components/features/content-editor/pages-panel';
 import { TemplateSectionsCard } from '@platform/components/features/content-editor/template-sections-card';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
@@ -56,6 +57,40 @@ export const PageEditorPage = async ({
     getTranslations('pageEditor'),
   ]);
 
+  const editor = (
+    <PageEditorView
+      hasTemplateHero={Boolean(templateSections?.hero)}
+      moduleUses={moduleUses}
+      siteColorMode={siteColorMode}
+      guideCard={
+        guide && (
+          <GuideCard
+            guide={guide}
+            isTop={guide.id === documentId}
+            href={withContentLanguageParam(
+              guideHref(listPath, guide.id, documentId),
+              languageTag,
+            )}
+          />
+        )
+      }
+      inPlaceActions={inPlaceActions}
+      pickerActions={pickerActions}
+      templateSections={
+        templateId && (
+          <TemplateSectionsCard
+            sections={templateSections}
+            placement={t('templatePlacement')}
+            editHref={contentDocumentHref(
+              contentSectionPathOf(listPath)(CONTENT_SECTION.TEMPLATES),
+              templateId,
+            )}
+          />
+        )
+      }
+    />
+  );
+
   return (
     <ContentEditorView
       {...viewProps}
@@ -66,47 +101,21 @@ export const PageEditorPage = async ({
         publishSet,
       }}
     >
-      <PageEditorView
-        hasTemplateHero={Boolean(templateSections?.hero)}
-        moduleUses={moduleUses}
-        siteColorMode={siteColorMode}
-        pagesPanel={
-          pagesPanelTop && {
-            top: pagesPanelTop,
-            target: {
-              tenantId: tenant.id,
-              listPath,
-              isArchived: tenant.isArchived,
-            },
-          }
-        }
-        guideCard={
-          guide && (
-            <GuideCard
-              guide={guide}
-              isTop={guide.id === documentId}
-              href={withContentLanguageParam(
-                guideHref(listPath, guide.id, documentId),
-                languageTag,
-              )}
-            />
-          )
-        }
-        inPlaceActions={inPlaceActions}
-        pickerActions={pickerActions}
-        templateSections={
-          templateId && (
-            <TemplateSectionsCard
-              sections={templateSections}
-              placement={t('templatePlacement')}
-              editHref={contentDocumentHref(
-                contentSectionPathOf(listPath)(CONTENT_SECTION.TEMPLATES),
-                templateId,
-              )}
-            />
-          )
-        }
-      />
+      {pagesPanelTop ? (
+        <PagesPanel
+          top={pagesPanelTop}
+          openId={documentId}
+          target={{
+            tenantId: tenant.id,
+            listPath,
+            isArchived: tenant.isArchived,
+          }}
+        >
+          {editor}
+        </PagesPanel>
+      ) : (
+        editor
+      )}
     </ContentEditorView>
   );
 };

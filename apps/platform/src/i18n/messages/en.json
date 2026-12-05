@@ -7438,7 +7438,10 @@
     "publishedPages": "{count, plural, one {# page} other {# pages}} published.",
     "unpublishedTitle": "{count, plural, one {# page was} other {# pages were}} not published",
     "unpublishedPage": "{title}: fix {count, plural, one {# thing} other {# things}}",
-    "unpublishedShared": "{title}: also changes {count, plural, one {# other page} other {# other pages}}"
+    "unpublishedShared": "{title}: also changes {count, plural, one {# other page} other {# other pages}}",
+    "showPagesOf": "Show the pages of {title}",
+    "hidePagesOf": "Hide the pages of {title}",
+    "addPageUnder": "Add a page under {title}"
   },
   "pagesPanel": {
     "label": "Pages in {title}",
@@ -7449,9 +7452,6 @@
     "findLabel": "Find a page in {title}",
     "findPlaceholder": "Find a page",
     "noMatch": "No page has that title.",
-    "showPagesOf": "Show the pages of {title}",
-    "hidePagesOf": "Hide the pages of {title}",
-    "addPageUnder": "Add a page under {title}",
     "addPage": "Add a page",
     "newPage": "New page",
     "changedCount": "{count, plural, one {# page changed} other {# pages changed}}",

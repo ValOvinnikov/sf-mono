@@ -7438,7 +7438,10 @@
     "publishedPages": "{count, plural, one {# pagina} other {# pagina’s}} gepubliceerd.",
     "unpublishedTitle": "{count, plural, one {# pagina is} other {# pagina’s zijn}} niet gepubliceerd",
     "unpublishedPage": "{title}: los {count, plural, one {# punt} other {# punten}} op",
-    "unpublishedShared": "{title}: wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}"
+    "unpublishedShared": "{title}: wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}",
+    "showPagesOf": "Pagina’s van {title} tonen",
+    "hidePagesOf": "Pagina’s van {title} verbergen",
+    "addPageUnder": "Pagina toevoegen onder {title}"
   },
   "pagesPanel": {
     "label": "Pagina’s in {title}",
@@ -7449,9 +7452,6 @@
     "findLabel": "Een pagina zoeken in {title}",
     "findPlaceholder": "Een pagina zoeken",
     "noMatch": "Geen pagina heeft die titel.",
-    "showPagesOf": "Pagina’s van {title} tonen",
-    "hidePagesOf": "Pagina’s van {title} verbergen",
-    "addPageUnder": "Pagina toevoegen onder {title}",
     "addPage": "Pagina toevoegen",
     "newPage": "Nieuwe pagina",
     "changedCount": "{count, plural, one {# pagina gewijzigd} other {# pagina’s gewijzigd}}",
