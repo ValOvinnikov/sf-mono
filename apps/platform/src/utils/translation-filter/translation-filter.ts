@@ -5,7 +5,7 @@ import type { TMaybeUndefined } from '@shinefold/config/types';
 
 const { ALL, UNTRANSLATED } = CONTENT_LIST_STATUS;
 
-type TTranslationFilterValue = typeof ALL | typeof UNTRANSLATED;
+type TTranslationStatus = typeof ALL | typeof UNTRANSLATED;
 
 type TShownLanguage = {
   defaultLanguage: TLocaleIsoCode;
@@ -16,22 +16,22 @@ export type TTranslationFilterScope = TShownLanguage & {
   isMultilingual: boolean;
 };
 
-export type TTranslationFilter<TFilter extends string> = {
+export type TTranslationFilter<TStatus extends string> = {
   translationLanguage: TMaybeUndefined<TLocaleIsoCode>;
-  filter: TFilter | TTranslationFilterValue;
+  status: TStatus | TTranslationStatus;
 };
 
-type TFilteredRowsScope<TRow, TFilter> = TShownLanguage & {
+type TFilteredRowsScope<TRow, TStatus> = TShownLanguage & {
   searched: readonly TRow[];
   shown: readonly TRow[];
   translationLanguage: TMaybeUndefined<TLocaleIsoCode>;
-  hasFilter: (filter: TFilter) => (row: TRow) => boolean;
+  hasStatus: (status: TStatus) => (row: TRow) => boolean;
 };
 
-export const resolveTranslationFilter = <TFilter extends string>(
-  filter: TFilter | TTranslationFilterValue,
+export const resolveTranslationFilter = <TStatus extends string>(
+  status: TStatus | TTranslationStatus,
   { isMultilingual, defaultLanguage, shownLanguage }: TTranslationFilterScope,
-): TTranslationFilter<TFilter> => {
+): TTranslationFilter<TStatus> => {
   const translationLanguage =
     isMultilingual && shownLanguage !== defaultLanguage
       ? shownLanguage
@@ -39,7 +39,7 @@ export const resolveTranslationFilter = <TFilter extends string>(
 
   return {
     translationLanguage,
-    filter: !translationLanguage && filter === UNTRANSLATED ? ALL : filter,
+    status: !translationLanguage && status === UNTRANSLATED ? ALL : status,
   };
 };
 
@@ -52,18 +52,18 @@ const isUntranslated =
 
 export const filteredRows = <
   TRow extends TContentListRow,
-  TFilter extends string,
+  TStatus extends string,
 >({
   searched,
   shown,
   translationLanguage,
-  hasFilter,
+  hasStatus,
   ...languages
-}: TFilteredRowsScope<TRow, TFilter>) => {
+}: TFilteredRowsScope<TRow, TStatus>) => {
   const untranslated = translationLanguage
     ? searched.filter(isUntranslated(languages))
     : [];
 
-  return (filter: TFilter) =>
-    filter === UNTRANSLATED ? untranslated : shown.filter(hasFilter(filter));
+  return (status: TStatus) =>
+    status === UNTRANSLATED ? untranslated : shown.filter(hasStatus(status));
 };

@@ -42,7 +42,7 @@ export const toContentListPage = (
   { locale, untitledTitle, ...languages }: TContentListSearchScope,
 ): TContentListPage => {
   const { shownLanguage, isMultilingual } = languages;
-  const { translationLanguage, filter: status } = resolveTranslationFilter(
+  const { translationLanguage, status } = resolveTranslationFilter(
     query.status,
     languages,
   );
@@ -57,7 +57,7 @@ export const toContentListPage = (
     searched,
     shown,
     translationLanguage,
-    hasFilter: hasStatus,
+    hasStatus,
   });
   const filtered = rowsWith(status);
 

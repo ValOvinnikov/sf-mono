@@ -65,7 +65,7 @@ export const toModuleListPage = (
   query: TModuleListQuery,
   { locale, untitledTitle, ...languages }: TModuleListScope,
 ): TModuleListPage => {
-  const { translationLanguage, filter } = resolveTranslationFilter(
+  const { translationLanguage, status: filter } = resolveTranslationFilter(
     query.filter,
     languages,
   );
@@ -77,7 +77,7 @@ export const toModuleListPage = (
     searched,
     shown: searched,
     translationLanguage,
-    hasFilter: hasUsage,
+    hasStatus: hasUsage,
   });
   const shown = rowsWith(filter);
 

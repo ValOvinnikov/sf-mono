@@ -13,6 +13,7 @@ import {
   findPageRow,
   siblingRows,
 } from '@platform/utils/page-tree-placement/page-tree-placement';
+import { translatedSiblingOrder } from '@platform/utils/untranslated-page-tree/untranslated-page-tree';
 import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-tree-title';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
@@ -118,16 +119,10 @@ export const usePageForestEdit = (
       );
     },
     settleSiblings: (parentId, orderedIds) => {
-      const [first] = siblingRows(forest, parentId);
-      if (!parentId || !first) return;
+      const order = translatedSiblingOrder(forest, parentId, orderedIds);
+      if (!parentId || !order) return;
 
-      change(() =>
-        reorderSectionPagesAction(tenantId, {
-          parentId,
-          language: first.language,
-          pageIds: [...orderedIds],
-        }),
-      );
+      change(() => reorderSectionPagesAction(tenantId, { parentId, ...order }));
     },
   };
 };

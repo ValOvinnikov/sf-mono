@@ -4,7 +4,6 @@ import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { resolveTranslationFilter } from './translation-filter';
 
 const { EN, NL } = LOCALE_ISO_CODES;
-const { ALL, DRAFT, UNTRANSLATED } = CONTENT_LIST_STATUS;
 const MOCK_DUTCH_SCOPE = {
   isMultilingual: true,
   defaultLanguage: EN,
@@ -12,26 +11,34 @@ const MOCK_DUTCH_SCOPE = {
 };
 
 describe(resolveTranslationFilter, () => {
-  it('keeps the not-translated filter in a language other than the default', () => {
-    expect(resolveTranslationFilter(UNTRANSLATED, MOCK_DUTCH_SCOPE)).toEqual({
+  it('offers Not translated in a language other than the default', () => {
+    expect(
+      resolveTranslationFilter(
+        CONTENT_LIST_STATUS.UNTRANSLATED,
+        MOCK_DUTCH_SCOPE,
+      ),
+    ).toEqual({
       translationLanguage: NL,
-      filter: UNTRANSLATED,
+      status: CONTENT_LIST_STATUS.UNTRANSLATED,
     });
   });
 
   it.each([
-    ['the default language', { ...MOCK_DUTCH_SCOPE, shownLanguage: EN }],
-    ['a one-language site', { ...MOCK_DUTCH_SCOPE, isMultilingual: false }],
-  ])('reads the not-translated filter as all in %s', (_case, scope) => {
-    expect(resolveTranslationFilter(UNTRANSLATED, scope)).toEqual({
+    ['in the default language', { ...MOCK_DUTCH_SCOPE, shownLanguage: EN }],
+    ['on a one-language site', { ...MOCK_DUTCH_SCOPE, isMultilingual: false }],
+  ])('reads Not translated as All %s', (_case, scope) => {
+    expect(
+      resolveTranslationFilter(CONTENT_LIST_STATUS.UNTRANSLATED, scope),
+    ).toEqual({
       translationLanguage: undefined,
-      filter: ALL,
+      status: CONTENT_LIST_STATUS.ALL,
     });
   });
 
   it('leaves any other filter as chosen', () => {
-    expect(resolveTranslationFilter(DRAFT, MOCK_DUTCH_SCOPE).filter).toBe(
-      DRAFT,
-    );
+    expect(
+      resolveTranslationFilter(CONTENT_LIST_STATUS.DRAFT, MOCK_DUTCH_SCOPE)
+        .status,
+    ).toBe(CONTENT_LIST_STATUS.DRAFT);
   });
 });

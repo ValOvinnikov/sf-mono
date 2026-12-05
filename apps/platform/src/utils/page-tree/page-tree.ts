@@ -3,16 +3,13 @@ import {
   ADDED_PAGE_TYPE,
   LOCKED_PAGE_TYPE,
 } from '@platform/constants/page-tree';
-import {
-  type TContentListLanguages,
-  toContentListRows,
-} from '@platform/utils/content-list-row/content-list-row';
-import { pageRowsInLanguage } from '@platform/utils/page-rows-in-language/page-rows-in-language';
+import type { TContentListLanguages } from '@platform/utils/content-list-row/content-list-row';
 import {
   buildAddedForest,
   sortPagesByTitle,
   type TPageTreeInput,
 } from '@platform/utils/page-tree-forest/page-tree-forest';
+import { pageTreeInputs } from '@platform/utils/page-tree-inputs/page-tree-inputs';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import { pageHref } from '@shinefold/config/routes';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
@@ -27,6 +24,7 @@ export type TPageTreeRow = {
   address: TMaybeUndefined<string>;
   status: TContentDocumentStatus;
   languages: TLocaleIsoCode[];
+  missingLanguages: TLocaleIsoCode[];
   language: string;
   revision: number;
   parentId: TMaybeNull<string>;
@@ -39,6 +37,8 @@ export type TPageTree = {
   added: TPageTreeRow[];
   legal: TPageTreeRow[];
 };
+
+export type TPageTreeOptions = { listsUntranslated?: boolean };
 
 type TFixedRow = { type: string; childType?: string };
 
@@ -60,32 +60,12 @@ export const buildPageTree = (
   contentLanguages: TContentListLanguages,
   documentHref: (id: string) => string,
   shownLanguage: TLocaleIsoCode = contentLanguages.defaultLanguage,
+  { listsUntranslated = false }: TPageTreeOptions = {},
 ): TPageTree => {
-  const listRowsById = indexBy(
-    toContentListRows(
-      pageRows.map((row) => ({ ...row, missingLanguages: undefined })),
-      contentLanguages,
-      documentHref,
-    ),
-    ({ id }) => id,
-  );
-  const inputs: TPageTreeInput[] = pageRowsInLanguage(pageRows, {
-    defaultLanguage: contentLanguages.defaultLanguage,
+  const inputs = pageTreeInputs(pageRows, documentHref, {
+    ...contentLanguages,
     shownLanguage,
-  }).flatMap((row) => {
-    const listRow = listRowsById[row.id];
-    if (!listRow) return [];
-
-    return [
-      {
-        ...listRow,
-        language: shownLanguage,
-        revision: row.revision,
-        parentId: row.parentId ?? null,
-        isGuide: row.hasSectionNavigation,
-        slug: row.slug,
-      },
-    ];
+    listsUntranslated,
   });
   const orderRanks = mapToObj(pageRows, ({ id, orderRank }) => [id, orderRank]);
   const byType = groupBy(inputs, ({ type }) => type);
@@ -122,4 +102,7 @@ export type TPageTreeTarget = {
   isArchived: boolean;
 };
 
-export type TPageTreeViewTarget = TPageTreeTarget & { hasLanguages: boolean };
+export type TPageTreeViewTarget = TPageTreeTarget & {
+  hasLanguages: boolean;
+  isFiltered: boolean;
+};

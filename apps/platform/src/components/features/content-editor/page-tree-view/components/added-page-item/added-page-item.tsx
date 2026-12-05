@@ -18,6 +18,7 @@ import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { Link } from '@platform/i18n/navigation';
 import { asGuideRow, guidePages } from '@platform/utils/guide/guide';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
+import { isUntranslatedPage } from '@platform/utils/untranslated-page-tree/untranslated-page-tree';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
@@ -41,9 +42,10 @@ export const AddedPageItem = ({
     useAddedPagesContext();
   const { title, isMovingHere, rowRef, rowStyle, classes, grip } =
     usePageSiblingRow(row);
-  const { tenantId, listPath, isArchived, hasLanguages } = target;
+  const { tenantId, listPath, isArchived, hasLanguages, isFiltered } = target;
   const { id, type, isGuide, parentId } = row;
-  const canMove = !isArchived && Boolean(parentId);
+  const canMove =
+    !isArchived && !isFiltered && Boolean(parentId) && !isUntranslatedPage(row);
   const shownRow = isGuide ? asGuideRow(row, listPath) : row;
   const { status, href, children: subPages } = shownRow;
   const hasSubPages = hasArrayGotItems(subPages);

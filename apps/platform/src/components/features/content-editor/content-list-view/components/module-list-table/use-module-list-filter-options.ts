@@ -1,4 +1,4 @@
-import type { TContentListFilterOption } from '@platform/components/features/content-editor/content-list-view/components/content-list-toolbar/content-list-toolbar';
+import type { TContentListFilter } from '@platform/components/features/content-editor/content-list-filter';
 import {
   MODULE_LIST_FILTER,
   MODULE_USAGE,
@@ -10,7 +10,7 @@ import { values } from 'remeda';
 export const useModuleListFilterOptions = (
   counts: Record<TModuleListFilter, number>,
   hasTranslationFilter: boolean,
-): TContentListFilterOption<TModuleListFilter>[] => {
+): TContentListFilter<TModuleListFilter>['options'] => {
   const t = useTranslations('moduleList');
   const tList = useTranslations('contentList');
   const { UNTRANSLATED } = MODULE_LIST_FILTER;
