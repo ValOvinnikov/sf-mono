@@ -830,7 +830,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/focus-ring` — `apps/platform/src/constants/focus-ring.ts`
 
 - **FOCUS_RING_GROUND**: `SIDE`, `BG`, `SURFACE`, `SURFACE_2`, `SURFACE_HEAD`, `POPOVER`, `POPOVER_HOVER`, `HOVER_TINT`, `THEME_TRACK`, `SELECTED_TINT`, `PILL_NEUTRAL`
-- **FOCUS_RING_TRIGGER**: `FOCUS_VISIBLE`, `LIST_HIGHLIGHTED`, `INNER_FOCUS_VISIBLE`, `EDITABLE_FOCUS_VISIBLE`, `EDITABLE_FORCED_COLORS`
+- **FOCUS_RING_TRIGGER**: `FOCUS_VISIBLE`, `LIST_HIGHLIGHTED`, `INNER_FOCUS_VISIBLE`, `EDITABLE_FOCUS_VISIBLE`
 
 ### `@platform/constants/get-started` — `apps/platform/src/constants/get-started.ts`
 
@@ -1199,6 +1199,10 @@ Every key/value const an agent should reuse before writing a literal. The
 - **TENANT_FIELD_LOCK_KIND**: `STEP`, `RUNNING`, `SUCCEEDED`, `ARCHIVED`, `CUSTOM_MAIN_DOMAIN`, `SUBSCRIBED`
 - **TENANT_LOG**: `CREATE_AUDIT_FAILED`=`"tenants.create_audit_failed"`, `CREATE_DRAFT_FAILED`=`"tenants.create_draft_failed"`, `DELETE_AUDIT_FAILED`=`"tenants.delete_audit_failed"`, `DELETE_FAILED`=`"tenants.delete_failed"`, `DOMAIN_AVAILABILITY_APEX_UNDETERMINED`=`"tenants.domain_availability_apex_undetermined"`, `DOMAIN_AVAILABILITY_CHECK_ERROR`=`"tenants.domain_availability_check_error"`, `DOMAIN_AVAILABILITY_CHECK_FAILED`=`"tenants.domain_availability_check_failed"`, `DOMAIN_AVAILABILITY_CHECK_PAGINATION_EXHAUSTED`=`"tenants.domain_availability_check_pagination_exhausted"`, `DOMAIN_AVAILABILITY_INVALID_DOMAIN`=`"tenants.domain_availability_invalid_domain"`, `OWNER_INVITE_EMAIL_FAILED`=`"tenants.owner_invite_email_failed"`, `PIN_FAILED`=`"tenants.pin_failed"`, `PLAN_CHANGE_EMAIL_FAILED`=`"tenants.plan_change_email_failed"`, `PLAN_CHANGE_EMAIL_OWNER_MISSING`=`"tenants.plan_change_email_owner_missing"`, `PLAN_CHANGE_EMAIL_UNCONFIGURED`=`"tenants.plan_change_email_unconfigured"`, `PLATFORM_TENANT_REFUSED`=`"tenants.platform_tenant_refused"`, `ROOT_DOMAIN_MISSING`=`"tenants.root_domain_missing"`, `SIGN_IN_ACTIVITY_FAILED`=`"tenant.sign_in_activity_failed"`, `SIGN_IN_OWNER_LOOKUP_FAILED`=`"tenant.sign_in_owner_lookup_failed"`, `SUSPENSION_AUDIT_FAILED`=`"tenant.suspension_audit_failed"`, `SUSPENSION_BLOCK_FAILED`=`"tenant.suspension_block_failed"`, `SUSPENSION_BLOCK_LIFT_FAILED`=`"tenant.suspension_block_lift_failed"`, `SUSPENSION_BLOCK_UNDO_FAILED`=`"tenant.suspension_block_undo_failed"`, `SUSPENSION_CASE_DISCARD_FAILED`=`"tenant.suspension_case_discard_failed"`, `SUSPENSION_CASE_REOPEN_FAILED`=`"tenant.suspension_case_reopen_failed"`, `SUSPENSION_EMAIL_FAILED`=`"tenant.suspension_email_failed"`, `SUSPENSION_EMAIL_OWNER_MISSING`=`"tenant.suspension_email_owner_missing"`, `SUSPENSION_EMAIL_REPLY_TO_MISSING`=`"tenant.suspension_email_reply_to_missing"`, `SUSPENSION_EMAIL_UNCONFIGURED`=`"tenant.suspension_email_unconfigured"`, `SUSPENSION_SAVE_FAILED`=`"tenant.suspension_save_failed"`, `UNPIN_FAILED`=`"tenants.unpin_failed"`, `UPDATE_DETAILS_AUDIT_FAILED`=`"tenants.update_details_audit_failed"`, `UPDATE_DETAILS_FAILED`=`"tenants.update_details_failed"`, `UPDATE_LANGUAGES_AUDIT_FAILED`=`"tenants.update_languages_audit_failed"`, `UPDATE_LANGUAGES_FAILED`=`"tenants.update_languages_failed"`, `UPDATE_LANGUAGES_REJECTED`=`"tenants.update_languages_rejected"`
 - **TENANT_VISIBILITY**: `ACTIVE`, `ALL`
+
+### `@platform/constants/tenants-list` — `apps/platform/src/constants/tenants-list.ts`
+
+- **TENANTS_LIST_SEARCH_PARAM**: `ARCHIVED`=`"archived"`, `DIRECTION`=`"direction"`, `SEARCH`=`"q"`
 
 ### `@platform/constants/text-input` — `apps/platform/src/constants/text-input.ts`
 

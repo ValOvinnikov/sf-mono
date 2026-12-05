@@ -8,6 +8,7 @@ import type { TEditableContentSection } from '@platform/constants/content-sectio
 import { GUIDE_SEARCH_PARAM, GUIDE_SEGMENT } from '@platform/constants/guide';
 import { isSingletonContentSection } from '@platform/utils/content-editor-section/content-editor-section';
 import { withHrefSearchParam } from '@platform/utils/href-search-param/href-search-param';
+import { pagedPath } from '@platform/utils/pagination/pagination';
 import { hasLength } from '@shinefold/utils/primitives';
 
 const dashboardContent = (section: TContentSection) =>
@@ -70,4 +71,8 @@ export const contentEditorRoutes = {
   dashboardMedia: () => dashboardContent(CONTENT_SECTION.MEDIA),
   tenantMedia: (tenantId: string) =>
     tenantContent(tenantId, CONTENT_SECTION.MEDIA),
+  dashboardContentTrash: (page = 1) =>
+    pagedPath(dashboardContent(CONTENT_SECTION.TRASH), page),
+  tenantContentTrash: (tenantId: string, page = 1) =>
+    pagedPath(tenantContent(tenantId, CONTENT_SECTION.TRASH), page),
 };

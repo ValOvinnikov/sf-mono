@@ -7,7 +7,6 @@ import {
   MOCK_CONTENT_DOCUMENT_ID,
   MOCK_LINK_TITLE,
 } from '@platform/testing/content-editor/fixtures';
-import { MOCK_CONTENT_LIST_PATH } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_TRASH_DAYS_LEFT,
   MOCK_TRASH_DELETED_BY,
@@ -19,6 +18,7 @@ import { customRender, screen, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockRouterRefresh } from '@platform/testing/mock-router';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import { MOCK_CONTENT_ASSET_ID } from '@shinefold/db/testing/content-assets/fixtures';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
@@ -50,7 +50,7 @@ const setup = customRender(ContentTrashView, {
   tenantId: MOCK_TENANT_ID,
   rows: [mockContentTrashRow()],
   access: MOCK_OWNER_ACCESS,
-  paging: { page: 1, listPath: MOCK_CONTENT_LIST_PATH },
+  paging: { page: 1, pageHref: adminRoutes.dashboardContentTrash },
 });
 
 describe(`<${ContentTrashView.name}/>`, () => {
@@ -252,6 +252,6 @@ describe(`<${ContentTrashView.name}/>`, () => {
 
     expect(range).toBeInTheDocument();
     expect(count).toBeInTheDocument();
-    expect(next).toHaveAttribute('href', `${MOCK_CONTENT_LIST_PATH}?page=2`);
+    expect(next).toHaveAttribute('href', adminRoutes.dashboardContentTrash(2));
   });
 });

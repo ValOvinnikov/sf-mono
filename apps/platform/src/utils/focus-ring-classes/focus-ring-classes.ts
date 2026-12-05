@@ -48,8 +48,6 @@ const FOCUS_RING_TRIGGER_CLASSES: Record<TFocusRingTrigger, string> = {
     'has-[:focus-visible]:not-data-[dragging]:shadow-platform-focus-ring forced-colors:has-[:focus-visible]:outline-2 forced-colors:has-[:focus-visible]:outline-offset-2 forced-colors:has-[:focus-visible]:outline-[Highlight]',
   [FOCUS_RING_TRIGGER.EDITABLE_FOCUS_VISIBLE]:
     'has-[[contenteditable]:focus-visible]:shadow-platform-focus-ring forced-colors:has-[[contenteditable]:focus-visible]:outline-2 forced-colors:has-[[contenteditable]:focus-visible]:outline-offset-2 forced-colors:has-[[contenteditable]:focus-visible]:outline-[Highlight]',
-  [FOCUS_RING_TRIGGER.EDITABLE_FORCED_COLORS]:
-    'forced-colors:has-[[contenteditable]:focus-visible]:outline-2 forced-colors:has-[[contenteditable]:focus-visible]:outline-offset-2 forced-colors:has-[[contenteditable]:focus-visible]:outline-[Highlight]',
 };
 
 // An inset shadow, so it stacks with the element's own drop shadow instead of replacing it.
@@ -62,8 +60,6 @@ const INSET_FOCUS_RING_TRIGGER_CLASSES: Record<TFocusRingTrigger, string> = {
     'has-[:focus-visible]:not-data-[dragging]:inset-shadow-platform-focus-ring forced-colors:has-[:focus-visible]:outline-2 forced-colors:has-[:focus-visible]:-outline-offset-2 forced-colors:has-[:focus-visible]:outline-[Highlight]',
   [FOCUS_RING_TRIGGER.EDITABLE_FOCUS_VISIBLE]:
     'has-[[contenteditable]:focus-visible]:inset-shadow-platform-focus-ring forced-colors:has-[[contenteditable]:focus-visible]:outline-2 forced-colors:has-[[contenteditable]:focus-visible]:-outline-offset-2 forced-colors:has-[[contenteditable]:focus-visible]:outline-[Highlight]',
-  [FOCUS_RING_TRIGGER.EDITABLE_FORCED_COLORS]:
-    'forced-colors:has-[[contenteditable]:focus-visible]:outline-2 forced-colors:has-[[contenteditable]:focus-visible]:-outline-offset-2 forced-colors:has-[[contenteditable]:focus-visible]:outline-[Highlight]',
 };
 
 export const focusRingClasses = (
@@ -79,13 +75,9 @@ export const insetFocusRingClasses = (
 ): string =>
   `${INSET_FOCUS_RING_TRIGGER_CLASSES[trigger]} ${FOCUS_RING_GROUND_CLASSES[ground]}`;
 
+export const focusRingGroundClasses = (ground: TFocusRingGround): string =>
+  FOCUS_RING_GROUND_CLASSES[ground];
+
 export const checkedFocusRingGroundClasses = (
   ground: TCheckedFocusRingGround,
 ): string => CHECKED_FOCUS_RING_GROUND_CLASSES[ground];
-
-// Two halves of one ring meeting at a sticky toolbar's bottom edge, so the stuck toolbar carries the top half with it.
-export const SPLIT_FOCUS_RING_TOP_CLASSES =
-  'group-has-[[contenteditable]:focus-visible]/editor:shadow-platform-focus-ring group-has-[[contenteditable]:focus-visible]/editor:[clip-path:inset(-100vmax_-100vmax_0_-100vmax)]';
-
-export const SPLIT_FOCUS_RING_BOTTOM_CLASSES =
-  'focus-visible:shadow-platform-focus-ring focus-visible:[clip-path:inset(0_-100vmax_-100vmax_-100vmax)]';

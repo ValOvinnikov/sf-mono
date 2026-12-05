@@ -5,11 +5,12 @@ import {
   FIELD_INPUT_PADDING_CLASSES,
   FIELD_SURFACE_CLASSES,
 } from '@platform/utils/field-surface-classes/field-surface-classes';
-import { SPLIT_FOCUS_RING_BOTTOM_CLASSES } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { INVALID_SURFACE_CLASSES } from '@platform/utils/invalid-state-classes/invalid-state-classes';
 import { tv } from '@platform/utils/tv/tv';
 import { SIZE } from '@shinefold/config';
 import type { VariantProps } from 'tailwind-variants';
+
+import { SPLIT_FOCUS_RING_BOTTOM_CLASSES } from './editor-focus-ring-classes';
 
 export const portableTextEditorVariants = tv({
   slots: {
@@ -77,6 +78,10 @@ export const portableTextEditorVariants = tv({
       },
       false: {},
     },
+    hasSplitRing: {
+      true: { editable: [SPLIT_FOCUS_RING_BOTTOM_CLASSES] },
+      false: {},
+    },
   },
   compoundVariants: [
     {
@@ -89,18 +94,13 @@ export const portableTextEditorVariants = tv({
       mode: CONTROL_MODE.EDITABLE,
       class: { editable: ['rounded-t-none border-t-0'] },
     },
-    {
-      size: SIZE.MD,
-      mode: CONTROL_MODE.EDITABLE,
-      isLongForm: true,
-      class: { editable: [SPLIT_FOCUS_RING_BOTTOM_CLASSES] },
-    },
   ],
   defaultVariants: {
     size: SIZE.MD,
     mode: CONTROL_MODE.EDITABLE,
     isOneLine: false,
     isLongForm: false,
+    hasSplitRing: false,
   },
 });
 

@@ -106,6 +106,9 @@
   --platform-view-tab: 44px;
   --platform-view-tab-border: 1px;
   --platform-focus-ring-width: 5px;
+  --platform-sticky-editor-top: calc(
+    var(--platform-topbar) + var(--platform-sticky-view-tabs, 0px)
+  );
   --platform-view-tabs: calc(
     var(--platform-view-tab) + var(--platform-view-tab-border)
   );
@@ -573,7 +576,7 @@
   );
 }
 
-/* Below 42rem tall the post body would show fewer than six lines, so the page scrolls instead. */
+/* Below 42rem tall a pinned column leaves too little room to write in, so the page scrolls instead. */
 @custom-variant viewport-pinned {
   @media (width >= 64rem) and (height >= 42rem) {
     &:has([data-viewport-pinned]) {

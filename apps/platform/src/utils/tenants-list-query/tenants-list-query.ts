@@ -1,3 +1,4 @@
+import { TENANTS_LIST_SEARCH_PARAM } from '@platform/constants/tenants-list';
 import {
   firstSearchParam,
   parseListSearch,
@@ -55,3 +56,25 @@ export const parseTenantsListQuery = ({
   search: parseListSearch(q),
   page: parsePage(firstSearchParam(page)),
 });
+
+export const tenantsListHref = ({
+  shouldShowArchived = false,
+  sort = DEFAULT_TENANTS_SORT,
+  search = '',
+  page = 1,
+}: Partial<TTenantsListQuery> = {}) => {
+  const params = new URLSearchParams();
+  if (shouldShowArchived)
+    params.set(TENANTS_LIST_SEARCH_PARAM.ARCHIVED, ARCHIVED_PARAM_ON);
+  if (
+    sort.column !== DEFAULT_TENANTS_SORT.column ||
+    sort.direction !== DEFAULT_TENANTS_SORT.direction
+  ) {
+    params.set(TENANTS_LIST_SEARCH_PARAM.SORT, sort.column);
+    params.set(TENANTS_LIST_SEARCH_PARAM.DIRECTION, sort.direction);
+  }
+  if (search) params.set(TENANTS_LIST_SEARCH_PARAM.SEARCH, search);
+  if (page > 1) params.set(TENANTS_LIST_SEARCH_PARAM.PAGE, String(page));
+  const query = params.toString();
+  return query ? `/tenants?${query}` : '/tenants';
+};

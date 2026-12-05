@@ -71,6 +71,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
     size: appliedSize,
     isOneLine,
     isLongForm,
+    hasSplitRing,
   });
   const nodes = useMemo(
     () => toEditorNodes(schema, { renderAnnotation, renderBlockObject }),
@@ -120,6 +121,7 @@ export const PortableTextEditor = <TBlock = TEmailTemplateBlock,>({
             <PortableTextEditorToolbar
               schema={schemaDefinition}
               size={appliedSize}
+              hasSplitRing={hasSplitRing}
               linkControl={linkControl}
               endControls={toolbarEnd}
             />

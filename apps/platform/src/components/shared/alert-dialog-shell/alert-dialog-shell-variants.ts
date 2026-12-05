@@ -34,7 +34,9 @@ export const alertDialogShellVariants = tv({
           ...PHONE_SHEET_POPUP,
           'grid-rows-[auto_minmax(0,1fr)] overflow-y-hidden md:max-h-[80dvh] md:max-w-3xl',
         ],
-        body: ['-m-1.5 block min-h-0 overflow-y-auto p-1.5'],
+        body: [
+          '-m-(--platform-focus-ring-width) block min-h-0 overflow-y-auto p-(--platform-focus-ring-width)',
+        ],
       },
     },
     hasClose: {

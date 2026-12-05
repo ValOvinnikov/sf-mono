@@ -5,10 +5,7 @@ import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { PageStack } from '@platform/components/shared/page-stack';
 import { Pagination } from '@platform/components/shared/pagination';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import {
-  CONTENT_LIST_PAGE_SIZE,
-  CONTENT_LIST_STATUS,
-} from '@platform/constants/content-list';
+import { CONTENT_LIST_PAGE_SIZE } from '@platform/constants/content-list';
 import {
   CONTENT_TRASH_COLUMN,
   CONTENT_TRASH_HEADING_ID,
@@ -18,8 +15,11 @@ import {
   DATA_TABLE_STACKING,
 } from '@platform/constants/data-table';
 import type { TContentTrashRow } from '@platform/server/content-editor/load-content-trash';
-import { contentListHref } from '@platform/utils/content-list-query/content-list-query';
-import { slicePage, toPageRange } from '@platform/utils/pagination/pagination';
+import {
+  slicePage,
+  toPageRange,
+  type TPageHref,
+} from '@platform/utils/pagination/pagination';
 import { hasLength } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 
@@ -32,7 +32,7 @@ type TContentTrashAccess = {
 
 type TContentTrashPaging = {
   page: number;
-  listPath: string;
+  pageHref: TPageHref;
 };
 
 export type TContentTrashViewProps = {
@@ -46,17 +46,21 @@ export const ContentTrashView = ({
   tenantId,
   rows,
   access,
-  paging: { page, listPath },
+  paging: { page, pageHref },
 }: TContentTrashViewProps) => {
   const t = useTranslations('contentTrash');
   const tList = useTranslations('contentList');
   const { canManage, isArchived } = access;
   const canEmpty = canManage && !isArchived && hasLength(rows);
-  const shown = slicePage(rows, page, CONTENT_LIST_PAGE_SIZE);
+  const {
+    rows: pageRows,
+    page: shownPage,
+    totalPages,
+  } = slicePage(rows, page, CONTENT_LIST_PAGE_SIZE);
   const range = toPageRange({
-    page: shown.page,
+    page: shownPage,
     pageSize: CONTENT_LIST_PAGE_SIZE,
-    rowCount: shown.rows.length,
+    rowCount: pageRows.length,
     total: rows.length,
   });
 
@@ -64,7 +68,7 @@ export const ContentTrashView = ({
     <PageStack>
       <ContentListHeader section={CONTENT_SECTION.TRASH} />
       <DataTableShell
-        items={shown.rows}
+        items={pageRows}
         ariaLabel={t('title')}
         emptyMessage={t('empty')}
         stacking={DATA_TABLE_STACKING.ROWS}
@@ -121,20 +125,14 @@ export const ContentTrashView = ({
         >
           {t('title')}
         </DataTableShell.Title>
-        {shown.totalPages > 1 && (
+        {totalPages > 1 && (
           <DataTableShell.Footer>
             <span>{tList('showing', range)}</span>
             <Pagination
-              page={shown.page}
-              totalPages={shown.totalPages}
+              page={shownPage}
+              totalPages={totalPages}
               hasStatus={false}
-              pageHref={(target) =>
-                contentListHref(listPath, {
-                  status: CONTENT_LIST_STATUS.ALL,
-                  search: '',
-                  page: target,
-                })
-              }
+              pageHref={pageHref}
             />
           </DataTableShell.Footer>
         )}

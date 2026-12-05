@@ -54,9 +54,9 @@ export const segmentedControlVariants = tv({
           'max-lg:auto-cols-fr max-lg:grid-flow-col max-lg:grid-cols-none',
         ],
       },
-      [SEGMENTED_LAYOUT.STRIP]: { root: ['h-platform-control'] },
+      [SEGMENTED_LAYOUT.STRIP]: { root: ['lg:h-platform-control'] },
       [SEGMENTED_LAYOUT.COMPACT_STRIP]: {
-        root: ['h-platform-control-compact'],
+        root: ['lg:h-platform-control-compact'],
       },
     },
     isInactive: {
@@ -97,7 +97,7 @@ export const segmentedControlVariants = tv({
         ],
         option: [
           'shrink-0 justify-center rounded-platform-3 border-0 bg-transparent text-center whitespace-nowrap',
-          'h-full min-h-0',
+          'lg:h-full',
         ],
       },
     },

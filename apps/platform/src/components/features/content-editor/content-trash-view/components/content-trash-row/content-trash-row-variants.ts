@@ -3,7 +3,7 @@ import { tv } from '@platform/utils/tv/tv';
 export const contentTrashRowVariants = tv({
   slots: {
     deleter: ['block'],
-    phoneDeleter: ['inline-block max-w-40 truncate align-bottom'],
+    phoneDeleter: ['wrap-anywhere'],
     deletedAt: ['block text-platform-12 text-platform-muted'],
     keptFor: [],
   },

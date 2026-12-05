@@ -5,6 +5,9 @@ export const parsePage = (raw: unknown): number => {
   return Number.isSafeInteger(page) && page >= 1 ? page : 1;
 };
 
+export const pagedPath = (path: string, page: number) =>
+  page > 1 ? `${path}?page=${page}` : path;
+
 export const countPages = (total: number, pageSize: number): number =>
   Math.max(1, Math.ceil(total / pageSize));
 

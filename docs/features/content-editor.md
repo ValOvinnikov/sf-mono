@@ -316,7 +316,7 @@ rest of epic #8390.
   for, in `platform-warn` at `CONTENT_TRASH_WARNING_DAYS` (3) days or fewer.
   When its card is narrower than 768px a row takes the shared phone row: the
   item, then its kind, "Deleted {time}" (or "Deleted by {name}, {time}", the
-  time again relative, a long name cut short) and "Kept {n} more days" on one
+  time again relative, a long name wrapping) and "Kept {n} more days" on one
   wrapped line, separated by middle dots, with Restore and Delete forever on
   a line of their own below; when the two buttons wrap they share one width.
   The list pages like the other content lists (`CONTENT_LIST_PAGE_SIZE`, the
@@ -1689,7 +1689,9 @@ for an array whose every member type is an object.
   type's preview field, else its first text field, else the type's title), its
   kind or problem on the right, and an `XS` Edit. Edit opens the member's form
   in place, labelled by the row title, and reads Close; one row is open at a
-  time. Remove sits in the open form's foot and asks nothing.
+  time. Remove sits in the open form's foot and asks nothing. Below 768px the
+  title takes its own line and the kind or problem wraps under it, so a long
+  title is never cut short beside the Move buttons.
 - "Add {item}" is a dashed row at the end that appends a member with a new
   `_key` and opens it; a list with several member types offers them in a menu.
   At the list's `max` rule Add is locked with "You can add up to {max}.";
