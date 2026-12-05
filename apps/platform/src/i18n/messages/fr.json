@@ -3641,6 +3641,7 @@
     "newKindLabel": "Choisir quoi créer",
     "createFailed": "La création a échoué. Réessayez.",
     "duplicateFailed": "La duplication a échoué. Réessayez.",
+    "renameFailed": "Impossible de le renommer. Réessayez.",
     "startPostFailed": "Impossible de commencer l’article. Réessayez.",
     "refusal": {
       "NOT_FOUND": "Cet élément n’existe plus. Rechargez la page.",
@@ -3838,8 +3839,7 @@
       "nameLabel": "Nom",
       "save": "Enregistrer",
       "saving": "Enregistrement",
-      "cancel": "Annuler",
-      "failed": "Impossible de le renommer. Réessayez."
+      "cancel": "Annuler"
     },
     "new": {
       "title": "Nouveau modèle",

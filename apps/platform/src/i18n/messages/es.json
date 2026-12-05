@@ -3641,6 +3641,7 @@
     "newKindLabel": "Elige qué crear",
     "createFailed": "No se ha podido crear. Inténtalo de nuevo.",
     "duplicateFailed": "No se ha podido duplicar. Inténtalo de nuevo.",
+    "renameFailed": "No se pudo cambiar el nombre. Inténtalo de nuevo.",
     "startPostFailed": "No se ha podido empezar la entrada. Inténtalo de nuevo.",
     "refusal": {
       "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
@@ -3838,8 +3839,7 @@
       "nameLabel": "Nombre",
       "save": "Guardar",
       "saving": "Guardando",
-      "cancel": "Cancelar",
-      "failed": "No se pudo cambiar el nombre. Inténtalo de nuevo."
+      "cancel": "Cancelar"
     },
     "new": {
       "title": "Nueva plantilla",

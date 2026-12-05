@@ -15,6 +15,11 @@ export const useTemplateListColumns = () => {
       phoneRole: TITLE,
     },
     {
+      key: CONTENT_LIST_COLUMN.STATUS,
+      label: tList('columnStatus'),
+      phoneRole: DETAIL,
+    },
+    {
       key: CONTENT_LIST_COLUMN.KIND,
       label: t('columnUsedFor'),
       phoneRole: DETAIL,
@@ -22,11 +27,6 @@ export const useTemplateListColumns = () => {
     {
       key: CONTENT_LIST_COLUMN.USED_BY,
       label: t('columnUsedBy'),
-      phoneRole: DETAIL,
-    },
-    {
-      key: CONTENT_LIST_COLUMN.STATUS,
-      label: tList('columnStatus'),
       phoneRole: DETAIL,
     },
     {

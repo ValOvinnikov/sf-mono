@@ -1,21 +1,19 @@
-import { NewTemplateAction } from '@platform/components/features/content-editor/template-list-page/components/new-template-action/new-template-action';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
+import {
+  PARITY_BOARD,
+  PARITY_BOARD_PATH,
+  PARITY_GEOMETRY_PROPERTIES,
+  PARITY_WIDTH_PROPERTIES,
+} from '@platform/constants/parity';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { TEMPLATES_BOARD_PARITY_NAME as NAME } from '@platform/constants/template-parity';
-import { mockContentTrashLink } from '@platform/testing/content-editor/list-fixtures';
 import { rowMenuName } from '@platform/testing/content-editor/row-menu-name';
 import {
   MOCK_TEMPLATE_BOARD_OPEN_MENU_TITLE,
   MOCK_TEMPLATE_BOARD_ROWS,
   TEMPLATES_BOARD_OUT_OF_DATE,
 } from '@platform/testing/content-editor/template-board-fixtures';
-import {
-  MOCK_TEMPLATE_LIST_PATH,
-  mockTemplateListPage,
-  mockTemplateListQuery,
-  mockTemplateListTarget,
-} from '@platform/testing/content-editor/template-list-fixtures';
+import { mockTemplateListViewProps } from '@platform/testing/content-editor/template-list-view-props';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen-matches-board';
 import { renderScreen } from '@platform/testing/parity/render-screen';
@@ -29,16 +27,13 @@ const tSection = makeEnTranslator(
   `contentEditor.sections.${CONTENT_SECTION.TEMPLATES}`,
 );
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.TEMPLATES];
-const MOCK_TARGET = mockTemplateListTarget();
-const MOCK_LIST = mockTemplateListPage(MOCK_TEMPLATE_BOARD_ROWS);
 const [FIRST_ROW] = MOCK_TEMPLATE_BOARD_ROWS;
 const FIRST_TITLE = FIRST_ROW?.title ?? '';
-const WIDTH_PROPERTIES = ['left', 'width'] as const;
 const BELOW_TOOLBAR_PROPERTIES = ['top'] as const;
 const ROW_BORDER_PROPERTIES = ['border-bottom-color'] as const;
 const INLINE_PADDING_PROPERTIES = ['padding-left', 'padding-right'] as const;
 const CELL_PROPERTIES = [
-  ...WIDTH_PROPERTIES,
+  ...PARITY_WIDTH_PROPERTIES,
   ...BELOW_TOOLBAR_PROPERTIES,
   ...ROW_BORDER_PROPERTIES,
 ] as const;
@@ -46,10 +41,10 @@ const ROW_MENU_BUTTON_PROPERTIES = [
   ...BELOW_TOOLBAR_PROPERTIES,
   ...INLINE_PADDING_PROPERTIES,
 ] as const;
-const ROW_MENU_PROPERTIES = ['left', 'top', 'width', 'height'] as const;
 const LINK_PROPERTIES = [
-  ...WIDTH_PROPERTIES,
+  ...PARITY_WIDTH_PROPERTIES,
   ...BELOW_TOOLBAR_PROPERTIES,
+  'height',
   'border-top-left-radius',
   'border-top-right-radius',
   'border-bottom-right-radius',
@@ -59,17 +54,7 @@ const LINK_PROPERTIES = [
 const renderTemplates = () =>
   renderScreen(
     <ContentListView
-      target={MOCK_TARGET}
-      query={mockTemplateListQuery()}
-      list={MOCK_LIST}
-      trash={mockContentTrashLink()}
-      actions={
-        <NewTemplateAction
-          tenantId={MOCK_TARGET.tenantId}
-          listPath={MOCK_TEMPLATE_LIST_PATH}
-          copySources={MOCK_LIST.copySources}
-        />
-      }
+      {...mockTemplateListViewProps(MOCK_TEMPLATE_BOARD_ROWS)}
     />,
     PREVIEW_DEVICE.DESKTOP,
   );
@@ -85,7 +70,7 @@ const listElements = () => [
   {
     name: NAME.NEW_TEMPLATE_BUTTON,
     locator: page.getByRole('button', { name: tSection('newAction') }),
-    skipped: WIDTH_PROPERTIES,
+    skipped: PARITY_WIDTH_PROPERTIES,
   },
   {
     name: NAME.KIND_FILTER,
@@ -109,12 +94,12 @@ const listElements = () => [
   },
   {
     name: NAME.TEMPLATE_KIND,
-    locator: firstRow().getByRole('cell').nth(1),
+    locator: firstRow().getByRole('cell').nth(2),
     skipped: CELL_PROPERTIES,
   },
   {
     name: NAME.TEMPLATE_USED_BY,
-    locator: firstRow().getByRole('cell').nth(2),
+    locator: firstRow().getByRole('cell').nth(3),
     skipped: CELL_PROPERTIES,
   },
   {
@@ -127,7 +112,7 @@ const listElements = () => [
     locator: page.getByText(
       t('count', { count: MOCK_TEMPLATE_BOARD_ROWS.length }),
     ),
-    skipped: [...WIDTH_PROPERTIES, ...BELOW_TOOLBAR_PROPERTIES] as const,
+    skipped: [...PARITY_WIDTH_PROPERTIES, ...BELOW_TOOLBAR_PROPERTIES] as const,
   },
 ];
 
@@ -157,7 +142,7 @@ describe(`<${ContentListView.name}/> against the Templates board`, () => {
         {
           name: NAME.ROW_MENU,
           locator: page.getByRole('menu'),
-          skipped: ROW_MENU_PROPERTIES,
+          skipped: PARITY_GEOMETRY_PROPERTIES,
         },
       ],
       outdatedOnBoard: TEMPLATES_BOARD_OUT_OF_DATE,

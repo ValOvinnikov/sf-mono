@@ -7,6 +7,7 @@ type TBoardRow = Pick<TTemplateListRow, 'type' | 'useCount'> &
   Partial<Pick<TTemplateListRow, 'status'>> & { title: string };
 
 export const MOCK_TEMPLATE_BOARD_OPEN_MENU_TITLE = 'Case study';
+export const MOCK_TEMPLATE_BOARD_NEW_TITLE = 'Event';
 
 const MOCK_TEMPLATE_BOARD_SOURCE: TBoardRow[] = [
   { title: 'Blog index', type: 'template_postIndex', useCount: 1 },
@@ -18,7 +19,7 @@ const MOCK_TEMPLATE_BOARD_SOURCE: TBoardRow[] = [
     status: CONTENT_DOCUMENT_STATUS.CHANGED,
   },
   {
-    title: 'Event',
+    title: MOCK_TEMPLATE_BOARD_NEW_TITLE,
     type: PAGE_TEMPLATE_TYPE,
     useCount: 0,
     status: CONTENT_DOCUMENT_STATUS.DRAFT,

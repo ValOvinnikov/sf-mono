@@ -1,13 +1,13 @@
 'use client';
 
 import { RadioGroup } from '@base-ui/react/radio-group';
+import { authorLinkDialogVariants } from '@platform/components/features/content-editor/author-link-dialog/author-link-dialog-variants';
 import { RadioRowOption } from '@platform/components/features/content-editor/radio-row-option';
-import { Button } from '@platform/components/shared/button';
 import { Dialog } from '@platform/components/shared/dialog';
+import { DialogActions } from '@platform/components/shared/dialog-actions';
 import { FormField } from '@platform/components/shared/form-field';
 import { OptionSelect } from '@platform/components/shared/option-select';
 import { TextInput } from '@platform/components/shared/text-input';
-import { BUTTON_VARIANT } from '@platform/constants/button';
 import { PAGE_TEMPLATE_TYPE } from '@platform/constants/template-kinds';
 import { createTemplateAction } from '@platform/server/content/create-template-action';
 import type { TTemplateCopySource } from '@platform/utils/template-list-page/template-list-page';
@@ -51,12 +51,9 @@ export const NewTemplateDialog = ({
   const { isPending, open } = useNewContentDocument(listPath);
   const trimmed = name.trim();
   const sources = copySources.filter(({ type }) => type === kind);
-  const {
-    fields,
-    start: startClass,
-    legend,
-    options,
-  } = newTemplateDialogVariants();
+  const { fields } = newTemplateDialogVariants();
+  const { options } = authorLinkDialogVariants();
+  const startLabel = t('startLabel');
 
   const reset = () => {
     setName('');
@@ -92,24 +89,15 @@ export const NewTemplateDialog = ({
       isPending={isPending}
       heading={{ title: t('title'), closeLabel: t('close') }}
       footer={
-        <>
-          <Button
-            variant={BUTTON_VARIANT.SECONDARY}
-            isDisabled={isPending}
-            onClick={close}
-          >
-            {t('cancel')}
-          </Button>
-          <Button
-            variant={BUTTON_VARIANT.PRIMARY}
-            isDisabled={!trimmed}
-            isPending={isPending}
-            pendingLabel={tList('creating')}
-            onClick={create}
-          >
-            {t('createAction')}
-          </Button>
-        </>
+        <DialogActions
+          cancelLabel={t('cancel')}
+          submitLabel={t('createAction')}
+          pendingLabel={tList('creating')}
+          isPending={isPending}
+          isSubmitDisabled={!trimmed}
+          onCancel={close}
+          onSubmit={create}
+        />
       }
     >
       <div className={fields()}>
@@ -126,9 +114,9 @@ export const NewTemplateDialog = ({
             onChange={chooseKind}
           />
         </FormField>
-        <fieldset className={startClass()}>
-          <legend className={legend()}>{t('startLabel')}</legend>
+        <FormField label={startLabel} control={{ hasOwnAccessibleName: true }}>
           <RadioGroup
+            aria-label={startLabel}
             value={start}
             onValueChange={(value) => setStart(String(value))}
             disabled={isPending}
@@ -150,7 +138,7 @@ export const NewTemplateDialog = ({
               />
             ))}
           </RadioGroup>
-        </fieldset>
+        </FormField>
       </div>
     </Dialog>
   );

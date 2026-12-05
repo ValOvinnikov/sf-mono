@@ -50,7 +50,7 @@ export const ContentActionsMenu = ({
         />
       )}
       {children}
-      {deletion && <DeleteMenuItem lockedReason={deletion.lockedReason} />}
+      {deletion && <DeleteMenuItem deletion={deletion} />}
     </MoreActionsMenu>
   );
 

@@ -6,6 +6,7 @@ import {
   TEMPLATE_FLOWS_BOARD_PARITY_NAME as NAME,
 } from '@platform/constants/template-parity';
 import {
+  MOCK_TEMPLATE_BOARD_NEW_TITLE,
   MOCK_TEMPLATE_BOARD_ROWS,
   TEMPLATE_FLOWS_BOARD_OUT_OF_DATE,
 } from '@platform/testing/content-editor/template-board-fixtures';
@@ -22,7 +23,6 @@ import { page } from 'vitest/browser';
 import { NewTemplateDialog } from './new-template-dialog';
 
 const t = makeEnTranslator('templateList.new');
-const MOCK_NAME = 'Event';
 const BELOW_HEADER_PROPERTIES = ['top', 'width'] as const;
 
 describe(`<${NewTemplateDialog.name}/> against the Template flows board`, () => {
@@ -38,7 +38,9 @@ describe(`<${NewTemplateDialog.name}/> against the Template flows board`, () => 
       />,
       PREVIEW_DEVICE.DESKTOP,
     );
-    await page.getByRole('textbox', { name: t('nameLabel') }).fill(MOCK_NAME);
+    await page
+      .getByRole('textbox', { name: t('nameLabel') })
+      .fill(MOCK_TEMPLATE_BOARD_NEW_TITLE);
     const anchor = {
       name: ANCHOR.NEW_TEMPLATE,
       locator: page.getByRole('dialog', { name: t('title') }),
@@ -60,7 +62,7 @@ describe(`<${NewTemplateDialog.name}/> against the Template flows board`, () => 
         },
         {
           name: NAME.NEW_TEMPLATE_START,
-          locator: page.getByRole('group', { name: t('startLabel') }),
+          locator: page.getByRole('radiogroup', { name: t('startLabel') }),
           skipped: [...BELOW_HEADER_PROPERTIES, 'height'] as const,
         },
       ].map((element) => ({ ...element, anchor })),

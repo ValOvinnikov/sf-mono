@@ -1,6 +1,8 @@
 import { ContentListFooterEnd } from '@platform/components/features/content-editor/content-list-view/components/content-list-footer-end/content-list-footer-end';
+import { ContentListRow } from '@platform/components/features/content-editor/content-list-view/components/content-list-row/content-list-row';
 import { ContentListToolbar } from '@platform/components/features/content-editor/content-list-view/components/content-list-toolbar/content-list-toolbar';
-import { TemplateListRow } from '@platform/components/features/content-editor/content-list-view/components/template-list-row/template-list-row';
+import { TemplateRowCells } from '@platform/components/features/content-editor/content-list-view/components/template-row-cells/template-row-cells';
+import { TemplateRowMenu } from '@platform/components/features/content-editor/content-list-view/components/template-row-menu/template-row-menu';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import { CONTENT_LIST_FILTER_CONTROL } from '@platform/constants/content-list';
@@ -53,7 +55,14 @@ export const TemplateListTable = ({
       stacking={DATA_TABLE_STACKING.LINKED_ROWS}
       columns={columns}
       renderRow={(row) => (
-        <TemplateListRow key={row.id} row={row} target={target} />
+        <ContentListRow
+          key={row.id}
+          row={row}
+          target={target}
+          hasLanguages={false}
+          cells={<TemplateRowCells row={row} />}
+          menu={<TemplateRowMenu target={target} row={row} />}
+        />
       )}
     >
       <DataTableShell.Toolbar>

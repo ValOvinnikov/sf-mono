@@ -94,6 +94,8 @@ export const PARITY_GEOMETRY_PROPERTIES = [
   'height',
 ] as const;
 
+export const PARITY_WIDTH_PROPERTIES = ['left', 'width'] as const;
+
 export const PARITY_STYLE_PROPERTIES = [
   'font-size',
   'font-weight',

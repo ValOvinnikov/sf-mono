@@ -1,22 +1,17 @@
-import { NewTemplateAction } from '@platform/components/features/content-editor/template-list-page/components/new-template-action/new-template-action';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
 import { PAGE_TEMPLATE_TYPE } from '@platform/constants/template-kinds';
 import { createTemplateAction } from '@platform/server/content/create-template-action';
 import { renameTemplateAction } from '@platform/server/content/rename-template-action';
-import {
-  MOCK_NEW_DOCUMENT_ID,
-  mockContentTrashLink,
-} from '@platform/testing/content-editor/list-fixtures';
+import { MOCK_NEW_DOCUMENT_ID } from '@platform/testing/content-editor/list-fixtures';
 import { renderAsViewer } from '@platform/testing/content-editor/render-as-viewer';
 import { rowMenuName } from '@platform/testing/content-editor/row-menu-name';
 import {
   MOCK_HOME_TEMPLATE_TYPE,
   MOCK_TEMPLATE_LIST_PATH,
-  mockTemplateListPage,
   mockTemplateListQuery,
   mockTemplateListRow,
-  mockTemplateListTarget,
 } from '@platform/testing/content-editor/template-list-fixtures';
+import { mockTemplateListViewProps } from '@platform/testing/content-editor/template-list-view-props';
 import {
   customRender,
   screen,
@@ -29,6 +24,7 @@ import { contentDocumentHref } from '@platform/utils/content-editor-routes/conte
 import { loadDocument } from '@platform/utils/load-document/load-document';
 import { templateListHref } from '@platform/utils/template-list-query/template-list-query';
 import { ACTION_OUTCOME } from '@shinefold/config';
+import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import type { Mock } from 'vitest';
@@ -47,7 +43,6 @@ const tModules = makeEnTranslator('moduleList');
 const tKinds = makeEnTranslator('templateEditor.kinds');
 const tSection = makeEnTranslator('contentEditor.sections.templates');
 const tTrash = makeEnTranslator('contentEditor.trash');
-const MOCK_TARGET = mockTemplateListTarget();
 const MOCK_USED_ROW = mockTemplateListRow({ useCount: 3 });
 const MOCK_UNUSED_ROW = mockTemplateListRow();
 const MOCK_HOME_ROW = mockTemplateListRow({
@@ -55,21 +50,11 @@ const MOCK_HOME_ROW = mockTemplateListRow({
   isOnlyOfKind: true,
 });
 const MOCK_ROWS = [MOCK_USED_ROW, MOCK_UNUSED_ROW, MOCK_HOME_ROW];
-const MOCK_NEW_NAME = 'Event';
+const MOCK_NEW_NAME = createMockFaker(89933).lorem.words(2);
+const MOCK_VIEW_PROPS = mockTemplateListViewProps(MOCK_ROWS);
+const { target: MOCK_TARGET } = MOCK_VIEW_PROPS;
 
-const setup = customRender(ContentListView, {
-  target: MOCK_TARGET,
-  query: mockTemplateListQuery(),
-  list: mockTemplateListPage(MOCK_ROWS),
-  trash: mockContentTrashLink(),
-  actions: (
-    <NewTemplateAction
-      tenantId={MOCK_TARGET.tenantId}
-      listPath={MOCK_TEMPLATE_LIST_PATH}
-      copySources={mockTemplateListPage(MOCK_ROWS).copySources}
-    />
-  ),
-});
+const setup = customRender(ContentListView, MOCK_VIEW_PROPS);
 
 const rowOf = (title: TMaybeUndefined<string>) =>
   screen.getByRole('row', { name: new RegExp(title ?? '') });
@@ -264,21 +249,7 @@ describe(`<${ContentListView.name}/> for templates`, () => {
 
   describe('as an editor', () => {
     beforeEach(() => {
-      renderAsViewer(
-        <ContentListView
-          target={MOCK_TARGET}
-          query={mockTemplateListQuery()}
-          list={mockTemplateListPage(MOCK_ROWS)}
-          trash={mockContentTrashLink()}
-          actions={
-            <NewTemplateAction
-              tenantId={MOCK_TARGET.tenantId}
-              listPath={MOCK_TEMPLATE_LIST_PATH}
-              copySources={[]}
-            />
-          }
-        />,
-      );
+      renderAsViewer(<ContentListView {...MOCK_VIEW_PROPS} />);
     });
 
     it('lists the templates', () => {

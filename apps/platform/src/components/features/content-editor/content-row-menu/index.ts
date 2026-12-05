@@ -1,1 +1,1 @@
-export { ContentRowMenu, type TContentRowDocument } from './content-row-menu';
+export { ContentRowMenu } from './content-row-menu';

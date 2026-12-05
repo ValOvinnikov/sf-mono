@@ -3641,6 +3641,7 @@
     "newKindLabel": "Choose what to create",
     "createFailed": "It couldn’t be created. Try again.",
     "duplicateFailed": "It couldn’t be duplicated. Try again.",
+    "renameFailed": "Couldn’t rename it. Try again.",
     "startPostFailed": "Couldn’t start a post. Try again.",
     "refusal": {
       "NOT_FOUND": "It’s no longer here. Reload the page.",
@@ -3838,8 +3839,7 @@
       "nameLabel": "Name",
       "save": "Save",
       "saving": "Saving",
-      "cancel": "Cancel",
-      "failed": "Couldn’t rename it. Try again."
+      "cancel": "Cancel"
     },
     "new": {
       "title": "New template",

@@ -3641,6 +3641,7 @@
     "newKindLabel": "Auswählen, was erstellt wird",
     "createFailed": "Das konnte nicht erstellt werden. Versuche es erneut.",
     "duplicateFailed": "Das konnte nicht dupliziert werden. Versuche es erneut.",
+    "renameFailed": "Umbenennen fehlgeschlagen. Versuch es noch einmal.",
     "startPostFailed": "Der Beitrag konnte nicht angelegt werden. Versuche es erneut.",
     "refusal": {
       "NOT_FOUND": "Das ist nicht mehr vorhanden. Lade die Seite neu.",
@@ -3838,8 +3839,7 @@
       "nameLabel": "Name",
       "save": "Speichern",
       "saving": "Wird gespeichert",
-      "cancel": "Abbrechen",
-      "failed": "Umbenennen fehlgeschlagen. Versuch es noch einmal."
+      "cancel": "Abbrechen"
     },
     "new": {
       "title": "Neue Vorlage",

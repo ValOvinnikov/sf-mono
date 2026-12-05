@@ -12,7 +12,7 @@ import type { IWithChildren } from '@shinefold/config/react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 
-export type TContentRowDocument = {
+type TContentRowDocument = {
   id: string;
   type: string;
   title: string;

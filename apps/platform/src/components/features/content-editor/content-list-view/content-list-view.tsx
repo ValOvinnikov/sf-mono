@@ -7,7 +7,6 @@ import { OwnerOnlyNotice } from '@platform/components/features/content-editor/ow
 import { BackLink } from '@platform/components/shared/back-link';
 import { PageStack } from '@platform/components/shared/page-stack';
 import { CONTENT_SECTION_EDITORS } from '@platform/constants/content-section-editors';
-import { TEMPLATE_LIST_SEARCH_PARAM } from '@platform/constants/template-list';
 import type { TPersonLink } from '@platform/server/content/load-person-link';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
 import type { TContentListPage } from '@platform/utils/content-list-page/content-list-page';
@@ -43,31 +42,7 @@ const isModuleListing = (
 const isTemplateListing = (
   listing: TContentListing,
 ): listing is Extract<TContentListing, { list: TTemplateListPage }> =>
-  TEMPLATE_LIST_SEARCH_PARAM.KIND in listing.query;
-
-const ListingTable = ({
-  target,
-  trash,
-  personLink,
-  ...listing
-}: TContentListing &
-  Pick<TContentListViewProps, 'target' | 'trash' | 'personLink'>) => {
-  if (isModuleListing(listing)) {
-    return <ModuleListTable target={target} trash={trash} {...listing} />;
-  }
-  if (isTemplateListing(listing)) {
-    return <TemplateListTable target={target} trash={trash} {...listing} />;
-  }
-
-  return (
-    <ContentListTable
-      target={target}
-      trash={trash}
-      personLink={personLink}
-      {...listing}
-    />
-  );
-};
+  'copySources' in listing.list;
 
 export const ContentListView = ({
   target,
@@ -88,12 +63,18 @@ export const ContentListView = ({
         actions={actions ?? <NewContentAction target={target} />}
       />
       <OwnerOnlyNotice type={sectionType} />
-      <ListingTable
-        target={target}
-        trash={trash}
-        personLink={personLink}
-        {...listing}
-      />
+      {isModuleListing(listing) ? (
+        <ModuleListTable target={target} trash={trash} {...listing} />
+      ) : isTemplateListing(listing) ? (
+        <TemplateListTable target={target} trash={trash} {...listing} />
+      ) : (
+        <ContentListTable
+          target={target}
+          trash={trash}
+          personLink={personLink}
+          {...listing}
+        />
+      )}
     </PageStack>
   );
 };
