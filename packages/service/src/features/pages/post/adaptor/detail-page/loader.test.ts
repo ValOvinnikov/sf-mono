@@ -27,7 +27,6 @@ import {
   MOCK_LINK_TARGET_CACHE_TAGS,
   MOCK_PAGE_POST_CACHE_TAG,
   MOCK_TAG_CACHE_TAG,
-  MOCK_TEMPLATE_POST_CACHE_TAG,
   MOCK_TOPIC_CACHE_TAG,
 } from '@shinefold/service/testing/sanity/query/cache-tags';
 import {
@@ -263,7 +262,6 @@ describe(getPost, () => {
           revalidate: SANITY_CONTENT_REVALIDATE_SECONDS,
           tags: [
             MOCK_PAGE_POST_CACHE_TAG,
-            MOCK_TEMPLATE_POST_CACHE_TAG,
             MOCK_AUTHOR_CACHE_TAG,
             MOCK_TOPIC_CACHE_TAG,
             MOCK_TAG_CACHE_TAG,

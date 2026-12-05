@@ -1,13 +1,4 @@
-import type {
-  THeroModuleType,
-  TMaybeNull,
-  TPagePostType,
-} from '@shinefold/config';
 import { q } from '@shinefold/service/sanity/query/query';
-import {
-  PAGE_MODULES_EXPRESSION,
-  TEMPLATE_HERO_EXPRESSION,
-} from '@shinefold/service/shared/expressions/module/page-modules';
 import {
   WORD_COUNT_EXPRESSION,
   wordCountParser,
@@ -22,7 +13,6 @@ import { portableTextBodyItemFragment } from '@shinefold/service/shared/fragment
 import { seoFragment } from '@shinefold/service/shared/fragments/seo/seo';
 import { tagFragment } from '@shinefold/service/shared/fragments/tag/tag';
 import { topicFragment } from '@shinefold/service/shared/fragments/topic/topic';
-import type { TRawModule } from '@shinefold/service/shared/transformers/module/to-module';
 
 const postTakeawaysFragment = q
   .fragmentForType<'postTakeaways'>()
@@ -73,8 +63,9 @@ export const postDetailFragment = q
       .nullable(true),
     seo: sub.field('seo').project(seoFragment).nullable(true),
     tags: sub.field('tags[]').deref().project(tagFragment).nullable(true),
-    hero: sub.raw<TMaybeNull<TRawModule<THeroModuleType>>>(
-      TEMPLATE_HERO_EXPRESSION,
-    ),
-    modules: sub.raw<TRawModule<TPagePostType>[]>(PAGE_MODULES_EXPRESSION),
+    modules: sub
+      .field('modules[]')
+      .deref()
+      .project({ _id: true, _type: true })
+      .nullable(true),
   }));

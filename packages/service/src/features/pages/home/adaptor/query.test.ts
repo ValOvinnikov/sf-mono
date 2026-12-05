@@ -150,7 +150,7 @@ describe('homePageQuery', () => {
       },
     );
 
-    it('resolves the template hero and modules, then the Home own modules', async () => {
+    it('resolves the template hero and modules and ignores the Home own modules', async () => {
       const result = await run(
         [
           mockHomeDocument(MOCK_EN_HOME_ID, EN, {
@@ -167,10 +167,7 @@ describe('homePageQuery', () => {
       );
 
       expect(result).toHaveProperty('hero', mockRawHeroRef());
-      expect(result).toHaveProperty('modules', [
-        mockRawCtaRef(),
-        mockRawFaqRef(),
-      ]);
+      expect(result).toHaveProperty('modules', [mockRawCtaRef()]);
     });
 
     it('resolves no hero and no modules for a Home without a template', async () => {

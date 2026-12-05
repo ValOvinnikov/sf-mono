@@ -246,7 +246,7 @@ describe('landingPageQuery', () => {
       },
     );
 
-    it('resolves only its own modules when its template has none', async () => {
+    it('resolves no modules, not its own, when its template has none', async () => {
       const result = await run(
         [
           {
@@ -263,7 +263,7 @@ describe('landingPageQuery', () => {
         EN,
       );
 
-      expect(result).toHaveProperty('modules', [mockRawCtaRef()]);
+      expect(result).toHaveProperty('modules', []);
     });
 
     it('resolves no hero and no modules for a page without a template', async () => {
