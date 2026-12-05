@@ -8,8 +8,13 @@ import {
 } from '@platform/components/shared/icon';
 import { useToolbarTabStop } from '@platform/components/shared/toolbar-tab-stop';
 import { Tooltip } from '@platform/components/shared/tooltip';
-import { ICON_SIZE, ICON_STROKE_WIDTH } from '@platform/constants/icon';
+import {
+  ICON_SIZE,
+  ICON_SOLO_SIZE,
+  ICON_STROKE_WIDTH,
+} from '@platform/constants/icon';
 import type { IWithClassName } from '@shinefold/config/types';
+import type { TValueOf } from '@shinefold/config/utils';
 import type { ReactElement } from 'react';
 
 import { iconSoloControlVariants } from './icon-solo-control-variants';
@@ -20,8 +25,7 @@ type TIconSoloControlProps = {
   tooltip: string;
   icon: TRegisteredIconName;
   isTooltipEndAligned?: boolean;
-  isInBar?: boolean;
-  isCompact?: boolean;
+  size?: TValueOf<typeof ICON_SOLO_SIZE>;
 } & IWithClassName;
 
 export const IconSoloControl = ({
@@ -30,8 +34,7 @@ export const IconSoloControl = ({
   tooltip,
   icon,
   isTooltipEndAligned,
-  isInBar,
-  isCompact,
+  size,
   className,
 }: TIconSoloControlProps) => {
   const stop = useToolbarTabStop(ariaLabel);
@@ -46,8 +49,7 @@ export const IconSoloControl = ({
           render={control}
           aria-label={ariaLabel}
           className={iconSoloControlVariants({
-            isInBar: isInBar || Boolean(stop),
-            isCompact,
+            size: size ?? (stop ? ICON_SOLO_SIZE.BAR : undefined),
             class: className,
           })}
           {...stop}

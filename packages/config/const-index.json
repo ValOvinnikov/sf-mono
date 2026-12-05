@@ -76,6 +76,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/header-action.ts"
+      },
+      {
+        "ref": "ICON_SOLO_SIZE.BAR",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
       }
     ],
     "MENU": [
@@ -4380,6 +4386,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/preset.ts"
+      },
+      {
+        "ref": "ICON_SOLO_SIZE.COMPACT",
+        "scope": "app:platform",
+        "from": "@platform/constants/icon",
+        "file": "apps/platform/src/constants/icon.ts"
       },
       {
         "ref": "SELECT_APPEARANCE.COMPACT",

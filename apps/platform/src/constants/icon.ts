@@ -12,6 +12,11 @@ export const ICON_SIZE = {
   XXXL: 'XXXL',
 } as const;
 
+export const ICON_SOLO_SIZE = {
+  BAR: 'BAR',
+  COMPACT: 'COMPACT',
+} as const;
+
 export const ICON_STROKE_WIDTH = {
   CONTROL: 1.8,
   STATUS_LINE: 2.2,

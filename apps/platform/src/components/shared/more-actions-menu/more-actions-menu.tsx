@@ -6,6 +6,7 @@ import {
   MENU_SIDE_OFFSET,
   menuSurfaceVariants,
 } from '@platform/components/shared/menu-surface';
+import { ICON_SOLO_SIZE } from '@platform/constants/icon';
 import { ICONS } from '@shinefold/config';
 import type { IWithChildren } from '@shinefold/config/react';
 import type { IWithClassName } from '@shinefold/config/types';
@@ -36,7 +37,7 @@ export const MoreActionsMenu = ({
         tooltip={label}
         icon={isInBar ? ICONS.MORE_VERTICAL : ICONS.MORE}
         isTooltipEndAligned={true}
-        isInBar={isInBar}
+        size={isInBar ? ICON_SOLO_SIZE.BAR : undefined}
         control={<Menu.Trigger id={triggerId} ref={triggerRef} />}
         className={className}
       />

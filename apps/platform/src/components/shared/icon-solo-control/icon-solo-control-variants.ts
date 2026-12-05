@@ -1,4 +1,5 @@
 import { FOCUS_RING_GROUND } from '@platform/constants/focus-ring';
+import { ICON_SOLO_SIZE } from '@platform/constants/icon';
 import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { tv } from '@platform/utils/tv/tv';
 
@@ -14,11 +15,10 @@ export const iconSoloControlVariants = tv({
     focusRingClasses(FOCUS_RING_GROUND.SURFACE),
   ],
   variants: {
-    isInBar: {
-      true: 'md:size-platform-control-compact lg:size-platform-control-compact',
-    },
-    isCompact: {
-      true: [
+    size: {
+      [ICON_SOLO_SIZE.BAR]:
+        'md:size-platform-control-compact lg:size-platform-control-compact',
+      [ICON_SOLO_SIZE.COMPACT]: [
         'relative size-6 rounded-full border-0 bg-transparent md:size-6 lg:size-6 pointer-coarse:size-6',
         "after:absolute after:-inset-2.5 after:content-['']",
         focusRingClasses(FOCUS_RING_GROUND.PILL_NEUTRAL),
