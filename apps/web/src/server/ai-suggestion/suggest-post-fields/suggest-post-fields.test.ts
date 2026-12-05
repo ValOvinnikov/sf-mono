@@ -4,6 +4,7 @@ import {
   HTTP_STATUS,
   SEO_META_TITLE_MAX_LENGTH,
 } from '@shinefold/config/constants';
+import { queries } from '@shinefold/db';
 import { AI_ASSISTANCE_LOG } from '@web/constants/ai-assistance';
 import { AI_SUGGESTION_LOG } from '@web/constants/ai-suggestion';
 import { readSuggestionSource } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
@@ -27,22 +28,10 @@ import { fromEntries } from 'remeda';
 
 import { suggestPostFields } from './suggest-post-fields';
 
-const { getAiAssistanceModeMock, claimAiAssistsMock, releaseAiAssistsMock } =
-  vi.hoisted(() => ({
-    getAiAssistanceModeMock: vi.fn(),
-    claimAiAssistsMock: vi.fn(),
-    releaseAiAssistsMock: vi.fn(),
-  }));
-
-vi.mock('@shinefold/db', () => ({
-  queries: {
-    settingsFeatures: { getAiAssistanceMode: getAiAssistanceModeMock },
-    aiAssists: {
-      claimAiAssists: claimAiAssistsMock,
-      releaseAiAssists: releaseAiAssistsMock,
-    },
-  },
-}));
+vi.mock(
+  '@shinefold/db',
+  () => import('@web/testing/server/ai-assistance/ai-assistance-db'),
+);
 
 vi.mock(
   '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source',
@@ -54,6 +43,14 @@ vi.mock(
     writeFieldSuggestions: vi.fn(),
   }),
 );
+
+const { getAiAssistanceMode: getAiAssistanceModeMock } = vi.mocked(
+  queries.settingsFeatures,
+);
+const {
+  claimAiAssists: claimAiAssistsMock,
+  releaseAiAssists: releaseAiAssistsMock,
+} = vi.mocked(queries.aiAssists);
 
 const MOCK_REQUEST = mockSuggestionRequest();
 const MOCK_SOURCE = mockSuggestionSource();
@@ -76,7 +73,6 @@ const expectNoModelCall = () => {
 
 describe(suggestPostFields, () => {
   beforeEach(() => {
-    getAiAssistanceModeMock.mockResolvedValue(AI_ASSISTANCE_MODE.ON_REQUEST);
     claimAiAssistsMock.mockResolvedValue(MOCK_CLAIM);
     vi.mocked(readSuggestionSource).mockResolvedValue(MOCK_SOURCE);
     vi.mocked(writeFieldSuggestions).mockResolvedValue(MOCK_TEXTS);

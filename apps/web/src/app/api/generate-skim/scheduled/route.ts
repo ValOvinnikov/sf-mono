@@ -59,7 +59,9 @@ export async function POST(request: Request): Promise<NextResponse> {
     writeContext,
   });
   if (!result.isGenerated) {
-    return messageResponse(result.message, result.status);
+    return result.isAssistanceOff
+      ? respondEmpty(HTTP_STATUS.NO_CONTENT)
+      : messageResponse(result.message, result.status);
   }
 
   return NextResponse.json(

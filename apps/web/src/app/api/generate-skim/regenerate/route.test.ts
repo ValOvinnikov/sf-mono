@@ -154,6 +154,7 @@ describe(POST, () => {
       isGenerated: false,
       message: MOCK_REFUSAL_MESSAGE,
       status,
+      isAssistanceOff: false,
     });
 
     const response = await regenerate();
