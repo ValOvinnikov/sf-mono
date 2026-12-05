@@ -2,11 +2,11 @@
 
 import { RadioGroup } from '@base-ui/react/radio-group';
 import { authorLinkDialogVariants } from '@platform/components/features/content-editor/author-link-dialog/author-link-dialog-variants';
-import { RadioRowOption } from '@platform/components/features/content-editor/radio-row-option';
 import { Dialog } from '@platform/components/shared/dialog';
 import { DialogActions } from '@platform/components/shared/dialog-actions';
 import { FormField } from '@platform/components/shared/form-field';
 import { OptionSelect } from '@platform/components/shared/option-select';
+import { RadioRowOption } from '@platform/components/shared/radio-row-option';
 import { TextInput } from '@platform/components/shared/text-input';
 import { PAGE_TEMPLATE_TYPE } from '@platform/constants/template-kinds';
 import { createTemplateAction } from '@platform/server/content/create-template-action';
@@ -125,7 +125,7 @@ export const NewTemplateDialog = ({
             <RadioRowOption
               value={BLANK_START}
               label={t('blank')}
-              detail={t('blankDetail')}
+              description={{ detail: t('blankDetail') }}
               isSelected={start === BLANK_START}
             />
             {sources.map(({ id, title }) => (
@@ -133,7 +133,7 @@ export const NewTemplateDialog = ({
                 key={id}
                 value={id}
                 label={t('copyOf', { title })}
-                detail={t('copyDetail')}
+                description={{ detail: t('copyDetail') }}
                 isSelected={start === id}
               />
             ))}

@@ -6,6 +6,7 @@ import {
 } from '@platform/constants/post-summary';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { storedPostTakeawaysSchema } from '@platform/utils/post-summary-schema/post-summary-schema';
+import { AI_ASSISTANCE_MODE } from '@shinefold/config/constants';
 import {
   POST_PUBLISHED_AT_FIELD,
   POST_TAKEAWAYS_FIELD,
@@ -28,6 +29,7 @@ export type TPostSummaryRead = {
   isToReview: boolean;
   publication: TPostPublication;
   allowance: TPostSummaryAllowance;
+  isAiOff: boolean;
 };
 
 export const readStoredTakeaways = (
@@ -57,7 +59,7 @@ export const loadPostSummary = async (
   { id, entitlements: { aiAssistsPerMonth } }: TPlatformTenant,
   postId: string,
 ): Promise<TPostSummaryRead> => {
-  const [draft, published, used] = await Promise.all([
+  const [draft, published, used, aiAssistanceMode] = await Promise.all([
     queries.contentDocuments.getContentDocument(id, postId, CONTENT_COPY.DRAFT),
     queries.contentDocuments.getContentDocument(
       id,
@@ -65,6 +67,7 @@ export const loadPostSummary = async (
       CONTENT_COPY.PUBLISHED,
     ),
     queries.aiAssists.countAiAssistsThisMonth(id),
+    queries.settingsFeatures.getAiAssistanceMode(id),
   ]);
   const takeaways = readStoredTakeaways(draft?.document);
   const summary = takeaways?.summary ?? [];
@@ -82,5 +85,6 @@ export const loadPostSummary = async (
       left: Math.max(aiAssistsPerMonth - used, 0),
       total: aiAssistsPerMonth,
     },
+    isAiOff: aiAssistanceMode === AI_ASSISTANCE_MODE.OFF,
   };
 };

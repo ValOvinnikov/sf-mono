@@ -8,11 +8,10 @@ import {
 } from '@platform/constants/post-summary';
 import { useToast } from '@platform/context/toast-provider';
 import type { TWritePostSummaryAgainResult } from '@platform/server/content/write-post-summary-again-action';
-import { DAY_MONTH_LONG_UTC } from '@platform/utils/date-format-options/date-format-options';
+import { allowanceResetsOn } from '@platform/utils/allowance-resets-on/allowance-resets-on';
 import { settleAction } from '@platform/utils/settle-action/settle-action';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
-import { utcNextMonthStart } from '@shinefold/utils/date';
 import { hasBlockText } from '@shinefold/utils/portable-text';
 import { useFormatter, useTranslations } from 'next-intl';
 
@@ -33,7 +32,7 @@ export const useWriteSummary = ({
   const allowanceUsedReason = () =>
     t('locked.allowanceUsed', {
       total: allowance.total,
-      date: format.dateTime(utcNextMonthStart(new Date()), DAY_MONTH_LONG_UTC),
+      date: allowanceResetsOn(format),
     });
 
   const lockReason = (): TMaybeUndefined<string> => {

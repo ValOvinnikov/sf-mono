@@ -3,6 +3,7 @@ import type { TSettingsFeaturesValues } from '@platform/utils/settings-features-
 import type { TMaybeUndefined } from '@shinefold/config';
 import {
   ANALYTICS_PROVIDER,
+  type TAiAssistanceMode,
   type TAnalyticsProvider,
 } from '@shinefold/config/constants';
 import type { TTenantAnalytics } from '@shinefold/db/queries/tenant-analytics';
@@ -13,7 +14,8 @@ export type TAnalyticsDraft = {
   analyticsId: string;
 };
 
-export type TFeaturesFormValues = TSettingsFeaturesValues & TAnalyticsDraft;
+export type TFeaturesFormValues = TSettingsFeaturesValues &
+  TAnalyticsDraft & { aiAssistanceMode: TAiAssistanceMode };
 
 const ANALYTICS_DRAFT_FIELDS = [
   'analyticsProvider',
@@ -37,11 +39,17 @@ export const countAnalyticsChanges = (
 export const splitFeaturesFormValues = ({
   analyticsProvider,
   analyticsId,
+  aiAssistanceMode,
   ...features
 }: TFeaturesFormValues): {
   features: TSettingsFeaturesValues;
   analytics: TAnalyticsDraft;
-} => ({ features, analytics: { analyticsProvider, analyticsId } });
+  aiAssistanceMode: TAiAssistanceMode;
+} => ({
+  features,
+  analytics: { analyticsProvider, analyticsId },
+  aiAssistanceMode,
+});
 
 export const hasGoogleAnalyticsId = ({
   analyticsProvider,

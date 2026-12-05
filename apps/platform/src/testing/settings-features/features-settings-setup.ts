@@ -1,5 +1,9 @@
-import { FeaturesSettings } from '@platform/components/features/capabilities/features-settings/features-settings';
+import {
+  FeaturesSettings,
+  type TFeaturesSettingsProps,
+} from '@platform/components/features/capabilities/features-settings/features-settings';
 import messages from '@platform/i18n/messages/en.json';
+import { updateAiAssistanceModeAction } from '@platform/server/settings-features/update-ai-assistance-mode-action';
 import { updateAnalyticsAction } from '@platform/server/settings-features/update-analytics-action';
 import { updateFeaturesAction } from '@platform/server/settings-features/update-features-action';
 import { customRender, screen } from '@platform/testing/custom-render';
@@ -7,6 +11,7 @@ import { makeEnTranslator } from '@platform/testing/en-translator';
 import { mockRouterRefresh } from '@platform/testing/mock-router';
 import { SAVE } from '@platform/testing/render-in-settings-form';
 import {
+  mockAiAssistance,
   mockFeaturesFormValues,
   mockSettingsFeaturesValues,
 } from '@platform/testing/settings-features/fixtures';
@@ -36,11 +41,19 @@ export const MOCK_INITIAL_FEATURES = mockSettingsFeaturesValues({
   contactFormEnabled: true,
 });
 
+export const mockFeaturesEntitlements = (
+  overrides: Partial<TFeaturesSettingsProps['entitlements']> = {},
+): TFeaturesSettingsProps['entitlements'] => ({
+  capabilities: ALL_ENTITLED,
+  hasOwnAnalytics: true,
+  ...overrides,
+});
+
 export const setupFeaturesSettings = customRender(FeaturesSettings, {
   tenantId: MOCK_TENANT_ID,
-  entitledCapabilities: ALL_ENTITLED,
+  entitlements: mockFeaturesEntitlements(),
   grants: mockGrantAccess(),
-  hasOwnAnalytics: true,
+  aiAssistance: mockAiAssistance(),
   initialValues: mockFeaturesFormValues(MOCK_INITIAL_FEATURES),
 });
 
@@ -49,6 +62,9 @@ export const prepareFeaturesSettings = () => {
     outcome: ACTION_OUTCOME.SUCCESS,
   });
   vi.mocked(updateAnalyticsAction).mockResolvedValue({
+    outcome: ACTION_OUTCOME.SUCCESS,
+  });
+  vi.mocked(updateAiAssistanceModeAction).mockResolvedValue({
     outcome: ACTION_OUTCOME.SUCCESS,
   });
   return { user: userEvent.setup(), refresh: mockRouterRefresh() };

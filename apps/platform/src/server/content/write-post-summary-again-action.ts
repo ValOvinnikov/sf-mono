@@ -49,7 +49,9 @@ const writeAgainInputSchema = z.object({
 const refusalOf = ({
   publication,
   allowance,
+  isAiOff,
 }: TPostSummaryRead): TMaybeUndefined<TPostSummaryRefusal> => {
+  if (isAiOff) return POST_SUMMARY_REFUSAL.AI_OFF;
   if (publication !== POST_PUBLICATION.LIVE) {
     return POST_SUMMARY_REFUSAL.NOT_LIVE;
   }
