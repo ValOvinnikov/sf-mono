@@ -13,8 +13,13 @@ import {
   mockContentReferences,
   mockReferenceCandidate,
 } from '@platform/testing/content-editor/reference-fixtures';
-import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
-import { screen, within } from '@platform/testing/custom-render';
+import { renderAsViewer } from '@platform/testing/content-editor/render-as-viewer';
+import { inContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
+import {
+  renderWithIntl,
+  screen,
+  within,
+} from '@platform/testing/custom-render';
 import {
   MOCK_STAGE_SIZE,
   mockReadyDraftPreview,
@@ -39,6 +44,8 @@ const templateFaker = createMockFaker(8487);
 const t = makeEnTranslator('templateEditor');
 const tPreview = makeEnTranslator('contentPreview');
 const tList = makeEnTranslator('sortableListField');
+const tSections = makeEnTranslator('moduleSectionsField');
+const MOCK_READ_ONLY_NOTICE_ID = templateFaker.string.alphanumeric(8);
 const MOCK_POST_TEMPLATE_TYPE = 'template_post';
 const MOCK_HOME_TEMPLATE_TYPE = 'template_home';
 const MOCK_POST_COUNT = 24;
@@ -81,11 +88,13 @@ let inPlace: ReturnType<typeof mockInPlaceActions>;
 const setup = async ({
   templates = [MOCK_CURRENT_TEMPLATE],
   hero,
+  isEditor = false,
 }: {
   templates?: TTemplateEditorViewProps['templates'];
   hero?: TContentValue;
+  isEditor?: boolean;
 } = {}) => {
-  renderInContentDocumentForm(
+  const form = inContentDocumentForm(
     <TemplateEditorView
       kind={MOCK_POST_TEMPLATE_TYPE}
       tabs={MOCK_TABS}
@@ -109,8 +118,14 @@ const setup = async ({
         modules: [],
       },
       references: mockContentReferences({ [MOCK_HERO.id]: MOCK_HERO }),
+      readOnlyNoticeId: isEditor ? MOCK_READ_ONLY_NOTICE_ID : undefined,
     },
   );
+  if (isEditor) {
+    renderAsViewer(form);
+  } else {
+    renderWithIntl(form);
+  }
   await screen.findByTitle(FRAME_NAME);
 };
 
@@ -219,5 +234,36 @@ describe(`<${TemplateEditorView.name}/>`, () => {
     const choice = screen.getByRole('combobox', { name: t('template') });
 
     expect(choice).toBeInTheDocument();
+  });
+
+  describe('for an editor', () => {
+    beforeEach(async () => {
+      await setup({ hero: mockReference(MOCK_HERO.id), isEditor: true });
+    });
+
+    it('lists the hero without a way to open it', () => {
+      const hero = screen.getByText(MOCK_HERO_TITLE);
+      const editHero = screen.queryByRole('button', {
+        name: tList('editItem', { title: MOCK_HERO_TITLE }),
+      });
+
+      expect(hero).toBeInTheDocument();
+      expect(editHero).not.toBeInTheDocument();
+    });
+
+    it('offers no section to add', () => {
+      const addSection = screen.queryByRole('button', {
+        name: tSections('add'),
+      });
+
+      expect(addSection).not.toBeInTheDocument();
+    });
+  });
+
+  it('lets the owner add a section', async () => {
+    await setup();
+    const addSection = screen.getByRole('button', { name: tSections('add') });
+
+    expect(addSection).toBeInTheDocument();
   });
 });

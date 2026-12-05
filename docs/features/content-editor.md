@@ -2177,8 +2177,9 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
   (Redirects) an Editor gets no New and no row menu, and on its document (a
   redirect, Site details) every control in its read-only look, with no Publish,
   phone publish bar, More actions, save status or "Add section", and no
-  autosave; Navigation and Footer show the same way. The template page has no
-  editor screen yet; it follows on the same provider. Both carry an info `Alert` under
+  autosave; Navigation, Footer and a template show the same way, and a
+  template's hero and sections are listed with no Edit to open them in place
+  (`ModuleSectionsField` drops `ListRow`'s toggle). Both carry an info `Alert` under
   the header: "Only the site owner can change {section}." On a page's editor
   and in the page tree's row menu an Editor gets no Delete or Unpublish, and
   More actions ends with "Only the site owner can delete or unpublish pages."

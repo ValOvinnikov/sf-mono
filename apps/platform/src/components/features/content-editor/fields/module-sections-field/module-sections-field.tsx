@@ -1,6 +1,9 @@
 'use client';
 
-import { useEditorDraftSave } from '@platform/components/features/content-editor/content-document-form';
+import {
+  useContentDocumentForm,
+  useEditorDraftSave,
+} from '@platform/components/features/content-editor/content-document-form';
 import { InPlaceDocument } from '@platform/components/features/content-editor/fields/in-place-document';
 import {
   ListRow,
@@ -9,6 +12,7 @@ import {
 import type { TModulePickerChoice } from '@platform/components/features/content-editor/module-picker';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
+import { useViewOnlySection } from '@platform/context/content-viewer-provider';
 import type { TContentPath } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { hasLength } from '@shinefold/utils/primitives';
@@ -51,6 +55,8 @@ export const ModuleSectionsField = ({
 }: TModuleSectionsFieldProps) => {
   const t = useTranslations('moduleSectionsField');
   const { statuses } = useEditorDraftSave();
+  const { document } = useContentDocumentForm();
+  const isViewOnly = Boolean(useViewOnlySection(document._type));
   const { rows, revealed, open } = useOpenModuleSection(path, sections);
   const { root, list } = moduleSectionsFieldVariants();
 
@@ -96,6 +102,7 @@ export const ModuleSectionsField = ({
                   isReadOnly,
                   isReorderable: Boolean(onMove),
                   isPanelKeptMounted: true,
+                  isOpenable: !isViewOnly,
                 }}
               >
                 {rows.hasOpened(section.key) && (
