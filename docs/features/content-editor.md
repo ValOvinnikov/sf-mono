@@ -691,7 +691,9 @@ and Publish as the standard view, laid out in two columns.
   own. The body starts at its minimum height (`min-h-60`, about eight lines)
   and grows with its text, so "From the template" and "Sections after this
   post" sit directly under a short post; inside the pinned column the body's
-  toolbar sticks to the column's top (the `in-viewport-pinned` variant).
+  toolbar sticks flush to the column's top edge, offset by the column's ring
+  clearance (`--platform-scroll-column-inset`), so no text shows above it (the
+  `in-viewport-pinned` variant).
   Shorter than 42rem the page scrolls as a whole instead.
 - From `lg` a side panel of cards sits beside it, a keyboard-focusable
   region named "Details" that scrolls on its own, each placing fields with

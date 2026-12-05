@@ -17,7 +17,7 @@ const SPLIT_SHELL_FOCUS_CLASSES = focusRingClasses(
 
 // Two halves of one ring meeting at the sticky toolbar's bottom edge, so the stuck toolbar carries the top half with it; `>` keeps a nested editor (an Aside's text) from drawing the outer top half.
 export const SPLIT_FOCUS_RING_TOP_CLASSES =
-  'group-has-[>[contenteditable]:focus-visible]/editor:shadow-platform-focus-ring group-has-[>[contenteditable]:focus-visible]/editor:[clip-path:inset(-100vmax_-100vmax_0_-100vmax)] group-has-[>[contenteditable]:focus-visible]/editor:top-[calc(var(--platform-sticky-editor-top)+var(--platform-focus-ring-width))] in-viewport-pinned:group-has-[>[contenteditable]:focus-visible]/editor:top-(--platform-focus-ring-width)';
+  'group-has-[>[contenteditable]:focus-visible]/editor:shadow-platform-focus-ring group-has-[>[contenteditable]:focus-visible]/editor:[clip-path:inset(-100vmax_-100vmax_0_-100vmax)] group-has-[>[contenteditable]:focus-visible]/editor:top-[calc(var(--platform-sticky-editor-top)+var(--platform-focus-ring-width))] in-viewport-pinned:group-has-[>[contenteditable]:focus-visible]/editor:top-[calc(var(--platform-focus-ring-width)-var(--platform-scroll-column-inset))]';
 
 export const SPLIT_FOCUS_RING_BOTTOM_CLASSES =
   'focus-visible:shadow-platform-focus-ring focus-visible:[clip-path:inset(0_-100vmax_-100vmax_-100vmax)]';

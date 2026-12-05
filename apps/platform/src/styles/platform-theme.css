@@ -106,6 +106,7 @@
   --platform-view-tab: 44px;
   --platform-view-tab-border: 1px;
   --platform-focus-ring-width: 5px;
+  --platform-scroll-column-inset: 0.25rem;
   --platform-sticky-editor-top: calc(
     var(--platform-topbar) + var(--platform-sticky-view-tabs, 0px)
   );

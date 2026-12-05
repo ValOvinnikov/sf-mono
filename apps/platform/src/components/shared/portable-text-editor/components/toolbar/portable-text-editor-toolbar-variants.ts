@@ -28,7 +28,7 @@ export const portableTextEditorToolbarVariants = tv({
     isLongForm: {
       true: {
         root: [
-          'sticky z-3 top-(--platform-sticky-editor-top) in-viewport-pinned:top-0',
+          'sticky z-3 top-(--platform-sticky-editor-top) in-viewport-pinned:-top-(--platform-scroll-column-inset)',
         ],
       },
       false: {},
