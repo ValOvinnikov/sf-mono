@@ -3189,7 +3189,11 @@
       },
       "templates": {
         "name": "Plantillas",
-        "description": "Las secciones que comparten todas las páginas de un tipo."
+        "description": "Una plantilla es un hero y secciones que comparten varias páginas. Crea tantas como necesites y elige una en cada página.",
+        "newAction": "Nueva plantilla",
+        "empty": "Aún no hay plantillas.",
+        "noMatches": "Ninguna plantilla coincide con «{search}».",
+        "noFilterMatches": "No hay plantillas para este tipo de página."
       },
       "pages": {
         "name": "Páginas",
@@ -3663,6 +3667,7 @@
     "newKindLabel": "Elige qué crear",
     "createFailed": "No se ha podido crear. Inténtalo de nuevo.",
     "duplicateFailed": "No se ha podido duplicar. Inténtalo de nuevo.",
+    "renameFailed": "No se pudo cambiar el nombre. Inténtalo de nuevo.",
     "startPostFailed": "No se ha podido empezar la entrada. Inténtalo de nuevo.",
     "refusal": {
       "NOT_FOUND": "Ya no existe. Vuelve a cargar la página.",
@@ -3846,6 +3851,37 @@
     "usedOnTemplate": "Plantilla: {title}",
     "pageCount": "{count, plural, one {# página} other {# páginas}}",
     "notUsed": "Sin usar"
+  },
+  "templateList": {
+    "columnTemplate": "Plantilla",
+    "columnUsedFor": "Se usa para",
+    "columnUsedBy": "La usan",
+    "allKinds": "Todos los tipos de página",
+    "searchPlaceholder": "Buscar plantillas",
+    "notUsed": "Aún sin usar",
+    "count": "{count, plural, one {# plantilla} other {# plantillas}}",
+    "onlyOfKind": "La única plantilla para {kindPlural}.",
+    "rename": {
+      "action": "Cambiar nombre",
+      "title": "Cambiar nombre de la plantilla",
+      "nameLabel": "Nombre",
+      "save": "Guardar",
+      "saving": "Guardando",
+      "cancel": "Cancelar"
+    },
+    "new": {
+      "title": "Nueva plantilla",
+      "nameLabel": "Nombre",
+      "usedForLabel": "Se usa para",
+      "startLabel": "Empezar desde",
+      "blank": "En blanco",
+      "blankDetail": "Aún sin hero ni secciones.",
+      "copyOf": "Una copia de {title}",
+      "copyDetail": "Su hero y sus secciones, para que los cambies.",
+      "createAction": "Crear plantilla",
+      "cancel": "Cancelar",
+      "close": "Cerrar"
+    }
   },
   "moduleEditor": {
     "notUsedYet": "Todavía no se usa en ninguna página.",

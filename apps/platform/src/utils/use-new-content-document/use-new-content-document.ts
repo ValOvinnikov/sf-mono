@@ -31,7 +31,8 @@ export type TNewContentFailureKey =
   | 'createFailed'
   | 'duplicateFailed'
   | 'startPostFailed'
-  | 'personLink.changeFailed';
+  | 'personLink.changeFailed'
+  | 'renameFailed';
 
 type TNewContentFailure =
   | { outcome: typeof ACTION_OUTCOME.REFUSED; reason: TContentDocumentRefusal }

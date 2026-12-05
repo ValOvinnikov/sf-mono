@@ -20,6 +20,8 @@ export const PARITY_BOARD = {
   PAGE_PHONE: 'PAGE_PHONE',
   PAGES: 'PAGES',
   POST_EDITOR: 'POST_EDITOR',
+  TEMPLATE_EDITOR: 'TEMPLATE_EDITOR',
+  TEMPLATE_FLOWS: 'TEMPLATE_FLOWS',
   TEMPLATES: 'TEMPLATES',
 } as const;
 
@@ -92,6 +94,8 @@ export const PARITY_BOARD_PATH = {
   [PARITY_BOARD.PAGE_PHONE]: `${PARITY_BOARD_DIRECTORY}/PagePhone.html`,
   [PARITY_BOARD.PAGES]: `${PARITY_BOARD_DIRECTORY}/Pages.html`,
   [PARITY_BOARD.POST_EDITOR]: `${PARITY_BOARD_DIRECTORY}/PostEditor.html`,
+  [PARITY_BOARD.TEMPLATE_EDITOR]: `${PARITY_BOARD_DIRECTORY}/TemplateEditor.html`,
+  [PARITY_BOARD.TEMPLATE_FLOWS]: `${PARITY_BOARD_DIRECTORY}/TemplateFlows.html`,
   [PARITY_BOARD.TEMPLATES]: `${PARITY_BOARD_DIRECTORY}/Templates.html`,
 } as const satisfies Record<TParityBoard, string>;
 
@@ -108,6 +112,8 @@ export const PARITY_GEOMETRY_PROPERTIES = [
   'width',
   'height',
 ] as const;
+
+export const PARITY_WIDTH_PROPERTIES = ['left', 'width'] as const;
 
 export const PARITY_STYLE_PROPERTIES = [
   'font-size',

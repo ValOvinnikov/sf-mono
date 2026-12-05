@@ -73,7 +73,7 @@ rest of epic #8390.
 | `/dashboard/content/<section>`              | That section's list                                     |
 | `/dashboard/content/<section>/<documentId>` | The document's editor                                   |
 | `/dashboard/content/site-details`           | The site's `settings_site` document in the editor       |
-| `/dashboard/content/templates`              | The first kind's template, in the template editor       |
+| `/dashboard/content/templates`              | Every template, with its kind and how many pages use it |
 | `/dashboard/content/trash`                  | Trash: deleted documents and images, kept for 30 days   |
 | `/tenants/{tenantId}/content/…`             | The same pages for an operator                          |
 
@@ -1018,9 +1018,20 @@ postId }` to the web app's `/api/generate-skim/regenerate`
 
 ### The template editor
 
-- Templates (`/dashboard/content/templates`) opens the first kind that has a
-  template (`redirect-to-first-template.ts`); `templates/<documentId>` is the
-  editor, `CONTENT_EDITOR_VIEW.TEMPLATE` on `ContentEditorPage`, loaded by
+- Templates (`/dashboard/content/templates`, and
+  `/tenants/<id>/content/templates`) is a list (`TemplateListPage`, loaded by
+  `load-template-list.ts`): Template, Status, Used for and Used by ("Not
+  used yet" at none), with a "Used for" select (`?kind=`) and a search, sorted
+  by name. "New template" (owners only) opens a dialog — Name, Used for
+  (starting on Pages) and Start from: Blank or a copy of a template of that
+  kind — that saves a draft (`createTemplateAction`) and opens it. Each row's
+  menu has Rename (`renameTemplateAction`, a dialog), Duplicate and Delete;
+  a template pages use refuses with the in-use dialog, and the last template
+  of its kind cannot be deleted — its Delete is disabled with "The only
+  template for {kindPlural}." and the trash action refuses `LAST_TEMPLATE`
+  (`is-last-template-of-kind.ts`). An editor sees the list with no New
+  template and no row menus; on a phone each template is one row.
+  `templates/<documentId>` is the editor, `CONTENT_EDITOR_VIEW.TEMPLATE` on `ContentEditorPage`, loaded by
   `load-template-editor.ts`. Its header reads "Templates" with "The sections
   every page of one kind shares. Change them here and every such page
   follows." and the breadcrumb ends at the kind's name.
