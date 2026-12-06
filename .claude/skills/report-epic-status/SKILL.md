@@ -39,6 +39,9 @@ lacks:**
 
 ### Reporting epic status
 
+**The table is the local orchestrator's report only.** A cloud session never
+builds it — it has no `gh` and no board — and ends with its PR link.
+
 **One format answers both triggers** — a PR on a tracked epic merging, and the
 user asking where an epic stands ("epic status", "where are we on #2943?",
 "what's left"). Same table either way; the opening sentence names the merge
@@ -53,18 +56,23 @@ report. Before answering a status question, dispatch `board-keeper` first
 ```
 #2975 merged — the home page can now open with a heading instead of a hero.
 
-| #                    | What                                | Scope                  | Note                         |
-| -------------------- | ----------------------------------- | ---------------------- | ---------------------------- |
-| 🟢 **Done**          |                                     |                        |                              |
-| 2975                 | home page — headingSettings         | web                    | merged in #3001              |
-| 🟡 **Parallel now**  |                                     |                        |                              |
-| 2976                 | landing page                        | web                    | `landing-page-view`          |
-| 2977                 | blog list page                      | web                    | `blog-list-page`             |
-| 2960                 | retire `blog_post`                  | studio                 | + seed migration             |
-| 🔵 **Next, in order**|                                     |                        |                              |
-| 2969                 | retire `BlogPageTemplate` props     | web                    | ⛓ stack on 2977              |
-| 2988                 | rename `sectionHeader`              | studio + service + web | sequential — reds type-check |
+| #                    | What                                | Scope                  | Model  | Note                         |
+| -------------------- | ----------------------------------- | ---------------------- | ------ | ---------------------------- |
+| 🟢 **Done**          |                                     |                        |        |                              |
+| 2975                 | home page — headingSettings         | web                    |        | merged in #3001              |
+| 🟡 **Parallel now**  |                                     |                        |        |                              |
+| 2976                 | landing page                        | web                    | Opus   | `landing-page-view`          |
+| 2977                 | blog list page                      | web                    | Sonnet | `blog-list-page`             |
+| 2960                 | retire `blog_post`                  | studio                 | Sonnet | + seed migration             |
+| 🔵 **Next, in order**|                                     |                        |        |                              |
+| 2969                 | retire `BlogPageTemplate` props     | web                    | Sonnet | ⛓ stack on 2977              |
+| 2988                 | rename `sectionHeader`              | studio + service + web | Sonnet | sequential — reds type-check |
 ```
+
+**The `Model` column is read from the label, never judged:** `Opus` when the
+ticket carries `model:opus` (`write-ticket` § "`model:opus`"), otherwise
+`Sonnet`; a 🟢 row leaves it empty. It is the model a session for that ticket
+starts on — pass it as the session's model when you start one.
 
 **Mark a 🔵 row `⛓ stack on <#>` when it can ride a `gh stack` on the row above
 it.** Dependency alone does not make a chain stackable: the **bottom** PR must

@@ -180,7 +180,8 @@ typegen in its worktree to check its schema; the authoritative run is yours,
 in §5. `db`, `auth`, `platform-app`, `worker`, `insight` and `email` are not steps in
 the Sanity chain; when each is dispatched is in `CLAUDE.md` "Use the scoped
 agents". Each agent's model is set in its definition file — don't override it
-unless the user asks.
+unless the user asks or the ticket carries `model:opus`, which dispatches its
+implementing layer agent with `model: opus` (`write-ticket` § "`model:opus`").
 
 **Context handoff — every agent starts cold.** Every dispatch prompt includes:
 
@@ -825,13 +826,8 @@ observable behaviour changed.
   "passing" claim — run the verification commands and confirm their output.
 - `superpowers:writing-skills` when creating or editing anything under
   `.claude/skills/`.
-- `vercel:nextjs` and `vercel:next-cache-components` for App Router, Server
-  Component, caching, ISR or Partial Prerendering work in `apps/web`.
-- `vercel:react-best-practices` for performance work in `apps/web` or
-  `apps/platform` — `react-component-practices` → "Vercel's React rules" lists
-  which of its rules apply and which this repo overrides.
-- `vercel:deployments-cicd` when changing the deploy pipeline or
-  `.github/workflows/` CI config.
+- `apps/<app>/node_modules/next/dist/docs/` — the version-matched Next.js docs — for
+  App Router, Server Component, caching, ISR or Partial Prerendering work.
 - `frontend-design:frontend-design` for visual design work in `packages/ui`
   or `apps/web`.
 
