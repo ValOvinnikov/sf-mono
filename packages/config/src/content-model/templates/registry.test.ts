@@ -15,20 +15,20 @@ const MOCK_MODULE_KEY = faker.string.uuid();
 const MOCK_HERO_ID = faker.string.uuid();
 const HERO_FIELD = 'hero';
 
-const validatePostTemplateModule = (moduleType: string) =>
+const validatePostIndexTemplateModule = (moduleType: string) =>
   validateContentDocument(
     {
-      _type: 'template_post',
+      _type: 'template_postIndex',
       title: faker.lorem.words(2),
       [MODULES_FIELD]: [moduleSlot(MOCK_MODULE_KEY, moduleType)],
     },
     mockContentModelContext(),
   );
 
-const validatePostTemplateHero = (visibleDocuments: TContentDocument[]) =>
+const validatePostIndexTemplateHero = (visibleDocuments: TContentDocument[]) =>
   validateContentDocument(
     {
-      _type: 'template_post',
+      _type: 'template_postIndex',
       title: faker.lorem.words(2),
       [HERO_FIELD]: { _type: 'reference', _ref: MOCK_HERO_ID },
     },
@@ -44,19 +44,21 @@ describe('templateContentTypes', () => {
     ).toStrictEqual(templateContentTypes.map(() => DOCUMENT_KIND.SHARED));
   });
 
-  it.each(['module_postRelated', 'module_cta'])(
-    'accepts a %s module on the post template',
+  it.each(['module_postList', 'module_cta'])(
+    'accepts a %s module on the post index template',
     (moduleType) => {
-      expect(validatePostTemplateModule(moduleType)).toStrictEqual([]);
+      expect(validatePostIndexTemplateModule(moduleType)).toStrictEqual([]);
     },
   );
 
-  it('reports a module type a post does not accept on the post template', () => {
+  it('reports a module type the post index does not accept on its template', () => {
     expect(
-      validatePostTemplateModule('module_postList').map(({ path, code }) => ({
-        path,
-        code,
-      })),
+      validatePostIndexTemplateModule('module_postRelated').map(
+        ({ path, code }) => ({
+          path,
+          code,
+        }),
+      ),
     ).toStrictEqual([
       {
         path: [MODULES_FIELD, { _key: MOCK_MODULE_KEY }],
@@ -65,17 +67,17 @@ describe('templateContentTypes', () => {
     ]);
   });
 
-  it('accepts a hero module on the post template hero', () => {
+  it('accepts a hero module on the post index template hero', () => {
     expect(
-      validatePostTemplateHero([
+      validatePostIndexTemplateHero([
         { _id: MOCK_HERO_ID, _type: 'module_heroBlog' },
       ]),
     ).toStrictEqual([]);
   });
 
-  it('reports a module that is not a hero on the post template hero', () => {
+  it('reports a module that is not a hero on the post index template hero', () => {
     expect(
-      validatePostTemplateHero([
+      validatePostIndexTemplateHero([
         { _id: MOCK_HERO_ID, _type: 'module_cta' },
       ]).map(({ path, code }) => ({ path, code })),
     ).toStrictEqual([
@@ -84,6 +86,6 @@ describe('templateContentTypes', () => {
   });
 
   it('leaves a hero reference to a document it cannot see unreported', () => {
-    expect(validatePostTemplateHero([])).toStrictEqual([]);
+    expect(validatePostIndexTemplateHero([])).toStrictEqual([]);
   });
 });

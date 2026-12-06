@@ -2,7 +2,6 @@ import { faker } from '@faker-js/faker';
 import {
   localizedString,
   localizedText,
-  moduleSlot,
   pageHeadingBlock,
   reference,
   seo,
@@ -83,16 +82,5 @@ export const mockUnseededPageDocuments = () => [
     slug: slug(faker.lorem.slug()),
     tag: reference(faker.string.uuid()),
     template: reference(TAG_TEMPLATE_ID),
-    modules: [moduleSlot(faker.string.uuid(), 'module_faq')],
-  },
-  {
-    _id: faker.string.uuid(),
-    _type: 'template_post',
-    title: faker.lorem.words(2),
-    hero: reference(faker.string.uuid()),
-    modules: [
-      moduleSlot(faker.string.uuid(), 'module_postRelated'),
-      moduleSlot(faker.string.uuid(), 'module_newsletter'),
-    ],
   },
 ];

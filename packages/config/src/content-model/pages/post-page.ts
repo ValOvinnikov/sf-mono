@@ -3,13 +3,14 @@ import {
   articleContentField,
   HERO_IMAGE_FIELD,
   languageField,
+  modulesField,
   pageHeadingBlockField,
   POST_FEATURED_FIELD,
   POST_PUBLISHED_AT_FIELD,
   POST_SEND_TO_SUBSCRIBERS_FIELD,
   seoField,
   slugField,
-  templateField,
+  TAXONOMY_LIST_MODULE_TYPE,
   TITLE_FIELD,
   TOPIC_FIELD,
   titleField,
@@ -19,7 +20,6 @@ import {
   field,
   rule,
 } from '@shinefold/config/content-model/format';
-import { templateModulesField } from '@shinefold/config/content-model/templates/template-sections';
 
 import {
   CONTENT_LOOKUP_RULE,
@@ -30,7 +30,8 @@ import {
 
 import { getTranslatedPageKind } from './translated-page-kind';
 
-const POST_TEMPLATE_TYPE = 'template_post';
+const POST_RELATED_MODULE = 'module_postRelated';
+const POST_LATEST_MODULE = 'module_postLatest';
 
 export const postPage = contentType({
   name: POST_PAGE_TYPE,
@@ -57,8 +58,14 @@ export const postPage = contentType({
       of: [field.reference({ to: ['blog_tag'] })],
       rules: [rule.max(POST_TAGS_MAX), rule.unique()],
     }),
-    templateField({ type: POST_TEMPLATE_TYPE, isRequired: false }),
-    templateModulesField(POST_TEMPLATE_TYPE),
+    modulesField({
+      extend: [
+        POST_RELATED_MODULE,
+        POST_LATEST_MODULE,
+        TAXONOMY_LIST_MODULE_TYPE,
+      ],
+      once: [POST_RELATED_MODULE],
+    }),
     field.datetime(POST_PUBLISHED_AT_FIELD, { rules: [rule.required()] }),
     field.boolean(POST_SEND_TO_SUBSCRIBERS_FIELD, { default: true }),
     field.named('postTakeaways'),

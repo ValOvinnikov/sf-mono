@@ -5472,21 +5472,6 @@
         }
       }
     },
-    "template_post": {
-      "title": "Berichtsjabloon",
-      "fields": {
-        "title": {
-          "label": "Naam",
-          "help": "Alleen jij ziet hem, als je op een pagina een sjabloon kiest."
-        },
-        "hero": {
-          "label": "Hero"
-        },
-        "modules": {
-          "label": "Secties"
-        }
-      }
-    },
     "module_cta": {
       "title": "Oproep tot actie",
       "fieldsets": {

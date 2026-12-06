@@ -34,20 +34,18 @@ Nine template types hold a `hero` and an ordered `modules` list of module refere
 
 Modules are a library: a module is written and translated once and added to any page. A template is the repeated set of modules for a kind of page, and every kind of page has one, blog posts included. A page shows its template's sections and then its own. A module edited from a page changes everywhere it is used; a template's modules are edited only from the template.
 
-The model above cannot hold that: most pages have nowhere to keep their own sections, and posts have no template. So this epic changes the model, for a Postgres site only:
+The content model follows Sanity's rules, not the other way round; the Sanity schema is frozen. A page shows its heading, then its template's hero and modules. Only a post holds sections of its own.
 
-| Change                                                                                                                                                            | Where                             |
-| ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| The nine page types that have a `template` gain `modules`, an ordered list of module references accepting the same types as their template's `modules`            | content-model descriptions        |
-| A new `template_post` with an optional `hero` (the three hero types) and `modules` (the types a post's own `modules` accepts, plus call to action and newsletter) | content-model descriptions        |
-| `page_post` gains `template`, a reference to `template_post`                                                                                                      | content-model descriptions        |
-| A page renders: heading, template hero, template modules, then its own modules. A post renders: its article, template modules, then its own modules               | `@shinefold/service` page queries |
-| A new Postgres site starts with one template document per kind and pages holding their own sections; landing pages get an `orderRank`                             | starter content                   |
+| Rule                                                                                                                                              | Where                             |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
+| The nine page types that have a `template` keep it, always required, and have no `modules`                                                        | content-model descriptions        |
+| `page_post` has no `template` and its own `modules`: related posts (once per post), call to action, newsletter, latest posts, topics or tags list | content-model descriptions        |
+| There is no `template_post`; the nine remaining template kinds keep their heroes, sections and once-per-page rules                                | content-model descriptions        |
+| A page renders: heading, template hero, template modules. A post renders: its article, then its own modules                                       | `@shinefold/service` page queries |
+| A new Postgres site starts with one template document per kind; landing pages get an `orderRank`                                                  | starter content                   |
 
-- The Sanity schema does not change; it is frozen. A Sanity site's documents have no own `modules` and no `template_post`, so its queries return what they return today.
-- The model change lands after the content types switch to the model (#8377), so the generated types are no longer bound to be identical to the Sanity baseline.
+- A stored page that still carries `modules`, or a post that carries `template`, is read without them; no migration and no backfill.
 - The starter content change lands after every environment creates new sites on Postgres (#8384), so no Sanity site is created from it.
-- The growth layer's home sections follow the home sections onto each home page on a Postgres site; on a Sanity site they stay in the Home template.
 - A site whose content predates this (several templates of one kind) keeps working: the Templates section lets a person choose among a kind's templates, and a page keeps the template it refers to.
 
 ### What one template per kind means in the editor
@@ -55,7 +53,6 @@ The model above cannot hold that: most pages have nowhere to keep their own sect
 | Template tab | Type                    | Used by                         |
 | ------------ | ----------------------- | ------------------------------- |
 | Home         | `template_home`         | the home page in every language |
-| Blog post    | `template_post`         | every post                      |
 | Blog index   | `template_postIndex`    | the blog index                  |
 | Topic        | `template_topic`        | every topic page                |
 | Topics index | `template_topicIndex`   | the topics index                |
