@@ -1,3 +1,4 @@
+import { clearCookie } from '@platform/testing/clear-cookie';
 import {
   renderHook,
   renderWithIntl,
@@ -34,7 +35,7 @@ const renderProvider = (isInitiallyCollapsed: boolean) =>
 
 describe(`<${SidebarCollapseProvider.name}/>`, () => {
   afterEach(() => {
-    document.cookie = `${SIDEBAR_COLLAPSED_COOKIE}=; max-age=0; path=/; SameSite=Lax`;
+    clearCookie(SIDEBAR_COLLAPSED_COOKIE);
   });
 
   it('throws when read outside a provider', () => {
@@ -50,7 +51,7 @@ describe(`<${SidebarCollapseProvider.name}/>`, () => {
     const root = screen.getByTestId(SIDEBAR_COLLAPSE_ROOT_TEST_ID);
 
     expect(probe).toBeVisible();
-    expect(root).toHaveAttribute(DATA_COLLAPSED, 'true');
+    expect(root).toHaveAttribute(DATA_COLLAPSED, String(true));
   });
 
   it('leaves its root unmarked when seeded expanded', () => {

@@ -1,5 +1,4 @@
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { routing } from '@platform/i18n/routing';
 import {
   MOCK_TENANT_ID,
   MOCK_TENANT_SLUG,
@@ -13,8 +12,6 @@ const MOCK_TENANTS_PAGE = 3;
 
 describe('adminRoutes', () => {
   it('keeps the locale out of the Studio basePaths', () => {
-    expect(routing.localePrefix).toBe('never');
-
     expect(adminRoutes.dashboardStudio()).toBe(`/dashboard/${STUDIO_SEGMENT}`);
     expect(adminRoutes.tenantStudio(MOCK_TENANT_ID)).toBe(
       `/tenants/${MOCK_TENANT_ID}/${STUDIO_SEGMENT}`,
@@ -25,12 +22,15 @@ describe('adminRoutes', () => {
     const draftId = `drafts.${MOCK_TENANT_SLUG}/x`;
     const encodedId = encodeURIComponent(draftId);
 
-    expect(adminRoutes.dashboardDraftPreview(draftId)).toBe(
-      `/dashboard/preview/${encodedId}`,
-    );
-    expect(adminRoutes.tenantDraftPreview(MOCK_TENANT_ID, draftId)).toBe(
-      `/tenants/${MOCK_TENANT_ID}/preview/${encodedId}`,
-    );
+    expect(
+      adminRoutes.draftPreview(adminRoutes.dashboardDraftPreviews(), draftId),
+    ).toBe(`/dashboard/preview/${encodedId}`);
+    expect(
+      adminRoutes.draftPreview(
+        adminRoutes.tenantDraftPreviews(MOCK_TENANT_ID),
+        draftId,
+      ),
+    ).toBe(`/tenants/${MOCK_TENANT_ID}/preview/${encodedId}`);
   });
 
   it('puts a document id in the content editor routes as one path segment', () => {

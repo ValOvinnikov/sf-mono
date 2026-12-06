@@ -3601,6 +3601,7 @@
       }
     },
     "openPreview": "Open preview",
+    "previewToggle": "Preview",
     "inUse": {
       "title": "“{title}” is still linked",
       "description": {
@@ -3906,6 +3907,7 @@
   },
   "contentPreview": {
     "paneHeading": "Preview · draft",
+    "openInNewTab": "Open the preview in a new tab",
     "frameTitle": "Preview of {title}",
     "note": "The real site, reading your draft. Readers see it after you publish."
   },

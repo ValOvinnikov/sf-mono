@@ -3601,6 +3601,7 @@
       }
     },
     "openPreview": "Voorbeeld openen",
+    "previewToggle": "Voorbeeld",
     "inUse": {
       "title": "‘{title}’ is nog gelinkt",
       "description": {
@@ -3906,6 +3907,7 @@
   },
   "contentPreview": {
     "paneHeading": "Voorbeeld · concept",
+    "openInNewTab": "Voorbeeld openen in een nieuw tabblad",
     "frameTitle": "Voorbeeld van {title}",
     "note": "De echte site, met je concept. Lezers zien het nadat je publiceert."
   },

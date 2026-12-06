@@ -112,7 +112,10 @@ const { push } = vi.mocked(useRouter)();
 const OPEN_PREVIEW_NAME = {
   name: new RegExp(messages.contentEditor.openPreview),
 };
-const MOCK_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(MOCK_LINK_TITLE);
+const MOCK_PREVIEW_HREF = adminRoutes.draftPreview(
+  adminRoutes.dashboardDraftPreviews(),
+  MOCK_LINK_TITLE,
+);
 
 type TSetupOptions = {
   document?: TContentDocument;
@@ -196,14 +199,20 @@ describe(`<${ContentEditorView.name}/>`, () => {
       setup({ hasPreviewPane: true });
     });
 
-    it('opens the draft preview in a new tab from the header and the phone bar', () => {
-      const links = screen.getAllByRole('link', OPEN_PREVIEW_NAME);
+    it('opens the draft preview in a new tab from the phone bar', () => {
+      const link = screen.getByRole('link', OPEN_PREVIEW_NAME);
 
-      expect(links).toHaveLength(2);
-      for (const link of links) {
-        expect(link).toHaveAttribute('href', MOCK_PREVIEW_HREF);
-        expect(link).toHaveAttribute('target', '_blank');
-      }
+      expect(link).toHaveAttribute('href', MOCK_PREVIEW_HREF);
+      expect(link).toHaveAttribute('target', '_blank');
+    });
+
+    it('offers a pressed Preview button in the header', () => {
+      const toggle = screen.getByRole('button', {
+        name: messages.contentEditor.previewToggle,
+        pressed: true,
+      });
+
+      expect(toggle).toBeInTheDocument();
     });
   });
 

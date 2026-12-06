@@ -3601,6 +3601,7 @@
       }
     },
     "openPreview": "Abrir vista previa",
+    "previewToggle": "Vista previa",
     "inUse": {
       "title": "«{title}» sigue enlazado",
       "description": {
@@ -3906,6 +3907,7 @@
   },
   "contentPreview": {
     "paneHeading": "Vista previa · borrador",
+    "openInNewTab": "Abrir la vista previa en una pestaña nueva",
     "frameTitle": "Vista previa de {title}",
     "note": "El sitio real, con tu borrador. Los lectores lo verán cuando publiques."
   },

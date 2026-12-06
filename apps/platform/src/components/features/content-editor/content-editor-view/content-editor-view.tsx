@@ -7,6 +7,7 @@ import {
   type TDocumentRevertActions,
 } from '@platform/components/features/content-editor/content-document-form';
 import { DocumentTitle } from '@platform/components/features/content-editor/content-editor-view/components/document-title/document-title';
+import { PreviewBasePathContext } from '@platform/components/features/content-editor/content-preview-pane';
 import { DocumentProblemAlert } from '@platform/components/features/content-editor/document-problem-alert';
 import { DocumentStatusBadge } from '@platform/components/features/content-editor/document-status-badge';
 import {
@@ -14,9 +15,10 @@ import {
   type TEditorDocumentActions,
 } from '@platform/components/features/content-editor/editor-document-provider';
 import { EditorHeaderActions } from '@platform/components/features/content-editor/editor-header-actions';
+import { useEditorPreviewMemory } from '@platform/components/features/content-editor/editor-preview-memory';
 import { KeptLanguageNotice } from '@platform/components/features/content-editor/kept-language-notice';
-import { OpenPreviewButton } from '@platform/components/features/content-editor/open-preview-button';
 import { OwnerOnlyNotice } from '@platform/components/features/content-editor/owner-only-notice';
+import { PreviewToggleButton } from '@platform/components/features/content-editor/preview-toggle-button';
 import { PublishSetContext } from '@platform/components/features/content-editor/publish-action';
 import { PublishBar } from '@platform/components/features/content-editor/publish-bar';
 import { Alert } from '@platform/components/shared/alert';
@@ -44,6 +46,7 @@ type TContentEditorLinks = {
   list: string;
   back?: { href: string; label: string };
   preview: TMaybeUndefined<string>;
+  previewBasePath?: string;
   heading?: TContentEditorHeading;
 };
 
@@ -65,13 +68,17 @@ export const ContentEditorView = ({
   actions,
   setup,
   archivedAt,
-  links: { list: listHref, back, preview, heading },
+  links: { list: listHref, back, preview, previewBasePath, heading },
   hasPreviewPane = false,
   children = <ContentDocumentForm />,
 }: TContentEditorViewProps) => {
   const t = useTranslations('contentEditor');
   const { document } = loaded;
-  const { root } = contentEditorViewVariants({ hasPreviewPane });
+  const { isHidden: isPreviewHidden } = useEditorPreviewMemory();
+  const { root } = contentEditorViewVariants({
+    hasPreviewPane,
+    isPreviewHidden: hasPreviewPane && isPreviewHidden,
+  });
   const archivedNoticeId = useId();
   const automaticNoticeId = useId();
   const ownerOnlyNoticeId = useId();
@@ -114,14 +121,7 @@ export const ContentEditorView = ({
                   archivedAt ? { ...actions, moveToTrash: undefined } : actions
                 }
                 listHref={listHref}
-                preview={
-                  hasPreviewPane &&
-                  preview && (
-                    <OpenPreviewButton href={preview}>
-                      {t('openPreview')}
-                    </OpenPreviewButton>
-                  )
-                }
+                previewToggle={hasPreviewPane && <PreviewToggleButton />}
               />
             }
           />
@@ -141,7 +141,11 @@ export const ContentEditorView = ({
               description={t('automaticRedirectNotice')}
             />
           )}
-          {children}
+          <PreviewBasePathContext
+            value={hasPreviewPane ? previewBasePath : undefined}
+          >
+            {children}
+          </PreviewBasePathContext>
           {!viewOnlySection && (
             <PublishBar previewHref={hasPreviewPane ? preview : undefined} />
           )}

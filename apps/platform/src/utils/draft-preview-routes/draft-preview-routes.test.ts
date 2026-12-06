@@ -11,8 +11,14 @@ import { isFramingRoute, needsNewDocument } from './draft-preview-routes';
 
 describe(isFramingRoute.name, () => {
   it.each([
-    adminRoutes.dashboardDraftPreview(MOCK_CONTENT_DOCUMENT_ID),
-    adminRoutes.tenantDraftPreview(MOCK_TENANT_ID, MOCK_CONTENT_DOCUMENT_ID),
+    adminRoutes.draftPreview(
+      adminRoutes.dashboardDraftPreviews(),
+      MOCK_CONTENT_DOCUMENT_ID,
+    ),
+    adminRoutes.draftPreview(
+      adminRoutes.tenantDraftPreviews(MOCK_TENANT_ID),
+      MOCK_CONTENT_DOCUMENT_ID,
+    ),
     adminRoutes.dashboardContentDocument(
       CONTENT_SECTION.PAGES,
       MOCK_CONTENT_DOCUMENT_ID,

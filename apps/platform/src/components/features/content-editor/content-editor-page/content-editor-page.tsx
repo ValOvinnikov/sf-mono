@@ -22,6 +22,10 @@ import {
 import type { TSearchParam } from '@shinefold/config/types';
 import type { ReactNode } from 'react';
 
+import {
+  editorPreviewLinks,
+  type TEditorPreviewTarget,
+} from './editor-preview-links';
 import { loadEditorBack } from './load-editor-back';
 import { loadTranslationMissing } from './load-translation-missing';
 import { SectionsEditorPage } from './sections-editor-page';
@@ -33,7 +37,7 @@ export type TContentEditorPageProps = {
   documentId: string;
   listPath: string;
   listHref: string;
-  previewHrefOf: (documentId: string) => string;
+  previewTarget: TEditorPreviewTarget;
   language: TSearchParam;
 };
 
@@ -43,7 +47,7 @@ export const ContentEditorPage = async ({
   documentId,
   listPath,
   listHref,
-  previewHrefOf,
+  previewTarget,
   language,
 }: TContentEditorPageProps) => {
   const {
@@ -85,7 +89,7 @@ export const ContentEditorPage = async ({
     actions: bindContentEditorActions(id, section, documentId, listHref),
     setup,
     archivedAt,
-    links: { list, back, preview: previewHrefOf(documentId) },
+    links: { list, back, ...editorPreviewLinks(previewTarget, documentId) },
   };
   const inLanguage = (editor: ReactNode) => (
     <ContentLanguageProvider value={languageState}>
@@ -138,21 +142,12 @@ export const ContentEditorPage = async ({
     );
   }
 
-  const sectionsPage = {
-    tenant,
-    section,
-    documentId,
-    listPath,
-    languageTag,
-    viewProps,
-  };
-
   return inLanguage(
     <SectionsEditorPage
       view={view}
-      page={sectionsPage}
+      page={{ tenant, section, documentId, listPath, languageTag, viewProps }}
       language={languageState.current}
-      previewHrefOf={previewHrefOf}
+      previewBasePath={previewTarget.basePath}
     />,
   );
 };

@@ -1288,6 +1288,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/segmented-control",
         "file": "apps/platform/src/constants/segmented-control.ts"
+      },
+      {
+        "ref": "VIEW_SPLIT_LAYOUT.WIDE",
+        "scope": "app:platform",
+        "from": "@platform/constants/view-tabs",
+        "file": "apps/platform/src/constants/view-tabs.ts"
       }
     ],
     "ICON": [
@@ -18784,6 +18790,22 @@
         "scope": "app:platform",
         "from": "@platform/constants/usage",
         "file": "apps/platform/src/constants/usage.ts"
+      }
+    ],
+    "EVEN": [
+      {
+        "ref": "VIEW_SPLIT_LAYOUT.EVEN",
+        "scope": "app:platform",
+        "from": "@platform/constants/view-tabs",
+        "file": "apps/platform/src/constants/view-tabs.ts"
+      }
+    ],
+    "PREVIEW_HIDDEN": [
+      {
+        "ref": "VIEW_SPLIT_LAYOUT.PREVIEW_HIDDEN",
+        "scope": "app:platform",
+        "from": "@platform/constants/view-tabs",
+        "file": "apps/platform/src/constants/view-tabs.ts"
       }
     ],
     "ERROR_PAGES": [

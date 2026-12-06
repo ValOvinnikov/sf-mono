@@ -14,11 +14,13 @@ import {
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { stubResizeObserver } from '@platform/testing/resize-observer';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import { COLOR_MODE, type TColorMode } from '@shinefold/config';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { ContentPreviewPane } from './content-preview-pane';
+import { PreviewBasePathContext } from './preview-base-path-context';
 
 vi.mock('@platform/server/content/resolve-content-preview-action');
 
@@ -31,17 +33,28 @@ const tRefusal = makeEnTranslator('draftPreview');
 const MOCK_PAGE_TITLE = paneFaker.lorem.words(3);
 const MOCK_PREVIEW = mockReadyDraftPreview();
 const FRAME_NAME = t('frameTitle', { title: MOCK_PAGE_TITLE });
+const OPEN_IN_NEW_TAB_NAME = { name: t('openInNewTab') };
 
 let restoreResizeObserver: () => void;
 
-const setup = (siteColorMode: TColorMode = COLOR_MODE.READER) =>
+type TSetupOptions = {
+  siteColorMode?: TColorMode;
+  previewBasePath?: string;
+};
+
+const setup = ({
+  siteColorMode = COLOR_MODE.READER,
+  previewBasePath,
+}: TSetupOptions = {}) =>
   renderWithIntl(
-    <ContentPreviewPane
-      tenantId={MOCK_TENANT_ID}
-      documentId={MOCK_CONTENT_DOCUMENT_ID}
-      pageTitle={MOCK_PAGE_TITLE}
-      siteColorMode={siteColorMode}
-    />,
+    <PreviewBasePathContext value={previewBasePath}>
+      <ContentPreviewPane
+        tenantId={MOCK_TENANT_ID}
+        documentId={MOCK_CONTENT_DOCUMENT_ID}
+        pageTitle={MOCK_PAGE_TITLE}
+        siteColorMode={siteColorMode}
+      />
+    </PreviewBasePathContext>,
   );
 
 beforeEach(() => {
@@ -118,7 +131,7 @@ describe(`<${ContentPreviewPane.name}/>`, () => {
   });
 
   it('offers only Light on a site fixed to light', async () => {
-    setup(COLOR_MODE.LIGHT);
+    setup({ siteColorMode: COLOR_MODE.LIGHT });
     await screen.findByTitle(FRAME_NAME);
 
     const dark = screen.queryByRole('button', { name: tMode('modeDark') });
@@ -138,5 +151,29 @@ describe(`<${ContentPreviewPane.name}/>`, () => {
 
     expect(message).toBeVisible();
     expect(frame).not.toBeInTheDocument();
+  });
+
+  it('opens the framed page’s preview in a new tab from its header', async () => {
+    setup({ previewBasePath: adminRoutes.dashboardDraftPreviews() });
+    await screen.findByTitle(FRAME_NAME);
+
+    const link = screen.getByRole('link', OPEN_IN_NEW_TAB_NAME);
+
+    expect(link).toHaveAttribute(
+      'href',
+      adminRoutes.draftPreview(
+        adminRoutes.dashboardDraftPreviews(),
+        MOCK_CONTENT_DOCUMENT_ID,
+      ),
+    );
+  });
+
+  it('offers no new-tab link without a preview address', async () => {
+    setup();
+    await screen.findByTitle(FRAME_NAME);
+
+    const link = screen.queryByRole('link', OPEN_IN_NEW_TAB_NAME);
+
+    expect(link).not.toBeInTheDocument();
   });
 });

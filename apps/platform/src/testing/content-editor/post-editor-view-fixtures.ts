@@ -22,7 +22,8 @@ import { mockPostSummarySetup } from '@platform/testing/content-editor/post-summ
 import { mockPublishSetActions } from '@platform/testing/content-editor/publish-set-fixtures';
 import { adminRoutes } from '@platform/utils/routes/routes';
 
-export const MOCK_POST_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(
+export const MOCK_POST_PREVIEW_HREF = adminRoutes.draftPreview(
+  adminRoutes.dashboardDraftPreviews(),
   MOCK_CONTENT_DOCUMENT_ID,
 );
 

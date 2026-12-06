@@ -40,6 +40,6 @@ export default async function DashboardContentPagePage({
     listPath,
     listHref: contentListHref(listPath, parseContentListQuery(search)),
     language: search.language,
-    previewHrefOf: adminRoutes.dashboardDraftPreview,
+    previewTarget: { basePath: adminRoutes.dashboardDraftPreviews() },
   });
 }
