@@ -1,25 +1,16 @@
 'use client';
 
 import { AddedPageGroup } from '@platform/components/features/content-editor/page-tree-view/components/added-page-group/added-page-group';
-import type {
-  TPageTreeRow,
-  TPageTreeViewTarget,
-} from '@platform/utils/page-tree/page-tree';
+import type { TShownAddedPages } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-list/use-shown-added-pages';
 
 import { AddedPagesContext } from './added-pages-context';
-import { useAddedPages } from './use-added-pages';
 
 export type TAddedPagesProps = {
-  forest: TPageTreeRow[];
-  target: TPageTreeViewTarget;
+  added: TShownAddedPages;
 };
 
-export const AddedPages = ({ forest, target }: TAddedPagesProps) => {
-  const context = useAddedPages(forest, target);
-
-  return (
-    <AddedPagesContext value={context}>
-      <AddedPageGroup parentId={null} rows={context.forest} depth={0} />
-    </AddedPagesContext>
-  );
-};
+export const AddedPages = ({ added: { context, rows } }: TAddedPagesProps) => (
+  <AddedPagesContext value={context}>
+    <AddedPageGroup parentId={null} rows={rows} depth={0} />
+  </AddedPagesContext>
+);

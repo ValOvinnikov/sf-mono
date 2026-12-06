@@ -10,14 +10,14 @@ type TSectionsEditorPageProps = {
   view: TValueOf<typeof CONTENT_EDITOR_VIEW>;
   page: ComponentProps<typeof PageEditorPage>;
   language: TLocaleIsoCode;
-  previewHrefOf: (documentId: string) => string;
+  previewBasePath: string;
 };
 
 export const SectionsEditorPage = ({
   view,
   page,
   language,
-  previewHrefOf,
+  previewBasePath,
 }: TSectionsEditorPageProps) => {
   if (view === CONTENT_EDITOR_VIEW.MODULE) {
     const { tenant, documentId, listPath, viewProps } = page;
@@ -28,14 +28,14 @@ export const SectionsEditorPage = ({
         documentId={documentId}
         listPath={listPath}
         language={language}
-        previewHrefOf={previewHrefOf}
+        previewBasePath={previewBasePath}
         viewProps={viewProps}
       />
     );
   }
 
   return view === CONTENT_EDITOR_VIEW.TEMPLATE ? (
-    <TemplateEditorPage {...page} previewHrefOf={previewHrefOf} />
+    <TemplateEditorPage {...page} previewBasePath={previewBasePath} />
   ) : (
     <PageEditorPage {...page} />
   );

@@ -3601,6 +3601,7 @@
       }
     },
     "openPreview": "Voorbeeld openen",
+    "previewToggle": "Voorbeeld",
     "inUse": {
       "title": "‘{title}’ is nog gelinkt",
       "description": {
@@ -3913,6 +3914,7 @@
   },
   "contentPreview": {
     "paneHeading": "Voorbeeld · concept",
+    "openInNewTab": "Voorbeeld openen in een nieuw tabblad",
     "frameTitle": "Voorbeeld van {title}",
     "note": "De echte site, met je concept. Lezers zien het nadat je publiceert."
   },
@@ -7403,7 +7405,26 @@
     "movedUnder": "{title} verplaatst onder {parent}.",
     "movedToTopLevel": "{title} verplaatst naar het hoogste niveau.",
     "moveFailed": "Verplaatsen is niet gelukt. Probeer het opnieuw.",
-    "changedElsewhere": "Deze pagina is elders gewijzigd. Laad de pagina opnieuw om de nieuwste versie te zien."
+    "changedElsewhere": "Deze pagina is elders gewijzigd. Laad de pagina opnieuw om de nieuwste versie te zien.",
+    "groupsLabel": "Soorten pagina’s",
+    "attention": {
+      "DRAFT": "{count, plural, one {# concept} other {# concepten}}",
+      "CHANGED": "{count, number} gewijzigd"
+    },
+    "groupSummary": "{pages}. {attention}",
+    "nothingWaiting": "Niets wacht op publicatie",
+    "findLabel": "Een pagina zoeken",
+    "findPlaceholder": "Zoek op titel of adres",
+    "sortLabel": "Jouw toegevoegde pagina’s sorteren: {sort}",
+    "sort": {
+      "UPDATED": "Laatst bewerkt",
+      "TITLE": "Titel"
+    },
+    "showMore": "Meer tonen",
+    "matches": "{count, plural, one {# pagina komt overeen met ‘{search}’} other {# pagina’s komen overeen met ‘{search}’}}",
+    "noMatches": "Geen pagina komt overeen met ‘{search}’.",
+    "noStatusMatches": "Geen pagina heeft deze status.",
+    "clear": "Wissen"
   },
   "guide": {
     "sidebar": "Zijbalk",
@@ -7517,10 +7538,10 @@
       "suggest": "Voorstellen",
       "suggestAgain": "Opnieuw voorstellen",
       "againShort": "Opnieuw",
-      "suggestLabel": "{field, select, INTRODUCTION {Een inleiding voorstellen} META_TITLE {Een metatitel voorstellen} META_DESCRIPTION {Een metabeschrijving voorstellen} SOCIAL_TITLE {Een titel voor sociale media voorstellen} SOCIAL_DESCRIPTION {Een beschrijving voor sociale media voorstellen} other {}}",
-      "suggestAgainLabel": "Opnieuw voorstellen: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} other {}}",
+      "suggestLabel": "{field, select, INTRODUCTION {Een inleiding voorstellen} META_TITLE {Een metatitel voorstellen} META_DESCRIPTION {Een metabeschrijving voorstellen} SOCIAL_TITLE {Een titel voor sociale media voorstellen} SOCIAL_DESCRIPTION {Een beschrijving voor sociale media voorstellen} TAGS {Tags voorstellen} other {}}",
+      "suggestAgainLabel": "Opnieuw voorstellen: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} TAGS {tags} other {}}",
       "writing": "Bezig met schrijven…",
-      "writingStatus": "Voorstel schrijven voor: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} other {}}",
+      "writingStatus": "Voorstel schrijven voor: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} TOPIC {onderwerp} TAGS {tags} other {}}",
       "suggested": "Voorgesteld",
       "keep": "Houden",
       "clear": "Wissen",
@@ -7531,7 +7552,11 @@
       "usedUpPlaceholder": "Schrijf er een",
       "count": "Nog {left} van {total} AI-hulpen over deze maand",
       "fillEmpty": "{count, plural, one {Het lege veld voorstellen} other {De # lege velden voorstellen}}",
-      "toReview": "{count} na te kijken"
+      "toReview": "{count} na te kijken",
+      "suggestedTags": "Voorgestelde tags",
+      "suggestedLead": "Voorgesteld:",
+      "addSuggestedTag": "Tag {title} toevoegen",
+      "noTagFits": "Geen bestaande tag past bij dit bericht."
     }
   },
   "contentLanguage": {

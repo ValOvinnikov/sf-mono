@@ -246,10 +246,10 @@ consumes it, it moves to `apps/web/src/hooks/use-<name>/` (with an
 
 ### Vercel's React rules — which apply here
 
-Load the `vercel:react-best-practices` plugin skill for performance work in
-`apps/web` or `apps/platform` — a slow route, a request waterfall, a heavy
+Vercel's React best-practice rules, named by their ids, for performance work
+in `apps/web` or `apps/platform` — a slow route, a request waterfall, a heavy
 client bundle, a re-render problem — and when reviewing a Server Component
-that fetches. Where it disagrees with this repo, this repo wins.
+that fetches. Where they disagree with this repo, this repo wins.
 
 Apply as written:
 
@@ -280,7 +280,7 @@ Overridden here:
   `rerender-simple-expression-in-memo`) — a Vercel rule is not the
   measurement the rule above requires.
 - **`server-cache-lru`** — caching across requests goes through Next's cache
-  (`vercel:next-cache-components`), never a module-level cache.
+  (`apps/<app>/node_modules/next/dist/docs/`), never a module-level cache.
 - **`client-swr-dedup`** — this repo doesn't use SWR.
 
 ## Accessible by construction

@@ -132,6 +132,13 @@ issue and one list — never one step per message.** A failure from any tag
 is filed as a finding; the owner closes the issue once every step has
 passed.
 
+**The sweep runs on Sonnet at medium effort, in one browser tool.** Browser
+output is most of its cost, so it reads the page's accessibility tree to
+find its way and takes a screenshot only as a step's recorded evidence or
+for an `[eye]` page. It carries a one-line result per finished issue and
+drops the issue's page reads before the next. Judging a failure and writing
+the finding up is the local orchestrator's work, on Opus.
+
 ## 3. Implement — delegate each layer to its agent
 
 Hand each layer's work to its agent in dependency order, and skip any agent
@@ -180,7 +187,8 @@ typegen in its worktree to check its schema; the authoritative run is yours,
 in §5. `db`, `auth`, `platform-app`, `worker`, `insight` and `email` are not steps in
 the Sanity chain; when each is dispatched is in `CLAUDE.md` "Use the scoped
 agents". Each agent's model is set in its definition file — don't override it
-unless the user asks.
+unless the user asks or the ticket carries `model:opus`, which dispatches its
+implementing layer agent with `model: opus` (`write-ticket` § "`model:opus`").
 
 **Context handoff — every agent starts cold.** Every dispatch prompt includes:
 
@@ -825,13 +833,8 @@ observable behaviour changed.
   "passing" claim — run the verification commands and confirm their output.
 - `superpowers:writing-skills` when creating or editing anything under
   `.claude/skills/`.
-- `vercel:nextjs` and `vercel:next-cache-components` for App Router, Server
-  Component, caching, ISR or Partial Prerendering work in `apps/web`.
-- `vercel:react-best-practices` for performance work in `apps/web` or
-  `apps/platform` — `react-component-practices` → "Vercel's React rules" lists
-  which of its rules apply and which this repo overrides.
-- `vercel:deployments-cicd` when changing the deploy pipeline or
-  `.github/workflows/` CI config.
+- `apps/<app>/node_modules/next/dist/docs/` — the version-matched Next.js docs — for
+  App Router, Server Component, caching, ISR or Partial Prerendering work.
 - `frontend-design:frontend-design` for visual design work in `packages/ui`
   or `apps/web`.
 

@@ -18,10 +18,6 @@ import {
 } from '@web/testing/pages/blog-post-page/fixtures';
 import { MOCK_ERROR } from '@web/testing/shared/error/fixtures';
 import {
-  MOCK_HERO_STUB_TEST_ID,
-  mockModule,
-} from '@web/testing/shared/module-renderer-contract/fixtures';
-import {
   MOCK_TENANT_NAME,
   MOCK_TENANT_SANITY_CONTEXT,
 } from '@web/testing/shared/tenant/fixtures';
@@ -64,14 +60,9 @@ vi.mock('@web/server/bookmarks/bookmark-actions/bookmark-actions', () => ({
   setBookmarkStatus: vi.fn(),
 }));
 
-vi.mock('@web/server/settings-features/is-module-entitled/is-module-entitled');
-
-vi.mock('@web/modules/hero-blog/hero-blog-module');
-
 const getPostMock = vi.mocked(service.pages.post.v1.getPost);
 
 const MOCK_MISSING_SLUG = faker.lorem.slug();
-const MOCK_STALE_HERO = mockModule('module_heroBlog');
 const setup = customRenderServerAsync(BlogPostPage, {
   slug: MOCK_POST_DETAIL.slug,
 });
@@ -135,25 +126,6 @@ describe(`<${BlogPostPage.name}/>`, () => {
 
       expect(h1Headings).toHaveLength(1);
       expect(titleHeading).toBeVisible();
-    });
-  });
-
-  describe('with post data that still carries a hero', () => {
-    beforeEach(async () => {
-      getPostMock.mockResolvedValue(
-        okResult({
-          ...MOCK_POST_DETAIL,
-          hero: MOCK_STALE_HERO,
-          modules: [],
-        }),
-      );
-      await setup();
-    });
-
-    it('renders no hero module', () => {
-      const hero = screen.queryByTestId(MOCK_HERO_STUB_TEST_ID);
-
-      expect(hero).not.toBeInTheDocument();
     });
   });
 

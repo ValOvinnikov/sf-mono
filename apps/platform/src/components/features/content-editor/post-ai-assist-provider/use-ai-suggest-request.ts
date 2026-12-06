@@ -2,17 +2,17 @@
 
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { AI_SUGGEST_REFUSAL } from '@platform/constants/ai-assistance';
-import type { TAiTextField } from '@platform/constants/post-editor';
-import type { TAiTextSuggestions } from '@platform/server/content/request-post-suggestions';
+import type { TAiSuggestField } from '@platform/constants/post-editor';
+import type { TAiSuggestions } from '@platform/server/content/ai-suggestions';
 import type { TSuggestPostFields } from '@platform/server/content/suggest-post-fields-action';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
-import { hasLength, isOneOf } from '@shinefold/utils/primitives';
+import { hasLength, isOneOf, isUndefined } from '@shinefold/utils/primitives';
 import { useState } from 'react';
 import { difference } from 'remeda';
 
 type TAiSuggestRequestOptions = {
   suggest: TSuggestPostFields;
-  onSuggested: (suggestions: TAiTextSuggestions) => void;
+  onSuggested: (suggestions: TAiSuggestions) => void;
   onAllowanceChanged: () => void;
 };
 
@@ -26,13 +26,13 @@ export const useAiSuggestRequest = ({
   onSuggested,
   onAllowanceChanged,
 }: TAiSuggestRequestOptions) => {
-  const { language, draftSave } = useContentDocumentForm();
-  const [writing, setWriting] = useState<readonly TAiTextField[]>([]);
-  const [failed, setFailed] = useState<readonly TAiTextField[]>([]);
+  const { language, draftSave, rememberReferences } = useContentDocumentForm();
+  const [writing, setWriting] = useState<readonly TAiSuggestField[]>([]);
+  const [failed, setFailed] = useState<readonly TAiSuggestField[]>([]);
 
   const settle = (
-    requested: readonly TAiTextField[],
-    filled: TAiTextField[],
+    requested: readonly TAiSuggestField[],
+    filled: TAiSuggestField[],
   ) => {
     setWriting((current) => difference(current, requested));
     setFailed((current) => [...current, ...difference(requested, filled)]);
@@ -41,13 +41,13 @@ export const useAiSuggestRequest = ({
   return {
     writing,
     failed,
-    forget: (field: TAiTextField) =>
+    forget: (field: TAiSuggestField) =>
       setFailed((current) =>
         current.includes(field)
           ? current.filter((each) => each !== field)
           : current,
       ),
-    request: async (fields: readonly TAiTextField[]) => {
+    request: async (fields: readonly TAiSuggestField[]) => {
       const requested = difference(fields, writing);
       if (!hasLength(requested)) return;
 
@@ -57,10 +57,11 @@ export const useAiSuggestRequest = ({
       const result = await suggest(language, requested).catch(() => undefined);
 
       if (result && isOutcomeSuccess(result)) {
-        const { suggestions } = result;
+        const { suggestions, terms } = result;
+        rememberReferences(terms);
         settle(
           requested,
-          requested.filter((field) => suggestions[field]),
+          requested.filter((field) => !isUndefined(suggestions[field])),
         );
         onSuggested(suggestions);
         onAllowanceChanged();

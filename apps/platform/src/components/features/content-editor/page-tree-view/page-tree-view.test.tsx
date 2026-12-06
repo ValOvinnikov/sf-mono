@@ -1,4 +1,5 @@
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import { PAGE_TREE_GROUP } from '@platform/constants/page-tree';
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import { movePageAction } from '@platform/server/content/move-page-action';
 import { reorderSectionPagesAction } from '@platform/server/content/reorder-section-pages-action';
@@ -20,6 +21,7 @@ import {
   MOCK_SUB_PAGE_TITLE,
   mockPageHref,
   mockPageId,
+  mockPageTreeInitial,
   mockPageTreeRow,
   mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
@@ -71,6 +73,7 @@ const MOCK_GUIDE = mockPageTreeRow({
 });
 const MOCK_CONTACT = mockPageTreeRow({ title: MOCK_SECOND_ADDED_PAGE_TITLE });
 const MOCK_TOPICS_TITLE = t('fixedTitles.page_topicIndex');
+const CHANGED_STATUS_KEY = 'status.CHANGED';
 const MOCK_NEW_PAGE = tEditor('sections.pages.newAction');
 
 const setup = customRender(PageTreeView, {
@@ -80,6 +83,8 @@ const setup = customRender(PageTreeView, {
     added: [MOCK_ABOUT, MOCK_CONTACT],
     legal: [MOCK_COOKIES],
   },
+  initial: mockPageTreeInitial(),
+  translationLanguage: undefined,
   trash: mockContentTrashLink(),
 });
 
@@ -103,6 +108,8 @@ const MOCK_SUB_PAGE_TITLES = [
 ];
 
 const button = (name: string) => screen.getByRole('button', { name });
+const rowMenuButton = (title: string) =>
+  button(tList('rowActionsLabel', { title }));
 
 const subPageTitles = () =>
   screen
@@ -123,27 +130,20 @@ describe(`<${PageTreeView.name}/>`, () => {
       setup();
     });
 
-    it('shows the three groups with the fixed pages’ own titles', () => {
-      const topicsLink = screen.getByRole('link', {
-        name: MOCK_TOPICS_TITLE,
+    it('shows the pages added, not the fixed pages, until another kind is chosen', async () => {
+      const added = screen.getByRole('link', { name: MOCK_ADDED_PAGE_TITLE });
+      const topics = screen.queryByRole('link', { name: MOCK_TOPICS_TITLE });
+
+      const legalTab = screen.getByRole('tab', {
+        name: new RegExp(`^${t('groups.LEGAL')}`),
       });
-      const addedGroup = screen.getByText(t('groups.ADDED'));
-      const legalGroup = screen.getByText(t('groups.LEGAL'));
-      const lockedBadge = screen.getByText(t('locked'));
 
-      expect(topicsLink).toBeVisible();
-      expect(addedGroup).toBeVisible();
-      expect(legalGroup).toBeVisible();
-      expect(lockedBadge).toBeVisible();
-    });
+      await user.click(legalTab);
 
-    it('expands an index to show its child pages', async () => {
-      const toggle = button(t('showChildren', { title: MOCK_TOPICS_TITLE }));
-
-      await user.click(toggle);
-
-      const topicLink = screen.getByRole('link', { name: MOCK_TOPIC_TITLE });
-      expect(topicLink).toHaveAttribute('href', mockPageHref(MOCK_TOPIC.id));
+      const locked = screen.getByText(t('locked'));
+      expect(added).not.toBeInTheDocument();
+      expect(topics).not.toBeInTheDocument();
+      expect(locked).toBeVisible();
     });
 
     it('offers no grip and no Move up or Move down on a top-level page', () => {
@@ -159,11 +159,7 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
 
     it('opens a new sub-page from the row menu', async () => {
-      const rowMenu = button(
-        tList('rowActionsLabel', { title: MOCK_ADDED_PAGE_TITLE }),
-      );
-
-      await user.click(rowMenu);
+      await user.click(rowMenuButton(MOCK_ADDED_PAGE_TITLE));
       const addSubPage = await screen.findByRole('menuitem', {
         name: t('addSubPage'),
       });
@@ -220,6 +216,20 @@ describe(`<${PageTreeView.name}/>`, () => {
           revision: MOCK_SUB_PAGE.revision,
         });
         expect(grip).not.toBeInTheDocument();
+      });
+
+      it('counts a sub-page moved out to the top level in the footer', async () => {
+        const before = screen.getByText(
+          tList('showing', { from: 1, to: 1, count: 1 }),
+        );
+        expect(before).toBeVisible();
+
+        await user.keyboard(USER_EVENT_KEY.ARROW_LEFT);
+
+        const after = screen.getByText(
+          tList('showing', { from: 1, to: 2, count: 2 }),
+        );
+        expect(after).toBeVisible();
       });
     });
 
@@ -297,6 +307,17 @@ describe(`<${PageTreeView.name}/>`, () => {
   describe('with a guide', () => {
     const MOCK_GUIDE_HREF = guideHref(MOCK_PAGE_TREE_PATH, MOCK_GUIDE.id);
 
+    const expectOpensGuide = async () => {
+      const title = screen.getByRole('link', { name: MOCK_GUIDE_PAGE_TITLE });
+      await user.click(rowMenuButton(MOCK_GUIDE_PAGE_TITLE));
+      const open = await screen.findByRole('menuitem', {
+        name: tGuide('openGuide'),
+      });
+
+      expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
+      expect(open).toHaveAttribute('href', MOCK_GUIDE_HREF);
+    };
+
     beforeEach(() => {
       setup({
         tree: {
@@ -310,7 +331,7 @@ describe(`<${PageTreeView.name}/>`, () => {
     it('is one Changed row with its badge and page count', () => {
       const badge = screen.getByText(t('guide'));
       const count = screen.getByText(tGuide('pageCount', { count: 2 }));
-      const changed = screen.getByText(tEditor('status.CHANGED'));
+      const changed = screen.getByText(tEditor(CHANGED_STATUS_KEY));
       const toggle = screen.queryByRole('button', {
         name: t('showChildren', { title: MOCK_GUIDE_PAGE_TITLE }),
       });
@@ -322,22 +343,57 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
 
     it('opens the guide from its title and from Open guide in its row menu', async () => {
+      await expectOpensGuide();
+    });
+
+    it('counts the guide as changed on its kind card, as the filter does', () => {
+      const card = screen.getByText(t('attention.CHANGED', { count: 1 }));
+      const draftCard = screen.queryByText(t('attention.DRAFT', { count: 1 }));
+      const changedFilter = button(tList(CHANGED_STATUS_KEY, { count: 1 }));
+
+      expect(card).toBeVisible();
+      expect(draftCard).not.toBeInTheDocument();
+      expect(changedFilter).toBeVisible();
+    });
+
+    it('is listed under Changed as the guide alone', async () => {
+      const changedFilter = button(tList(CHANGED_STATUS_KEY, { count: 1 }));
+
+      await user.click(changedFilter);
+
       const title = screen.getByRole('link', { name: MOCK_GUIDE_PAGE_TITLE });
-      await user.click(
-        button(tList('rowActionsLabel', { title: MOCK_GUIDE_PAGE_TITLE })),
-      );
-      const open = await screen.findByRole('menuitem', {
-        name: tGuide('openGuide'),
+      expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
+    });
+
+    it('opens the guide when found', async () => {
+      const findField = screen.getByRole('searchbox', {
+        name: t('findLabel'),
       });
 
-      expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
-      expect(open).toHaveAttribute('href', MOCK_GUIDE_HREF);
+      await user.type(findField, `${MOCK_GUIDE_PAGE_TITLE}{Enter}`);
+
+      await expectOpensGuide();
     });
   });
 
-  it('counts every page and links to the trash under the tree', () => {
+  it('expands an index to show its child pages, and keeps it open on the next visit', async () => {
+    const view = setup({
+      initial: mockPageTreeInitial({ group: PAGE_TREE_GROUP.SITE }),
+    });
+
+    await user.click(button(t('showChildren', { title: MOCK_TOPICS_TITLE })));
+    view.unmount();
+    setup({ initial: mockPageTreeInitial({ group: PAGE_TREE_GROUP.SITE }) });
+
+    const topicLink = screen.getByRole('link', { name: MOCK_TOPIC_TITLE });
+    expect(topicLink).toHaveAttribute('href', mockPageHref(MOCK_TOPIC.id));
+  });
+
+  it('counts the pages shown and links to the trash under the list', () => {
     setup();
-    const count = screen.getByText(tGuide('pageCount', { count: 5 }));
+    const count = screen.getByText(
+      tList('showing', { from: 1, to: 2, count: 2 }),
+    );
     const trash = screen.getByRole('link', {
       name: tList('trashLink', { count: MOCK_TRASH_COUNT }),
     });

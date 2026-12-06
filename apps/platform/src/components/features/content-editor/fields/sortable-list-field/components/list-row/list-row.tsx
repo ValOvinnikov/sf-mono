@@ -11,6 +11,7 @@ import {
   useSortableRow,
 } from '@platform/components/shared/sortable-rows';
 import { StatusBadge } from '@platform/components/shared/status-badge';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { SIZE } from '@shinefold/config';
@@ -20,11 +21,6 @@ import { useId } from 'react';
 import type { TListRowMember } from './list-row-member';
 import { listRowVariants } from './list-row-variants';
 import { useListRowFocus } from './use-list-row-focus';
-
-type TListRowRemove = {
-  label: string;
-  onRemove: () => void;
-};
 
 type TListRowMode = {
   isReadOnly: boolean;
@@ -38,7 +34,7 @@ type TListRowProps = IWithChildren & {
   member: TListRowMember;
   position: { index: number; total: number };
   disclosure: { isOpen: boolean; onOpenChange: (isOpen: boolean) => void };
-  remove: TListRowRemove;
+  remove: { label: string; onRemove: () => void };
   mode: TListRowMode;
 };
 
@@ -130,7 +126,7 @@ export const ListRow = ({
           <Collapsible.Panel id={panelId} keepMounted={isPanelKeptMounted}>
             <div
               ref={panelRef}
-              role="group"
+              role={ARIA_ROLE.GROUP}
               aria-labelledby={titleId}
               className={classes.panel()}
             >

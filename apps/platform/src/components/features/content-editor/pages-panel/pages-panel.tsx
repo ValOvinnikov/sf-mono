@@ -7,6 +7,7 @@ import { IconSoloToggle } from '@platform/components/shared/icon-solo-toggle';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import { StatusBadge } from '@platform/components/shared/status-badge';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
+import { PAGES_PANEL_OPEN_ATTRIBUTE } from '@platform/constants/pages-panel';
 import { GuideTreeContext } from '@platform/context/guide-tree-context';
 import type {
   TPageTreeRow,
@@ -61,7 +62,10 @@ export const PagesPanel = ({
   return (
     <GuideTreeContext value={treeContext}>
       <LiveRegionProvider>
-        <div className={slots.root()}>
+        <div
+          className={slots.root()}
+          {...(!isHidden && { [PAGES_PANEL_OPEN_ATTRIBUTE]: '' })}
+        >
           {!isHidden && (
             <nav aria-label={label} className={slots.column()}>
               <Card className={slots.card()}>

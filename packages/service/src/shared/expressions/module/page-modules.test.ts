@@ -52,48 +52,50 @@ function evaluate(
 }
 
 describe('PAGE_MODULES_EXPRESSION', () => {
-  it('lists the template modules followed by the page own modules', async () => {
+  it('lists only the template modules, in order, ignoring the page own', async () => {
     expect(
       await evaluate(PAGE_MODULES_EXPRESSION, {
         templated: true,
         ownModules: true,
       }),
-    ).toEqual([mockRawCtaRef(), mockRawPostLatestRef(), mockRawFaqRef()]);
+    ).toEqual([mockRawCtaRef(), mockRawPostLatestRef()]);
   });
 
-  it('lists only the page own modules when its template has none', async () => {
+  it('lists nothing when the template has no modules', async () => {
     expect(
       await evaluate(
         PAGE_MODULES_EXPRESSION,
         { templated: true, ownModules: true },
         [],
       ),
-    ).toEqual([mockRawFaqRef()]);
+    ).toEqual([]);
   });
 
-  it('lists only the template modules for a page with none of its own', async () => {
+  it('lists nothing for a page with modules of its own and no template', async () => {
     expect(
-      await evaluate(PAGE_MODULES_EXPRESSION, { templated: true }),
-    ).toEqual([mockRawCtaRef(), mockRawPostLatestRef()]);
-  });
-
-  it('lists nothing for a page with no template and no modules', async () => {
-    expect(await evaluate(PAGE_MODULES_EXPRESSION, {})).toEqual([]);
+      await evaluate(PAGE_MODULES_EXPRESSION, { ownModules: true }),
+    ).toEqual([]);
   });
 });
 
 describe('PAGE_MODULE_REFS_EXPRESSION', () => {
-  it('lists the template module refs followed by the page own refs', async () => {
+  it('lists only the template module refs for a page with modules of its own', async () => {
     expect(
       await evaluate(PAGE_MODULE_REFS_EXPRESSION, {
         templated: true,
         ownModules: true,
       }),
     ).toEqual(
-      [mockRawCtaRef(), mockRawPostLatestRef(), mockRawFaqRef()].map(
-        ({ _id }) => ({ _ref: _id }),
-      ),
+      [mockRawCtaRef(), mockRawPostLatestRef()].map(({ _id }) => ({
+        _ref: _id,
+      })),
     );
+  });
+
+  it('lists no refs for a page without a template', async () => {
+    expect(
+      await evaluate(PAGE_MODULE_REFS_EXPRESSION, { ownModules: true }),
+    ).toEqual([]);
   });
 });
 

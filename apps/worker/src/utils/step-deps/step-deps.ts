@@ -38,7 +38,7 @@ export type TCreatePostgresContentDeps = Pick<
   'createDocumentIfMissing' | 'raiseContentVersion'
 >;
 
-export type TApplyPostgresGrowthLayerDeps = TSeedPostgresContentDeps & {
+export type TApplyPostgresGrowthLayerDeps = TCreatePostgresContentDeps & {
   getDocument: typeof getContentDocument;
   replaceDocumentAtRevision: typeof replaceContentDocumentAtRevision;
   createAssetIfMissing: typeof createContentAssetIfMissing;
@@ -70,7 +70,6 @@ export const seedPostgresContentDeps: TSeedPostgresContentDeps = {
 };
 
 export const applyPostgresGrowthLayerDeps: TApplyPostgresGrowthLayerDeps = {
-  listDocuments: listContentDocuments,
   getDocument: getContentDocument,
   createDocumentIfMissing: createContentDocumentIfMissing,
   replaceDocumentAtRevision: replaceContentDocumentAtRevision,

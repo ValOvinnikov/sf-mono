@@ -3601,6 +3601,7 @@
       }
     },
     "openPreview": "Abrir vista previa",
+    "previewToggle": "Vista previa",
     "inUse": {
       "title": "«{title}» sigue enlazado",
       "description": {
@@ -3913,6 +3914,7 @@
   },
   "contentPreview": {
     "paneHeading": "Vista previa · borrador",
+    "openInNewTab": "Abrir la vista previa en una pestaña nueva",
     "frameTitle": "Vista previa de {title}",
     "note": "El sitio real, con tu borrador. Los lectores lo verán cuando publiques."
   },
@@ -7403,7 +7405,26 @@
     "movedUnder": "{title} movida bajo {parent}.",
     "movedToTopLevel": "{title} movida al nivel superior.",
     "moveFailed": "No se ha podido mover. Inténtalo de nuevo.",
-    "changedElsewhere": "Esta página se ha cambiado en otro lugar. Vuelve a cargar la página para ver lo último."
+    "changedElsewhere": "Esta página se ha cambiado en otro lugar. Vuelve a cargar la página para ver lo último.",
+    "groupsLabel": "Tipos de página",
+    "attention": {
+      "DRAFT": "{count, plural, one {# borrador} other {# borradores}}",
+      "CHANGED": "{count, plural, one {# modificada} other {# modificadas}}"
+    },
+    "groupSummary": "{pages}. {attention}",
+    "nothingWaiting": "Nada pendiente de publicar",
+    "findLabel": "Buscar una página",
+    "findPlaceholder": "Busca por título o dirección",
+    "sortLabel": "Ordenar las páginas que añadiste: {sort}",
+    "sort": {
+      "UPDATED": "Última edición",
+      "TITLE": "Título"
+    },
+    "showMore": "Mostrar más",
+    "matches": "{count, plural, one {# página coincide con «{search}»} other {# páginas coinciden con «{search}»}}",
+    "noMatches": "Ninguna página coincide con «{search}».",
+    "noStatusMatches": "Ninguna página tiene este estado.",
+    "clear": "Borrar"
   },
   "guide": {
     "sidebar": "Barra lateral",
@@ -7517,10 +7538,10 @@
       "suggest": "Sugerir",
       "suggestAgain": "Sugerir de nuevo",
       "againShort": "De nuevo",
-      "suggestLabel": "{field, select, INTRODUCTION {Sugerir una introducción} META_TITLE {Sugerir un metatítulo} META_DESCRIPTION {Sugerir una metadescripción} SOCIAL_TITLE {Sugerir un título para redes sociales} SOCIAL_DESCRIPTION {Sugerir una descripción para redes sociales} other {}}",
-      "suggestAgainLabel": "Sugerir de nuevo: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} other {}}",
+      "suggestLabel": "{field, select, INTRODUCTION {Sugerir una introducción} META_TITLE {Sugerir un metatítulo} META_DESCRIPTION {Sugerir una metadescripción} SOCIAL_TITLE {Sugerir un título para redes sociales} SOCIAL_DESCRIPTION {Sugerir una descripción para redes sociales} TAGS {Sugerir etiquetas} other {}}",
+      "suggestAgainLabel": "Sugerir de nuevo: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} TAGS {etiquetas} other {}}",
       "writing": "Escribiendo…",
-      "writingStatus": "Escribiendo una sugerencia para: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} other {}}",
+      "writingStatus": "Escribiendo una sugerencia para: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} TOPIC {tema} TAGS {etiquetas} other {}}",
       "suggested": "Sugerido",
       "keep": "Conservar",
       "clear": "Borrar",
@@ -7531,7 +7552,11 @@
       "usedUpPlaceholder": "{field, select, INTRODUCTION {Escribe una} META_TITLE {Escribe uno} META_DESCRIPTION {Escribe una} SOCIAL_TITLE {Escribe uno} SOCIAL_DESCRIPTION {Escribe una} other {}}",
       "count": "Te quedan {left} de {total} asistencias de IA este mes",
       "fillEmpty": "{count, plural, one {Sugerir el campo vacío} other {Sugerir los # campos vacíos}}",
-      "toReview": "{count} por revisar"
+      "toReview": "{count} por revisar",
+      "suggestedTags": "Etiquetas sugeridas",
+      "suggestedLead": "Sugeridas:",
+      "addSuggestedTag": "Añadir la etiqueta {title}",
+      "noTagFits": "Ninguna etiqueta existente encaja con esta entrada."
     }
   },
   "contentLanguage": {

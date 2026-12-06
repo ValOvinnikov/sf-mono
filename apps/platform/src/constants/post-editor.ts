@@ -75,6 +75,18 @@ export const AI_TEXT_FIELDS = [
 
 export type TAiTextField = (typeof AI_TEXT_FIELDS)[number];
 
+export const AI_TERM_FIELDS = [
+  AI_ASSIST_FIELD.TAGS,
+  AI_ASSIST_FIELD.TOPIC,
+] as const;
+
+export const AI_SUGGEST_FIELDS = [
+  ...AI_TEXT_FIELDS,
+  ...AI_TERM_FIELDS,
+] as const;
+
+export type TAiSuggestField = (typeof AI_SUGGEST_FIELDS)[number];
+
 export const AI_SEO_FIELDS = AI_TEXT_FIELDS.filter(
   (field) => field !== AI_ASSIST_FIELD.INTRODUCTION,
 );
@@ -100,3 +112,9 @@ export const AI_TEXT_FIELD_PATH = {
     SEO_FIELD_NAME.OG_DESCRIPTION,
   ],
 } as const satisfies Record<TAiTextField, TContentPath>;
+
+export const AI_SUGGEST_FIELD_PATH = {
+  ...AI_TEXT_FIELD_PATH,
+  [AI_ASSIST_FIELD.TOPIC]: [POST_FIELD.TOPIC],
+  [AI_ASSIST_FIELD.TAGS]: [POST_FIELD.TAGS],
+} as const satisfies Record<TAiSuggestField, TContentPath>;

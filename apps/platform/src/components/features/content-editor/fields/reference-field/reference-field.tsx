@@ -1,6 +1,9 @@
 'use client';
 
-import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import {
+  type TContentFieldAssist,
+  useContentDocumentForm,
+} from '@platform/components/features/content-editor/content-document-form';
 import type { TFieldKindProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/field-kind-props';
 import { toFormFieldProps } from '@platform/components/features/content-editor/content-document-form/field-kinds/form-field-props';
 import { ReferenceCombobox } from '@platform/components/features/content-editor/fields/reference-combobox';
@@ -23,6 +26,7 @@ export type TReferenceFieldProps = Pick<TFieldKindProps, 'copy' | 'access'> & {
   chosenId: TMaybeUndefined<string>;
   isRequired: boolean;
   onChoose: (candidate: TMaybeNull<TReferenceCandidate>) => void;
+  assist?: TContentFieldAssist;
 };
 
 export const ReferenceField = ({
@@ -32,6 +36,7 @@ export const ReferenceField = ({
   onChoose,
   copy,
   access,
+  assist,
 }: TReferenceFieldProps) => {
   const t = useTranslations('contentDocumentForm.reference');
   const { references } = useContentDocumentForm();
@@ -42,29 +47,39 @@ export const ReferenceField = ({
     Boolean(chosenId) &&
     !isRequired &&
     !access.isReadOnly &&
-    !access.lockReason;
+    !access.lockReason &&
+    !assist?.control.tint;
+  const choose = (candidate: TMaybeNull<TReferenceCandidate>) => {
+    onChoose(candidate);
+    assist?.onType();
+  };
 
   return (
     <FormField
-      {...toFormFieldProps(copy, access)}
+      {...toFormFieldProps(copy, access, false, assist)}
       actions={
-        canClear && (
+        assist?.actions ||
+        (canClear && (
           <Button
             size={SIZE.XS}
             variant={BUTTON_VARIANT.SECONDARY}
-            onClick={() => onChoose(null)}
+            onClick={() => choose(null)}
           >
             {t('clear')}
           </Button>
-        )
+        ))
       }
     >
       <ReferenceCombobox
         source={source}
         chosen={chosen}
-        onChoose={onChoose}
+        onChoose={choose}
         copy={{ placeholder: t('choose', { type: name }), targetName: name }}
-        access={access}
+        access={{
+          ...access,
+          isReadOnly: access.isReadOnly || Boolean(assist?.control.isReadOnly),
+        }}
+        tint={assist?.control.tint}
       />
       {chosenId && !chosen && (
         <DeletedReferenceNote>

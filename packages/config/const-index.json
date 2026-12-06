@@ -1288,6 +1288,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/segmented-control",
         "file": "apps/platform/src/constants/segmented-control.ts"
+      },
+      {
+        "ref": "VIEW_SPLIT_LAYOUT.WIDE",
+        "scope": "app:platform",
+        "from": "@platform/constants/view-tabs",
+        "file": "apps/platform/src/constants/view-tabs.ts"
       }
     ],
     "ICON": [
@@ -9626,6 +9632,12 @@
         "file": "apps/platform/src/constants/content-list.ts"
       },
       {
+        "ref": "PAGE_TREE_SORT.UPDATED",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-tree",
+        "file": "apps/platform/src/constants/page-tree.ts"
+      },
+      {
         "ref": "REVALIDATE_WEBHOOK_CHANGE.UPDATED",
         "scope": "app:worker",
         "from": "@worker/constants/revalidate-webhook",
@@ -10089,6 +10101,38 @@
     "summary-count": [
       {
         "ref": "AI_FIELD_BOARD_PARITY_NAME.SUMMARY_COUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "suggested-topic": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGESTED_TOPIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "suggested-tags": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGESTED_TAGS",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "suggested-tag-chip": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGESTED_TAG_CHIP",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "no-tag-fits": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.NO_TAG_FITS",
         "scope": "app:platform",
         "from": "@platform/constants/ai-parity",
         "file": "apps/platform/src/constants/ai-parity.ts"
@@ -10583,6 +10627,14 @@
     "alert": [
       {
         "ref": "ARIA_ROLE.ALERT",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-role",
+        "file": "apps/platform/src/constants/aria-role.ts"
+      }
+    ],
+    "group": [
+      {
+        "ref": "ARIA_ROLE.GROUP",
         "scope": "app:platform",
         "from": "@platform/constants/aria-role",
         "file": "apps/platform/src/constants/aria-role.ts"
@@ -12328,6 +12380,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/data-table",
         "file": "apps/platform/src/constants/data-table.ts"
+      },
+      {
+        "ref": "PAGE_TREE_SORT.TITLE",
+        "scope": "app:platform",
+        "from": "@platform/constants/page-tree",
+        "file": "apps/platform/src/constants/page-tree.ts"
       }
     ],
     "FROM": [
@@ -14580,6 +14638,12 @@
         "scope": "app:platform",
         "from": "@platform/constants/media",
         "file": "apps/platform/src/constants/media.ts"
+      },
+      {
+        "ref": "PAGES_BOARD_PARITY_NAME.SORT",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
       }
     ],
     "usage": [
@@ -15365,6 +15429,70 @@
     "page-option-icon": [
       {
         "ref": "PAGE_GLYPHS_BOARD_PARITY_NAME.PAGE_OPTION_ICON",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "page-categories": [
+      {
+        "ref": "PAGES_BOARD_PARITY_NAME.PAGE_CATEGORIES",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "page-category": [
+      {
+        "ref": "PAGES_BOARD_PARITY_NAME.PAGE_CATEGORY",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "list-toolbar": [
+      {
+        "ref": "PAGES_BOARD_PARITY_NAME.LIST_TOOLBAR",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "find": [
+      {
+        "ref": "PAGES_BOARD_PARITY_NAME.FIND",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "status-filter": [
+      {
+        "ref": "PAGES_BOARD_PARITY_NAME.STATUS_FILTER",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "page-row": [
+      {
+        "ref": "PAGES_BOARD_PARITY_NAME.PAGE_ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "found-row": [
+      {
+        "ref": "PAGES_BOARD_PARITY_NAME.FOUND_ROW",
+        "scope": "app:platform",
+        "from": "@platform/constants/parity",
+        "file": "apps/platform/src/constants/parity.ts"
+      }
+    ],
+    "list-foot": [
+      {
+        "ref": "PAGES_BOARD_PARITY_NAME.LIST_FOOT",
         "scope": "app:platform",
         "from": "@platform/constants/parity",
         "file": "apps/platform/src/constants/parity.ts"
@@ -18754,6 +18882,22 @@
         "scope": "app:platform",
         "from": "@platform/constants/usage",
         "file": "apps/platform/src/constants/usage.ts"
+      }
+    ],
+    "EVEN": [
+      {
+        "ref": "VIEW_SPLIT_LAYOUT.EVEN",
+        "scope": "app:platform",
+        "from": "@platform/constants/view-tabs",
+        "file": "apps/platform/src/constants/view-tabs.ts"
+      }
+    ],
+    "PREVIEW_HIDDEN": [
+      {
+        "ref": "VIEW_SPLIT_LAYOUT.PREVIEW_HIDDEN",
+        "scope": "app:platform",
+        "from": "@platform/constants/view-tabs",
+        "file": "apps/platform/src/constants/view-tabs.ts"
       }
     ],
     "ERROR_PAGES": [

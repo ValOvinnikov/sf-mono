@@ -23,19 +23,21 @@ export type TEditorHeaderActionsProps = {
   actions: Pick<TMoreActionsProps, 'moveToTrash' | 'revert' | 'duplicate'>;
   listHref: string;
   preview?: ReactNode;
+  previewToggle?: ReactNode;
 };
 
 export const EditorHeaderActions = ({
   actions: { moveToTrash, revert, duplicate },
   listHref,
   preview,
+  previewToggle,
 }: TEditorHeaderActionsProps) => {
   const { document, readOnlyNoticeId } = useContentDocumentForm();
   const isViewOnly = Boolean(useViewOnlySection(document._type));
   const untranslatedDescriptions = useUntranslatedDescriptions();
   const reasonId = useId();
   const hasDraft = useHasDraft();
-  const { root, status, language, more, desktopOnly } =
+  const { root, status, language, more, desktopOnly, twoColumnOnly } =
     editorHeaderActionsVariants();
 
   return (
@@ -53,6 +55,7 @@ export const EditorHeaderActions = ({
         descriptions={untranslatedDescriptions}
       />
       <div className={desktopOnly()}>{preview}</div>
+      <div className={twoColumnOnly()}>{previewToggle}</div>
       {!isViewOnly &&
         (!readOnlyNoticeId || isAutomaticRedirectDocument(document)) && (
           <div className={more()}>

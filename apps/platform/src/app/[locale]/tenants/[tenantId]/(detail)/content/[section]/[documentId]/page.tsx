@@ -46,6 +46,6 @@ export default async function TenantContentDocumentPage({
     listPath,
     listHref: contentListHref(listPath, parseContentListQuery(search)),
     language: search.language,
-    previewHrefOf: (id) => adminRoutes.tenantDraftPreview(tenantId, id),
+    previewTarget: { basePath: adminRoutes.tenantDraftPreviews(tenantId) },
   });
 }

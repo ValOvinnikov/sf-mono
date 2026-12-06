@@ -214,7 +214,7 @@ Tailwind in this app: `tabs`, `slider`, `switch`, `select`, `radio-group`,
   (`data-checked`, `data-unchecked`, `data-disabled`, `data-dragging`); check
   the docs through context7 rather than guessing a name.
 - **Never add shadcn/ui** — it is a second design language beside
-  `tailwind-variants`. The `vercel:shadcn` skill does not apply here.
+  `tailwind-variants`.
 
 ## Auth and access
 

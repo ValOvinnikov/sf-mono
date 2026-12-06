@@ -1,5 +1,10 @@
+import type { TPageTreeInitial } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-browser/use-page-tree-browser';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
-import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
+import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
+import {
+  ADDED_PAGE_TYPE,
+  PAGE_TREE_GROUP,
+} from '@platform/constants/page-tree';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import type {
   TPageTreeRow,
@@ -49,7 +54,6 @@ export const mockPageTreeViewTarget = (
 ): TPageTreeViewTarget => ({
   ...mockPageTreeTarget(),
   hasLanguages: true,
-  isFiltered: false,
   ...overrides,
 });
 
@@ -90,9 +94,18 @@ export const mockPageTreeRow = (
     missingLanguages: [],
     language: LOCALE_ISO_CODES.EN,
     revision: MOCK_PAGE_REVISION,
+    updatedAt: pageTreeFaker.date.past(),
     parentId: null,
     isGuide: false,
     children: [],
     ...overrides,
   };
 };
+
+export const mockPageTreeInitial = (
+  overrides: Partial<TPageTreeInitial> = {},
+): TPageTreeInitial => ({
+  group: PAGE_TREE_GROUP.ADDED,
+  status: CONTENT_LIST_STATUS.ALL,
+  ...overrides,
+});

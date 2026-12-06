@@ -2,7 +2,6 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Pages tree</title>
     <style>
       @font-face {
@@ -1519,6 +1518,180 @@
       .urlprev .sec {
         font-family: Inter, system-ui, sans-serif;
       }
+
+      .pcats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .pcat {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        border: 1px solid var(--platform-line);
+        border-radius: 4px;
+        background: var(--platform-surface);
+        font: inherit;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .pcat:hover {
+        background: var(--platform-surface-2);
+      }
+      .pcat[aria-selected='true'] {
+        background: var(--platform-selected-tint);
+        border-color: var(--platform-selected-edge);
+        box-shadow: inset 0 0 0 1px var(--platform-selected-edge);
+      }
+      .g-card {
+        width: 72px;
+        height: 36px;
+        flex: none;
+      }
+      .pcat-m {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-width: 0;
+      }
+      .pcat-t {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .pcat-n {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--platform-muted);
+      }
+      .pcat-d {
+        font-size: 12.5px;
+        color: var(--platform-muted);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .gs {
+        fill: var(--platform-glyph-line-soft);
+      }
+      .gl {
+        fill: var(--platform-control-line-locked);
+      }
+      .ga {
+        fill: var(--platform-glyph-accent);
+      }
+      .gf {
+        fill: var(--platform-glyph-fill);
+      }
+      .gw {
+        fill: var(--platform-glyph-raised);
+        stroke: var(--platform-control-line-locked);
+        stroke-width: 1;
+      }
+      .gwa {
+        fill: var(--platform-glyph-raised);
+        stroke: var(--platform-glyph-accent);
+        stroke-width: 2;
+      }
+      .tfix {
+        table-layout: fixed;
+      }
+      .t td.upd {
+        color: var(--platform-muted);
+        font-size: 12.5px;
+        white-space: nowrap;
+      }
+      .tfix td {
+        padding-top: 6px;
+        padding-bottom: 6px;
+        height: 44px;
+      }
+      .urlprev.one {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        overflow-wrap: normal;
+      }
+      .t-cell {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .t-cell .t-title {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .t-path {
+        font-size: 12px;
+        color: var(--platform-muted);
+      }
+      .t-count {
+        flex: none;
+        font-size: 12px;
+        color: var(--platform-muted);
+        white-space: nowrap;
+      }
+      .tw {
+        width: 24px;
+        height: 28px;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        border: 0;
+        border-radius: 4px;
+        background: transparent;
+        color: var(--platform-muted);
+      }
+      button.tw {
+        cursor: pointer;
+      }
+      button.tw:hover {
+        background: var(--platform-hover-tint);
+      }
+      .grp-b {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        font: inherit;
+        letter-spacing: inherit;
+        text-transform: inherit;
+        color: inherit;
+        cursor: pointer;
+        text-align: left;
+      }
+      .grp-n,
+      .grp-sum {
+        font-weight: 500;
+        letter-spacing: 0;
+        text-transform: none;
+        font-size: 12px;
+      }
+      .grp-sum {
+        margin-left: auto;
+      }
+      .t-more {
+        text-align: center;
+        color: var(--platform-muted);
+        font-size: 12.5px;
+        border-bottom: 0;
+        background: repeating-linear-gradient(
+          135deg,
+          transparent 0 6px,
+          var(--platform-surface-2) 6px 12px
+        );
+      }
     </style>
   </head>
   <body>
@@ -1757,113 +1930,174 @@
               </button>
             </div>
           </div>
+          <div
+            class="pcats"
+            role="tablist"
+            aria-label="Kinds of page"
+            data-parity="page-categories"
+          >
+            <button
+              class="pcat"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-parity="page-category"
+            >
+              <svg class="g-card" viewBox="0 0 120 60" aria-hidden="true">
+                <rect class="gl" x="10" y="8" width="18" height="3" rx="1.5" />
+                <rect class="gl" x="82" y="8" width="10" height="3" rx="1.5" />
+                <rect class="gl" x="96" y="8" width="14" height="3" rx="1.5" />
+                <rect class="gs" x="30" y="18" width="60" height="6" rx="2" />
+                <rect class="ga" x="50" y="28" width="20" height="6" rx="3" />
+                <rect class="gf" x="10" y="40" width="30" height="12" rx="3" />
+                <rect class="gf" x="45" y="40" width="30" height="12" rx="3" />
+                <rect
+                  class="gf"
+                  x="80"
+                  y="40"
+                  width="30"
+                  height="12"
+                  rx="3"
+                /></svg
+              ><span class="pcat-m"
+                ><span class="pcat-t"
+                  >Your site<span class="pcat-n">4</span></span
+                ><span class="pcat-d"
+                  >Home, Blog, Topics and Tags. 1 changed</span
+                ></span
+              ></button
+            ><button
+              class="pcat"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-parity="page-category"
+            >
+              <svg class="g-card" viewBox="0 0 120 60" aria-hidden="true">
+                <rect class="gs" x="20" y="9" width="44" height="5" rx="2" />
+                <rect class="gl" x="20" y="20" width="80" height="3" rx="1.5" />
+                <rect class="gl" x="20" y="27" width="72" height="3" rx="1.5" />
+                <rect class="gf" x="20" y="34" width="80" height="12" rx="3" />
+                <rect
+                  class="gl"
+                  x="20"
+                  y="50"
+                  width="56"
+                  height="3"
+                  rx="1.5"
+                /></svg
+              ><span class="pcat-m"
+                ><span class="pcat-t"
+                  >Pages you added<span class="pcat-n">148</span></span
+                ><span class="pcat-d">46 drafts, 10 changed</span></span
+              ></button
+            ><button
+              class="pcat"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-parity="page-category"
+            >
+              <svg class="g-card" viewBox="0 0 120 60" aria-hidden="true">
+                <rect class="gs" x="20" y="8" width="46" height="5" rx="2" />
+                <rect class="gs" x="20" y="20" width="5" height="3" rx="1.5" />
+                <rect class="gl" x="29" y="20" width="71" height="3" rx="1.5" />
+                <rect class="gs" x="20" y="27" width="5" height="3" rx="1.5" />
+                <rect class="gl" x="29" y="27" width="64" height="3" rx="1.5" />
+                <rect class="gs" x="20" y="34" width="5" height="3" rx="1.5" />
+                <rect class="gl" x="29" y="34" width="70" height="3" rx="1.5" />
+                <rect class="gs" x="20" y="44" width="5" height="3" rx="1.5" />
+                <rect class="gl" x="29" y="44" width="58" height="3" rx="1.5" />
+                <rect
+                  class="gl"
+                  x="29"
+                  y="51"
+                  width="40"
+                  height="3"
+                  rx="1.5"
+                /></svg
+              ><span class="pcat-m"
+                ><span class="pcat-t">Legal<span class="pcat-n">3</span></span
+                ><span class="pcat-d"
+                  >Privacy, Legal, Cookie statement</span
+                ></span
+              >
+            </button>
+          </div>
+          <div class="t-toolbar" data-parity="list-toolbar">
+            <div class="ff t-search">
+              <label class="ff-label" for="pg-find">Find a page</label
+              ><input
+                class="inp"
+                id="pg-find"
+                type="search"
+                placeholder="Search by title or address"
+                data-parity="find"
+              />
+            </div>
+            <div
+              class="seg"
+              role="group"
+              aria-label="Status"
+              data-parity="status-filter"
+            >
+              <button type="button" aria-pressed="true">All 148</button
+              ><button type="button" aria-pressed="false">Published 92</button
+              ><button type="button" aria-pressed="false">Drafts 46</button
+              ><button type="button" aria-pressed="false">Changed 10</button>
+            </div>
+            <button
+              class="sel sel-compact"
+              type="button"
+              aria-haspopup="listbox"
+              aria-label="Sort pages you added: Last edited"
+              data-parity="sort"
+            >
+              <span class="sel-v">Last edited</span
+              ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+          </div>
           <section class="card tcard" aria-label="Pages">
             <div class="tscroll" role="region" aria-label="Pages" tabindex="0">
-              <table class="t" style="min-width: 760px">
+              <table class="t tfix" style="min-width: 900px">
+                <colgroup>
+                  <col />
+                  <col style="width: 250px" />
+                  <col style="width: 130px" />
+                  <col style="width: 116px" />
+                  <col style="width: 112px" />
+                  <col style="width: 56px" />
+                </colgroup>
                 <thead>
                   <tr>
                     <th scope="col">Page</th>
                     <th scope="col">Address</th>
                     <th scope="col">Languages</th>
                     <th scope="col">Status</th>
+                    <th scope="col">Updated</th>
                     <th scope="col" class="act">
                       <span class="sr">Actions</span>
                     </th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr>
-                    <th class="grp" colspan="5" scope="colgroup">Your site</th>
-                  </tr>
-                  <tr>
+                  <tr data-parity="page-row">
                     <td>
                       <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
-                        ><span style="width: 24px; flex: none"></span
-                        ><a class="t-title" href="PageEditor.html"
-                          >Home</a
+                        ><span class="tw" aria-hidden="true"></span
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#">Pricing</a></span
                         ></span
                       >
                     </td>
-                    <td><span class="urlprev">/</span></td>
+                    <td>
+                      <span class="urlprev one" title="/pricing">/pricing</span>
+                    </td>
                     <td>English, Dutch</td>
                     <td><span class="badge b-warn">Changed</span></td>
-                    <td class="act"></td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
-                        ><span style="width: 24px; flex: none"></span
-                        ><a class="t-title" href="#">Blog</a></span
-                      >
-                    </td>
-                    <td><span class="urlprev">/blog</span></td>
-                    <td>English, Dutch</td>
-                    <td><span class="badge b-ok">Published</span></td>
-                    <td class="act"></td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
-                        ><span style="width: 24px; flex: none"></span
-                        ><a class="t-title" href="#">Topics</a></span
-                      >
-                    </td>
-                    <td>
-                      <span class="urlprev"
-                        >/blog/topics<span
-                          class="sec"
-                          style="font-family: Inter, system-ui, sans-serif"
-                          >4 topic pages</span
-                        ></span
-                      >
-                    </td>
-                    <td>English, Dutch</td>
-                    <td><span class="badge b-ok">Published</span></td>
-                    <td class="act"></td>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
-                        ><span style="width: 24px; flex: none"></span
-                        ><a class="t-title" href="#">Tags</a></span
-                      >
-                    </td>
-                    <td>
-                      <span class="urlprev"
-                        >/blog/tags<span class="sec">9 tag pages</span></span
-                      >
-                    </td>
-                    <td>English</td>
-                    <td><span class="badge b-ok">Published</span></td>
-                    <td class="act"></td>
-                  </tr>
-                  <tr>
-                    <th class="grp" colspan="5" scope="colgroup">
-                      Pages you added
-                    </th>
-                  </tr>
-                  <tr>
-                    <td>
-                      <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
-                        ><button
-                          class="grip"
-                          type="button"
-                          aria-label="Reorder About"
-                        >
-                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="9" cy="6" r="1.2" />
-                            <circle cx="15" cy="6" r="1.2" />
-                            <circle cx="9" cy="12" r="1.2" />
-                            <circle cx="15" cy="12" r="1.2" />
-                            <circle cx="9" cy="18" r="1.2" />
-                            <circle cx="15" cy="18" r="1.2" />
-                          </svg></button
-                        ><a class="t-title" href="#">About</a></span
-                      >
-                    </td>
-                    <td><span class="urlprev">/about</span></td>
-                    <td>English, Dutch</td>
-                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="upd">Today, 13:40</td>
                     <td class="act">
                       <div class="menu-wrap">
                         <button
@@ -1871,7 +2105,7 @@
                           type="button"
                           aria-haspopup="menu"
                           aria-expanded="false"
-                          aria-label="More actions for About"
+                          aria-label="More actions for Pricing"
                         >
                           <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                             <circle cx="5" cy="12" r="1.3" />
@@ -1882,41 +2116,71 @@
                       </div>
                     </td>
                   </tr>
-                  <tr>
+                  <tr data-parity="page-row">
                     <td>
                       <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
                         ><button
-                          class="grip"
+                          class="tw"
                           type="button"
-                          aria-label="Reorder Company"
+                          aria-expanded="false"
+                          aria-label="Show the pages of Guides"
                         >
                           <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="9" cy="6" r="1.2" />
-                            <circle cx="15" cy="6" r="1.2" />
-                            <circle cx="9" cy="12" r="1.2" />
-                            <circle cx="15" cy="12" r="1.2" />
-                            <circle cx="9" cy="18" r="1.2" />
-                            <circle cx="15" cy="18" r="1.2" />
+                            <path d="m9 6 6 6-6 6" />
                           </svg></button
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#">Guides</a></span
+                        ><span class="badge b-neutral nodot">Guide</span
+                        ><span class="t-count">9 pages</span></span
+                      >
+                    </td>
+                    <td>
+                      <span class="urlprev one" title="/guides">/guides</span>
+                    </td>
+                    <td>English</td>
+                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="upd">Today, 11:15</td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Guides"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="5" cy="12" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="19" cy="12" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-parity="page-row">
+                    <td>
+                      <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
                         ><button
-                          class="grip"
+                          class="tw"
                           type="button"
                           aria-expanded="true"
-                          aria-label="Collapse Company"
+                          aria-label="Hide the sub-pages of Company"
                         >
                           <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="m6 9 6 6 6-6" />
                           </svg></button
-                        ><a class="t-title" href="#">Company</a></span
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#">Company</a></span
+                        ><span class="t-count">3 sub-pages</span></span
                       >
                     </td>
                     <td>
-                      <span class="urlprev"
-                        >/company<span class="sec">3 sub-pages</span></span
-                      >
+                      <span class="urlprev one" title="/company">/company</span>
                     </td>
                     <td>English</td>
                     <td><span class="badge b-ok">Published</span></td>
+                    <td class="upd">Yesterday</td>
                     <td class="act">
                       <div class="menu-wrap">
                         <button
@@ -1935,28 +2199,31 @@
                       </div>
                     </td>
                   </tr>
-                  <tr>
+                  <tr data-parity="page-row">
                     <td style="padding-left: 42px">
                       <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
                         ><button
                           class="grip"
                           type="button"
-                          aria-label="Reorder Team"
+                          aria-expanded="true"
+                          aria-label="Collapse Company"
                         >
                           <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="9" cy="6" r="1.2" />
-                            <circle cx="15" cy="6" r="1.2" />
-                            <circle cx="9" cy="12" r="1.2" />
-                            <circle cx="15" cy="12" r="1.2" />
-                            <circle cx="9" cy="18" r="1.2" />
-                            <circle cx="15" cy="18" r="1.2" />
+                            <path d="m6 9 6 6 6-6" />
                           </svg></button
-                        ><a class="t-title" href="#">Team</a></span
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#">Team</a></span
+                        ></span
                       >
                     </td>
-                    <td><span class="urlprev">/company/team</span></td>
+                    <td>
+                      <span class="urlprev one" title="/company/team"
+                        >/company/team</span
+                      >
+                    </td>
                     <td>English</td>
                     <td><span class="badge b-ok">Published</span></td>
+                    <td class="upd">30 Nov</td>
                     <td class="act">
                       <div class="menu-wrap">
                         <button
@@ -1975,36 +2242,31 @@
                       </div>
                     </td>
                   </tr>
-                  <tr class="moving">
+                  <tr data-parity="page-row">
                     <td style="padding-left: 42px">
                       <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
                         ><button
                           class="grip"
                           type="button"
-                          aria-label="Reorder Careers"
+                          aria-expanded="true"
+                          aria-label="Collapse Company"
                         >
                           <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="9" cy="6" r="1.2" />
-                            <circle cx="15" cy="6" r="1.2" />
-                            <circle cx="9" cy="12" r="1.2" />
-                            <circle cx="15" cy="12" r="1.2" />
-                            <circle cx="9" cy="18" r="1.2" />
-                            <circle cx="15" cy="18" r="1.2" />
+                            <path d="m6 9 6 6 6-6" />
                           </svg></button
-                        ><a class="t-title" href="#">Careers</a></span
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#">Careers</a></span
+                        ></span
                       >
                     </td>
                     <td>
-                      <span class="urlprev"
-                        ><span
-                          class="sec"
-                          style="font-family: Inter, system-ui, sans-serif"
-                          >Moving here</span
-                        ></span
+                      <span class="urlprev one" title="/company/careers"
+                        >/company/careers</span
                       >
                     </td>
                     <td>English</td>
                     <td><span class="badge b-neutral">Draft</span></td>
+                    <td class="upd">Yesterday</td>
                     <td class="act">
                       <div class="menu-wrap">
                         <button
@@ -2023,28 +2285,31 @@
                       </div>
                     </td>
                   </tr>
-                  <tr>
+                  <tr data-parity="page-row">
                     <td style="padding-left: 42px">
                       <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
                         ><button
                           class="grip"
                           type="button"
-                          aria-label="Reorder Press"
+                          aria-expanded="true"
+                          aria-label="Collapse Company"
                         >
                           <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle cx="9" cy="6" r="1.2" />
-                            <circle cx="15" cy="6" r="1.2" />
-                            <circle cx="9" cy="12" r="1.2" />
-                            <circle cx="15" cy="12" r="1.2" />
-                            <circle cx="9" cy="18" r="1.2" />
-                            <circle cx="15" cy="18" r="1.2" />
+                            <path d="m6 9 6 6 6-6" />
                           </svg></button
-                        ><a class="t-title" href="#">Press</a></span
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#">Press</a></span
+                        ></span
                       >
                     </td>
-                    <td><span class="urlprev">/company/press</span></td>
+                    <td>
+                      <span class="urlprev one" title="/company/press"
+                        >/company/press</span
+                      >
+                    </td>
                     <td>English</td>
                     <td><span class="badge b-warn">Changed</span></td>
+                    <td class="upd">29 Nov</td>
                     <td class="act">
                       <div class="menu-wrap">
                         <button
@@ -2064,7 +2329,7 @@
                     </td>
                   </tr>
                   <tr>
-                    <td colspan="5" style="padding: 8px 14px 8px 42px">
+                    <td colspan="6" style="padding: 8px 14px 8px 42px">
                       <a class="add-row" href="#"
                         ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
                           <path d="M12 5v14M5 12h14" /></svg
@@ -2072,80 +2337,321 @@
                       >
                     </td>
                   </tr>
-                  <tr>
-                    <th class="grp" colspan="5" scope="colgroup">Legal</th>
-                  </tr>
-                  <tr>
+                  <tr data-parity="page-row">
                     <td>
                       <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
-                        ><span style="width: 24px; flex: none"></span
-                        ><a class="t-title" href="#">Privacy</a></span
+                        ><span class="tw" aria-hidden="true"></span
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#"
+                            >Spring campaign 2026: early access for founding
+                            members</a
+                          ></span
+                        ></span
                       >
                     </td>
                     <td>
-                      <span class="urlprev"
-                        >/privacy<span class="sec">2 documents</span></span
+                      <span
+                        class="urlprev one"
+                        title="/campaigns/spring-2026-early-access-for-founding-members-and-partners"
+                        >/campaigns/spring-2026-early-access-for-founding-members-and-partners</span
                       >
+                    </td>
+                    <td>English</td>
+                    <td><span class="badge b-neutral">Draft</span></td>
+                    <td class="upd">3 Dec</td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Spring campaign 2026: early access for founding members"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="5" cy="12" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="19" cy="12" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-parity="page-row">
+                    <td>
+                      <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
+                        ><span class="tw" aria-hidden="true"></span
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#">About</a></span
+                        ></span
+                      >
+                    </td>
+                    <td>
+                      <span class="urlprev one" title="/about">/about</span>
                     </td>
                     <td>English, Dutch</td>
                     <td><span class="badge b-ok">Published</span></td>
-                    <td class="act"></td>
+                    <td class="upd">1 Dec</td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for About"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="5" cy="12" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="19" cy="12" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
                   </tr>
-                  <tr>
+                  <tr data-parity="page-row">
                     <td>
                       <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
-                        ><span style="width: 24px; flex: none"></span
-                        ><a class="t-title" href="#">Legal</a></span
+                        ><span class="tw" aria-hidden="true"></span
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#"
+                            >Customer story 12</a
+                          ></span
+                        ></span
                       >
                     </td>
                     <td>
-                      <span class="urlprev"
-                        >/legal<span class="sec">1 document</span></span
+                      <span class="urlprev one" title="/customers/story-12"
+                        >/customers/story-12</span
                       >
                     </td>
                     <td>English</td>
                     <td><span class="badge b-ok">Published</span></td>
-                    <td class="act"></td>
+                    <td class="upd">27 Nov</td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Customer story 12"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="5" cy="12" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="19" cy="12" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
                   </tr>
                   <tr>
-                    <td>
-                      <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
-                        ><span style="width: 24px; flex: none"></span
-                        ><span class="lock-ic" aria-label="Locked"
-                          ><svg
-                            class="i i-sm"
-                            viewBox="0 0 24 24"
-                            aria-hidden="true"
-                          >
-                            <rect x="5" y="11" width="14" height="10" rx="2" />
-                            <path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg></span
-                        ><a class="t-title" href="#">Cookie statement</a></span
-                      >
-                    </td>
-                    <td>
-                      <span class="urlprev"
-                        >/cookies<span class="sec"
-                          >Kept up to date for you</span
-                        ></span
-                      >
-                    </td>
-                    <td>English, Dutch</td>
-                    <td><span class="badge b-neutral nodot">Locked</span></td>
-                    <td class="act"></td>
+                    <td colspan="6" class="t-more">20 more on this page</td>
                   </tr>
                 </tbody>
               </table>
             </div>
-            <p class="t-note">
-              Home, Blog, Topics, Tags and the legal pages exist once per
-              language and can't be added or deleted. Drag a page you added to
-              reorder it or move it under another.
-            </p>
-            <div class="t-foot">
-              <span>15 pages</span
-              ><a class="link" href="SiteParts.html">Trash (2)</a>
+            <div class="t-foot" data-parity="list-foot">
+              <span>Showing 1&#8211;25 of 148</span>
+              <div class="t-foot-r">
+                <a class="link" href="SiteParts.html">Trash (2)</a>
+                <div class="ph-actions">
+                  <button
+                    class="btn btn-sm btn-sec"
+                    type="button"
+                    aria-disabled="true"
+                  >
+                    Previous</button
+                  ><button class="btn btn-sm" type="button">Next</button>
+                </div>
+              </div>
             </div>
           </section>
+          <p class="cap" style="margin: 8px 0 -8px">
+            While finding: &#8220;pric&#8221;. Finding looks in all three kinds
+            at once and the folds go; every matching page is one row with where
+            it lives under its title
+          </p>
+          <section class="card tcard" aria-label="Pages matching pric">
+            <div
+              class="tscroll"
+              role="region"
+              aria-label="Pages matching pric"
+              tabindex="0"
+            >
+              <table class="t tfix" style="min-width: 900px">
+                <colgroup>
+                  <col />
+                  <col style="width: 250px" />
+                  <col style="width: 130px" />
+                  <col style="width: 116px" />
+                  <col style="width: 112px" />
+                  <col style="width: 56px" />
+                </colgroup>
+                <thead>
+                  <tr>
+                    <th scope="col">Page</th>
+                    <th scope="col">Address</th>
+                    <th scope="col">Languages</th>
+                    <th scope="col">Status</th>
+                    <th scope="col">Updated</th>
+                    <th scope="col" class="act">
+                      <span class="sr">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-parity="found-row">
+                    <td>
+                      <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#">Pricing</a></span
+                        ></span
+                      >
+                    </td>
+                    <td>
+                      <span class="urlprev one" title="/pricing">/pricing</span>
+                    </td>
+                    <td>English, Dutch</td>
+                    <td><span class="badge b-warn">Changed</span></td>
+                    <td class="upd">Today, 13:40</td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Pricing"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="5" cy="12" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="19" cy="12" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-parity="found-row">
+                    <td>
+                      <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#">Pricing and plans</a
+                          ><span class="t-path"
+                            >Guides &#8250; Billing</span
+                          ></span
+                        ></span
+                      >
+                    </td>
+                    <td>
+                      <span
+                        class="urlprev one"
+                        title="/guides/billing/pricing-and-plans"
+                        >/guides/billing/pricing-and-plans</span
+                      >
+                    </td>
+                    <td>English</td>
+                    <td><span class="badge b-ok">Published</span></td>
+                    <td class="upd">30 Nov</td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Pricing and plans"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="5" cy="12" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="19" cy="12" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr data-parity="found-row">
+                    <td>
+                      <span class="ph-row" style="gap: 6px; flex-wrap: nowrap"
+                        ><span class="t-cell"
+                          ><a class="t-title" href="#"
+                            >Pricing, explained for teams</a
+                          ><span class="t-path"
+                            >Company &#8250; Press</span
+                          ></span
+                        ></span
+                      >
+                    </td>
+                    <td>
+                      <span
+                        class="urlprev one"
+                        title="/company/press/pricing-explained-for-teams"
+                        >/company/press/pricing-explained-for-teams</span
+                      >
+                    </td>
+                    <td>English</td>
+                    <td><span class="badge b-neutral">Draft</span></td>
+                    <td class="upd">22 Nov</td>
+                    <td class="act">
+                      <div class="menu-wrap">
+                        <button
+                          class="solo"
+                          type="button"
+                          aria-haspopup="menu"
+                          aria-expanded="false"
+                          aria-label="More actions for Pricing, explained for teams"
+                        >
+                          <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="5" cy="12" r="1.3" />
+                            <circle cx="12" cy="12" r="1.3" />
+                            <circle cx="19" cy="12" r="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="t-foot">
+              <span>3 pages match &#8220;pric&#8221;</span
+              ><button class="btn btn-sm btn-ghost" type="button">Clear</button>
+            </div>
+          </section>
+          <div class="stack" style="gap: 8px; align-items: flex-start">
+            <p class="cap-note" style="margin: 0">
+              Board note: three cards sort the pages into kinds, and the list
+              under them shows one kind at a time. Each card carries its count
+              and what needs attention. The one last opened is remembered; a
+              site opens on &#8220;Pages you added&#8221;.
+            </p>
+            <p class="cap-note" style="margin: 0">
+              Board note: &#8220;Pages you added&#8221; shows 25 top-level pages
+              at a time. A page with pages under it is one row however many it
+              holds. Sort offers Last edited and Title; Title puts &#8220;Page
+              9&#8221; before &#8220;Page 10&#8221;. &#8220;Your site&#8221; and
+              &#8220;Legal&#8221; are short fixed lists with no sort or paging.
+            </p>
+            <p class="cap-note" style="margin: 0">
+              Board note: every row is one line. A long title or address is cut
+              short with its full text on hover and to a screen reader. Opened
+              pages stay opened, per person.
+            </p>
+            <p class="cap-note" style="margin: 0">
+              Board note: the status filter counts the chosen kind, sub-pages
+              included. With a status chosen the list is flat, like finding.
+              Sub-pages keep their own order and their drag handle; top-level
+              pages have none.
+            </p>
+            <p class="cap-note" style="margin: 0">
+              Board note: on a phone the three cards become one row of three
+              tabs with their counts.
+            </p>
+          </div>
         </main>
       </div>
     </div>

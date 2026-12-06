@@ -243,7 +243,7 @@ except the Gate 0 `board-keeper` dispatch and the board write after
 ## Use the skills
 
 - `develop-feature` at the start of any non-trivial task; § "Skills by
-  task" lists the orchestration, `superpowers:*` and `vercel:*` skills.
+  task" lists the orchestration and `superpowers:*` skills.
 - `review-pull-request` when an open PR needs review before merge — every
   cloud session's PR does.
 - `studio-schema-practices` when touching `packages/studio` schemas or migrations.
@@ -698,13 +698,10 @@ migration is not live on dev until someone dispatches a deploy. Deploying is hum
 ## Don't
 
 - Run `sanity deploy` / Vercel deploys by hand (the pipeline owns them; console
-  setup is human-gated) — this includes the `vercel` plugin's `/deploy`
-  command, `deployment-expert` subagent, and `deploy_to_vercel` MCP tool;
-  `.claude/settings.json` denies the underlying `vercel --prod` /
-  `vercel deploy --prod` / `vercel promote` / `vercel rollback` commands and
-  the MCP tool as a backstop, but treat `vercel:deployments-cicd` and the
-  plugin's commands as read-only reasoning aids, never a way to trigger a
-  deploy.
+  setup is human-gated) — this includes any Vercel MCP deploy, promote or
+  rollback tool; `.claude/settings.json` denies the underlying
+  `vercel --prod` / `vercel deploy --prod` / `vercel promote` /
+  `vercel rollback` commands as a backstop.
 - Read or commit `.env*` files.
 - Add a cross-layer import that creates a cycle.
 - Run a `db:migrate` against the shared/production Neon branch by hand — same

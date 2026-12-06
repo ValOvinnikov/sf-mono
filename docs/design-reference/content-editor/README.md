@@ -18,7 +18,7 @@ canvas shows; a 1280 px board is a fluid page and also reflows narrower.
 | [PostEditor](PostEditor.html)         | The post editor                                                          | 1280px | [#8390], [#8391], [#8392], [#8394], [#8395] |
 | [ModulePicker](ModulePicker.html)     | Add section: module glyphs, the picker and the publish dialogs           | 1280px | [#8390], [#8393], [#8396]                   |
 | [PagePhone](PagePhone.html)           | The page editor on a phone                                               | 390px  | [#8390], [#8393], [#8394], [#9033]          |
-| [Pages](Pages.html)                   | The Pages tree                                                           | 1280px | [#8393], [#8395]                            |
+| [Pages](Pages.html)                   | The Pages list: kind cards, find, filter, sort and paging                | 1280px | [#8393], [#8395], [#9014]                   |
 | [Templates](Templates.html)           | The Templates list                                                       | 1280px | [#8993]                                     |
 | [TemplateEditor](TemplateEditor.html) | The template editor                                                      | 1280px | [#8393], [#8396]                            |
 | [TemplateFlows](TemplateFlows.html)   | New template, the refused delete and a page's template field             | 1280px | [#8993], [#9033]                            |
@@ -72,4 +72,5 @@ To re-export one:
 [#8911]: https://github.com/ValOvinnikov/sf-mono/issues/8911
 [#8993]: https://github.com/ValOvinnikov/sf-mono/issues/8993
 [#8999]: https://github.com/ValOvinnikov/sf-mono/issues/8999
+[#9014]: https://github.com/ValOvinnikov/sf-mono/issues/9014
 [#9033]: https://github.com/ValOvinnikov/sf-mono/issues/9033

@@ -1,6 +1,11 @@
 import { POST_FIELD, SEO_FIELD_NAME } from '@platform/constants/post-editor';
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
+import {
+  mockContentReferences,
+  mockReferenceCandidate,
+} from '@platform/testing/content-editor/reference-fixtures';
 import { clickThenUnhover } from '@platform/testing/parity/click-then-unhover';
+import { toReference } from '@platform/utils/reference-value/reference-value';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
 import { AI_SUGGESTED_FIELDS_FIELD } from '@shinefold/config/content-model/fields';
 import type { Locator } from 'vitest/browser';
@@ -19,6 +24,34 @@ export const mockSuggestedSeoDocument = () =>
       [SEO_FIELD_NAME.META_DESCRIPTION]: MOCK_SUGGESTED_DESCRIPTION,
     },
     [AI_SUGGESTED_FIELDS_FIELD]: [AI_ASSIST_FIELD.META_DESCRIPTION],
+  });
+
+export const MOCK_BOARD_TOPIC = mockReferenceCandidate({
+  type: 'blog_topic',
+  title: 'Product',
+});
+
+const MOCK_BOARD_CHOSEN_TAG = mockReferenceCandidate({
+  type: 'blog_tag',
+  title: 'pricing',
+});
+
+export const MOCK_BOARD_SUGGESTED_TAGS = ['plans', 'billing'].map((title) =>
+  mockReferenceCandidate({ type: 'blog_tag', title }),
+);
+
+export const MOCK_BOARD_TERM_REFERENCES = mockContentReferences({
+  [MOCK_BOARD_CHOSEN_TAG.id]: MOCK_BOARD_CHOSEN_TAG,
+});
+
+export const mockBoardTaggedDocument = () =>
+  mockPostDocument({
+    [POST_FIELD.TAGS]: [
+      {
+        ...toReference(MOCK_BOARD_CHOSEN_TAG.id),
+        _key: MOCK_BOARD_CHOSEN_TAG.id,
+      },
+    ],
   });
 
 export const openFold = async (trigger: Locator) => {

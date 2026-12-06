@@ -1,3 +1,4 @@
+import { FIELD_TINT } from '@platform/constants/field-tint';
 import {
   FOCUS_RING_GROUND,
   FOCUS_RING_TRIGGER,
@@ -6,6 +7,7 @@ import { DISABLED_READONLY_SURFACE_CLASSES } from '@platform/utils/disabled-stat
 import {
   FIELD_INPUT_LINE_HEIGHT_CLASSES,
   FIELD_SURFACE_CLASSES,
+  FIELD_TINT_CLASSES,
 } from '@platform/utils/field-surface-classes/field-surface-classes';
 import { focusRingClasses } from '@platform/utils/focus-ring-classes/focus-ring-classes';
 import { tv } from '@platform/utils/tv/tv';
@@ -45,6 +47,12 @@ export const referenceComboboxVariants = tv({
         input: ['min-w-20 basis-[100px] p-1'],
       },
       false: {},
+    },
+    tint: {
+      [FIELD_TINT.SUGGESTED]: {
+        group: [FIELD_TINT_CLASSES[FIELD_TINT.SUGGESTED]],
+      },
+      [FIELD_TINT.WRITING]: { group: [FIELD_TINT_CLASSES[FIELD_TINT.WRITING]] },
     },
   },
   defaultVariants: { isInert: false, hasChips: false },

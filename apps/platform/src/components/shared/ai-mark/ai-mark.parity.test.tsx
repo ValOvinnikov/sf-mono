@@ -3,6 +3,7 @@ import { Spinner } from '@platform/components/shared/spinner';
 import type { TSpinnerVariants } from '@platform/components/shared/spinner/spinner-variants';
 import { AI_MARK_TEST_ID } from '@platform/constants/ai-mark';
 import { AI_MARK_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-parity';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
 import { PARITY_POSITION_PROPERTIES } from '@platform/constants/parity-properties';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
@@ -53,7 +54,7 @@ type TSpecimenProps = IWithChildren &
   };
 
 const Specimen = ({ name, className, children }: TSpecimenProps) => (
-  <div role="group" aria-label={name} className={className}>
+  <div role={ARIA_ROLE.GROUP} aria-label={name} className={className}>
     {children}
   </div>
 );

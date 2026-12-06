@@ -5,13 +5,12 @@ import {
   useEditorDraftSave,
 } from '@platform/components/features/content-editor/content-document-form';
 import { ContentPreviewPane } from '@platform/components/features/content-editor/content-preview-pane';
+import { EditorViewSplit } from '@platform/components/features/content-editor/editor-view-split';
 import {
   ModuleSectionFocusContext,
   ModuleSectionsProvider,
   type TModuleSectionsSetup,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
-import { ViewSplit } from '@platform/components/shared/view-split';
-import { useViewTabs } from '@platform/components/shared/view-tabs';
 import type { TLoadTemplateModulePages } from '@platform/server/content/load-template-module-pages-action';
 import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
@@ -53,7 +52,6 @@ export const PageEditorView = ({
     combined: { savedAt },
   } = useEditorDraftSave();
   const pageTitle = useContentDocumentTitle(document, language);
-  const tabs = useViewTabs();
   const { moduleUses, modulePages } = useTemplateModulePages(
     readReferenceId(document[TEMPLATE_FIELD]),
     templateModulePages,
@@ -69,8 +67,7 @@ export const PageEditorView = ({
       pickerActions={pickerActions}
     >
       <ModuleSectionFocusContext value={setFocusedModuleId}>
-        <ViewSplit
-          tabs={tabs}
+        <EditorViewSplit
           edit={
             <PageEditorCards
               guideCard={guideCard}
@@ -88,7 +85,6 @@ export const PageEditorView = ({
               savedAt={savedAt}
             />
           }
-          isPreviewSticky={true}
         />
       </ModuleSectionFocusContext>
     </ModuleSectionsProvider>

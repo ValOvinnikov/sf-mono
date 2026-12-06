@@ -6,8 +6,9 @@ import {
   useContentField,
 } from '@platform/components/features/content-editor/content-document-form/use-content-field';
 import {
+  AI_SUGGEST_FIELDS,
   AI_TEXT_FIELD_PATH,
-  AI_TEXT_FIELDS,
+  type TAiSuggestField,
   type TAiTextField,
 } from '@platform/constants/post-editor';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
@@ -30,9 +31,9 @@ const toTextFieldState = (
     setText: state.setValue,
   };
 
-const readMarks = (value: unknown): TAiTextField[] =>
+const readMarks = (value: unknown): TAiSuggestField[] =>
   Array.isArray(value)
-    ? value.filter((field) => isOneOf(AI_TEXT_FIELDS, field))
+    ? value.filter((field) => isOneOf(AI_SUGGEST_FIELDS, field))
     : [];
 
 export const useAiTextFields = () => {
@@ -63,9 +64,9 @@ export const useAiTextFields = () => {
       [AI_ASSIST_FIELD.SOCIAL_DESCRIPTION]: toTextFieldState(socialDescription),
     } satisfies Record<TAiTextField, TMaybeUndefined<TAiTextFieldState>>,
     marked: readMarks(storedMarks),
-    setMarked: (fields: readonly TAiTextField[]) => {
+    setMarked: (fields: readonly TAiSuggestField[]) => {
       const kept = Array.isArray(storedMarks)
-        ? storedMarks.filter((field) => !isOneOf(AI_TEXT_FIELDS, field))
+        ? storedMarks.filter((field) => !isOneOf(AI_SUGGEST_FIELDS, field))
         : [];
       const next = [...kept, ...fields];
       marks?.setValue(hasLength(next) ? next : undefined);

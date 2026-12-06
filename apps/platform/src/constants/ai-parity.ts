@@ -20,6 +20,10 @@ export const AI_FIELD_BOARD_PARITY_NAME = {
   INTRODUCTION_SUGGEST: 'introduction-suggest',
   INTRODUCTION_FIELD: 'introduction-field',
   SUMMARY_COUNT: 'summary-count',
+  SUGGESTED_TOPIC: 'suggested-topic',
+  SUGGESTED_TAGS: 'suggested-tags',
+  SUGGESTED_TAG_CHIP: 'suggested-tag-chip',
+  NO_TAG_FITS: 'no-tag-fits',
 } as const;
 
 export const AI_PHONE_BOARD_PARITY_NAME = {
