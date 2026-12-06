@@ -430,7 +430,7 @@ describe(publishWithSectionsAction, () => {
       });
       contentDocuments.replaceContentDocumentAtRevision.mockResolvedValue(true);
       contentDocuments.saveContentDocumentDraft.mockResolvedValue(
-        okResult({ revision: MOCK_CONTENT_REVISION + 2 }),
+        okResult({ revision: MOCK_CONTENT_REVISION + 1 }),
       );
       vi.mocked(queries.tenants.getTenantLocales).mockResolvedValue({
         defaultLocale: LOCALE_ISO_CODES.EN,
@@ -441,19 +441,19 @@ describe(publishWithSectionsAction, () => {
 
     const expectRenamed = () => {
       expect(
-        contentDocuments.replaceContentDocumentAtRevision,
-      ).toHaveBeenCalledExactlyOnceWith(
-        MOCK_TENANT_ID,
-        renamedTemplate,
-        MOCK_CONTENT_REVISION,
-      );
-      expect(
         contentDocuments.saveContentDocumentDraft,
       ).toHaveBeenCalledExactlyOnceWith(
         MOCK_TENANT_ID,
         renamedTemplate,
-        MOCK_CONTENT_REVISION + 1,
+        MOCK_CONTENT_REVISION,
         MOCK_CONTEXT.membership.userId,
+      );
+      expect(
+        contentDocuments.replaceContentDocumentAtRevision,
+      ).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        renamedTemplate,
+        MOCK_CONTENT_REVISION + 1,
       );
     };
     const expectNotRenamed = () => {
@@ -482,6 +482,17 @@ describe(publishWithSectionsAction, () => {
 
       await publish();
 
+      expectNotRenamed();
+    });
+
+    it('still reports the publish when renaming the template fails', async () => {
+      vi.mocked(queries.tenants.getTenantLocales).mockRejectedValue(
+        new Error(),
+      );
+
+      await expect(publish()).resolves.toMatchObject({
+        outcome: ACTION_OUTCOME.SUCCESS,
+      });
       expectNotRenamed();
     });
 

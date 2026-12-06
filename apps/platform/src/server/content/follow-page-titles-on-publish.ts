@@ -24,7 +24,7 @@ type TPublishedPage = {
   after: TContentDocument;
 };
 
-export const followPageTitlesOnPublish = async (
+const followPageTitles = async (
   tenantId: string,
   userId: string,
   documents: readonly TPublishedPage[],
@@ -71,4 +71,19 @@ export const followPageTitlesOnPublish = async (
       }
     }),
   );
+};
+
+export const followPageTitlesOnPublish = async (
+  tenantId: string,
+  userId: string,
+  documents: readonly TPublishedPage[],
+): Promise<void> => {
+  try {
+    await followPageTitles(tenantId, userId, documents);
+  } catch (error) {
+    logger.error(CONTENT_DOCUMENT_LOG.TEMPLATE_RENAME_FAILED, {
+      tenantId,
+      ...toLoggableError(error),
+    });
+  }
 };

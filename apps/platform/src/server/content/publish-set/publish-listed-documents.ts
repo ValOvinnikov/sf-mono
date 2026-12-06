@@ -2,7 +2,7 @@ import 'server-only';
 
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { changedElsewhereValues } from '@platform/server/content/changed-elsewhere-values';
-import { followPageTitlesOnPublish } from '@platform/server/content/follow-page-title-on-publish';
+import { followPageTitlesOnPublish } from '@platform/server/content/follow-page-titles-on-publish';
 import { publishWithRedirects } from '@platform/server/content/landing-redirects/publish-with-redirects';
 import type { TPublishRedirectFailure } from '@platform/server/content/publish-content-result';
 import { recordContentPublished } from '@platform/server/content/record-content-audit-event';

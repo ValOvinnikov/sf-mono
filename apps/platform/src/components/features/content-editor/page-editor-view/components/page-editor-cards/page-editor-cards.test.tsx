@@ -549,19 +549,20 @@ describe(`<${PageEditorCards.name}/>`, () => {
 
     const expectNoTemplateSave = async () => {
       await waitFor(() => expect(savePage).toHaveBeenCalled());
-      await act(
-        () =>
-          new Promise((resolve) =>
-            setTimeout(resolve, CONTENT_DRAFT_SAVE_DELAY_MS),
-          ),
-      );
+      await act(() => vi.advanceTimersByTimeAsync(CONTENT_DRAFT_SAVE_DELAY_MS));
       expect(saveInPlace).not.toHaveBeenCalled();
     };
 
     beforeEach(() => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
       loadDocument.mockImplementation(async (id) =>
         loadedDocument(id, templateNameCopy('untitled')),
       );
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
     });
 
     it('names the template after the page’s title when only this page uses it', async () => {

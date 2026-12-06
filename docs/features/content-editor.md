@@ -541,11 +541,16 @@ order; nothing reorders in a flat result.
   changes the page's title (`use-follow-page-title.ts`, through the
   template's own in-place draft). Publishing the page renames it too,
   whoever publishes, an editor included: `followPageTitlesOnPublish`
-  (`follow-page-title-on-publish.ts`, run by every page publish) sets the
+  (`follow-page-titles-on-publish.ts`, run by every page publish) sets the
   template's name from the page's title in its draft and published copy
   while no other page uses it and it still carries the name made from the
   page's previously published title. Once the page has a published copy,
-  only the template that copy references is renamed. A new page of
+  only the template that copy references is renamed. A page created with a
+  title ("Add a sub-page") and retitled before its first publish keeps its
+  template's name, unless an owner renames it in place. Neither rename
+  records an audit event or revalidates the site, by design: a template's
+  name shows only in the platform. The rename never fails the publish; a
+  failure logs `content.template_rename_failed`. A new page of
   another kind takes the template most of its kind's published pages use. A
   duplicate keeps the original's template and a translation takes the
   default language's. A post has no template. Deleting a page leaves its
