@@ -13,7 +13,9 @@ import { mockAiAssistsClaim } from '@web/testing/server/ai-assists/fixtures';
 import {
   MOCK_SUGGESTION_API_KEY,
   MOCK_SUGGESTION_TEXT_FIELDS,
+  mockAssetSuggestionRequest,
   mockShortText,
+  mockSuggestionImage,
   mockSuggestionRequest,
   mockSuggestionSource,
   mockTextLongerThan,
@@ -264,5 +266,68 @@ describe(suggestPostFields, () => {
       unfilled: [],
     });
     expectNoModelCall();
+  });
+
+  describe('for the alt text of an asset', () => {
+    const MOCK_ASSET_REQUEST = mockAssetSuggestionRequest();
+    const MOCK_ALT = mockShortText();
+
+    it('claims one assist and keeps it for the alt text it writes', async () => {
+      vi.mocked(readSuggestionSource).mockResolvedValue(
+        mockSuggestionSource({ image: mockSuggestionImage() }),
+      );
+      vi.mocked(writeFieldSuggestions).mockResolvedValue({
+        [AI_ASSIST_FIELD.IMAGE_ALT]: MOCK_ALT,
+      });
+
+      const result = await suggest(MOCK_ASSET_REQUEST);
+
+      expect(result).toEqual({
+        isSuggested: true,
+        suggestions: { [AI_ASSIST_FIELD.IMAGE_ALT]: MOCK_ALT },
+        unfilled: [],
+      });
+      expect(claimAiAssistsMock).toHaveBeenCalledWith(MOCK_TENANT_ID, 1);
+      expect(releaseAiAssistsMock).not.toHaveBeenCalled();
+    });
+
+    it('gives the assist back and answers 404 for an asset of another tenant', async () => {
+      vi.mocked(readSuggestionSource).mockResolvedValue(undefined);
+
+      const result = await suggest(MOCK_ASSET_REQUEST);
+
+      expect(result).toMatchObject({
+        isSuggested: false,
+        status: HTTP_STATUS.NOT_FOUND,
+      });
+      expect(releaseAiAssistsMock).toHaveBeenCalledWith(MOCK_CLAIM);
+      expectNoModelCall();
+    });
+
+    it('refuses with the mode off and takes no assist', async () => {
+      getAiAssistanceModeMock.mockResolvedValue(AI_ASSISTANCE_MODE.OFF);
+
+      const result = await suggest(MOCK_ASSET_REQUEST);
+
+      expect(result).toMatchObject({
+        isSuggested: false,
+        status: HTTP_STATUS.FORBIDDEN,
+      });
+      expect(claimAiAssistsMock).not.toHaveBeenCalled();
+      expectNoModelCall();
+    });
+
+    it('refuses with no assists left and reads nothing', async () => {
+      claimAiAssistsMock.mockResolvedValue(null);
+
+      const result = await suggest(MOCK_ASSET_REQUEST);
+
+      expect(result).toMatchObject({
+        isSuggested: false,
+        status: HTTP_STATUS.FORBIDDEN,
+      });
+      expect(readSuggestionSource).not.toHaveBeenCalled();
+      expectNoModelCall();
+    });
   });
 });

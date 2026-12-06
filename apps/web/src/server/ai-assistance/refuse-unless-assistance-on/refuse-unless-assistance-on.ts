@@ -12,7 +12,7 @@ export type TAssistanceRefusal = TSkimRefusal & { isAssistanceOff: boolean };
 
 export const refuseUnlessAssistanceOn = async (
   tenantId: string,
-  postId: string,
+  postId: TMaybeUndefined<string>,
 ): Promise<TMaybeUndefined<TAssistanceRefusal>> => {
   try {
     const mode = await queries.settingsFeatures.getAiAssistanceMode(tenantId);

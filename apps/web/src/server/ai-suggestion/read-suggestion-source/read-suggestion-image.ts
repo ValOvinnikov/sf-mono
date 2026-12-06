@@ -6,6 +6,7 @@ import {
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import { isStoredAssetFileUrl } from '@shinefold/db/queries/content-assets/stored-asset-file';
+import type { TContentAssetRow } from '@shinefold/db/schema/content-assets';
 import { isOneOf } from '@shinefold/utils/primitives';
 import { CLAUDE_IMAGE_MEDIA_TYPE } from '@web/constants/ai-suggestion';
 import type { TStorePost } from '@web/server/ai-assistance/store-post/store-post';
@@ -48,6 +49,14 @@ const findImage = (
   };
 };
 
+export const toSuggestionImage = (
+  { mediaType, url }: TContentAssetRow,
+  surroundingText: string,
+): TMaybeUndefined<TSuggestionImage> =>
+  isOneOf(CLAUDE_IMAGE_MEDIA_TYPES, mediaType) && isStoredAssetFileUrl(url)
+    ? { url, surroundingText }
+    : undefined;
+
 export const readSuggestionImage = async (
   tenantId: string,
   post: TStorePost,
@@ -60,13 +69,5 @@ export const readSuggestionImage = async (
   const [asset] = await queries.contentAssets.listContentAssetsByIds(tenantId, [
     assetId,
   ]);
-  if (
-    !asset ||
-    !isOneOf(CLAUDE_IMAGE_MEDIA_TYPES, asset.mediaType) ||
-    !isStoredAssetFileUrl(asset.url)
-  ) {
-    return undefined;
-  }
-
-  return { url: asset.url, surroundingText: found.surroundingText };
+  return asset && toSuggestionImage(asset, found.surroundingText);
 };

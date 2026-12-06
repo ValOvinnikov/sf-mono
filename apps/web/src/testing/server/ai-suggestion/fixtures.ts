@@ -29,6 +29,16 @@ export const mockSuggestionRequest = (
   ...overrides,
 });
 
+export const mockAssetSuggestionRequest = (
+  overrides: Partial<TSuggestionRequest> = {},
+): TSuggestionRequest =>
+  mockSuggestionRequest({
+    postId: undefined,
+    assetId: mockFaker.string.uuid(),
+    fields: [AI_ASSIST_FIELD.IMAGE_ALT],
+    ...overrides,
+  });
+
 export const mockSuggestionTerm = (): TSuggestionTerm => ({
   id: mockFaker.string.uuid(),
   title: mockFaker.lorem.word(),
