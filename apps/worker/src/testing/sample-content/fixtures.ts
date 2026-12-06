@@ -16,6 +16,7 @@ export function mockRevision(): string {
 
 export const MOCK_REVISION = mockRevision();
 export const MOCK_OWNER_DOCUMENT_ID = mockFaker.string.uuid();
+export const MOCK_SITE_NAME = mockFaker.company.name();
 
 export function mockReference(id: string) {
   return { _type: 'reference', _ref: id };
