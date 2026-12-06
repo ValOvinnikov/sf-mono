@@ -36,7 +36,7 @@ export const usePostAiFields = (
   } = summary;
   const { writing, failed, forget, request } =
     useAiSuggestRequest<TAiSuggestField>({
-      ask: (language, fields) => suggest(language, fields),
+      ask: suggest,
       answeredOf: (suggestions, fields) =>
         fields.filter((field) => !isUndefined(suggestions[field])),
       onAllowanceChanged: () => void reload(),

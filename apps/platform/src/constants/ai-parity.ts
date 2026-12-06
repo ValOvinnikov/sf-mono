@@ -62,3 +62,5 @@ export const AI_PUBLISH_BOARD_PARITY_NAME = {
 } as const;
 
 export const AI_PUBLISH_BOARD_SETTING_ANCHOR = 'setting-card';
+
+export const AI_PUBLISH_BOARD_IMAGE_BLOCK_ANCHOR = 'image-block';

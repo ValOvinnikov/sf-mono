@@ -1,6 +1,7 @@
 'use client';
 
 import { ContentFieldAssistContext } from '@platform/components/features/content-editor/content-document-form';
+import { ImageAltAssistContext } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/image/image-alt-assist-context';
 import type { TPostSummaryControl } from '@platform/components/features/content-editor/post-editor-view/use-post-summary';
 import {
   AI_SUGGEST_FIELD_PATH,
@@ -41,11 +42,7 @@ export const PostAiAssistProvider = ({
 }: TPostAiAssistProviderProps) => {
   const t = useTranslations('postEditor.aiAssist');
   const ai = usePostAiFields(summary, suggest);
-  const imageAlts = useAiImageAlts({
-    suggest,
-    isAiOff: summary.current.isAiOff,
-    onAllowanceChanged: () => void summary.reload(),
-  });
+  const imageAlts = useAiImageAlts(suggest, () => void summary.reload());
   const idPrefix = useId();
 
   const findAssist = (path: TContentPath) => {
@@ -63,9 +60,13 @@ export const PostAiAssistProvider = ({
   const usedUpIdOf = (field: TAiSuggestField) => `${idPrefix}${field}`;
 
   return (
-    <PostAiAssistContext value={{ ai, imageAlts, plansHref, usedUpIdOf }}>
+    <PostAiAssistContext value={{ ai, plansHref, usedUpIdOf }}>
       <ContentFieldAssistContext value={findAssist}>
-        {children}
+        <ImageAltAssistContext
+          value={summary.current.isAiOff ? null : imageAlts}
+        >
+          {children}
+        </ImageAltAssistContext>
       </ContentFieldAssistContext>
     </PostAiAssistContext>
   );

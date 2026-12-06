@@ -16,6 +16,7 @@ type TAiAssistNotesProps = {
   hasFailed: boolean;
   canSuggest: boolean;
   usedUpId: string;
+  outcome?: string;
 };
 
 export const AiAssistNotes = ({
@@ -24,6 +25,7 @@ export const AiAssistNotes = ({
   hasFailed,
   canSuggest,
   usedUpId,
+  outcome = '',
 }: TAiAssistNotesProps) => {
   const t = useTranslations('postEditor.aiAssist');
   const format = useFormatter();
@@ -33,7 +35,7 @@ export const AiAssistNotes = ({
   return (
     <>
       <span role={ARIA_ROLE.STATUS} className={status()}>
-        {isWriting ? t('writingStatus', { field }) : ''}
+        {isWriting ? t('writingStatus', { field }) : outcome}
       </span>
       {hasFailed && (
         <span role={ARIA_ROLE.ALERT} className={failed()}>

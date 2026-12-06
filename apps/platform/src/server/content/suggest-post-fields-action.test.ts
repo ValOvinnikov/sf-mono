@@ -82,16 +82,22 @@ const suggest = (
   tenantId = MOCK_TENANT_ID,
   language: string = LOCALE_ISO_CODES.EN,
   fields: Parameters<typeof suggestPostFieldsAction>[3] = MOCK_FIELDS,
+  imageKey?: string,
 ) =>
-  suggestPostFieldsAction(tenantId, MOCK_CONTENT_DOCUMENT_ID, language, fields);
+  suggestPostFieldsAction(
+    tenantId,
+    MOCK_CONTENT_DOCUMENT_ID,
+    language,
+    fields,
+    imageKey,
+  );
 
 const suggestTerms = () =>
   suggest(MOCK_TENANT_ID, LOCALE_ISO_CODES.EN, MOCK_TERM_FIELDS);
 
 const suggestImageAlt = () =>
-  suggestPostFieldsAction(
+  suggest(
     MOCK_TENANT_ID,
-    MOCK_CONTENT_DOCUMENT_ID,
     LOCALE_ISO_CODES.EN,
     MOCK_IMAGE_ALT_FIELDS,
     MOCK_IMAGE_KEY,

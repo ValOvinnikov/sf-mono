@@ -42,13 +42,13 @@ The three 1280px boards are sheets of states, not whole screens. Each board's sh
 
 ### AiPublish
 
-| Cell (`data-parity-anchor`) | Element (`data-parity`)                                         | Ticket                   |
-| --------------------------- | --------------------------------------------------------------- | ------------------------ |
-| `setting-card`              | `mode-automatic`, `mode-on-request`, `mode-off`, `assist-count` | #8907                    |
-| `publish-dialog`            | `fill-list`, `fill-checkbox`, `fill-cost`                       | #8911                    |
-| `review`                    | `review-notice`, `review-button`, `keep-all-button`             | #8911                    |
-| `image-block`               | `image-alt-empty`, `image-alt-suggested`                        | #8910                    |
-| `media-alt`                 | `media-alt-rest`, `media-alt-suggested`                         | follow-up, not yet filed |
+| Cell (`data-parity-anchor`) | Element (`data-parity`)                                         | Ticket |
+| --------------------------- | --------------------------------------------------------------- | ------ |
+| `setting-card`              | `mode-automatic`, `mode-on-request`, `mode-off`, `assist-count` | #8907  |
+| `publish-dialog`            | `fill-list`, `fill-checkbox`, `fill-cost`                       | #8911  |
+| `review`                    | `review-notice`, `review-button`, `keep-all-button`             | #8911  |
+| `image-block`               | `image-alt-empty`, `image-alt-suggested`                        | #8910  |
+| `media-alt`                 | `media-alt-rest`, `media-alt-suggested`                         | #9051  |
 
 The `review` cell also draws the SEO card with marked fields; those fields are #8908's and carry no name here.
 

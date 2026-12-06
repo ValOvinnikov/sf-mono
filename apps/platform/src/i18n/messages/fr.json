@@ -7551,7 +7551,8 @@
       "suggestedLead": "Suggérées :",
       "addSuggestedTag": "Ajouter l’étiquette {title}",
       "noTagFits": "Aucune étiquette existante ne correspond à cet article.",
-      "decorativeImage": "Cette image semble décorative ; son texte alternatif reste donc vide."
+      "decorativeImage": "Cette image semble décorative ; son texte alternatif reste donc vide.",
+      "imageAltSuggested": "Texte alternatif suggéré : {alt}"
     }
   },
   "contentLanguage": {

@@ -66,7 +66,7 @@ export const RichTextBlockCard = ({
             <Preview
               member={node}
               isReadOnly={isReadOnly}
-              form={{ id: formId, isOpen, toggle: card.toggle }}
+              form={card}
               onChange={(next) => (next ? card.replace(next) : card.remove())}
               onUpdate={card.update}
             />

@@ -4,12 +4,10 @@ import type { TAiSuggestField } from '@platform/constants/post-editor';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { createContext, useContext } from 'react';
 
-import type { TAiImageAlts } from './use-ai-image-alts';
 import type { TPostAiFields } from './use-post-ai-fields';
 
 type TPostAiAssistContext = {
   ai: TPostAiFields;
-  imageAlts: TAiImageAlts;
   plansHref: TMaybeUndefined<string>;
   usedUpIdOf: (field: TAiSuggestField) => string;
 };
@@ -26,6 +24,3 @@ export const usePostAiAssist = (): TPostAiAssistContext => {
 
   return value;
 };
-
-export const useOptionalPostAiAssist =
-  (): TMaybeUndefined<TPostAiAssistContext> => useContext(PostAiAssistContext);

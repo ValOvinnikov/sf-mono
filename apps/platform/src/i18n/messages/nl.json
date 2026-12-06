@@ -7551,7 +7551,8 @@
       "suggestedLead": "Voorgesteld:",
       "addSuggestedTag": "Tag {title} toevoegen",
       "noTagFits": "Geen bestaande tag past bij dit bericht.",
-      "decorativeImage": "Deze afbeelding lijkt decoratief, dus de alternatieve tekst blijft leeg."
+      "decorativeImage": "Deze afbeelding lijkt decoratief, dus de alternatieve tekst blijft leeg.",
+      "imageAltSuggested": "Voorgestelde alternatieve tekst: {alt}"
     }
   },
   "contentLanguage": {

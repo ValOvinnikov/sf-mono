@@ -1,5 +1,9 @@
 import { faker } from '@faker-js/faker';
-import { RICH_TEXT_STYLE } from '@shinefold/config/constants';
+import { toReference } from '@platform/utils/reference-value/reference-value';
+import {
+  PORTABLE_TEXT_BLOCK_TYPE,
+  RICH_TEXT_STYLE,
+} from '@shinefold/config/constants';
 import type { TEmailTemplateBlock } from '@shinefold/db/schema/email-templates';
 import { isUndefined } from '@shinefold/utils/primitives';
 
@@ -52,3 +56,12 @@ export const mockBlockObject = (
   _key: faker.string.alphanumeric(8),
   ...fields,
 });
+
+export const mockBodyImage = (
+  assetId: string,
+  fields: Record<string, unknown> = {},
+) =>
+  mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE, {
+    asset: toReference(assetId),
+    ...fields,
+  });

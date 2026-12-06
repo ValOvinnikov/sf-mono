@@ -1,7 +1,10 @@
 import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
 import { PostAiAssistProvider } from '@platform/components/features/content-editor/post-ai-assist-provider';
 import { AI_IMAGE_ALT_CAPTION_TEST_ID } from '@platform/constants/ai-assistance';
-import { AI_PUBLISH_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-parity';
+import {
+  AI_PUBLISH_BOARD_IMAGE_BLOCK_ANCHOR,
+  AI_PUBLISH_BOARD_PARITY_NAME as NAME,
+} from '@platform/constants/ai-parity';
 import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
 import { PARITY_POSITION_PROPERTIES } from '@platform/constants/parity-properties';
 import { POST_FIELD } from '@platform/constants/post-editor';
@@ -14,10 +17,8 @@ import { mockMediaTile } from '@platform/testing/media/fixtures';
 import { mockFieldImagesResult } from '@platform/testing/media/picker-fixtures';
 import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen-matches-board';
 import { renderScreen } from '@platform/testing/parity/render-screen';
-import { mockBlockObject } from '@platform/testing/portable-text-editor/fixtures';
+import { mockBodyImage } from '@platform/testing/portable-text-editor/fixtures';
 import { IMAGE_ALT_FIELD } from '@platform/utils/image-field-value/image-field-value';
-import { toReference } from '@platform/utils/reference-value/reference-value';
-import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import { ALT_SUGGESTED_FIELD } from '@shinefold/config/content-model/fields';
 import { page } from 'vitest/browser';
 
@@ -26,7 +27,6 @@ vi.mock('@platform/server/content/media/get-field-images-action', () => ({
 }));
 
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.AI_PUBLISH];
-const IMAGE_BLOCK_CELL = 'image-block';
 const BOARD_FIGURE_WIDTH_PX = 529.81;
 const EDITOR_INSET_PX = 25;
 const CELL_WIDTH_PX = BOARD_FIGURE_WIDTH_PX + 2 * EDITOR_INSET_PX;
@@ -42,11 +42,8 @@ const MOCK_BOARD_TILE = mockMediaTile({ filename: 'plan-comparison.png' });
 const MOCK_BOARD_ALT = 'Three plans compared side by side in a table';
 const MOCK_DOCUMENT = mockPostDocument({
   [POST_FIELD.CONTENT]: [
-    mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE, {
-      asset: toReference(MOCK_BOARD_TILE.id),
-    }),
-    mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE, {
-      asset: toReference(MOCK_BOARD_TILE.id),
+    mockBodyImage(MOCK_BOARD_TILE.id),
+    mockBodyImage(MOCK_BOARD_TILE.id, {
       [IMAGE_ALT_FIELD]: MOCK_BOARD_ALT,
       [ALT_SUGGESTED_FIELD]: true,
     }),
@@ -63,7 +60,10 @@ describe(`<${PostAiAssistProvider.name}/> against the AiPublish board`, () => {
     );
     await renderScreen(
       inContentDocumentForm(
-        <AiBoardCell cell={IMAGE_BLOCK_CELL} width={CELL_WIDTH_PX}>
+        <AiBoardCell
+          cell={AI_PUBLISH_BOARD_IMAGE_BLOCK_ANCHOR}
+          width={CELL_WIDTH_PX}
+        >
           {() => <ContentField path={[POST_FIELD.CONTENT]} />}
         </AiBoardCell>,
         { document: MOCK_DOCUMENT },
@@ -75,8 +75,8 @@ describe(`<${PostAiAssistProvider.name}/> against the AiPublish board`, () => {
     );
     await expect.element(suggested!).toBeVisible();
     const anchor = {
-      name: IMAGE_BLOCK_CELL,
-      locator: page.getByTestId(IMAGE_BLOCK_CELL),
+      name: AI_PUBLISH_BOARD_IMAGE_BLOCK_ANCHOR,
+      locator: page.getByTestId(AI_PUBLISH_BOARD_IMAGE_BLOCK_ANCHOR),
     };
 
     await expectScreenMatchesBoard({

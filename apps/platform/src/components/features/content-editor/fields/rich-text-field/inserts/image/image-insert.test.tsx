@@ -11,13 +11,14 @@ import {
   MOCK_MEDIA_ALT_TEXT,
   mockMediaTile,
 } from '@platform/testing/media/fixtures';
+import { pickMediaTile } from '@platform/testing/media/pick-media-tile';
 import {
   mockFieldImagesResult,
   mockMediaTileWithAltText,
   mockPickerListing,
 } from '@platform/testing/media/picker-fixtures';
 import {
-  mockBlockObject,
+  mockBodyImage,
   mockTextBlock,
 } from '@platform/testing/portable-text-editor/fixtures';
 import { IMAGE_ALT_FIELD } from '@platform/utils/image-field-value/image-field-value';
@@ -55,12 +56,6 @@ vi.mock('@platform/server/content/resolve-rich-text-links-action');
 vi.mock('@platform/server/content/media/get-field-images-action');
 vi.mock('@platform/server/content/media/list-media-action');
 
-const mockBodyImage = (fields: Record<string, unknown> = {}) =>
-  mockBlockObject(PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE, {
-    asset: toReference(MOCK_TILE.id),
-    ...fields,
-  });
-
 const answerImages = (images = [MOCK_TILE, MOCK_OTHER_TILE]) =>
   vi
     .mocked(getFieldImagesAction)
@@ -72,16 +67,6 @@ const storedImageOf = (document: TMaybeUndefined<TContentDocument>) =>
   readMembers(readObject(document)[POST_FIELD.CONTENT])
     .map(readObject)
     .find(({ _type }) => _type === PORTABLE_TEXT_BLOCK_TYPE.BODY_IMAGE);
-
-const pickTile = async (filename: string) => {
-  const picker = await screen.findByRole('dialog', { name: tPicker('title') });
-  const tile = await within(picker).findByRole('radio', { name: filename });
-  await userEvent.click(tile);
-  const confirm = within(picker).getByRole('button', {
-    name: tPicker('choose'),
-  });
-  await userEvent.click(confirm);
-};
 
 const openImageMenuItem = async () => {
   const paragraph = await screen.findByText(MOCK_PARAGRAPH);
@@ -127,7 +112,7 @@ describe('the image insert', () => {
         let alt: HTMLElement;
 
         beforeEach(async () => {
-          await pickTile(MOCK_TILE.filename);
+          await pickMediaTile(userEvent, MOCK_TILE.filename);
           alt = await screen.findByRole('textbox', {
             name: fieldsCopy.alt.label,
           });
@@ -176,7 +161,7 @@ describe('the image insert', () => {
     beforeEach(async () => {
       content = [
         mockTextBlock({ text: MOCK_PARAGRAPH }),
-        mockBodyImage({
+        mockBodyImage(MOCK_TILE.id, {
           [IMAGE_ALT_FIELD]: MOCK_ALT,
           [IMAGE_LAYOUT_FIELD]: IMAGE_LAYOUT.FLOAT_LEFT,
         }),
@@ -234,7 +219,7 @@ describe('the image insert', () => {
           name: tField('replaceNamed', FIELD),
         });
         await userEvent.click(replace);
-        await pickTile(MOCK_OTHER_TILE.filename);
+        await pickMediaTile(userEvent, MOCK_OTHER_TILE.filename);
 
         await waitFor(() => {
           expect(storedImageOf(onDocument.mock.lastCall?.[0])).toMatchObject({
@@ -248,7 +233,7 @@ describe('the image insert', () => {
   });
 
   it('opens on Fix with the message under Alt text for an image without one', async () => {
-    renderPostContent([mockBodyImage()]);
+    renderPostContent([mockBodyImage(MOCK_TILE.id)]);
     const summary = await screen.findByText(
       tInsert(IMAGE_INSERT_COPY_KEY.NO_ALT_TEXT),
     );
@@ -267,7 +252,7 @@ describe('the image insert', () => {
     answerImages([]);
     renderPostContent([
       mockTextBlock({ text: MOCK_PARAGRAPH }),
-      mockBodyImage(),
+      mockBodyImage(MOCK_TILE.id),
     ]);
     const note = await screen.findByText(tField('deleted'));
     const remove = screen.getByRole('button', {

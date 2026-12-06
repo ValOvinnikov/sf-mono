@@ -7551,7 +7551,8 @@
       "suggestedLead": "Suggested:",
       "addSuggestedTag": "Add the tag {title}",
       "noTagFits": "No existing tag fits this post.",
-      "decorativeImage": "This image looks decorative, so its alt text stays empty."
+      "decorativeImage": "This image looks decorative, so its alt text stays empty.",
+      "imageAltSuggested": "Suggested alt text: {alt}"
     }
   },
   "contentLanguage": {

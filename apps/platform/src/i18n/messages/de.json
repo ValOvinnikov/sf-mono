@@ -7551,7 +7551,8 @@
       "suggestedLead": "Vorgeschlagen:",
       "addSuggestedTag": "Schlagwort {title} hinzufügen",
       "noTagFits": "Kein vorhandenes Schlagwort passt zu diesem Beitrag.",
-      "decorativeImage": "Dieses Bild wirkt dekorativ, darum bleibt sein Alternativtext leer."
+      "decorativeImage": "Dieses Bild wirkt dekorativ, darum bleibt sein Alternativtext leer.",
+      "imageAltSuggested": "Vorgeschlagener Alternativtext: {alt}"
     }
   },
   "contentLanguage": {

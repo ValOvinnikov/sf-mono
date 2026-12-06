@@ -7551,7 +7551,8 @@
       "suggestedLead": "Sugeridas:",
       "addSuggestedTag": "Añadir la etiqueta {title}",
       "noTagFits": "Ninguna etiqueta existente encaja con esta entrada.",
-      "decorativeImage": "Esta imagen parece decorativa, así que su texto alternativo se queda vacío."
+      "decorativeImage": "Esta imagen parece decorativa, así que su texto alternativo se queda vacío.",
+      "imageAltSuggested": "Texto alternativo sugerido: {alt}"
     }
   },
   "contentLanguage": {
