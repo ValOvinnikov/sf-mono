@@ -619,6 +619,10 @@ the project board".
   approval for that push, open a PR other than as a draft, or mark one ready
   for review unasked. Once review passes, commit, push and open the draft PR
   without asking (`open-pull-request` § "Delivery gate sequence").
+- Push to `main`, delete a remote branch, or push with `--mirror`, `--all` or
+  `--prune` — an agent pushes only its own feature branch. The owner's admin
+  role bypasses `main`'s ruleset, so `pre-bash-branch-name-guard.sh` and
+  `gate-bypass-guard.js` are what refuse these.
 - Report a merged PR as deployed: automatic deployments are temporarily off,
   so dev lags `main` until someone dispatches a deploy, and a merged Sanity or
   Drizzle migration is not live there (`open-pull-request` § "Deployment").
