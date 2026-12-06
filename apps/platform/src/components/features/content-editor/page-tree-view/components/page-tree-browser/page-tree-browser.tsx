@@ -4,13 +4,13 @@ import { Tabs } from '@base-ui/react/tabs';
 import { toContentStatusFilter } from '@platform/components/features/content-editor/content-list-filter';
 import { PageCategories } from '@platform/components/features/content-editor/page-tree-view/components/page-categories/page-categories';
 import { PageTreeColumns } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-columns/page-tree-columns';
-import { PageTreeFooter } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-footer/page-tree-footer';
+import { PageTreeList } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-list/page-tree-list';
 import { PageTreeOpenContext } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-open/page-tree-open-context';
 import { usePageTreeOpen } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-open/use-page-tree-open';
-import { PageTreeRows } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-rows/page-tree-rows';
 import { PageTreeToolbar } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toolbar/page-tree-toolbar';
 import { pageTreeViewVariants } from '@platform/components/features/content-editor/page-tree-view/page-tree-view-variants';
 import { Card } from '@platform/components/shared/card';
+import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import { PAGE_TREE_GROUP } from '@platform/constants/page-tree';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
 import type { TPageTreeViewTarget } from '@platform/utils/page-tree/page-tree';
@@ -22,7 +22,6 @@ import {
   type TPageTreeBrowserInput,
   usePageTreeBrowser,
 } from './use-page-tree-browser';
-import { usePageTreeSummary } from './use-page-tree-summary';
 
 export type TPageTreeBrowserProps = Omit<TPageTreeBrowserInput, 'listPath'> & {
   target: TPageTreeViewTarget;
@@ -38,7 +37,6 @@ export const PageTreeBrowser = ({
   const { tree } = input;
   const browser = usePageTreeBrowser({ ...input, listPath: target.listPath });
   const open = usePageTreeOpen(target.tenantId);
-  const { summary, shownPage, totalPages } = usePageTreeSummary(tree, browser);
   const { group, search, status, sort, isFound } = browser;
   const classes = pageTreeBrowserVariants();
 
@@ -75,23 +73,16 @@ export const PageTreeBrowser = ({
         >
           <PageTreeColumns hasLanguages={target.hasLanguages} />
           <PageTreeOpenContext value={open}>
-            <PageTreeRows
-              target={target}
-              tree={tree}
-              browser={browser}
-              translationLanguage={input.translationLanguage}
-            />
+            <LiveRegionProvider>
+              <PageTreeList
+                target={target}
+                tree={tree}
+                browser={browser}
+                translationLanguage={input.translationLanguage}
+                trash={trash}
+              />
+            </LiveRegionProvider>
           </PageTreeOpenContext>
-          <PageTreeFooter
-            summary={summary}
-            trash={trash}
-            paging={{
-              page: shownPage,
-              totalPages,
-              onPageChange: browser.setPage,
-            }}
-            onClear={isFound ? browser.clear : undefined}
-          />
         </Card>
       </Tabs.Panel>
     </Tabs.Root>

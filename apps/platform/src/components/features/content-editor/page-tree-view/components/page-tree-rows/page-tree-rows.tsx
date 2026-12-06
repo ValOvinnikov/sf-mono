@@ -5,7 +5,7 @@ import { FixedPages } from '@platform/components/features/content-editor/page-tr
 import { FoundPages } from '@platform/components/features/content-editor/page-tree-view/components/found-pages/found-pages';
 import type { TPageTreeBrowser } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-browser/use-page-tree-browser';
 import { PageTreeEmpty } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-empty/page-tree-empty';
-import { LiveRegionProvider } from '@platform/components/shared/live-region';
+import type { TShownAddedPages } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-list/use-shown-added-pages';
 import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import { PAGE_TREE_GROUP } from '@platform/constants/page-tree';
 import type {
@@ -21,13 +21,15 @@ export type TPageTreeRowsProps = {
   target: TPageTreeViewTarget;
   tree: TPageTree;
   browser: TPageTreeBrowser;
+  added: TShownAddedPages;
   translationLanguage: TMaybeUndefined<TLocaleIsoCode>;
 };
 
 export const PageTreeRows = ({
   target,
   tree,
-  browser: { group, isFound, found, search, status, sort, page },
+  browser: { group, isFound, found, search, status },
+  added,
   translationLanguage,
 }: TPageTreeRowsProps) => {
   const t = useTranslations('pageTree');
@@ -58,14 +60,6 @@ export const PageTreeRows = ({
     case PAGE_TREE_GROUP.LEGAL:
       return <FixedPages rows={tree.legal} target={target} />;
     default:
-      return (
-        <LiveRegionProvider>
-          <AddedPages
-            forest={tree.added}
-            target={target}
-            shown={{ sort, page }}
-          />
-        </LiveRegionProvider>
-      );
+      return <AddedPages added={added} />;
   }
 };

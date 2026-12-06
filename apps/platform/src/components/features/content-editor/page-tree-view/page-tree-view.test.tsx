@@ -219,6 +219,20 @@ describe(`<${PageTreeView.name}/>`, () => {
         });
         expect(grip).not.toBeInTheDocument();
       });
+
+      it('counts a sub-page moved out to the top level in the footer', async () => {
+        const before = screen.getByText(
+          tList('showing', { from: 1, to: 1, count: 1 }),
+        );
+        expect(before).toBeVisible();
+
+        await user.keyboard(USER_EVENT_KEY.ARROW_LEFT);
+
+        const after = screen.getByText(
+          tList('showing', { from: 1, to: 2, count: 2 }),
+        );
+        expect(after).toBeVisible();
+      });
     });
 
     it('moves a sub-page under the one above with the right arrow', async () => {
