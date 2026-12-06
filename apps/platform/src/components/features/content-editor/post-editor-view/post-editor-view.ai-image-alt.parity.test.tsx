@@ -3,6 +3,7 @@ import { PostAiAssistProvider } from '@platform/components/features/content-edit
 import { AI_IMAGE_ALT_CAPTION_TEST_ID } from '@platform/constants/ai-assistance';
 import { AI_PUBLISH_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-parity';
 import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
+import { PARITY_POSITION_PROPERTIES } from '@platform/constants/parity-properties';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { getFieldImagesAction } from '@platform/server/content/media/get-field-images-action';
@@ -29,6 +30,14 @@ const IMAGE_BLOCK_CELL = 'image-block';
 const BOARD_FIGURE_WIDTH_PX = 529.81;
 const EDITOR_INSET_PX = 25;
 const CELL_WIDTH_PX = BOARD_FIGURE_WIDTH_PX + 2 * EDITOR_INSET_PX;
+const BLOCK_CARD_CHROME_THE_BOARD_OMITS = PARITY_POSITION_PROPERTIES;
+const INHERITED_FROM_THE_ARTICLE_BODY_THE_BOARD_SETS_NONE_ON_THE_CAPTION = [
+  'line-height',
+] as const;
+const CAPTION_SKIPPED = [
+  ...BLOCK_CARD_CHROME_THE_BOARD_OMITS,
+  ...INHERITED_FROM_THE_ARTICLE_BODY_THE_BOARD_SETS_NONE_ON_THE_CAPTION,
+];
 const MOCK_BOARD_TILE = mockMediaTile({ filename: 'plan-comparison.png' });
 const MOCK_BOARD_ALT = 'Three plans compared side by side in a table';
 const MOCK_DOCUMENT = mockPostDocument({
@@ -74,8 +83,18 @@ describe(`<${PostAiAssistProvider.name}/> against the AiPublish board`, () => {
       board: BOARD,
       device: PREVIEW_DEVICE.DESKTOP,
       elements: [
-        { name: NAME.IMAGE_ALT_EMPTY, locator: empty!, anchor },
-        { name: NAME.IMAGE_ALT_SUGGESTED, locator: suggested!, anchor },
+        {
+          name: NAME.IMAGE_ALT_EMPTY,
+          locator: empty!,
+          anchor,
+          skipped: CAPTION_SKIPPED,
+        },
+        {
+          name: NAME.IMAGE_ALT_SUGGESTED,
+          locator: suggested!,
+          anchor,
+          skipped: CAPTION_SKIPPED,
+        },
       ],
     });
   });
