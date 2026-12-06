@@ -7,25 +7,34 @@ import {
   AI_SUGGEST_PLACEMENT,
   type TAiSuggestPlacement,
 } from '@platform/constants/ai-assistance';
-import type { TAiSuggestField } from '@platform/constants/post-editor';
 import { SIZE } from '@shinefold/config';
+import type { TAiAssistField } from '@shinefold/config/constants';
 import { useTranslations } from 'next-intl';
 
 import { aiSuggestButtonVariants } from './ai-suggest-button-variants';
 
 type TAiSuggestButtonProps = {
-  field: TAiSuggestField;
+  field: TAiAssistField;
   placement: TAiSuggestPlacement;
+  isWriting: boolean;
+  hasSuggestion: boolean;
+  usedUpId: string;
+  onSuggest: () => void;
 };
 
 export const AiSuggestButton = ({
   field,
   placement,
+  isWriting,
+  hasSuggestion,
+  usedUpId,
+  onSuggest,
 }: TAiSuggestButtonProps) => {
   const t = useTranslations('postEditor.aiAssist');
-  const { ai, usedUpIdOf } = usePostAiAssist();
-  const isWriting = ai.isWriting(field);
-  const isAgain = ai.hasSuggestion(field) && !ai.isUsedUp;
+  const {
+    ai: { isUsedUp },
+  } = usePostAiAssist();
+  const isAgain = hasSuggestion && !isUsedUp;
   const isRow = placement === AI_SUGGEST_PLACEMENT.ROW;
 
   const label = () => {
@@ -45,10 +54,10 @@ export const AiSuggestButton = ({
       hasPendingSpark={true}
       pendingLabel={t('writing')}
       hasPendingStatus={false}
-      isAriaDisabled={ai.isUsedUp}
-      aria-describedby={ai.isUsedUp ? usedUpIdOf(field) : undefined}
+      isAriaDisabled={isUsedUp}
+      aria-describedby={isUsedUp ? usedUpId : undefined}
       aria-label={name}
-      onClick={() => void ai.suggest([field])}
+      onClick={onSuggest}
       className={aiSuggestButtonVariants({
         placement,
         isEndOfRow: isRow && isAgain,

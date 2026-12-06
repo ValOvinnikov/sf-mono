@@ -1,3 +1,4 @@
+import type { TBlockCard } from '@platform/components/features/content-editor/fields/rich-text-field/components/block-card/use-block-card';
 import type { TRegisteredIconName } from '@platform/components/shared/icon';
 import type { TLooseTranslator } from '@platform/utils/loose-translator/loose-translator';
 import type { PortableTextObject } from '@portabletext/editor';
@@ -17,7 +18,9 @@ export type TRichTextInsertChooserProps = {
 export type TRichTextInsertPreviewProps = {
   member: PortableTextObject;
   isReadOnly: boolean;
+  form: Pick<TBlockCard, 'formId' | 'isOpen' | 'toggle'>;
   onChange: (member: TMaybeUndefined<Record<string, unknown>>) => void;
+  onUpdate: (props: Record<string, unknown>) => void;
 };
 
 export type TRichTextInsert = {
@@ -34,6 +37,10 @@ export type TRichTextInsert = {
     member: PortableTextObject,
     t: TLooseTranslator,
   ) => TMaybeUndefined<string>;
+  toFieldUpdate?: (
+    fieldName: string,
+    value: unknown,
+  ) => Record<string, unknown>;
   Form?: ComponentType<TRichTextInsertFormProps>;
   Chooser?: ComponentType<TRichTextInsertChooserProps>;
   Preview?: ComponentType<TRichTextInsertPreviewProps>;

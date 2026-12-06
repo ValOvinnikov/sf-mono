@@ -36,12 +36,15 @@ export const usePostAiFields = (
     current: { isAiOff, isAiAutomatic, allowance },
     reload,
   } = summary;
-  const { writing, failed, forget, request } = useAiSuggestRequest({
-    suggest,
-    onSuggested: (suggestions: TAiSuggestions) =>
-      applyAiSuggestions(latest.current, suggestions),
-    onAllowanceChanged: () => void reload(),
-  });
+  const { writing, failed, forget, request } =
+    useAiSuggestRequest<TAiSuggestField>({
+      ask: suggest,
+      answeredOf: (suggestions, asked) =>
+        asked.filter((field) => Boolean(suggestions[field])),
+      onAllowanceChanged: () => void reload(),
+    });
+  const apply = (suggestions: TAiSuggestions) =>
+    applyAiSuggestions(latest.current, suggestions);
   const unmark = (field: TAiSuggestField) => {
     if (marked.includes(field)) {
       setMarked(marked.filter((each) => each !== field));
@@ -80,7 +83,7 @@ export const usePostAiFields = (
       (field) => isOffered(field) && isEmpty(field) && !writing.includes(field),
     ),
     fill: (fields: readonly TAiPublishFillField[]) =>
-      request(fields.slice(0, allowance.left)),
+      request(fields.slice(0, allowance.left), apply),
     isOffered,
     canSuggest,
     isMarked,
@@ -99,6 +102,7 @@ export const usePostAiFields = (
       const asked = requested.filter(canSuggest).slice(0, allowance.left);
       return request(
         asked.includes(TAGS) && isTopicAskable ? [...asked, TOPIC] : asked,
+        apply,
       );
     },
     keep: unmark,

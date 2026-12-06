@@ -7,6 +7,7 @@ export const AI_USED_UP_TEST_ID = 'ai-used-up';
 
 export const SEO_AI_FOOTER_TEST_ID = 'seo-ai-footer';
 
+export const AI_IMAGE_ALT_CAPTION_TEST_ID = 'ai-image-alt-caption';
 export const AI_PUBLISH_FILL_TEST_ID = 'ai-publish-fill';
 
 export const AI_REVIEW_NOTICE_TEST_ID = 'ai-review-notice';
@@ -31,6 +32,7 @@ export const AI_SUGGEST_LOG = {
 export const AI_SUGGEST_PLACEMENT = {
   HEADER: 'HEADER',
   ROW: 'ROW',
+  CAPTION: 'CAPTION',
 } as const;
 
 export type TAiSuggestPlacement = TValueOf<typeof AI_SUGGEST_PLACEMENT>;

@@ -5,7 +5,7 @@ import type { TAiSuggestField } from '@platform/constants/post-editor';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
 
 import { AiFieldFooter } from './components/ai-field-footer/ai-field-footer';
-import { AiSuggestButton } from './components/ai-suggest-button/ai-suggest-button';
+import { AiFieldSuggestButton } from './components/ai-field-suggest-button/ai-field-suggest-button';
 import { AiSuggestedBadge } from './components/ai-suggested-badge/ai-suggested-badge';
 import { AiSuggestedTags } from './components/ai-suggested-tags/ai-suggested-tags';
 import type { TPostAiFields } from './use-post-ai-fields';
@@ -32,7 +32,10 @@ export const toAiFieldAssist = ({
   return {
     badge: isSuggested && <AiSuggestedBadge />,
     actions: ai.canSuggest(field) && (
-      <AiSuggestButton field={field} placement={AI_SUGGEST_PLACEMENT.HEADER} />
+      <AiFieldSuggestButton
+        field={field}
+        placement={AI_SUGGEST_PLACEMENT.HEADER}
+      />
     ),
     footer: (
       <>

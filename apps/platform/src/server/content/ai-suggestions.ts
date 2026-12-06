@@ -8,6 +8,7 @@ export const aiSuggestionsSchema = z
     ...fromKeys(AI_TEXT_FIELDS, () => z.string().min(1)),
     [AI_ASSIST_FIELD.TOPIC]: z.string().min(1).nullable(),
     [AI_ASSIST_FIELD.TAGS]: z.array(z.string().min(1)),
+    [AI_ASSIST_FIELD.IMAGE_ALT]: z.string().min(1).nullable(),
   })
   .partial();
 

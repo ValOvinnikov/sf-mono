@@ -1,5 +1,6 @@
 'use client';
 
+import { ImageAltAssistContext } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/image/image-alt-assist-context';
 import { EditorImagesProvider } from '@platform/components/features/content-editor/media/editor-images-provider';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import type { TContentEditorDocument } from '@platform/server/content-editor/load-content-editor-document';
@@ -120,7 +121,9 @@ export const ContentDocumentFormProvider = ({
             tenantId={references.tenantId}
             initialDocument={initialDocument}
           >
-            <LiveRegionProvider>{children}</LiveRegionProvider>
+            <ImageAltAssistContext value={null}>
+              <LiveRegionProvider>{children}</LiveRegionProvider>
+            </ImageAltAssistContext>
           </EditorImagesProvider>
         </DraftSaveGroupContext>
       </ReturnedProblemsContext>

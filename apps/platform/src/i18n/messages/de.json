@@ -3521,7 +3521,11 @@
             "name": "Bild",
             "hint": "Aus Medien oder hochladen",
             "altText": "Alternativtext: {alt}",
-            "noAltText": "Kein Alternativtext"
+            "noAltText": "Kein Alternativtext",
+            "noAltTextYet": "Alternativtext: noch keiner",
+            "writeAltText": "Schreiben",
+            "writeAltTextLabel": "Alternativtext schreiben",
+            "editAltTextLabel": "Alternativtext bearbeiten"
           },
           "code": {
             "name": "Codeblock",
@@ -7539,10 +7543,10 @@
       "suggest": "Vorschlagen",
       "suggestAgain": "Erneut vorschlagen",
       "againShort": "Erneut",
-      "suggestLabel": "{field, select, INTRODUCTION {Einleitung vorschlagen} META_TITLE {Meta-Titel vorschlagen} META_DESCRIPTION {Meta-Beschreibung vorschlagen} SOCIAL_TITLE {Social-Media-Titel vorschlagen} SOCIAL_DESCRIPTION {Social-Media-Beschreibung vorschlagen} TAGS {Schlagwörter vorschlagen} other {}}",
-      "suggestAgainLabel": "Erneut vorschlagen: {field, select, INTRODUCTION {Einleitung} META_TITLE {Meta-Titel} META_DESCRIPTION {Meta-Beschreibung} SOCIAL_TITLE {Social-Media-Titel} SOCIAL_DESCRIPTION {Social-Media-Beschreibung} TAGS {Schlagwörter} other {}}",
+      "suggestLabel": "{field, select, INTRODUCTION {Einleitung vorschlagen} META_TITLE {Meta-Titel vorschlagen} META_DESCRIPTION {Meta-Beschreibung vorschlagen} SOCIAL_TITLE {Social-Media-Titel vorschlagen} SOCIAL_DESCRIPTION {Social-Media-Beschreibung vorschlagen} TAGS {Schlagwörter vorschlagen} IMAGE_ALT {Alternativtext vorschlagen} other {}}",
+      "suggestAgainLabel": "Erneut vorschlagen: {field, select, INTRODUCTION {Einleitung} META_TITLE {Meta-Titel} META_DESCRIPTION {Meta-Beschreibung} SOCIAL_TITLE {Social-Media-Titel} SOCIAL_DESCRIPTION {Social-Media-Beschreibung} TAGS {Schlagwörter} IMAGE_ALT {Alternativtext} other {}}",
       "writing": "Wird geschrieben…",
-      "writingStatus": "Vorschlag für {field, select, INTRODUCTION {Einleitung} META_TITLE {Meta-Titel} META_DESCRIPTION {Meta-Beschreibung} SOCIAL_TITLE {Social-Media-Titel} SOCIAL_DESCRIPTION {Social-Media-Beschreibung} TOPIC {Thema} TAGS {Schlagwörter} other {}} wird geschrieben",
+      "writingStatus": "Vorschlag für {field, select, INTRODUCTION {Einleitung} META_TITLE {Meta-Titel} META_DESCRIPTION {Meta-Beschreibung} SOCIAL_TITLE {Social-Media-Titel} SOCIAL_DESCRIPTION {Social-Media-Beschreibung} TOPIC {Thema} TAGS {Schlagwörter} IMAGE_ALT {Alternativtext} other {}} wird geschrieben",
       "suggested": "Vorgeschlagen",
       "keep": "Behalten",
       "clear": "Leeren",
@@ -7557,7 +7561,9 @@
       "suggestedTags": "Vorgeschlagene Schlagwörter",
       "suggestedLead": "Vorgeschlagen:",
       "addSuggestedTag": "Schlagwort {title} hinzufügen",
-      "noTagFits": "Kein vorhandenes Schlagwort passt zu diesem Beitrag."
+      "noTagFits": "Kein vorhandenes Schlagwort passt zu diesem Beitrag.",
+      "decorativeImage": "Dieses Bild wirkt dekorativ, darum bleibt sein Alternativtext leer.",
+      "imageAltSuggested": "Vorgeschlagener Alternativtext: {alt}"
     },
     "aiPublish": {
       "title": "„{title}“ veröffentlichen?",

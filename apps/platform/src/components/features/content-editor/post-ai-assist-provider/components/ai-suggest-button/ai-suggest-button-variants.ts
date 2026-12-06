@@ -7,6 +7,7 @@ export const aiSuggestButtonVariants = tv({
     placement: {
       [AI_SUGGEST_PLACEMENT.HEADER]: ['max-md:hidden'],
       [AI_SUGGEST_PLACEMENT.ROW]: ['md:hidden'],
+      [AI_SUGGEST_PLACEMENT.CAPTION]: [],
     },
     isEndOfRow: {
       true: ['ml-auto'],

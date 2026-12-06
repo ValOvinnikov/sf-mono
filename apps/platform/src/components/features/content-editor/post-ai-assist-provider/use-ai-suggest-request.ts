@@ -2,7 +2,6 @@
 
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
 import { AI_SUGGEST_REFUSAL } from '@platform/constants/ai-assistance';
-import type { TAiSuggestField } from '@platform/constants/post-editor';
 import type { TAiSuggestions } from '@platform/server/content/ai-suggestions';
 import type { TSuggestPostFields } from '@platform/server/content/suggest-post-fields-action';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
@@ -10,9 +9,9 @@ import { hasLength, isOneOf } from '@shinefold/utils/primitives';
 import { useState } from 'react';
 import { difference } from 'remeda';
 
-type TAiSuggestRequestOptions = {
-  suggest: TSuggestPostFields;
-  onSuggested: (suggestions: TAiSuggestions) => void;
+type TAiSuggestRequestOptions<TSlot extends string> = {
+  ask: (language: string, slots: TSlot[]) => ReturnType<TSuggestPostFields>;
+  answeredOf: (suggestions: TAiSuggestions, slots: TSlot[]) => TSlot[];
   onAllowanceChanged: () => void;
 };
 
@@ -21,51 +20,49 @@ const ALLOWANCE_REFUSALS = [
   AI_SUGGEST_REFUSAL.AI_OFF,
 ];
 
-export const useAiSuggestRequest = ({
-  suggest,
-  onSuggested,
+export const useAiSuggestRequest = <TSlot extends string>({
+  ask,
+  answeredOf,
   onAllowanceChanged,
-}: TAiSuggestRequestOptions) => {
+}: TAiSuggestRequestOptions<TSlot>) => {
   const { language, draftSave, rememberReferences } = useContentDocumentForm();
-  const [writing, setWriting] = useState<readonly TAiSuggestField[]>([]);
-  const [failed, setFailed] = useState<readonly TAiSuggestField[]>([]);
+  const [writing, setWriting] = useState<readonly TSlot[]>([]);
+  const [failed, setFailed] = useState<readonly TSlot[]>([]);
 
-  const settle = (
-    requested: readonly TAiSuggestField[],
-    filled: TAiSuggestField[],
-  ) => {
+  const settle = (requested: readonly TSlot[], answered: TSlot[]) => {
     setWriting((current) => difference(current, requested));
-    setFailed((current) => [...current, ...difference(requested, filled)]);
+    setFailed((current) => [...current, ...difference(requested, answered)]);
   };
 
   return {
     writing,
     failed,
-    forget: (field: TAiSuggestField) =>
+    forget: (slot: TSlot) =>
       setFailed((current) =>
-        current.includes(field)
-          ? current.filter((each) => each !== field)
+        current.includes(slot)
+          ? current.filter((each) => each !== slot)
           : current,
       ),
     request: async (
-      fields: readonly TAiSuggestField[],
-    ): Promise<TAiSuggestField[]> => {
-      const requested = difference(fields, writing);
+      slots: readonly TSlot[],
+      onSuggested: (suggestions: TAiSuggestions) => void,
+    ): Promise<TSlot[]> => {
+      const requested = difference(slots, writing);
       if (!hasLength(requested)) return [];
 
       setWriting((current) => [...current, ...requested]);
       setFailed((current) => difference(current, requested));
       await draftSave.saveNow();
-      const result = await suggest(language, requested).catch(() => undefined);
+      const result = await ask(language, requested).catch(() => undefined);
 
       if (result && isOutcomeSuccess(result)) {
         const { suggestions, terms } = result;
         rememberReferences(terms);
-        const filled = requested.filter((field) => Boolean(suggestions[field]));
-        settle(requested, filled);
+        const answered = answeredOf(suggestions, requested);
+        settle(requested, answered);
         onSuggested(suggestions);
         onAllowanceChanged();
-        return filled;
+        return answered;
       }
       if (
         result &&

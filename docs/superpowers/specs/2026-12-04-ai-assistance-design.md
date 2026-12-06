@@ -48,7 +48,7 @@ The three 1280px boards are sheets of states, not whole screens. Each board's sh
 | `publish-dialog`            | `fill-list`, `fill-checkbox`, `fill-cost`                       | #8911  |
 | `review`                    | `review-notice`, `review-button`, `keep-all-button`             | #8911  |
 | `image-block`               | `image-alt-empty`, `image-alt-suggested`                        | #8910  |
-| `media-alt`                 | `media-alt-rest`, `media-alt-suggested`                         | #8910  |
+| `media-alt`                 | `media-alt-rest`, `media-alt-suggested`                         | #9051  |
 
 The `review` cell also draws the SEO card with marked fields; those fields are #8908's and carry no name here.
 

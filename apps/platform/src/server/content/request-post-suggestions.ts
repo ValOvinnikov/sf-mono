@@ -6,7 +6,6 @@ import {
   AI_SUGGEST_REFUSAL,
   type TAiSuggestRefusal,
 } from '@platform/constants/ai-assistance';
-import type { TAiSuggestField } from '@platform/constants/post-editor';
 import { callPostWebRoute } from '@platform/server/web-request/call-post-web-route';
 import { countAssistsFor } from '@platform/utils/ai-assist-cost/ai-assist-cost';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
@@ -14,6 +13,7 @@ import type { TReferenceCandidate } from '@platform/utils/reference-candidate/re
 import {
   ACTION_OUTCOME,
   type TActionResult,
+  type TAiAssistField,
   type TLocaleIsoCode,
 } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -44,7 +44,8 @@ export type TSuggestPostFieldsResult =
 export type TPostSuggestionRequest = {
   postId: string;
   language: TLocaleIsoCode;
-  fields: TAiSuggestField[];
+  fields: TAiAssistField[];
+  imageKey?: string;
 };
 
 export const suggestRefusalOf = async (
@@ -66,7 +67,11 @@ export const requestPostSuggestions = (
   callPostWebRoute({
     path: AI_SUGGEST_PATH,
     context: { tenantId: tenant.id, postId: request.postId },
-    body: { language: request.language, fields: request.fields },
+    body: {
+      language: request.language,
+      fields: request.fields,
+      imageKey: request.imageKey,
+    },
     log: { skipped: AI_SUGGEST_LOG.SKIPPED, failed: AI_SUGGEST_LOG.FAILED },
     readSuccess: async (response) => {
       const parsed = suggestResponseSchema.safeParse(await response.json());
