@@ -3,12 +3,15 @@ import { AI_SUGGESTION_LOG } from '@web/constants/ai-suggestion';
 import { readPostOrRefusal } from '@web/server/ai-assistance/read-post-or-refusal/read-post-or-refusal';
 import { refuseUnlessAssistanceOn } from '@web/server/ai-assistance/refuse-unless-assistance-on/refuse-unless-assistance-on';
 import {
+  countAssistsToClaim,
+  countUnspentAssists,
+} from '@web/server/ai-suggestion/count-assists/count-assists';
+import {
   readSuggestionSource,
   type TSuggestionSource,
 } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-source';
 import type { TSuggestionRequest } from '@web/server/ai-suggestion/suggestion-request/suggestion-request';
 import {
-  countUnspentAssists,
   type TFieldSuggestions,
   toFieldSuggestions,
 } from '@web/server/ai-suggestion/to-field-suggestions/to-field-suggestions';
@@ -63,7 +66,11 @@ export const suggestPostFields = async (
   const modeRefusal = await refuseUnlessAssistanceOn(tenantId, postId);
   if (modeRefusal) return { isSuggested: false, ...modeRefusal };
 
-  const gate = await gateSkimWrite(postId, writeContext, fields.length);
+  const gate = await gateSkimWrite(
+    postId,
+    writeContext,
+    countAssistsToClaim(fields),
+  );
   if (!gate.isAllowed) return { isSuggested: false, ...gate.refusal };
   const { claim } = gate;
 

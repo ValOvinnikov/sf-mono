@@ -7,6 +7,7 @@ import {
 import type {
   Module_sectionPages,
   Page_landing,
+  Template_landing,
 } from '@shinefold/config/content-model/generated/content-types';
 
 import {
@@ -19,9 +20,9 @@ import type {
   TStarterModule,
   TStarterPage,
 } from './starter-document';
-import { STARTER_DOCUMENT_IDS } from './starter-document-ids';
+import type { TStarterTemplate } from './starter-document-shape';
 import { moduleSlot, moduleHeadingBlock, slug } from './starter-fields';
-import { pageFields } from './starter-pages';
+import { pageFields, starterTemplate } from './starter-pages';
 
 type TSectionCopy = TPageCopy & {
   heading: string;
@@ -40,7 +41,7 @@ export function buildSectionPages({
 }: {
   locale: TLocaleIsoCode;
   name: string;
-  ids: { page: string; list: string; childPrefix: string };
+  ids: { page: string; template: string; list: string; childPrefix: string };
   section: TSectionCopy;
   position: number;
   pages: readonly TContentPageCopy[];
@@ -55,12 +56,15 @@ export function buildSectionPages({
       headingBlock: moduleHeadingBlock(locale, section.listHeading),
     } satisfies TStarterModule<Module_sectionPages>,
     {
+      ...starterTemplate(ids.template, 'template_landing', `${name} Template`),
+      modules: [moduleSlot(ids.list, 'module_sectionPages')],
+    } satisfies TStarterTemplate<Template_landing>,
+    {
       _id: ids.page,
       _type: 'page_landing',
       orderRank: sectionPageOrderRank(position),
-      ...pageFields(locale, STARTER_DOCUMENT_IDS.LANDING_TEMPLATE, section),
+      ...pageFields(locale, ids.template, section),
       slug: slug(section.slug),
-      modules: [moduleSlot(ids.list, 'module_sectionPages')],
       ...(hasSectionNavigation && {
         sectionNavigation: true,
         sectionNavigationTitle: section.title,

@@ -1,12 +1,19 @@
-import { STARTER_DOCUMENT_IDS } from '@shinefold/config';
+import { buildStarterDocuments, STARTER_DOCUMENT_IDS } from '@shinefold/config';
 import {
   LOCALE_ISO_CODES,
   PORTABLE_TEXT_BLOCK_TYPE,
+  SITE_TYPE,
+  STARTER_DOCUMENT_ID_PREFIX,
 } from '@shinefold/config/constants';
-import { toDraftId } from '@shinefold/utils/sanity-document-id';
+import {
+  collectReferenceIds,
+  toDraftId,
+} from '@shinefold/utils/sanity-document-id';
+import { MOCK_NOW } from '@worker/testing/clock/frozen-clock';
 import {
   MOCK_OWNER_DOCUMENT_ID,
   MOCK_REVISION,
+  MOCK_SITE_NAME,
   mockKeyedReference,
   mockReference,
   mockSampleDocument,
@@ -24,6 +31,10 @@ function mockNavigationItem(linkId: string, fields = {}) {
     link: mockReference(linkId),
     ...fields,
   };
+}
+
+function isSample({ id }: { id: string }): boolean {
+  return id.startsWith(STARTER_DOCUMENT_ID_PREFIX);
 }
 
 function toRemoval(documentId: string) {
@@ -236,4 +247,39 @@ describe(planSampleContentRemoval, () => {
       keptReferenced: [],
     });
   });
+
+  it.each([
+    SITE_TYPE.BLOG,
+    SITE_TYPE.PORTFOLIO,
+    SITE_TYPE.DOCS,
+    SITE_TYPE.BUSINESS,
+  ])(
+    'removes each removed %s sample page with its own template',
+    (siteType) => {
+      const sampleDocuments = buildStarterDocuments({
+        siteType,
+        siteName: MOCK_SITE_NAME,
+        locale,
+        publishedAt: MOCK_NOW.toISOString(),
+      }).map(({ _id, ...fields }) => mockSampleDocument(_id, fields));
+
+      const { removals } = planSampleContentRemoval({
+        locale,
+        starterDocuments: sampleDocuments.filter(isSample),
+        editedIds: new Set(),
+        referrers: sampleDocuments.filter((document) => !isSample(document)),
+      });
+
+      const removedIds = new Set(removals.map(({ documentId }) => documentId));
+      const removedPageTemplateIds = sampleDocuments
+        .filter(({ id }) => removedIds.has(id))
+        .flatMap(({ copies }) =>
+          copies.flatMap(({ template }) => collectReferenceIds(template)),
+        );
+      expect(removedPageTemplateIds).not.toEqual([]);
+      expect(
+        removedPageTemplateIds.filter((id) => !removedIds.has(id)),
+      ).toEqual([]);
+    },
+  );
 });

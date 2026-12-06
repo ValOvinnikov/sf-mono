@@ -26,7 +26,6 @@ type TCachedDocumentType =
   | 'template_tagIndex'
   | 'template_topic'
   | 'template_tag'
-  | 'template_post'
   | 'person'
   | 'blog_topic'
   | 'blog_tag'
@@ -60,7 +59,6 @@ const REVALIDATE_TAGS = {
   template_tagIndex: ['page_tagIndex', 'template_tagIndex'],
   template_topic: ['page_topic', 'template_topic'],
   template_tag: ['page_tag', 'template_tag'],
-  template_post: ['page_post', 'template_post'],
   page_post: ['page_post', 'posts', 'author', 'topic', 'tag'],
   page_tag: ['page_tag'],
   page_topic: ['page_topic'],

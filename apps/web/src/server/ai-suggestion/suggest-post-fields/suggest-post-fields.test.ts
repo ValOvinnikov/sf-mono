@@ -54,6 +54,9 @@ const {
 
 const MOCK_REQUEST = mockSuggestionRequest();
 const MOCK_SOURCE = mockSuggestionSource();
+const MOCK_ORGANISE_REQUEST = mockSuggestionRequest({
+  fields: [AI_ASSIST_FIELD.TOPIC, AI_ASSIST_FIELD.TAGS],
+});
 const MOCK_WRITE_CONTEXT = mockTenantWriteContext();
 const MOCK_CLAIM = mockAiAssistsClaim(MOCK_SUGGESTION_TEXT_FIELDS.length);
 const MOCK_TEXTS = fromEntries(
@@ -130,11 +133,7 @@ describe(suggestPostFields, () => {
       [AI_ASSIST_FIELD.TAGS]: [],
     });
 
-    const result = await suggest(
-      mockSuggestionRequest({
-        fields: [AI_ASSIST_FIELD.TOPIC, AI_ASSIST_FIELD.TAGS],
-      }),
-    );
+    const result = await suggest(MOCK_ORGANISE_REQUEST);
 
     expect(result).toEqual({
       isSuggested: true,
@@ -146,7 +145,7 @@ describe(suggestPostFields, () => {
     });
     expect(releaseAiAssistsMock).toHaveBeenCalledWith({
       ...MOCK_CLAIM,
-      assists: 2,
+      assists: 1,
     });
   });
 
@@ -164,19 +163,30 @@ describe(suggestPostFields, () => {
     expectNoModelCall();
   });
 
-  it('makes no model call and takes no assists when too few are left', async () => {
-    claimAiAssistsMock.mockResolvedValue(null);
+  it.each([
+    {
+      case: 'text fields',
+      request: MOCK_REQUEST,
+      assists: MOCK_SUGGESTION_TEXT_FIELDS.length,
+    },
+    { case: 'a topic and tags', request: MOCK_ORGANISE_REQUEST, assists: 1 },
+  ])(
+    'makes no model call and takes no assists for $case when too few are left',
+    async ({ request, assists }) => {
+      claimAiAssistsMock.mockResolvedValue(null);
 
-    const result = await suggest();
+      const result = await suggest(request);
 
-    expect(result).toMatchObject({
-      isSuggested: false,
-      status: HTTP_STATUS.FORBIDDEN,
-    });
-    expect(readSuggestionSource).not.toHaveBeenCalled();
-    expect(releaseAiAssistsMock).not.toHaveBeenCalled();
-    expectNoModelCall();
-  });
+      expect(result).toMatchObject({
+        isSuggested: false,
+        status: HTTP_STATUS.FORBIDDEN,
+      });
+      expect(claimAiAssistsMock).toHaveBeenCalledWith(MOCK_TENANT_ID, assists);
+      expect(readSuggestionSource).not.toHaveBeenCalled();
+      expect(releaseAiAssistsMock).not.toHaveBeenCalled();
+      expectNoModelCall();
+    },
+  );
 
   it('gives every claimed assist back when the model call fails', async () => {
     vi.mocked(writeFieldSuggestions).mockRejectedValue(MOCK_ERROR);

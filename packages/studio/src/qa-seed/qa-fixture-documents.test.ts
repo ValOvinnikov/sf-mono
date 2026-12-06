@@ -8,6 +8,7 @@ import {
   getModulePack,
   MODULE_PACK,
   QA_FIXTURE,
+  TEMPLATE_TYPE_PREFIX,
   type TQaFixture,
 } from '@shinefold/config/constants';
 import { TRANSLATION_METADATA_TYPE } from '@shinefold/config/content-model';
@@ -25,7 +26,6 @@ vi.mock('@sanity/vision');
 faker.seed(8292);
 
 const MODULE_TYPE_PREFIX = 'module_';
-const PAGE_TYPE_PREFIX = 'page_';
 
 const buildFixture = (fixture: TQaFixture) =>
   buildQaFixtureDocuments({
@@ -76,12 +76,12 @@ describe(buildQaFixtureDocuments, () => {
     },
   );
 
-  it('seeds a Growth-only module on a page of the Free fixture', () => {
+  it('seeds a Growth-only module on a template of the Free fixture', () => {
     const dataset = buildFixture(QA_FIXTURE.FREE);
     const referencedIds = new Set(
       dataset
-        .filter(({ _type }) => _type.startsWith(PAGE_TYPE_PREFIX))
-        .flatMap((page) => collectReferenceIds(page)),
+        .filter(({ _type }) => _type.startsWith(TEMPLATE_TYPE_PREFIX))
+        .flatMap((template) => collectReferenceIds(template)),
     );
 
     expect(
@@ -92,13 +92,13 @@ describe(buildQaFixtureDocuments, () => {
     ).not.toEqual([]);
   });
 
-  it('seeds a newsletter signup on the home page of the Scratch fixture', () => {
+  it('seeds a newsletter signup on the home template of the Scratch fixture', () => {
     const dataset = buildFixture(QA_FIXTURE.SCRATCH);
-    const homePage = dataset.find(
-      ({ _id }) => _id === STARTER_DOCUMENT_IDS.HOME,
+    const homeTemplate = dataset.find(
+      ({ _id }) => _id === STARTER_DOCUMENT_IDS.HOME_TEMPLATE,
     );
     const referencedIds = new Set(
-      homePage ? collectReferenceIds(homePage) : [],
+      homeTemplate ? collectReferenceIds(homeTemplate) : [],
     );
 
     expect(

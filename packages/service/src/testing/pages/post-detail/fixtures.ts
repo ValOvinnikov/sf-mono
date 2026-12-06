@@ -21,7 +21,6 @@ export function mockRawPostDetail(
     seo: mockRawSeo(),
     author: mockRawAuthor(),
     tags: [mockRawTag()],
-    hero: null,
     modules: [],
     translations: [{ language: LOCALE_ISO_CODES.EN, slug: MOCK_POST_SLUG }],
     ...overrides,

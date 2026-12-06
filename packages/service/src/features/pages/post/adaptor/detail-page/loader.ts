@@ -22,14 +22,7 @@ export async function getPost(
     },
     tenant,
     ...isr(
-      [
-        'page_post',
-        'template_post',
-        'author',
-        'topic',
-        'tag',
-        ...LINK_TARGET_CACHE_TAGS,
-      ],
+      ['page_post', 'author', 'topic', 'tag', ...LINK_TARGET_CACHE_TAGS],
       tenant,
     ),
   });

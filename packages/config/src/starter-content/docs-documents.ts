@@ -50,6 +50,7 @@ export function buildDocsDocuments({
       name: 'Guides',
       ids: {
         page: ids.DOCS_GUIDES,
+        template: ids.DOCS_GUIDES_TEMPLATE,
         list: ids.DOCS_GUIDES_LIST,
         childPrefix: ids.DOCS_GUIDE_PREFIX,
       },
