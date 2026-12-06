@@ -1,38 +1,30 @@
 import { AI_SUGGEST_REFUSAL } from '@platform/constants/ai-assistance';
 import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
-import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { POST_FIELD, SEO_FIELD_NAME } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
-import { mockContentEditorDocument } from '@platform/testing/content-editor/editor-view-fixtures';
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
-import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import {
-  mockPostEditorActions,
-  mockPostEditorViewProps,
-} from '@platform/testing/content-editor/post-editor-view-fixtures';
+  mockFailingPostAiAssistSetup,
+  mockPostAiAssistSetup,
+} from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import {
   MOCK_SUMMARY_ALLOWANCE,
   mockPostSummaryRead,
   mockPostSummarySetup,
 } from '@platform/testing/content-editor/post-summary-fixtures';
-import {
-  act,
-  customRender,
-  screen,
-  waitFor,
-} from '@platform/testing/custom-render';
+import { renderPostEditorWithAi } from '@platform/testing/content-editor/render-post-editor-with-ai';
+import { act, screen, waitFor } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { MOCK_PLANS_HREF } from '@platform/testing/settings-features/fixtures';
 import { DAY_MONTH_LONG_UTC } from '@platform/utils/date-format-options/date-format-options';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
-import { ACTION_OUTCOME, LOCALE_ISO_CODES } from '@shinefold/config';
+import { LOCALE_ISO_CODES } from '@shinefold/config';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
 import { AI_SUGGESTED_FIELDS_FIELD } from '@shinefold/config/content-model/fields';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import { utcNextMonthStart } from '@shinefold/utils/date';
-import { toOutcome } from '@shinefold/utils/to-outcome';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PostEditorView } from './post-editor-view';
@@ -66,8 +58,6 @@ const MOCK_META_DESCRIPTION = aiFaker.lorem.sentence();
 const MOCK_TYPED = aiFaker.lorem.word();
 const MOCK_USED_UP = { ...MOCK_SUMMARY_ALLOWANCE, left: 0 };
 
-const renderView = customRender(PostEditorView, mockPostEditorViewProps());
-
 type TSetup = {
   aiAssist?: ReturnType<typeof mockPostAiAssistSetup>;
   summary?: ReturnType<typeof mockPostSummarySetup>;
@@ -79,26 +69,18 @@ const setup = ({
   aiAssist = mockPostAiAssistSetup({
     [AI_ASSIST_FIELD.INTRODUCTION]: MOCK_INTRODUCTION,
   }),
-  summary = mockPostSummarySetup(),
-  document = mockPostDocument(),
+  summary,
+  document,
   saveDraft = mockSaveContentDraft(),
-}: TSetup = {}) => {
-  renderView({
-    loaded: mockContentEditorDocument({
-      document,
-      status: CONTENT_DOCUMENT_STATUS.DRAFT,
-    }),
-    actions: mockPostEditorActions({ saveDraft }),
-    post: { ...mockPostEditorViewProps().post, summary, aiAssist },
-  });
-  return { aiAssist, summary, saveDraft };
-};
-
-const failingSetup = () => {
-  const aiAssist = mockPostAiAssistSetup();
-  aiAssist.suggest.mockResolvedValue(toOutcome(ACTION_OUTCOME.SERVER_ERROR));
-  return aiAssist;
-};
+}: TSetup = {}) => ({
+  ...renderPostEditorWithAi({
+    aiAssist,
+    summary,
+    document,
+    actions: { saveDraft },
+  }),
+  saveDraft,
+});
 
 const pressSuggest = async (user: UserEvent) => {
   const [suggest] = screen.getAllByRole('button', SUGGEST);
@@ -236,7 +218,7 @@ describe(`<${PostEditorView.name}/> AI assistance`, () => {
 
   describe('a suggestion that fails', () => {
     beforeEach(async () => {
-      setup({ aiAssist: failingSetup() });
+      setup({ aiAssist: mockFailingPostAiAssistSetup() });
       await pressSuggest(user);
     });
 

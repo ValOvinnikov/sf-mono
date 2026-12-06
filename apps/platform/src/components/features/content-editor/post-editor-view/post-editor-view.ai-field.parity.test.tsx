@@ -10,12 +10,15 @@ import { POST_PUBLICATION } from '@platform/constants/post-summary';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import type { TSuggestPostFields } from '@platform/server/content/suggest-post-fields-action';
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
-import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
+import { PostAiAssistCell } from '@platform/testing/content-editor/post-ai-assist-cell';
+import {
+  MOCK_BOARD_TOPIC,
+  mockPostAiAssistSetup,
+} from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import {
   MOCK_BOARD_ALLOWANCE,
   MOCK_BOARD_SUGGESTED_TAGS,
   MOCK_BOARD_TERM_REFERENCES,
-  MOCK_BOARD_TOPIC,
   mockBoardTaggedDocument,
   mockSuggestedSeoDocument,
   openFold,
@@ -40,7 +43,7 @@ import { page } from 'vitest/browser';
 import { SeoCard } from './components/seo-card/seo-card';
 import { SummaryCard } from './components/summary-card/summary-card';
 import { HeadingTextField } from './components/writing-card/components/heading-text-field/heading-text-field';
-import { type TPostSummaryControl, usePostSummary } from './use-post-summary';
+import type { TPostSummaryControl } from './use-post-summary';
 
 const CELL = {
   AT_REST: 'at-rest',
@@ -104,22 +107,13 @@ const metaDescriptionCard = () => (
 const AiCell = ({
   cell,
   width = BOARD_CELL_WIDTH_PX,
-  summary = mockPostSummarySetup(),
-  aiAssist = mockPostAiAssistSetup(),
   children = metaDescriptionCard,
-}: TCellProps) => {
-  const control = usePostSummary(summary, MOCK_DOCUMENT_ID);
-
-  return (
-    <div data-testid={cell} style={{ width }}>
-      <PostAiAssistProvider summary={control} setup={aiAssist}>
-        {children(control)}
-      </PostAiAssistProvider>
-    </div>
-  );
-};
-
-const MOCK_DOCUMENT_ID = mockPostDocument()._id;
+  ...setup
+}: TCellProps) => (
+  <div data-testid={cell} style={{ width }}>
+    <PostAiAssistCell {...setup}>{children}</PostAiAssistCell>
+  </div>
+);
 
 const renderCell = (
   props: TCellProps,

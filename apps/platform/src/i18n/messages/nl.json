@@ -3721,7 +3721,8 @@
       "unlinked": "Bij nieuwe berichten die je begint, wordt gevraagd wie je bent.",
       "changeFailed": "Dit kon niet worden gewijzigd. Probeer het opnieuw."
     },
-    "languageMissing": "{language} ontbreekt"
+    "languageMissing": "{language} ontbreekt",
+    "toReview": "Te bekijken"
   },
   "contentTrash": {
     "moreActions": "Meer acties",
@@ -7568,6 +7569,22 @@
       "suggestedLead": "Voorgesteld:",
       "addSuggestedTag": "Tag {title} toevoegen",
       "noTagFits": "Geen bestaande tag past bij dit bericht."
+    },
+    "aiPublish": {
+      "title": "“{title}” publiceren?",
+      "description": "{count, plural, one {# veld is leeg. AI vult het vanuit dit bericht in, en het gaat er samen mee live. Je kunt het daarna aanpassen.} other {# velden zijn leeg. AI vult ze vanuit dit bericht in, en ze gaan er samen mee live. Je kunt ze daarna aanpassen.}}",
+      "fieldName": "{field, select, INTRODUCTION {Introductie} META_TITLE {Metatitel} META_DESCRIPTION {Metabeschrijving} SOCIAL_TITLE {Titel voor sociale media} SOCIAL_DESCRIPTION {Beschrijving voor sociale media} TOPIC {Onderwerp} other {}}",
+      "cardName": "{field, select, INTRODUCTION {Artikel} TOPIC {Ordenen} other {SEO en delen op sociale media}}",
+      "fill": "{count, plural, one {Dit veld met AI invullen} other {Deze # velden met AI invullen}}",
+      "cost": "Gebruikt {count} van je {left, plural, one {# AI-hulp} other {# AI-hulpen}}.",
+      "cancel": "Annuleren",
+      "filling": "Invullen…",
+      "filled": "{count, plural, one {# veld is bij het publiceren ingevuld.} other {# velden zijn bij het publiceren ingevuld.}}",
+      "filledDetail": "{count, plural, one {Het staat live. Bekijk het als je even tijd hebt.} other {Ze staan live. Bekijk ze als je even tijd hebt.}}",
+      "unfilled": "{count, plural, one {{fields} is niet ingevuld. Je kunt het zelf schrijven.} other {{fields} zijn niet ingevuld. Je kunt ze zelf schrijven.}}",
+      "review": "Bekijken",
+      "keepAll": "Alles houden",
+      "reviewed": "Alle ingevulde velden zijn gecontroleerd."
     }
   },
   "contentLanguage": {

@@ -10330,6 +10330,54 @@
         "file": "apps/platform/src/constants/ai-parity.ts"
       }
     ],
+    "fill-list": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.FILL_LIST",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "fill-checkbox": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.FILL_CHECKBOX",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "fill-cost": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.FILL_COST",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "review-notice": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.REVIEW_NOTICE",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "review-button": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.REVIEW_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "keep-all-button": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.KEEP_ALL_BUTTON",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
     "aria-activedescendant": [
       {
         "ref": "ARIA_ATTRIBUTE.ACTIVEDESCENDANT",
@@ -12805,6 +12853,14 @@
     "TOPIC_ID": [
       {
         "ref": "CONTENT_LIST_VALUE.TOPIC_ID",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-type-values",
+        "file": "apps/platform/src/constants/content-type-values.ts"
+      }
+    ],
+    "AI_SUGGESTED_FIELDS": [
+      {
+        "ref": "CONTENT_LIST_VALUE.AI_SUGGESTED_FIELDS",
         "scope": "app:platform",
         "from": "@platform/constants/content-type-values",
         "file": "apps/platform/src/constants/content-type-values.ts"
