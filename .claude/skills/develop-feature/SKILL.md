@@ -132,6 +132,13 @@ issue and one list — never one step per message.** A failure from any tag
 is filed as a finding; the owner closes the issue once every step has
 passed.
 
+**The sweep runs on Sonnet at medium effort, in one browser tool.** Browser
+output is most of its cost, so it reads the page's accessibility tree to
+find its way and takes a screenshot only as a step's recorded evidence or
+for an `[eye]` page. It carries a one-line result per finished issue and
+drops the issue's page reads before the next. Judging a failure and writing
+the finding up is the local orchestrator's work, on Opus.
+
 ## 3. Implement — delegate each layer to its agent
 
 Hand each layer's work to its agent in dependency order, and skip any agent
