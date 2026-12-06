@@ -185,8 +185,8 @@ For any React component, `ui`, `web` and `platform-app` apply
 `react-component-practices` before their layer skill. `studio` may run
 typegen in its worktree to check its schema; the authoritative run is yours,
 in §5. `db`, `auth`, `platform-app`, `worker`, `insight` and `email` are not steps in
-the Sanity chain; when each is dispatched is in `CLAUDE.md` "Use the scoped
-agents". Each agent's model is set in its definition file — don't override it
+the Sanity chain; when each is dispatched is in "Use the scoped agents"
+below. Each agent's model is set in its definition file — don't override it
 unless the user asks or the ticket carries `model:opus`, which dispatches its
 implementing layer agent with `model: opus` (`write-ticket` § "`model:opus`").
 

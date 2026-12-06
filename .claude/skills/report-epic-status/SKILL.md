@@ -4,7 +4,8 @@ description: >-
   Use when reporting to the user — a routine status update, a PR on a tracked
   epic merging, or the user asking where an epic stands ("epic status", "where
   are we on #<n>?", "what's left"). Covers the message budget, what never goes
-  in a report, and the one-table epic status format.
+  in a report, how to ask the user a question, and the one-table epic status
+  format.
 ---
 
 # Report status to the user
@@ -36,6 +37,55 @@ lacks:**
 - **Bundling an unrelated ask into a status update.** A stray "also, should I
   delete this label?" buried under a report gets missed or derails the thread.
   Hold it, or ask it on its own.
+
+### Asking the user a question
+
+**When a decision genuinely needs the user, ask it as a question — not as a
+brief.** State the recommendation first, then the single fact that could change
+it, then the question:
+
+```
+I'd apply it to all five call sites — the other four are byte-identical and
+behaviour-preserving. Cost is four extra files on a prio:later ticket.
+All five, or home only?
+```
+
+This does not license withholding a real tension — surfacing one stays
+mandatory (`develop-feature` § "Mid-task decisions land in the ticket/spec
+before work continues"). It governs the _length_ of the surfacing, not whether
+it happens.
+
+**One question per message.** If two decisions are pending, ask the blocking
+one and hold the other until it is answered.
+
+**Every question carries an urgency glyph**, because a question and a status
+line look identical once they scroll past:
+
+- 🟥 **Blocking** — work has stopped; nothing proceeds until the user answers.
+- 🟧 **Needed soon** — work continues on a stated assumption that costs rework
+  if it turns out wrong.
+- ⬜ **Whenever** — a preference or a tidy-up; answering late costs nothing.
+
+Squares, not the status lanes' discs, so the two systems never blur at terminal
+size; red and orange are unused by the lanes. **🟥 means work actually stops.**
+If the work carried on regardless, the question was not blocking — label it 🟧
+and name the assumption.
+
+### An open question is carried, not dropped
+
+A question asked once and then buried under later messages lets work continue
+on an assumption the user never confirmed, with nothing on screen showing it is
+outstanding. So until it is answered:
+
+- **Restate it as the last line of every message**, in one line, with its
+  glyph — the last line is what sits directly above the user's input box.
+- **Never resolve it by picking the best option.** A reply that addresses
+  something else is not an answer; it stays open and stays carried.
+- **If work continued past it, say what was assumed** in that same
+  restatement, and whether the assumption is still cheap to reverse.
+- **Drop the carry line only when the user actually answers it**, or
+  explicitly waves it away — not on a topic change, a new instruction, or the
+  question becoming awkward to repeat.
 
 ### Reporting epic status
 

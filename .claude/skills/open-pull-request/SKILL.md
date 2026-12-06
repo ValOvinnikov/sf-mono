@@ -9,7 +9,8 @@ description: >-
 # Open a pull request (branch → work → PR)
 
 `develop-feature` says how to _build_ a change; this skill says how to _ship it
-for review_. `CLAUDE.md` "Delivery gate sequence" is the summary; the full sequence ("Delivery gate sequence" below) and the mechanics are here.
+for review_: the delivery gate sequence ("Delivery gate sequence" below) and
+its mechanics.
 
 `<n>` is always the **issue** number; `<pr>` is the PR number `gh pr create`
 printed. Issues and PRs share one counter, so the two are almost never equal.
