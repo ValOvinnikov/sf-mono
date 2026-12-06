@@ -244,7 +244,7 @@ step 3, and `test-writer` never touches it.
 **Open with `git fetch origin && git merge origin/main`** (or a rebase onto
 it) — a branch verified behind `main` proves nothing about what CI runs. A
 merge from `origin/main` after `verify-runner` or `reviewer` ran invalidates
-both: re-verify and re-review before the push ask.
+both: re-verify and re-review before the push.
 
 1. **Schema changed?** Run `pnpm typegen` yourself, inline — it writes
    `packages/config/src/sanity/generated/`, so `verify-runner`'s
@@ -349,15 +349,14 @@ SHA differs from your own `HEAD`**, or that names none, and re-dispatch.
 
 Follow `open-pull-request` exactly:
 
-- Gate 2: commit the reviewed work (no approval needed).
-- Gate 3: ask to push — its own explicit approval.
-- Gate 4: ask to open the PR — its own explicit approval. The completing PR's
-  body links the manual-test issue without a closing keyword.
+- Gates 2–4: commit the reviewed work, push it and open the PR as a draft —
+  none waits for the user. The completing PR's body links the manual-test
+  issue without a closing keyword.
 - Gate 5: `board-keeper` with `"after PR #<n>"`, synchronously. It sets Code
   Review and is also the "after PR" reconciliation, so don't dispatch it
   twice. Then the job label.
 - Gate 5a: `ci-watcher` in the background; diagnose and fix any failure it
-  reports. Every fix push needs a fresh Gate 3 approval.
+  reports. A fix is pushed once it passes review again.
 
 After the PR merges, dispatch `board-keeper` with `"after merge of #<n>"`
 (Gate 6; → `open-pull-request` "Board reconciliation").

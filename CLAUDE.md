@@ -560,7 +560,7 @@ A single cloud session — a Claude Code web/remote session (`board-keeper.md`'s
 preflight), with no parallel local jobs and no worktree/scratchpad tooling —
 replaces exactly three things in `open-pull-request` § "Delivery gate
 sequence"; everything else, including quality gates, conventional commits and
-the push/PR approval gates, still applies:
+opening the PR as a draft, still applies:
 
 - **Delegation is relaxed:** implement directly, following the checklist
   below; delivery-gate step 4's `reviewer` dispatch is replaced by the
@@ -609,15 +609,16 @@ the project board".
   human-gated stance as `sanity deploy` and production content migrations
   (`.claude/agents/db.md`'s "Migrations" section); local/dev applies are fine.
 - Run Neon MCP SQL or any branch-writing Neon tool (`run_sql`,
-  `run_sql_transaction`, resets, restores, migrations) anywhere but the
-  `development` branch, `br-curly-wildflower-za0la71g` in project
-  `muddy-morning-49047000`; every such call passes `branch_id` explicitly. A
-  call without one runs on the default branch `main` (`br-old-salad-zapbn0xi`),
-  which is production. Schema changes still go through Drizzle migrations,
-  never ad-hoc SQL; `neon-dev-branch-guard.sh` denies the rest.
-- Push or open a PR without explicit approval for that specific action —
-  broad instructions ("go ahead", "keep going") never grant it. (Committing
-  needs no approval — commit freely as work reaches a coherent state.)
+  `run_sql_transaction`, resets, restores, migrations) anywhere but the dev
+  database — project `ancient-surf-75872317`, branch `br-cool-credit-bjl0q2wc`
+  — and every such call passes both `project_id` and `branch_id` explicitly.
+  Production is the separate project `frosty-frog-92765016`, and a call missing
+  either id can land there. Schema changes still go through Drizzle
+  migrations, never ad-hoc SQL; `neon-dev-branch-guard.sh` denies the rest.
+- Push before review passes on the final diff, force-push without explicit
+  approval for that push, open a PR other than as a draft, or mark one ready
+  for review unasked. Once review passes, commit, push and open the draft PR
+  without asking (`open-pull-request` § "Delivery gate sequence").
 - Report a merged PR as deployed: automatic deployments are temporarily off,
   so dev lags `main` until someone dispatches a deploy, and a merged Sanity or
   Drizzle migration is not live there (`open-pull-request` § "Deployment").

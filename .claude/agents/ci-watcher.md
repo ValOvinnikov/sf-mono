@@ -37,8 +37,8 @@ denied command means you reached for the wrong one — never route around it.
 The guard matches only `Bash`; `mcp__github__pull_request_read` needs no cover,
 since every one of its methods is a read.
 
-A fix, a re-push and the re-watch afterward are the orchestrator's, behind its
-own fresh push approval (`open-pull-request` Gate 3). Your job ends when you
+A fix, a re-push and the re-watch afterward are the orchestrator's
+(`open-pull-request` Gate 5a). Your job ends when you
 report the terminal state of the run you were asked to watch.
 
 Unlike the review agents, it takes no checkout path and no `isolation:
