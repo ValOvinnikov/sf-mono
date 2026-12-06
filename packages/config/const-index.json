@@ -12368,6 +12368,14 @@
         "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
+    "content.template_rename_failed": [
+      {
+        "ref": "CONTENT_DOCUMENT_LOG.TEMPLATE_RENAME_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
     "TITLE": [
       {
         "ref": "CONTENT_LIST_COLUMN.TITLE",

@@ -23,6 +23,7 @@ import {
 import { mockContentListRow } from '@platform/testing/content-editor/list-fixtures';
 import {
   MOCK_LANDING_TEMPLATE_TYPE,
+  MOCK_PAGE_TITLE,
   mockReference,
 } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
@@ -45,6 +46,7 @@ import {
   mockPublishSetInput,
 } from '@platform/testing/content-editor/publish-set-fixtures';
 import { mockSectionSharedChangeRefusal } from '@platform/testing/content-editor/section-shared-change-fixtures';
+import { makeEnTranslator } from '@platform/testing/en-translator';
 import {
   mockArchivedMembershipContext,
   mockMembershipContext,
@@ -55,7 +57,11 @@ import {
 } from '@platform/testing/tenants/fixtures';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { logger } from '@platform/utils/logger/logger';
-import { ACTION_OUTCOME, AUDIT_ACTION } from '@shinefold/config';
+import {
+  ACTION_OUTCOME,
+  AUDIT_ACTION,
+  LOCALE_ISO_CODES,
+} from '@shinefold/config';
 import {
   MODULES_FIELD,
   TEMPLATE_FIELD,
@@ -64,7 +70,7 @@ import {
 } from '@shinefold/config/content-model';
 import { queries } from '@shinefold/db';
 import { CONTENT_WRITE_REFUSAL } from '@shinefold/db/constants';
-import { errorResult } from '@shinefold/utils';
+import { errorResult, okResult } from '@shinefold/utils';
 
 import { lookupProblems } from './publish-checks/lookup-problems';
 import { publishWithSectionsAction } from './publish-with-sections-action';
@@ -85,6 +91,7 @@ const MOCK_CONTEXT = mockMembershipContext(MOCK_TENANT);
 const MOCK_OTHER_PAGE = mockPageListRow();
 const MOCK_TRANSLATION_ID = mockContentDocumentTranslation().id;
 const MOCK_TEMPLATE_ID = mockPageId();
+const tName = makeEnTranslator('templateList.pageTemplateName');
 
 const { publishContentDocuments } = vi.mocked(queries.contentDocuments);
 
@@ -356,6 +363,87 @@ describe(publishWithSectionsAction, () => {
       [],
       expect.anything(),
     );
+  });
+
+  describe('when an editor publishes a titled page whose own template keeps its generated name', () => {
+    const page = {
+      ...MOCK_SECTION_PAGE,
+      [MODULES_FIELD]: [],
+      [TEMPLATE_FIELD]: mockReference(MOCK_TEMPLATE_ID),
+    };
+    const storedTemplate = mockStoredContentDocument({
+      document: {
+        ...MOCK_SECTION_TEMPLATE,
+        _id: MOCK_TEMPLATE_ID,
+        [TITLE_FIELD]: tName('untitled'),
+      },
+    });
+    const renamedTemplate = expect.objectContaining({
+      _id: MOCK_TEMPLATE_ID,
+      [TITLE_FIELD]: tName('named', { title: MOCK_PAGE_TITLE }),
+    });
+    const contentDocuments = vi.mocked(queries.contentDocuments);
+
+    beforeEach(() => {
+      vi.mocked(canTakeContentAction).mockImplementation(
+        (_viewer, type) => type !== MOCK_SECTION_TEMPLATE._type,
+      );
+      arrangePublishSetQueries({ root: page });
+      contentDocuments.getContentDocument.mockImplementation(
+        async (_tenantId, id) =>
+          id === MOCK_TEMPLATE_ID
+            ? storedTemplate
+            : mockStoredContentDocument({ document: page }),
+      );
+      contentDocuments.getContentDocumentDraft.mockResolvedValue(
+        storedTemplate,
+      );
+      contentDocuments.countTemplatePages.mockResolvedValue({
+        [MOCK_TEMPLATE_ID]: 1,
+      });
+      contentDocuments.replaceContentDocumentAtRevision.mockResolvedValue(true);
+      contentDocuments.saveContentDocumentDraft.mockResolvedValue(
+        okResult({ revision: MOCK_CONTENT_REVISION + 2 }),
+      );
+      vi.mocked(queries.tenants.getTenantLocales).mockResolvedValue({
+        defaultLocale: LOCALE_ISO_CODES.EN,
+        additionalLocales: [],
+        plan: MOCK_TENANT.plan,
+      });
+    });
+
+    it('names the template from the page’s title in its published and draft copy', async () => {
+      await publish();
+
+      expect(
+        contentDocuments.replaceContentDocumentAtRevision,
+      ).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        renamedTemplate,
+        MOCK_CONTENT_REVISION,
+      );
+      expect(
+        contentDocuments.saveContentDocumentDraft,
+      ).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        renamedTemplate,
+        MOCK_CONTENT_REVISION + 1,
+        MOCK_CONTEXT.membership.userId,
+      );
+    });
+
+    it('leaves the name of a template another page also uses', async () => {
+      contentDocuments.countTemplatePages.mockResolvedValue({
+        [MOCK_TEMPLATE_ID]: 2,
+      });
+
+      await publish();
+
+      expect(
+        contentDocuments.replaceContentDocumentAtRevision,
+      ).not.toHaveBeenCalled();
+      expect(contentDocuments.saveContentDocumentDraft).not.toHaveBeenCalled();
+    });
   });
 
   it('lists the other pages using the page’s template before publishing it', async () => {
