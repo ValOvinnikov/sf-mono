@@ -1,35 +1,28 @@
-import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { POST_FIELD, SEO_FIELD_NAME } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
 import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
-import { mockContentEditorDocument } from '@platform/testing/content-editor/editor-view-fixtures';
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
-import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import {
-  mockPostEditorActions,
-  mockPostEditorViewProps,
-} from '@platform/testing/content-editor/post-editor-view-fixtures';
+  MOCK_BOARD_TOPIC,
+  mockFailingPostAiAssistSetup,
+  mockPostAiAssistSetup,
+} from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import {
   MOCK_SUMMARY_ALLOWANCE,
   mockPostSummaryRead,
   mockPostSummarySetup,
 } from '@platform/testing/content-editor/post-summary-fixtures';
 import { mockPublishSetActions } from '@platform/testing/content-editor/publish-set-fixtures';
-import { mockReferenceCandidate } from '@platform/testing/content-editor/reference-fixtures';
-import {
-  customRender,
-  screen,
-  waitFor,
-  within,
-} from '@platform/testing/custom-render';
+import { renderPostEditorWithAi } from '@platform/testing/content-editor/render-post-editor-with-ai';
+import { screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { toReference } from '@platform/utils/reference-value/reference-value';
-import { ACTION_OUTCOME, LOCALE_ISO_CODES } from '@shinefold/config';
+import { LOCALE_ISO_CODES } from '@shinefold/config';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
 import { AI_SUGGESTED_FIELDS_FIELD } from '@shinefold/config/content-model/fields';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
-import { toOutcome } from '@shinefold/utils/to-outcome';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PostEditorView } from './post-editor-view';
@@ -46,20 +39,19 @@ const MOCK_META_TITLE = publishFaker.lorem.words(4);
 const MOCK_META_DESCRIPTION = publishFaker.lorem.sentence();
 const MOCK_SOCIAL_TITLE = publishFaker.lorem.words(3);
 const MOCK_SOCIAL_DESCRIPTION = publishFaker.lorem.sentence();
-const MOCK_TOPIC = mockReferenceCandidate({ type: 'blog_topic' });
-const EMPTY_FIELDS = [
+const MOCK_EMPTY_FIELDS = [
   AI_ASSIST_FIELD.META_DESCRIPTION,
   AI_ASSIST_FIELD.SOCIAL_TITLE,
   AI_ASSIST_FIELD.SOCIAL_DESCRIPTION,
   AI_ASSIST_FIELD.TOPIC,
 ];
-const SUGGESTIONS = {
+const MOCK_SUGGESTIONS = {
   [AI_ASSIST_FIELD.META_DESCRIPTION]: MOCK_META_DESCRIPTION,
   [AI_ASSIST_FIELD.SOCIAL_TITLE]: MOCK_SOCIAL_TITLE,
   [AI_ASSIST_FIELD.SOCIAL_DESCRIPTION]: MOCK_SOCIAL_DESCRIPTION,
-  [AI_ASSIST_FIELD.TOPIC]: MOCK_TOPIC.id,
+  [AI_ASSIST_FIELD.TOPIC]: MOCK_BOARD_TOPIC.id,
 };
-const FILL_BOX = { name: t('fill', { count: EMPTY_FIELDS.length }) };
+const FILL_BOX = { name: t('fill', { count: MOCK_EMPTY_FIELDS.length }) };
 const META_DESCRIPTION = {
   name: new RegExp(
     `^${messages.contentModel.seo.fields.metaDescription.label}`,
@@ -93,10 +85,8 @@ const mockFullyWrittenPost = () =>
         [SEO_FIELD_NAME.OG_DESCRIPTION]: MOCK_SOCIAL_DESCRIPTION,
       },
     },
-    [POST_FIELD.TOPIC]: toReference(MOCK_TOPIC.id),
+    [POST_FIELD.TOPIC]: toReference(MOCK_BOARD_TOPIC.id),
   });
-
-const renderView = customRender(PostEditorView, mockPostEditorViewProps());
 
 type TSetup = {
   isAutomatic?: boolean;
@@ -107,23 +97,17 @@ type TSetup = {
 const setup = ({
   isAutomatic = true,
   document = mockPartlyWrittenPost(),
-  aiAssist = mockPostAiAssistSetup(SUGGESTIONS, [MOCK_TOPIC]),
+  aiAssist = mockPostAiAssistSetup(MOCK_SUGGESTIONS, [MOCK_BOARD_TOPIC]),
 }: TSetup = {}) => {
   const saveDraft = mockSaveContentDraft();
   const publishSet = mockPublishSetActions();
-  renderView({
-    loaded: mockContentEditorDocument({
-      document,
-      status: CONTENT_DOCUMENT_STATUS.DRAFT,
-    }),
-    actions: mockPostEditorActions({ saveDraft, publishSet }),
-    post: {
-      ...mockPostEditorViewProps().post,
-      summary: mockPostSummarySetup(
-        mockPostSummaryRead({ isAiAutomatic: isAutomatic }),
-      ),
-      aiAssist,
-    },
+  renderPostEditorWithAi({
+    aiAssist,
+    document,
+    summary: mockPostSummarySetup(
+      mockPostSummaryRead({ isAiAutomatic: isAutomatic }),
+    ),
+    actions: { saveDraft, publishSet },
   });
   return { aiAssist, saveDraft, publishSet };
 };
@@ -147,6 +131,17 @@ const lastSavedDocument = (
   saveDraft: ReturnType<typeof mockSaveContentDraft>,
 ) => saveDraft.mock.lastCall?.[0].document;
 
+const documentSavedBeforePublish = (
+  saveDraft: ReturnType<typeof mockSaveContentDraft>,
+  publishSet: ReturnType<typeof mockPublishSetActions>,
+) => {
+  const [publishedAt = 0] = publishSet.publish.mock.invocationCallOrder;
+  const { calls, invocationCallOrder } = saveDraft.mock;
+  return calls.findLast(
+    (_, index) => invocationCallOrder[index]! < publishedAt,
+  )?.[0].document;
+};
+
 describe(`<${PostEditorView.name}/> filling empty fields at Publish`, () => {
   let user: UserEvent;
 
@@ -169,8 +164,8 @@ describe(`<${PostEditorView.name}/> filling empty fields at Publish`, () => {
       const rows = within(dialog).getAllByRole('listitem');
       const box = within(dialog).getByRole('checkbox', FILL_BOX);
 
-      expect(rows).toHaveLength(EMPTY_FIELDS.length);
-      EMPTY_FIELDS.forEach((field, index) =>
+      expect(rows).toHaveLength(MOCK_EMPTY_FIELDS.length);
+      MOCK_EMPTY_FIELDS.forEach((field, index) =>
         expect(rows[index]).toHaveTextContent(t('fieldName', { field })),
       );
       expect(box).toBeChecked();
@@ -180,7 +175,7 @@ describe(`<${PostEditorView.name}/> filling empty fields at Publish`, () => {
     it('says how many assists the fill uses', async () => {
       const cost = await screen.findByText(
         t('cost', {
-          count: EMPTY_FIELDS.length,
+          count: MOCK_EMPTY_FIELDS.length,
           left: MOCK_SUMMARY_ALLOWANCE.left,
         }),
       );
@@ -197,15 +192,16 @@ describe(`<${PostEditorView.name}/> filling empty fields at Publish`, () => {
       it('fills the four fields with one request and publishes them marked', () => {
         expect(aiAssist.suggest).toHaveBeenCalledExactlyOnceWith(
           expect.any(String),
-          EMPTY_FIELDS,
+          MOCK_EMPTY_FIELDS,
         );
-        expect(lastSavedDocument(saveDraft)).toEqual(
+        expect(documentSavedBeforePublish(saveDraft, publishSet)).toEqual(
           expect.objectContaining({
             [POST_FIELD.SEO]: expect.objectContaining({
               [SEO_FIELD_NAME.META_TITLE]: MOCK_META_TITLE,
               [SEO_FIELD_NAME.META_DESCRIPTION]: MOCK_META_DESCRIPTION,
             }),
-            [AI_SUGGESTED_FIELDS_FIELD]: expect.arrayContaining(EMPTY_FIELDS),
+            [AI_SUGGESTED_FIELDS_FIELD]:
+              expect.arrayContaining(MOCK_EMPTY_FIELDS),
           }),
         );
         expect(publishSet.publish).toHaveBeenCalledOnce();
@@ -223,7 +219,7 @@ describe(`<${PostEditorView.name}/> filling empty fields at Publish`, () => {
 
       it('says how many fields were filled once it published', () => {
         const notice = screen.getByText(
-          t('filled', { count: EMPTY_FIELDS.length }),
+          t('filled', { count: MOCK_EMPTY_FIELDS.length }),
         );
 
         expect(notice).toBeVisible();
@@ -235,14 +231,26 @@ describe(`<${PostEditorView.name}/> filling empty fields at Publish`, () => {
           await user.click(keepAll);
         });
 
-        it('removes every mark and the notice', async () => {
+        it('removes every mark and the notice', () => {
           const suggested = screen.queryAllByText(tAssist('suggested'));
           const notice = screen.queryByText(
-            t('filled', { count: EMPTY_FIELDS.length }),
+            t('filled', { count: MOCK_EMPTY_FIELDS.length }),
           );
 
           expect(suggested).toHaveLength(0);
           expect(notice).not.toBeInTheDocument();
+        });
+
+        it('moves focus to the first field it kept', async () => {
+          const description = screen.getByRole('textbox', META_DESCRIPTION);
+
+          await waitFor(() => expect(description).toHaveFocus());
+        });
+
+        it('announces that every filled field is reviewed', () => {
+          const announcement = screen.getByText(t('reviewed'));
+
+          expect(announcement).toHaveRole(ARIA_ROLE.STATUS);
         });
       });
 
@@ -254,10 +262,6 @@ describe(`<${PostEditorView.name}/> filling empty fields at Publish`, () => {
           await user.click(review);
           description = screen.getByRole('textbox', META_DESCRIPTION);
           await waitFor(() => expect(description).toHaveFocus());
-        });
-
-        it('opens the first marked field', () => {
-          expect(description).toHaveFocus();
         });
 
         it('moves to the next marked field after Keep', async () => {
@@ -299,15 +303,32 @@ describe(`<${PostEditorView.name}/> filling empty fields at Publish`, () => {
     });
   });
 
+  describe('with an earlier suggestion on the meta title, then Keep all', () => {
+    beforeEach(async () => {
+      setup({
+        document: mockPartlyWrittenPost({
+          [AI_SUGGESTED_FIELDS_FIELD]: [AI_ASSIST_FIELD.META_TITLE],
+        }),
+      });
+      await pressPublish(user);
+      await confirmInDialog(user);
+      await screen.findByText(PUBLISH.publishedToast);
+      const keepAll = screen.getByRole('button', KEEP_ALL);
+      await user.click(keepAll);
+    });
+
+    it('removes that mark too', () => {
+      const suggested = screen.queryAllByText(tAssist('suggested'));
+
+      expect(suggested).toHaveLength(0);
+    });
+  });
+
   describe('when filling fails', () => {
     let publishSet: ReturnType<typeof mockPublishSetActions>;
 
     beforeEach(async () => {
-      const aiAssist = mockPostAiAssistSetup();
-      aiAssist.suggest.mockResolvedValue(
-        toOutcome(ACTION_OUTCOME.SERVER_ERROR),
-      );
-      ({ publishSet } = setup({ aiAssist }));
+      ({ publishSet } = setup({ aiAssist: mockFailingPostAiAssistSetup() }));
       await pressPublish(user);
       await confirmInDialog(user);
       await screen.findByText(PUBLISH.publishedToast);
@@ -317,17 +338,18 @@ describe(`<${PostEditorView.name}/> filling empty fields at Publish`, () => {
       expect(publishSet.publish).toHaveBeenCalledOnce();
     });
 
-    it('says which fields were not filled', () => {
-      const notice = screen.getByText(
+    it('says and announces which fields were not filled', () => {
+      const [announcement, line] = screen.getAllByText(
         t('unfilled', {
-          count: EMPTY_FIELDS.length,
+          count: MOCK_EMPTY_FIELDS.length,
           fields: new Intl.ListFormat(LOCALE_ISO_CODES.EN).format(
-            EMPTY_FIELDS.map((field) => t('fieldName', { field })),
+            MOCK_EMPTY_FIELDS.map((field) => t('fieldName', { field })),
           ),
         }),
       );
 
-      expect(notice).toBeVisible();
+      expect(announcement).toHaveRole(ARIA_ROLE.STATUS);
+      expect(line).toBeVisible();
     });
   });
 

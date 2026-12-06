@@ -7555,14 +7555,15 @@
       "fieldName": "{field, select, INTRODUCTION {Introductie} META_TITLE {Metatitel} META_DESCRIPTION {Metabeschrijving} SOCIAL_TITLE {Titel voor sociale media} SOCIAL_DESCRIPTION {Beschrijving voor sociale media} TOPIC {Onderwerp} other {}}",
       "cardName": "{field, select, INTRODUCTION {Artikel} TOPIC {Ordenen} other {SEO en delen op sociale media}}",
       "fill": "{count, plural, one {Dit veld met AI invullen} other {Deze # velden met AI invullen}}",
-      "cost": "Gebruikt {count} van je {left} AI-hulpen.",
+      "cost": "Gebruikt {count} van je {left, plural, one {# AI-hulp} other {# AI-hulpen}}.",
       "cancel": "Annuleren",
       "filling": "Invullen…",
       "filled": "{count, plural, one {# veld is bij het publiceren ingevuld.} other {# velden zijn bij het publiceren ingevuld.}}",
       "filledDetail": "{count, plural, one {Het staat live. Bekijk het als je even tijd hebt.} other {Ze staan live. Bekijk ze als je even tijd hebt.}}",
       "unfilled": "{count, plural, one {{fields} is niet ingevuld. Je kunt het zelf schrijven.} other {{fields} zijn niet ingevuld. Je kunt ze zelf schrijven.}}",
       "review": "Bekijken",
-      "keepAll": "Alles houden"
+      "keepAll": "Alles houden",
+      "reviewed": "Alle ingevulde velden zijn gecontroleerd."
     }
   },
   "contentLanguage": {

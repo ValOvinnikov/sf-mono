@@ -25,6 +25,7 @@ export const usePublishPromptFlow = (
       actionLabel,
       onClose: () => setIsOpen(false),
       onPublish: () => {
+        if (!isOpen) return;
         setIsOpen(false);
         setQueuedCount((count) => count + 1);
       },

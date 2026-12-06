@@ -1,16 +1,20 @@
 import { useContentDocumentForm } from '@platform/components/features/content-editor/content-document-form';
+import { usePostAiAssist } from '@platform/components/features/content-editor/post-ai-assist-provider';
 import {
-  PostAiAssistProvider,
-  usePostAiAssist,
-} from '@platform/components/features/content-editor/post-ai-assist-provider';
+  AI_PUBLISH_FILL_TEST_ID,
+  AI_REVIEW_NOTICE_TEST_ID,
+} from '@platform/constants/ai-assistance';
 import { AI_PUBLISH_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-parity';
 import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
 import { POST_FIELD, SEO_FIELD_NAME } from '@platform/constants/post-editor';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import messages from '@platform/i18n/messages/en.json';
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
-import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
-import { MOCK_BOARD_ALLOWANCE } from '@platform/testing/content-editor/post-ai-board-fixtures';
+import { PostAiAssistCell } from '@platform/testing/content-editor/post-ai-assist-cell';
+import {
+  MOCK_BOARD_ALLOWANCE,
+  MOCK_BOARD_META_TITLE,
+} from '@platform/testing/content-editor/post-ai-board-fixtures';
 import {
   mockPostSummaryRead,
   mockPostSummarySetup,
@@ -22,20 +26,18 @@ import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
 import { AI_SUGGESTED_FIELDS_FIELD } from '@shinefold/config/content-model/fields';
-import type { ReactNode } from 'react';
+import type { IWithChildren } from '@shinefold/config/react';
 import { page } from 'vitest/browser';
 
 import { AiPublishDialog } from './components/ai-publish-dialog/ai-publish-dialog';
 import { AiReviewNotice } from './components/ai-review-notice/ai-review-notice';
-import { usePostSummary } from './use-post-summary';
 
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.AI_PUBLISH];
 const BOARD_REVIEW_CELL_WIDTH_PX = 620.2;
 const CELL = { PUBLISH_DIALOG: 'publish-dialog', REVIEW: 'review' } as const;
 const MOCK_BOARD_POST_TITLE = 'Pricing, explained';
-const MOCK_BOARD_META_TITLE = 'Pricing, explained | Northwind';
 const MOCK_BOARD_INTRODUCTION = 'What each plan includes, and when to move up.';
-const BOARD_FILLED = [
+const MOCK_BOARD_FILLED = [
   AI_ASSIST_FIELD.META_DESCRIPTION,
   AI_ASSIST_FIELD.SOCIAL_TITLE,
   AI_ASSIST_FIELD.SOCIAL_DESCRIPTION,
@@ -64,26 +66,21 @@ const mockFilledBoardPost = () =>
         [SEO_FIELD_NAME.OG_DESCRIPTION]: MOCK_BOARD_INTRODUCTION,
       },
     },
-    [AI_SUGGESTED_FIELDS_FIELD]: BOARD_FILLED,
+    [AI_SUGGESTED_FIELDS_FIELD]: MOCK_BOARD_FILLED,
   });
 
-const AiPublishCell = ({ children }: { children: ReactNode }) => {
-  const summary = usePostSummary(
-    mockPostSummarySetup(
+const AiPublishCell = ({ children }: IWithChildren) => (
+  <PostAiAssistCell
+    summary={mockPostSummarySetup(
       mockPostSummaryRead({
         isAiAutomatic: true,
         allowance: MOCK_BOARD_ALLOWANCE,
       }),
-    ),
-    mockPostDocument()._id,
-  );
-
-  return (
-    <PostAiAssistProvider summary={summary} setup={mockPostAiAssistSetup()}>
-      {children}
-    </PostAiAssistProvider>
-  );
-};
+    )}
+  >
+    {children}
+  </PostAiAssistCell>
+);
 
 const ShowReview = () => {
   const { publishReport } = usePostAiAssist();
@@ -94,7 +91,7 @@ const ShowReview = () => {
       type="button"
       onClick={() => {
         publishReport.hold({
-          filled: BOARD_FILLED,
+          filled: MOCK_BOARD_FILLED,
           unfilled: [],
         });
         markPublished();
@@ -133,19 +130,14 @@ describe(`<${AiPublishDialog.name}/> against the AiPublish board`, () => {
         { name: NAME.FILL_LIST, locator: page.getByRole('list'), anchor },
         {
           name: NAME.FILL_CHECKBOX,
-          locator: page.elementLocator(
-            page
-              .getByText(t('fill', { count: BOARD_FILLED.length }))
-              .element()
-              .closest('label')!,
-          ),
+          locator: page.getByTestId(AI_PUBLISH_FILL_TEST_ID),
           anchor,
         },
         {
           name: NAME.FILL_COST,
           locator: page.getByText(
             t('cost', {
-              count: BOARD_FILLED.length,
+              count: MOCK_BOARD_FILLED.length,
               left: MOCK_BOARD_ALLOWANCE.left,
             }),
           ),
@@ -183,7 +175,11 @@ describe(`<${AiReviewNotice.name}/> against the AiPublish board`, () => {
       board: BOARD,
       device: PREVIEW_DEVICE.DESKTOP,
       elements: [
-        { name: NAME.REVIEW_NOTICE, locator: page.getByRole('status'), anchor },
+        {
+          name: NAME.REVIEW_NOTICE,
+          locator: page.getByTestId(AI_REVIEW_NOTICE_TEST_ID),
+          anchor,
+        },
         {
           name: NAME.REVIEW_BUTTON,
           locator: page.getByRole('button', { name: t('review') }),

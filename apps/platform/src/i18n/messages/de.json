@@ -7555,14 +7555,15 @@
       "fieldName": "{field, select, INTRODUCTION {Einleitung} META_TITLE {Meta-Titel} META_DESCRIPTION {Meta-Beschreibung} SOCIAL_TITLE {Social-Media-Titel} SOCIAL_DESCRIPTION {Social-Media-Beschreibung} TOPIC {Thema} other {}}",
       "cardName": "{field, select, INTRODUCTION {Artikel} TOPIC {Ordnen} other {SEO und Teilen in sozialen Medien}}",
       "fill": "{count, plural, one {Dieses Feld mit KI füllen} other {Diese # Felder mit KI füllen}}",
-      "cost": "Verbraucht {count} deiner {left} KI-Hilfen.",
+      "cost": "Verbraucht {count} {left, plural, one {deiner # KI-Hilfe} other {deiner # KI-Hilfen}}.",
       "cancel": "Abbrechen",
       "filling": "Wird gefüllt …",
       "filled": "{count, plural, one {# Feld wurde beim Veröffentlichen gefüllt.} other {# Felder wurden beim Veröffentlichen gefüllt.}}",
       "filledDetail": "{count, plural, one {Es ist online. Prüfe es, wenn du Zeit hast.} other {Sie sind online. Prüfe sie, wenn du Zeit hast.}}",
       "unfilled": "{count, plural, one {{fields} wurde nicht gefüllt. Du kannst es selbst schreiben.} other {{fields} wurden nicht gefüllt. Du kannst sie selbst schreiben.}}",
       "review": "Prüfen",
-      "keepAll": "Alle behalten"
+      "keepAll": "Alle behalten",
+      "reviewed": "Alle ausgefüllten Felder sind geprüft."
     }
   },
   "contentLanguage": {

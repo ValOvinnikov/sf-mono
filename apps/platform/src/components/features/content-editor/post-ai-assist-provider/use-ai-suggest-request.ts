@@ -6,7 +6,7 @@ import type { TAiSuggestField } from '@platform/constants/post-editor';
 import type { TAiSuggestions } from '@platform/server/content/ai-suggestions';
 import type { TSuggestPostFields } from '@platform/server/content/suggest-post-fields-action';
 import { isOutcomeRefused, isOutcomeSuccess } from '@shinefold/config';
-import { hasLength, isOneOf, isUndefined } from '@shinefold/utils/primitives';
+import { hasLength, isOneOf } from '@shinefold/utils/primitives';
 import { useState } from 'react';
 import { difference } from 'remeda';
 
@@ -61,13 +61,11 @@ export const useAiSuggestRequest = ({
       if (result && isOutcomeSuccess(result)) {
         const { suggestions, terms } = result;
         rememberReferences(terms);
-        settle(
-          requested,
-          requested.filter((field) => !isUndefined(suggestions[field])),
-        );
+        const filled = requested.filter((field) => Boolean(suggestions[field]));
+        settle(requested, filled);
         onSuggested(suggestions);
         onAllowanceChanged();
-        return requested.filter((field) => Boolean(suggestions[field]));
+        return filled;
       }
       if (
         result &&

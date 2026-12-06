@@ -7555,14 +7555,15 @@
       "fieldName": "{field, select, INTRODUCTION {Introducción} META_TITLE {Metatítulo} META_DESCRIPTION {Metadescripción} SOCIAL_TITLE {Título para redes sociales} SOCIAL_DESCRIPTION {Descripción para redes sociales} TOPIC {Tema} other {}}",
       "cardName": "{field, select, INTRODUCTION {Artículo} TOPIC {Organizar} other {SEO y redes sociales}}",
       "fill": "{count, plural, one {Rellenar este campo con IA} other {Rellenar estos # campos con IA}}",
-      "cost": "Usa {count} de tus {left} ayudas de IA.",
+      "cost": "Usa {count} de {left, plural, one {tu # ayuda de IA} other {tus # ayudas de IA}}.",
       "cancel": "Cancelar",
       "filling": "Rellenando…",
       "filled": "{count, plural, one {Se rellenó # campo al publicar.} other {Se rellenaron # campos al publicar.}}",
       "filledDetail": "{count, plural, one {Ya está publicado. Revísalo cuando puedas.} other {Ya están publicados. Revísalos cuando puedas.}}",
       "unfilled": "{count, plural, one {{fields} no se rellenó. Puedes escribirlo tú.} other {{fields} no se rellenaron. Puedes escribirlos tú.}}",
       "review": "Revisar",
-      "keepAll": "Mantener todo"
+      "keepAll": "Mantener todo",
+      "reviewed": "Todos los campos rellenados están revisados."
     }
   },
   "contentLanguage": {

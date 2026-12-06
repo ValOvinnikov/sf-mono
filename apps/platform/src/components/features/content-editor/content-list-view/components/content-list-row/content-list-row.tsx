@@ -64,16 +64,12 @@ export const ContentListRow = ({
   const hasTopic = target.section === CONTENT_SECTION.POSTS;
   const hasUpdated = !isOneOf(SECTIONS_WITHOUT_UPDATED, target.section);
   const isLinked = personLink?.linkedPersonId === id;
-  const {
-    title: titleClass,
-    status: statusClass,
-    muted,
-  } = contentListRowVariants();
+  const { badgeGroup, muted } = contentListRowVariants();
 
   return (
     <DataTableShell.Row>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.TITLE}>
-        <span className={titleClass()}>
+        <span className={badgeGroup()}>
           {titleStart}
           <ContentLanguageLink href={href} isPlain={true}>
             {title ?? <span className={muted()}>{shownTitle}</span>}
@@ -87,7 +83,7 @@ export const ContentListRow = ({
         </span>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.STATUS}>
-        <span className={statusClass()}>
+        <span className={badgeGroup()}>
           <ContentStatusBadge status={status} publishedAt={publishedAt} />
           {isToReview && (
             <StatusBadge tone={BADGE_TONE.BRAND}>{t('toReview')}</StatusBadge>

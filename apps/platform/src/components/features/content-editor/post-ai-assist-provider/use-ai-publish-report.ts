@@ -19,6 +19,5 @@ export const useAiPublishReport = () => {
   return {
     shown: held && publishCount > held.publishCount ? held.report : undefined,
     hold: (report: TAiPublishReport) => setHeld({ report, publishCount }),
-    dismiss: () => setHeld(undefined),
   };
 };

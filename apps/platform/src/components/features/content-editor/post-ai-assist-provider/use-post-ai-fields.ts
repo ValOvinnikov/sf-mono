@@ -77,7 +77,7 @@ export const usePostAiFields = (
     isUsedUp: allowance.left <= 0,
     isAutomatic: isAiAutomatic && !isAiOff,
     fillable: AI_PUBLISH_FILL_FIELDS.filter(
-      (field) => isOffered(field) && isEmpty(field),
+      (field) => isOffered(field) && isEmpty(field) && !writing.includes(field),
     ),
     fill: (fields: readonly TAiPublishFillField[]) =>
       request(fields.slice(0, allowance.left)),
@@ -102,8 +102,7 @@ export const usePostAiFields = (
       );
     },
     keep: unmark,
-    keepAll: (fields: readonly TAiSuggestField[]) =>
-      setMarked(marked.filter((field) => !fields.includes(field))),
+    keepAll: () => setMarked([]),
     clear: (field: TAiSuggestField) => {
       if (isOneOf(AI_TEXT_FIELDS, field)) fields[field]?.setText(undefined);
       else if (field === TOPIC) terms.topic?.choose(null);

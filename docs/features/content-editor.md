@@ -941,17 +941,22 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   suggestions and only then publishes, so they go live with the post, a
   scheduled one included; the publish runs after the filled values render,
   so it sends them. Unticking publishes with the fields empty and asks
-  nothing. A failed or partial fill still publishes. With nothing empty,
+  nothing. A field already being suggested is left out of the list. A
+  failed or partial fill still publishes. With nothing empty,
   no assists left, or the mode On request or Off, Publish opens no dialog.
 - After a publish that filled fields, `ai-review-notice/` sits under the
   header: "{n} fields were filled when this published. They are live. Check
   them when you have a moment.", then which fields were not filled, if any.
   Review opens the first marked field and moves to the next after Keep or
   Clear; an edit drops the mark but leaves focus where the person is typing,
-  so focus never jumps mid-word, and Review again continues. Keep all drops every mark the fill made and
-  the notice. The notice lives for the visit (`useAiPublishReport`, shown
-  once `publishCount` passes the count at the fill); the marks themselves
-  stay in the draft, so the Posts list keeps "To review".
+  so focus never jumps mid-word, and Review again continues. Keep all drops
+  every mark on the post, earlier on-request suggestions included, so the
+  Posts list loses "To review", and moves focus to the first field it kept.
+  A visually hidden status, mounted with the editor, announces the fill,
+  the fields not filled, and "All filled fields are reviewed." once none is
+  left to review. The notice lives for the visit (`useAiPublishReport`,
+  shown once `publishCount` passes the count at the fill); marks left
+  unreviewed stay in the draft, so the Posts list keeps "To review".
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its

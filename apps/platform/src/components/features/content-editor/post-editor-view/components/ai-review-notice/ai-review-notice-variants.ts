@@ -8,5 +8,6 @@ export const aiReviewNoticeVariants = tv({
     ],
     lead: ['font-semibold'],
     action: ['ml-auto'],
+    announcement: ['sr-only'],
   },
 });

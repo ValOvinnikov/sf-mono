@@ -8,6 +8,7 @@ import { AlertDialogShell } from '@platform/components/shared/alert-dialog-shell
 import { Button } from '@platform/components/shared/button';
 import { Checkbox } from '@platform/components/shared/checkbox';
 import { Text } from '@platform/components/shared/text';
+import { AI_PUBLISH_FILL_TEST_ID } from '@platform/constants/ai-assistance';
 import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
@@ -40,6 +41,7 @@ export const AiPublishDialog = ({
     onClose();
   };
   const publish = async () => {
+    if (isFilling) return;
     if (isTicked) {
       setIsFilling(true);
       const filled = await fill(fillable);
@@ -93,6 +95,7 @@ export const AiPublishDialog = ({
           onCheckedChange={setIsTicked}
           isDisabled={isFilling}
           label={t('fill', { count })}
+          dataTestId={AI_PUBLISH_FILL_TEST_ID}
         />
         <Text variant="meta">
           {t('cost', {
