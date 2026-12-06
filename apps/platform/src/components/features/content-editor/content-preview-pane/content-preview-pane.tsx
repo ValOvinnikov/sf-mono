@@ -7,7 +7,6 @@ import { ExternalLinkButton } from '@platform/components/shared/external-link-bu
 import { Heading } from '@platform/components/shared/heading';
 import { PreviewFrame } from '@platform/components/shared/preview-frame';
 import { BUTTON_VARIANT } from '@platform/constants/button';
-import { DEVICE_FRAME_FIT } from '@platform/constants/device-frame';
 import {
   LOCKED_PREVIEW_MODE,
   PREVIEW_DEVICE,
@@ -22,15 +21,11 @@ import { useTranslations } from 'next-intl';
 import { type ReactNode, use, useRef, useState } from 'react';
 
 import { PreviewBasePathContext } from './preview-base-path-context';
+import { useContentFrameFit } from './use-content-frame-fit';
 import { useContentPreview } from './use-content-preview';
 import { usePreviewFrameMessages } from './use-preview-frame-messages';
 
 const CONTENT_PREVIEW_DEVICES = [PREVIEW_DEVICE.DESKTOP, PREVIEW_DEVICE.PHONE];
-const PAGE_FIT = { mode: DEVICE_FRAME_FIT.PAGE };
-const COLUMN_WIDTH_FIT = {
-  mode: DEVICE_FRAME_FIT.PAGE,
-  availableHeight: Number.POSITIVE_INFINITY,
-};
 
 export type TPreviewFocus = {
   moduleId: TMaybeUndefined<string>;
@@ -68,6 +63,7 @@ export const ContentPreviewPane = ({
   const colorScheme = usePreviewColorScheme(LOCKED_PREVIEW_MODE[siteColorMode]);
   const { mode, isDark } = colorScheme;
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const { rootRef, stageRef, fit } = useContentFrameFit(device);
   usePreviewFrameMessages({
     frameRef,
     siteOrigin: preview?.isReady ? new URL(preview.siteUrl).origin : undefined,
@@ -79,65 +75,68 @@ export const ContentPreviewPane = ({
   });
 
   return (
-    <PreviewFrame
-      ariaLabel={t('paneHeading')}
-      controls={
-        framing?.heading ?? (
-          <Heading level={2} size="previewTitle">
-            {t('paneHeading')}
-          </Heading>
-        )
-      }
-      actions={
-        <>
-          <PreviewFrame.Toolbar
-            device={device}
-            onDeviceChange={setDevice}
-            devices={CONTENT_PREVIEW_DEVICES}
-            colorScheme={colorScheme}
-          />
-          {previewBasePath && (
-            <ExternalLinkButton
-              href={adminRoutes.draftPreview(previewBasePath, documentId)}
-              variant={BUTTON_VARIANT.GHOST}
-              size={SIZE.SM}
-              ariaLabel={t('openInNewTab')}
-              title={t('openInNewTab')}
-            />
-          )}
-        </>
-      }
-      status={
-        preview &&
-        !preview.isReady && <DraftPreviewRefusal refusal={preview.refusal} />
-      }
-      notes={
-        <>
-          {framing?.note && <p>{framing.note}</p>}
-          <p>{t('note')}</p>
-        </>
-      }
-    >
-      {preview?.isReady && (
-        <PreviewFrame.Stage>
-          <DeviceFrame
-            device={device}
-            chrome={{ host: new URL(preview.publishedUrl).host, isDark }}
-            fit={
-              device === PREVIEW_DEVICE.DESKTOP ? COLUMN_WIDTH_FIT : PAGE_FIT
-            }
-            isInteractive={true}
-          >
-            <DraftPreviewIframe
-              key={preview.frameUrl}
-              ref={frameRef}
-              src={preview.frameUrl}
-              title={t('frameTitle', { title: pageTitle })}
+    <div ref={rootRef}>
+      <PreviewFrame
+        ariaLabel={t('paneHeading')}
+        controls={
+          framing?.heading ?? (
+            <Heading level={2} size="previewTitle">
+              {t('paneHeading')}
+            </Heading>
+          )
+        }
+        actions={
+          <>
+            <PreviewFrame.Toolbar
               device={device}
+              onDeviceChange={setDevice}
+              devices={CONTENT_PREVIEW_DEVICES}
+              colorScheme={colorScheme}
             />
-          </DeviceFrame>
+            {previewBasePath && (
+              <ExternalLinkButton
+                href={adminRoutes.draftPreview(previewBasePath, documentId)}
+                variant={BUTTON_VARIANT.GHOST}
+                size={SIZE.SM}
+                ariaLabel={t('openInNewTab')}
+                title={t('openInNewTab')}
+              />
+            )}
+          </>
+        }
+        status={
+          preview &&
+          !preview.isReady && <DraftPreviewRefusal refusal={preview.refusal} />
+        }
+        notes={
+          <>
+            {framing?.note && <p>{framing.note}</p>}
+            <p>{t('note')}</p>
+          </>
+        }
+      >
+        <PreviewFrame.Stage
+          ref={stageRef}
+          className={preview?.isReady ? undefined : 'hidden'}
+        >
+          {preview?.isReady && (
+            <DeviceFrame
+              device={device}
+              chrome={{ host: new URL(preview.publishedUrl).host, isDark }}
+              fit={fit}
+              isInteractive={true}
+            >
+              <DraftPreviewIframe
+                key={preview.frameUrl}
+                ref={frameRef}
+                src={preview.frameUrl}
+                title={t('frameTitle', { title: pageTitle })}
+                device={device}
+              />
+            </DeviceFrame>
+          )}
         </PreviewFrame.Stage>
-      )}
-    </PreviewFrame>
+      </PreviewFrame>
+    </div>
   );
 };
