@@ -1,8 +1,8 @@
 import { ContentLanguageLink } from '@platform/components/features/content-editor/content-language-link';
 import { ContentLanguages } from '@platform/components/features/content-editor/content-languages';
-import { ContentUpdatedAt } from '@platform/components/features/content-editor/content-list-view/components/content-updated-at/content-updated-at';
 import { ContentRowMenu } from '@platform/components/features/content-editor/content-row-menu';
 import { ContentStatusBadge } from '@platform/components/features/content-editor/content-status-badge';
+import { ContentUpdatedAt } from '@platform/components/features/content-editor/content-updated-at';
 import { PersonLinkMenuItem } from '@platform/components/features/content-editor/person-link-menu-item';
 import { SampleBadge } from '@platform/components/features/content-editor/sample-badge';
 import { DataTableShell } from '@platform/components/shared/data-table-shell';

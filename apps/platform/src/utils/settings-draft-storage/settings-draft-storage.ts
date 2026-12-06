@@ -1,3 +1,7 @@
+import { withLocalStorage } from '@platform/utils/local-storage/local-storage';
+import type { TMaybeNull } from '@shinefold/config/types';
+import { isNull, isPlainObject, isString } from '@shinefold/utils/primitives';
+
 export type TSettingsDraftKey = {
   tenantId: string;
   page: string;
@@ -20,30 +24,19 @@ export const settingsDraftStorageKey = ({
   [STORAGE_PREFIX, tenantId, page, language].join(':');
 
 const isStoredSettingsDraft = (value: unknown): value is TStoredSettingsDraft =>
-  typeof value === 'object' &&
-  value !== null &&
+  isPlainObject(value) &&
   'values' in value &&
   'baseline' in value &&
   'takenAt' in value &&
-  typeof value.takenAt === 'string' &&
+  isString(value.takenAt) &&
   !Number.isNaN(Date.parse(value.takenAt));
-
-// Storage can throw on access (blocked site data, private mode, a full
-// quota), which only ever disables recovery.
-const withStorage = <T>(fallback: T, apply: (storage: Storage) => T): T => {
-  try {
-    return apply(window.localStorage);
-  } catch {
-    return fallback;
-  }
-};
 
 export const readSettingsDraft = (
   storageKey: string,
-): TStoredSettingsDraft | null =>
-  withStorage(null, (storage) => {
+): TMaybeNull<TStoredSettingsDraft> =>
+  withLocalStorage(null, (storage) => {
     const raw = storage.getItem(storageKey);
-    if (raw === null) return null;
+    if (isNull(raw)) return null;
     const parsed: unknown = JSON.parse(raw);
     return isStoredSettingsDraft(parsed) ? parsed : null;
   });
@@ -52,9 +45,9 @@ export const writeSettingsDraft = (
   storageKey: string,
   draft: TStoredSettingsDraft,
 ): void =>
-  withStorage(undefined, (storage) =>
+  withLocalStorage(undefined, (storage) =>
     storage.setItem(storageKey, JSON.stringify(draft)),
   );
 
 export const clearSettingsDraft = (storageKey: string): void =>
-  withStorage(undefined, (storage) => storage.removeItem(storageKey));
+  withLocalStorage(undefined, (storage) => storage.removeItem(storageKey));

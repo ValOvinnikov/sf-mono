@@ -969,7 +969,7 @@ file` are all denied alike) — an earlier version only handled the
     never swept. No fixed cadence — run whenever asked, naming the layer.
     - `write-ticket` — creating an issue through `board-keeper`, the body check against the skills, the sub-issue, epic and manual-test templates, the `prio:*` labels and the `cloud-ok` criteria.
   - `report-epic-status` — the chat-message budget and the one-table epic status format. When a merge closes an epic, the report ends with one offer to run `refactor-sweep` on the layers that epic touched; nothing runs without a yes.
-  - `open-pull-request` — branch → work → PR with human-gated push/PR steps; it also holds the full "Delivery gate sequence", "PR conventions", the cloud-session board-evidence protocol and "Deployment".
+  - `open-pull-request` — branch → work → draft PR, pushed and opened without asking once review passes; it also holds the full "Delivery gate sequence", "PR conventions", the cloud-session board-evidence protocol and "Deployment".
     Two on-demand files sit beside it: `stacked-prs.md` (the `gh stack`
     mechanics, read once the user asks for a stack) and `job-label.md` (the
     Gate 5 label commands). The completing PR's body links its manual-test issue without a closing
@@ -1060,8 +1060,8 @@ file` are all denied alike) — an earlier version only handled the
   commitlint, lint-staged and the push gate); and `create_repository` /
   `delete_repository`. `create_pull_request` sits in the `ask` list instead:
   a cloud session has no `gh`, so it is the only way one can open its own PR,
-  and `ask` keeps it prompting for approval the way `gh pr create` does
-  locally. The
+  and `ask` keeps it prompting because it can open a non-draft PR, which
+  local sessions never do (they run `gh pr create --draft`, which is allowed). The
   issue tools `board-keeper` depends on — `issue_read`, `issue_write`,
   `sub_issue_write` — stay permitted, as does `pull_request_read`, which
   `ci-watcher` uses.

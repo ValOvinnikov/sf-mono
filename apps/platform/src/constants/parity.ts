@@ -58,6 +58,18 @@ export const PAGE_GLYPHS_BOARD_PARITY_NAME = {
   PAGE_OPTION_ICON: 'page-option-icon',
 } as const;
 
+export const PAGES_BOARD_PARITY_NAME = {
+  PAGE_CATEGORIES: 'page-categories',
+  PAGE_CATEGORY: 'page-category',
+  LIST_TOOLBAR: 'list-toolbar',
+  FIND: 'find',
+  STATUS_FILTER: 'status-filter',
+  SORT: 'sort',
+  PAGE_ROW: 'page-row',
+  FOUND_ROW: 'found-row',
+  LIST_FOOT: 'list-foot',
+} as const;
+
 export const PAGE_EDITOR_BOARD_FIELD_ANCHOR = 'button-label';
 
 const PARITY_BOARD_DIRECTORY = 'docs/design-reference/content-editor';

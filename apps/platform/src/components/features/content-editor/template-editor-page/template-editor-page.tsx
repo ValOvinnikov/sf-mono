@@ -9,6 +9,7 @@ import { bindModuleSectionActions } from '@platform/server/content-editor/bind-m
 import { loadTemplateEditor } from '@platform/server/content-editor/load-template-editor';
 import { contentSectionPathOf } from '@platform/utils/content-editor-routes/content-editor-routes';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import {
   templateEditorHeading,
   templatePageLinks,
@@ -25,7 +26,7 @@ type TTemplateEditorPageProps = {
   listPath: string;
   languageTag: TMaybeUndefined<TLocaleBcp47Tag>;
   viewProps: TContentEditorViewProps;
-  previewHrefOf: (documentId: string) => string;
+  previewBasePath: string;
 };
 
 export const TemplateEditorPage = async ({
@@ -35,7 +36,7 @@ export const TemplateEditorPage = async ({
   listPath,
   languageTag,
   viewProps,
-  previewHrefOf,
+  previewBasePath,
 }: TTemplateEditorPageProps) => {
   const { id } = tenant;
   const { loaded, links } = viewProps;
@@ -63,7 +64,9 @@ export const TemplateEditorPage = async ({
       links={{
         ...links,
         heading: templateEditorHeading(t, kind, pages.length),
-        preview: firstPage ? previewHrefOf(firstPage.id) : links.preview,
+        preview: firstPage
+          ? adminRoutes.draftPreview(previewBasePath, firstPage.id)
+          : links.preview,
       }}
       actions={{
         ...viewProps.actions,

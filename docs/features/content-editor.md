@@ -419,23 +419,50 @@ document still links to the one being removed.
 ## Pages
 
 `PageTreeView` (`components/features/content-editor/page-tree-view/`) shows the
-site's pages in the default language in one card, then a note on what can't
-be added or deleted. The card holds three groups, each opening with its heading
-as a row across the card (an `h2` that names the group for screen readers):
+site's pages in the default language, sorted into three kinds, then a note on
+what can't be added or deleted (the `Pages` board):
 
 - **Your site** — Home, Blog, Topics (its topic pages beneath) and Tags (its tag
   pages beneath).
 - **Pages you added** — every `page_landing`, nested by its `parent` up to
-  `LANDING_PAGE_MAX_DEPTH` levels. Top-level pages are listed by title, A to
-  Z, in the list's language, and any `orderRank` on them is ignored: the site
-  reads page order only among pages that share a parent. Sub-pages are ordered
-  by `orderRank` (unranked last, then by title). A page whose parent chain
-  loops back to it shows at the top level.
+  `LANDING_PAGE_MAX_DEPTH` levels. A page whose parent chain loops back to it
+  shows at the top level.
 - **Legal** — Privacy and Legal (their documents beneath) and the cookie
   statement, which reads Locked and "kept up to date for you".
 
+Three cards above the list choose the kind (`PageCategories`, a Base UI tab
+list): each shows its title, its count of top-level pages, and either the
+pages it holds (Your site, Legal) or what needs attention, "{n} drafts,
+{n} changed", or "Nothing waiting". The kind last chosen is kept in the
+`platform-page-tree-group` cookie, read on the server so the page opens on it
+with no flash; a site with none opens on Pages you added. On a phone the cards
+are one row of three tabs with the counts and no description.
+
+A toolbar under the cards holds "Find a page" (by title or address), a status
+filter (All, Published, Drafts, Changed, each with its count for the chosen
+kind, sub-pages included) and, for Pages you added, a sort: Last edited (the
+default) or Title, A to Z in the list's language with numbers in number order.
+Sub-pages are always ordered by `orderRank` (unranked last, then by title);
+the site reads page order only among pages that share a parent. Finding
+searches all three kinds at once, and the status counts then count the found
+pages; choosing a status narrows the chosen kind, or the found pages while
+finding. Either way the folds go and every match is one row, its parent pages'
+titles under its title ("Guides › Billing"); a guide stays one row, Changed
+while any page in it has a draft, and opens the guide. An empty result says what found
+nothing and offers Clear, as the footer does while finding or filtering.
+
+Pages you added shows 25 top-level pages at a time (a page with sub-pages
+counts as one) with Previous and Next, the footer reading "Showing {from}–{to}
+of {count}"; a flat result is paged the same way. An opened page shows 25
+sub-pages and a "Show more" row that adds 25 more and moves focus to the first
+of them; Topics, Tags and the legal documents do the same. Which pages are
+opened is kept per person and site in `localStorage`
+(`platform.page-tree-open.v1`), so a page stays opened across visits.
+
 Each row links to the page's editor and shows its address, its child count,
-its languages and its status;
+its languages, its status and when it was last updated; every row is one line,
+its title and address cut short with the full text on hover and to a screen
+reader;
 its title is led by the page's icon (below);
 each value carries its column's name for screen readers. A row with children
 has a show/hide toggle, and a row without keeps the toggle's empty slot; from
@@ -445,8 +472,9 @@ width.
 
 The layout follows the tree's own width, not the window's. Once the tree is
 at least 46rem wide, the column headings Page, URL, Languages and Status
-sit above the first group and each value sits under its heading; the title
-column takes the indent, so a deep title wraps rather than reach URL.
+sit above the rows, with Updated once it is at least 60rem wide, and each
+value sits under its heading; the title column takes the indent, so a deep
+title is cut short rather than reach URL.
 Narrower, the headings are hidden and a row is two lines: the title, with the
 row's actions (Move up, Move down and the menu) at its right, then the address,
 child count, languages and status, wrapping, starting at the title's left
@@ -455,19 +483,14 @@ line under it rather than overlap it. The row menu offers Duplicate, and on
 an added page with no sub-pages, below the depth limit, "Add a sub-page".
 
 With a language other than the default chosen, on a site with more than one
-language, a status filter above the card offers All {count} and "Not
-translated {count}" (`?status=UNTRANSLATED`, the content lists' parameter and
-copy). Not translated narrows the tree to the pages with no version in the
-chosen language, a once-per-language page included, keeping each one's parent
-pages for context, keeping a guide that holds any as its one row, and leaving
-out a group with none; its count, and the footer's while narrowed, is those
-pages, a guide's included. An empty result says "Everything is translated
-into {language}." In the default language the filter is absent and the
-parameter reads as All: `resolveTranslationFilter`
+language, the status filter also offers "Not translated {count}"
+(`?status=UNTRANSLATED`, the content lists' parameter and copy; the URL's
+status seeds the filter). It lists the pages with no version in the chosen
+language, a once-per-language page included, as a flat list; an empty result
+says "Everything is translated into {language}." In the default language the
+option is absent and the parameter reads as All: `resolveTranslationFilter`
 (`utils/translation-filter/`) decides this for Pages and the content lists
-alike, and both render the shared `ContentListFilter`
-(`components/features/content-editor/content-list-filter/`), the lists beside
-their search.
+alike.
 
 Sub-pages reorder within their sibling group with the shared
 `SortableRows`: drag the grip, Space or Enter then Up and Down, or the Move up
@@ -483,7 +506,7 @@ top-level row is not a drop target: any other placement is set with the page's
 save puts it back and shows a toast. A page shown in the default language
 because the chosen one has no version of it has no grip, no moves and no "Add
 a sub-page", is never a drop target, and is left out of its siblings' saved
-order; nothing reorders while the tree is narrowed to Not translated.
+order; nothing reorders in a flat result.
 
 - `reorderSectionPagesAction` ranks the sub-pages of one parent through
   `@shinefold/db`'s `reorderSectionPages`, which refuses a list that is not
@@ -501,9 +524,8 @@ order; nothing reorders while the tree is narrowed to Not translated.
   chapters and their pages), Changed while any page in it has a draft. Its
   title and its menu's "Open guide" open the guide, and its menu offers no
   "Add a sub-page".
-- Under the tree, its card's footer reads "{count} pages" (every page in the
-  three groups, nested ones included) on the left and "Trash ({count})" on
-  the right. New page offers Guide after Page: `createGuideAction` saves a
+- Under the list, its card's footer reads the count of what is shown on the
+  left and "Trash ({count})" with Previous and Next on the right. New page offers Guide after Page: `createGuideAction` saves a
   landing page draft with `sectionNavigation` on through the same save as
   New page, then opens the guide.
 - New page, sub-page and post drafts get the template most of their kind's
@@ -704,8 +726,8 @@ whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
   is named, unlinked, until templates have an editor) or "Not used on any
   page yet.". From `lg` the preview pane frames the module on one of its
   pages, chosen in a "Preview on" select, with the module outlined; with no
-  page it shows "Not used on any page yet.". The header's Open preview opens
-  the first page's draft preview.
+  page it shows "Not used on any page yet.". The preview's new-tab button and
+  the phone bar's Open preview open the first page's draft preview.
 
 ## The editor
 
@@ -739,12 +761,12 @@ whose types are `MODULE_PACK_BY_TYPE`'s), headed "Modules" and described
   chosen language, else the default language's, as readers see it ("Untitled
   {type}" when neither has one), and its status: Draft (only a draft copy), Published (only a published
   copy) or Changed (both). Its actions row holds, left to right, the save
-  status or "Nothing to publish", the language switcher, Open preview (an
-  editor with a preview pane, and the post editor), More actions
-  (Unpublishing and discarding, Trash), then Publish, on one row whose labels
-  never wrap. Below `md` the language switcher spans the content width with
-  More actions under it, and Open preview, Publish and the reason move into a
-  sticky bar at the foot of the screen.
+  status or "Nothing to publish", the language switcher, Preview (an editor
+  with a preview pane, from `lg`) or Open preview (the post editor), More
+  actions (Unpublishing and discarding, Trash), then Publish, on one row whose
+  labels never wrap. Below `md` the language switcher spans the content width
+  with More actions under it, and Open preview, Publish and the reason move
+  into a sticky bar at the foot of the screen.
 - An archived site shows `ArchivedTenantNotice` and every field read-only.
 - An automatic redirect opens the same way under an info notice, "Made when a
   published page moved, so old links keep working. It can't be edited.", and
@@ -1092,13 +1114,34 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   (`content-preview-pane/`): the real site reading the draft, framed. Below
   `lg`, `ViewTabs` "Edit" and "Preview" show one at a time; the shared
   `ViewSplit` (`components/shared/view-split/`), which the email settings
-  use too, lays out both. The pane, titled
+  use too, lays out both through `content-editor/editor-view-split/`.
+- An editor with a preview is not held to the shell's 1180px column: its
+  `ViewSplit` carries `data-shell-wide-content`, and the shell's content
+  column and notice slot drop their cap while it is on screen. From `lg` the
+  edit column is 550px wide and the preview takes the rest of the screen;
+  until both halves reach 550px they split evenly, as they always have. The
+  header and notices above span both columns. Lists, the post editor and
+  every screen without a preview keep the 1180px column.
+- The header's Preview button (`preview-toggle-button/`, `aria-pressed`)
+  shows and hides the preview column from `lg`. It starts shown; the choice
+  is kept in the `platform-content-preview-hidden` cookie, which the content
+  layouts read into `EditorPreviewMemoryProvider`, so it holds across
+  editors and visits. Hidden, the preview pane is not rendered at all, so no
+  frame loads, and the editor narrows to `max-w-3xl` (plus the pages panel
+  when a guide page's panel is open). Below `lg` the button
+  is gone and the Preview tab still shows the preview.
+- The pane, titled
   "Preview · draft", takes the id of the page to show, so another editor can
   pass one. It asks `resolveContentPreviewAction`
   (`server/content/`, `requireContentEditor`) for a freshly signed frame
   address through `resolveDraftPreview`; a refusal shows the draft-preview
   refusal (`components/shared/draft-preview-refusal/`, shared with the
-  preview page) in place of the frame. Its toolbar offers Desktop and Phone,
+  preview page) in place of the frame. The desktop frame draws the site at
+  the column's width, up to its full 1280px and centred past it, and no
+  taller than the window leaves under the pane's sticky top, so once the
+  page scrolls a short wide window never cuts the pane off (`use-content-frame-fit.ts`, on the shared
+  `utils/use-stage-available-height/`); the phone frame keeps its
+  page-height size. Its toolbar offers Desktop and Phone,
   and Light and Dark, or only the mode the site's Look fixes
   (`LOCKED_PREVIEW_MODE`, from the site config `load-page-editor.ts` reads).
   The note under it reads "The real site, reading your draft. Readers see it
@@ -1116,11 +1159,13 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   empty one. The pane takes a `focusedModuleId`: opening a section sets it,
   so the frame outlines that section and scrolls it into view, and closing
   it clears it.
-- "Open preview" opens the preview page in a new tab: in the header from
-  `md`, after the language switcher, and below `md` in the phone publish bar,
-  where it and Publish are equal halves (`ContentEditorView`'s
-  `hasPreviewPane`). Its button, `content-editor/open-preview-button/`, and
-  its label are the post editor's too.
+- In an editor with a preview, an icon button in the preview's header, "Open
+  the preview in a new tab", opens the preview page of the page the frame
+  shows (`PreviewBasePathContext`, the drafts' base path the route passes as
+  `previewBasePath`, set by `ContentEditorView` with `hasPreviewPane`); below
+  `md` the phone publish bar's "Open preview" does the same, where it and
+  Publish are equal halves. That button, `content-editor/open-preview-button/`,
+  is also the post editor's header link.
 - The page, guide, module and template editor routes, dashboard and operator, are in
   `DRAFT_PREVIEW_ROUTE_SOURCES`, so `next.config.ts` gives them the policy
   that frames any secure site; every other content route keeps the

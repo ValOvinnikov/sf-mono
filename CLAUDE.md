@@ -2,8 +2,8 @@
 
 Guidance for working in this repo. `SPEC.md` is the architecture core — layer
 contracts, data flow, cross-cutting rules — and `docs/features/<feature>.md` is
-the per-feature reference ("Docs move with the code" under Conventions). Open work lives on
-the project board ("Ticket priority & triage"); `docs/ROADMAP.md` is the order
+the per-feature reference ("Docs move with the code" under Conventions). Open
+work lives on the project board (`write-ticket`); `docs/ROADMAP.md` is the order
 the open epics ship in. `docs/archive/` is frozen history — never read it for
 current behaviour; when it disagrees with `SPEC.md`, the spec wins.
 
@@ -113,21 +113,22 @@ graph is acyclic
   (`packages/config/src/content-model/generated/content-types.ts`, produced by
   typegen) — never hand-redeclared.
 
-## Start here for any non-trivial task
+## Who reads this file
 
-Run the **`develop-feature`** skill first. It's the lifecycle playbook —
-investigate → plan → delegate each layer → test → review → commit (deploy is
-human-gated) — and it says which subagent owns which step. Subagents are not an
-automatic pipeline; this skill is how the right ones get used in the right order.
+Every session and every subagent loads this file, so it holds what anyone who
+writes or reviews code here needs. The local orchestrator's process lives in
+the skills it loads on demand:
 
-## Planning work — mandatory, not advisory
+- **`develop-feature`** — run it first for any non-trivial task: planning the
+  PR split, delegating each layer to its scoped agent, mid-task decisions,
+  migrations and the docs that ship with a change.
+- **`open-pull-request`** — the delivery gate sequence, board reconciliation
+  and deployment.
+- **`write-ticket`** — creating issues through `board-keeper`, their bodies,
+  and `prio:*` triage.
+- **`report-epic-status`** — reporting to the user and asking them a question.
 
-One PR per main workspace and per adopting surface, in dependency order, each
-merged before the next starts. Combine layers only when the earlier PR would
-not merge green on `main` alone (a rename every consumer reads); stack only
-when the user says to. Put the split and what it touches to the user before
-the first dispatch. **If anything blocks, ask and wait**; never absorb new
-scope silently. Full rules: `develop-feature` § "Planning work".
+A cloud session follows "Solo-session mode" below instead.
 
 ## Reuse before you create
 
@@ -221,24 +222,6 @@ what it read beyond the files it changed, what it fixed in passing, and what it
 found and left — and a required **Reuse** item ("Reuse before you create"), so
 a skipped examination or search shows up in the report instead of passing
 silently.
-
-## Mid-task decisions land in the ticket/spec before work continues
-
-A decision settled in chat is real only once the issue body or spec states it. **Never silently resolve an
-ambiguity:** "the issue said X but I did Y" goes to the user before commit.
-Full sequence: `develop-feature` § "Mid-task decisions land in the
-ticket/spec before work continues".
-
-## Use the scoped agents
-
-Layer work is delegated to its subagent in `.claude/agents/`, in dependency
-order, for the whole lifecycle — first draft, review fix and one-line tweak
-alike. The orchestrator's own hands touch only governance docs (`CLAUDE.md`,
-`.claude/**`, `SPEC.md`, `README.md`, `docs/**`), scratchpad → branch
-assembly, `pnpm typegen` and orchestration. Dispatches run in the background,
-except the Gate 0 `board-keeper` dispatch and the board write after
-`gh pr create`, and completion arrives as a notification — never poll. Details:
-`develop-feature` § "Use the scoped agents"; solo cloud: "Solo-session mode".
 
 ## Use the skills
 
@@ -571,95 +554,19 @@ except the Gate 0 `board-keeper` dispatch and the board write after
   feature page. Full rules: `develop-feature` § "Docs that
   ship with the change".
 
-## Reporting to the user
+## Solo-session mode
 
-The outcome first, then at most a handful of lines (roughly 8 for a routine
-update). Never include a retelling of a subagent's report (give the
-conclusion), verification statistics ("green" unless something failed),
-abandoned paths or internal reasoning, self-assessment or blame, unchanged
-state (board status and remaining lists only when they change), or an
-unrelated ask bundled into a status update (hold it or ask it alone). The
-full rules and the epic status table (the answer to a merged epic PR or
-"where are we on #<n>?"): the `report-epic-status` skill.
-
-### Asking the user a question
-
-**When a decision genuinely needs the user, ask it as a question — not as a
-brief.** State the recommendation first, then the single fact that could change
-it, then the question:
-
-```
-I'd apply it to all five call sites — the other four are byte-identical and
-behaviour-preserving. Cost is four extra files on a prio:later ticket.
-All five, or home only?
-```
-
-This does not license withholding a real tension — surfacing one stays
-mandatory ("Mid-task decisions" above). It governs the _length_ of the
-surfacing, not whether it happens.
-
-**One question per message.** If two decisions are pending, ask the blocking
-one and hold the other until it is answered.
-
-**Every question carries an urgency glyph**, because a question and a status
-line look identical once they scroll past:
-
-- 🟥 **Blocking** — work has stopped; nothing proceeds until the user answers.
-- 🟧 **Needed soon** — work continues on a stated assumption that costs rework
-  if it turns out wrong.
-- ⬜ **Whenever** — a preference or a tidy-up; answering late costs nothing.
-
-Squares, not the status lanes' discs, so the two systems never blur at terminal
-size; red and orange are unused by the lanes. **🟥 means work actually stops.**
-If the work carried on regardless, the question was not blocking — label it 🟧
-and name the assumption.
-
-### An open question is carried, not dropped
-
-A question asked once and then buried under later messages lets work continue
-on an assumption the user never confirmed, with nothing on screen showing it is
-outstanding. So until it is answered:
-
-- **Restate it as the last line of every message**, in one line, with its
-  glyph — the last line is what sits directly above the user's input box.
-- **Never resolve it by picking the best option.** A reply that addresses
-  something else is not an answer; it stays open and stays carried.
-- **If work continued past it, say what was assumed** in that same
-  restatement, and whether the assumption is still cheap to reverse.
-- **Drop the carry line only when the user actually answers it**, or
-  explicitly waves it away — not on a topic change, a new instruction, or the
-  question becoming awkward to repeat.
-
-## Delivery gate sequence (mandatory — never skip or bundle)
-
-Every issue: board → In Progress, branch from `main`, the work plus
-`pnpm verify`, an `APPROVE` on the final diff from `reviewer` and every other
-reviewer `develop-feature` §6 dispatches (a docs-only diff gets an inline
-identifier check instead), commit, then **ask to push**, and only
-after it, separately, **ask to open the PR** as a draft. Committing is free;
-push and PR each need fresh, explicit approval, and broad instructions ("go
-ahead", "keep going") never grant them. Steps, board reconciliation and
-worktree cleanup: `open-pull-request` § "Delivery gate sequence".
-
-## Ticket priority & triage
-
-Creating an issue always goes through `board-keeper`, never `gh issue create`.
-Every open issue carries exactly one `prio:*` label; work is pulled from
-`prio:now`, then the active epic's `prio:next`. The rest: `write-ticket`.
-
-**Findings found mid-work get fixed in the current work, not ticketed** — by
-the owning layer agent, in the same branch (`write-ticket` has the exception).
-
-**Solo-session mode.** A single cloud session — a Claude Code web/remote
-session (`board-keeper.md`'s preflight), with no parallel local jobs and no
-worktree/scratchpad tooling — replaces exactly three things; everything else,
-including quality gates, conventional commits and the push/PR approval gates,
-still applies:
+A single cloud session — a Claude Code web/remote session (`board-keeper.md`'s
+preflight), with no parallel local jobs and no worktree/scratchpad tooling —
+replaces exactly three things in `open-pull-request` § "Delivery gate
+sequence"; everything else, including quality gates, conventional commits and
+opening the PR as a draft, still applies:
 
 - **Delegation is relaxed:** implement directly, following the checklist
   below; delivery-gate step 4's `reviewer` dispatch is replaced by the
   orchestrator's review of the open PR (`review-pull-request`).
-- **Board writes** (delivery-gate steps 1 and 7) are replaced by the evidence protocol below.
+- **Board writes** (delivery-gate steps 1 and 7) are replaced by the evidence
+  protocol below.
 - **The `job:<session-name>` PR label** does not apply and has no substitute —
   it tells concurrent local jobs apart, and a cloud session has no job id and
   no `gh`. Never reach for an MCP or REST equivalent.
@@ -689,12 +596,6 @@ a draft PR. **Rename a generated branch before the first push** —
 under any other name is refused at push. The protocol: `open-pull-request` § "Cloud sessions never write
 the project board".
 
-## Deployment
-
-**Automatic deployments are temporarily OFF**: never report a merged PR as
-deployed. A stale dev site is not a bug, and a merged Sanity or Drizzle
-migration is not live on dev until someone dispatches a deploy. Deploying is human-gated (`open-pull-request` § "Deployment").
-
 ## Don't
 
 - Run `sanity deploy` / Vercel deploys by hand (the pipeline owns them; console
@@ -708,12 +609,16 @@ migration is not live on dev until someone dispatches a deploy. Deploying is hum
   human-gated stance as `sanity deploy` and production content migrations
   (`.claude/agents/db.md`'s "Migrations" section); local/dev applies are fine.
 - Run Neon MCP SQL or any branch-writing Neon tool (`run_sql`,
-  `run_sql_transaction`, resets, restores, migrations) anywhere but the
-  `development` branch, `br-curly-wildflower-za0la71g` in project
-  `muddy-morning-49047000`; every such call passes `branch_id` explicitly. A
-  call without one runs on the default branch `main` (`br-old-salad-zapbn0xi`),
-  which is production. Schema changes still go through Drizzle migrations,
-  never ad-hoc SQL; `neon-dev-branch-guard.sh` denies the rest.
-- Push or open a PR without explicit approval for that specific action.
-  (Committing needs no approval — commit freely as work reaches a coherent
-  state.)
+  `run_sql_transaction`, resets, restores, migrations) anywhere but the dev
+  database — project `ancient-surf-75872317`, branch `br-cool-credit-bjl0q2wc`
+  — and every such call passes both `project_id` and `branch_id` explicitly.
+  Production is the separate project `frosty-frog-92765016`, and a call missing
+  either id can land there. Schema changes still go through Drizzle
+  migrations, never ad-hoc SQL; `neon-dev-branch-guard.sh` denies the rest.
+- Push before review passes on the final diff, force-push without explicit
+  approval for that push, open a PR other than as a draft, or mark one ready
+  for review unasked. Once review passes, commit, push and open the draft PR
+  without asking (`open-pull-request` § "Delivery gate sequence").
+- Report a merged PR as deployed: automatic deployments are temporarily off,
+  so dev lags `main` until someone dispatches a deploy, and a merged Sanity or
+  Drizzle migration is not live there (`open-pull-request` § "Deployment").

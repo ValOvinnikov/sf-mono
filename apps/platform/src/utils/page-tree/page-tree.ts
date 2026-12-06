@@ -27,6 +27,7 @@ export type TPageTreeRow = {
   missingLanguages: TLocaleIsoCode[];
   language: string;
   revision: number;
+  updatedAt: Date;
   parentId: TMaybeNull<string>;
   isGuide: boolean;
   children: TPageTreeRow[];
@@ -104,5 +105,4 @@ export type TPageTreeTarget = {
 
 export type TPageTreeViewTarget = TPageTreeTarget & {
   hasLanguages: boolean;
-  isFiltered: boolean;
 };

@@ -7,6 +7,8 @@ import { useAddedPagesContext } from '@platform/components/features/content-edit
 import { pageTreeListVariants } from '@platform/components/features/content-editor/page-tree-view/components/fixed-pages/fixed-pages-variants';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
 import { pageTreeToggleVariants } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle-variants';
+import { ShowMoreRow } from '@platform/components/features/content-editor/page-tree-view/components/show-more-row/show-more-row';
+import { useSubPageBatch } from '@platform/components/features/content-editor/page-tree-view/components/show-more-row/use-sub-page-batch';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import type { TMaybeNull } from '@shinefold/config/types';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
@@ -23,32 +25,39 @@ export const AddedPageGroup = ({
   depth,
 }: TAddedPageGroupProps) => {
   const context = useAddedPagesContext();
-  const { target, canAddSubPage } = context;
+  const { target, canAddSubPage, settleSiblings } = context;
+  const { listRef, shownRows, hiddenRows, showMore } = useSubPageBatch(rows);
   const canEdit = !target.isArchived;
   const isNested = Boolean(parentId);
 
   return (
     <PageSiblingRows
       parentId={parentId}
-      rows={rows}
-      edit={context}
+      rows={shownRows}
+      edit={{
+        ...context,
+        settleSiblings: (id, orderedIds) =>
+          settleSiblings(id, [
+            ...orderedIds,
+            ...hiddenRows.map((row) => row.id),
+          ]),
+      }}
       renderOverlayRow={(row) => (
         <PageTreeLine
           row={row}
           depth={depth}
           hasLanguages={target.hasLanguages}
-          detail={undefined}
           leading={<span className={pageTreeToggleVariants().spacer()} />}
         />
       )}
     >
-      <ul className={pageTreeListVariants({ isNested })}>
-        {rows.map((row, index) => (
+      <ul ref={listRef} className={pageTreeListVariants({ isNested })}>
+        {shownRows.map((row, index) => (
           <AddedPageItem
             key={row.id}
             row={row}
             depth={depth}
-            position={{ index, total: rows.length }}
+            position={{ index, total: shownRows.length }}
           >
             {!row.isGuide && hasArrayGotItems(row.children) && (
               <AddedPageGroup
@@ -59,6 +68,9 @@ export const AddedPageGroup = ({
             )}
           </AddedPageItem>
         ))}
+        {hasArrayGotItems(hiddenRows) && (
+          <ShowMoreRow depth={depth} onShowMore={showMore} />
+        )}
         {canEdit && parentId && canAddSubPage(parentId) && (
           <AddSubPage parentId={parentId} depth={depth} />
         )}

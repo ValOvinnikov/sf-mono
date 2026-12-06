@@ -3601,6 +3601,7 @@
       }
     },
     "openPreview": "Vorschau öffnen",
+    "previewToggle": "Vorschau",
     "inUse": {
       "title": "„{title}“ ist noch verlinkt",
       "description": {
@@ -3907,6 +3908,7 @@
   },
   "contentPreview": {
     "paneHeading": "Vorschau · Entwurf",
+    "openInNewTab": "Vorschau in neuem Tab öffnen",
     "frameTitle": "Vorschau von {title}",
     "note": "Die echte Website mit deinem Entwurf. Leser sehen ihn, sobald du veröffentlichst."
   },
@@ -7412,7 +7414,26 @@
     "movedUnder": "{title} unter {parent} verschoben.",
     "movedToTopLevel": "{title} auf die oberste Ebene verschoben.",
     "moveFailed": "Das konnte nicht verschoben werden. Versuch es noch einmal.",
-    "changedElsewhere": "Diese Seite wurde an anderer Stelle geändert. Lade die Seite neu, um den neuesten Stand zu sehen."
+    "changedElsewhere": "Diese Seite wurde an anderer Stelle geändert. Lade die Seite neu, um den neuesten Stand zu sehen.",
+    "groupsLabel": "Seitenarten",
+    "attention": {
+      "DRAFT": "{count, plural, one {# Entwurf} other {# Entwürfe}}",
+      "CHANGED": "{count, number} geändert"
+    },
+    "groupSummary": "{pages}. {attention}",
+    "nothingWaiting": "Nichts wartet auf Veröffentlichung",
+    "findLabel": "Seite finden",
+    "findPlaceholder": "Nach Titel oder Adresse suchen",
+    "sortLabel": "Deine hinzugefügten Seiten sortieren: {sort}",
+    "sort": {
+      "UPDATED": "Zuletzt bearbeitet",
+      "TITLE": "Titel"
+    },
+    "showMore": "Mehr anzeigen",
+    "matches": "{count, plural, one {# Seite passt zu „{search}“} other {# Seiten passen zu „{search}“}}",
+    "noMatches": "Keine Seite passt zu „{search}“.",
+    "noStatusMatches": "Keine Seite hat diesen Status.",
+    "clear": "Zurücksetzen"
   },
   "guide": {
     "sidebar": "Seitenleiste",

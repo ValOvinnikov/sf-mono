@@ -5,6 +5,7 @@ import {
   useEditorDraftSave,
 } from '@platform/components/features/content-editor/content-document-form';
 import { ContentPreviewPane } from '@platform/components/features/content-editor/content-preview-pane';
+import { EditorViewSplit } from '@platform/components/features/content-editor/editor-view-split';
 import {
   InPlaceDocumentsContext,
   type TInPlaceDocumentActions,
@@ -13,8 +14,6 @@ import {
   MenuLinksContext,
   useMenuLinksState,
 } from '@platform/components/features/content-editor/fields/menu-links';
-import { ViewSplit } from '@platform/components/shared/view-split';
-import { useViewTabs } from '@platform/components/shared/view-tabs';
 import { HOME_PREVIEW_DOCUMENT_ID } from '@platform/constants/content-editor';
 import type { TNewContentDocumentResult } from '@platform/server/content/content-document-action-input';
 import type { TMenuLinks } from '@platform/utils/menu-items/menu-link-row';
@@ -47,14 +46,12 @@ export const LinkSetEditorView = ({
     combined: { savedAt },
   } = useEditorDraftSave();
   const title = useContentDocumentTitle(document, language);
-  const tabs = useViewTabs();
   const menuLinksActions = useMenuLinksState(menuLinks, createLink);
 
   return (
     <InPlaceDocumentsContext value={inPlaceActions}>
       <MenuLinksContext value={menuLinksActions}>
-        <ViewSplit
-          tabs={tabs}
+        <EditorViewSplit
           edit={<div className={linkSetCardsVariants()}>{children}</div>}
           preview={
             <ContentPreviewPane
@@ -65,7 +62,6 @@ export const LinkSetEditorView = ({
               savedAt={savedAt}
             />
           }
-          isPreviewSticky={true}
         />
       </MenuLinksContext>
     </InPlaceDocumentsContext>
