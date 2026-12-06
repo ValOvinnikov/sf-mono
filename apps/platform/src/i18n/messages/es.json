@@ -3521,7 +3521,11 @@
             "name": "Imagen",
             "hint": "Desde Medios, o súbela",
             "altText": "Texto alternativo: {alt}",
-            "noAltText": "Sin texto alternativo"
+            "noAltText": "Sin texto alternativo",
+            "noAltTextYet": "Texto alternativo: aún no hay",
+            "writeAltText": "Escribir",
+            "writeAltTextLabel": "Escribir el texto alternativo",
+            "editAltTextLabel": "Editar el texto alternativo"
           },
           "code": {
             "name": "Bloque de código",
@@ -7528,10 +7532,10 @@
       "suggest": "Sugerir",
       "suggestAgain": "Sugerir de nuevo",
       "againShort": "De nuevo",
-      "suggestLabel": "{field, select, INTRODUCTION {Sugerir una introducción} META_TITLE {Sugerir un metatítulo} META_DESCRIPTION {Sugerir una metadescripción} SOCIAL_TITLE {Sugerir un título para redes sociales} SOCIAL_DESCRIPTION {Sugerir una descripción para redes sociales} TAGS {Sugerir etiquetas} other {}}",
-      "suggestAgainLabel": "Sugerir de nuevo: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} TAGS {etiquetas} other {}}",
+      "suggestLabel": "{field, select, INTRODUCTION {Sugerir una introducción} META_TITLE {Sugerir un metatítulo} META_DESCRIPTION {Sugerir una metadescripción} SOCIAL_TITLE {Sugerir un título para redes sociales} SOCIAL_DESCRIPTION {Sugerir una descripción para redes sociales} TAGS {Sugerir etiquetas} IMAGE_ALT {Sugerir un texto alternativo} other {}}",
+      "suggestAgainLabel": "Sugerir de nuevo: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} TAGS {etiquetas} IMAGE_ALT {texto alternativo} other {}}",
       "writing": "Escribiendo…",
-      "writingStatus": "Escribiendo una sugerencia para: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} TOPIC {tema} TAGS {etiquetas} other {}}",
+      "writingStatus": "Escribiendo una sugerencia para: {field, select, INTRODUCTION {introducción} META_TITLE {metatítulo} META_DESCRIPTION {metadescripción} SOCIAL_TITLE {título para redes sociales} SOCIAL_DESCRIPTION {descripción para redes sociales} TOPIC {tema} TAGS {etiquetas} IMAGE_ALT {texto alternativo} other {}}",
       "suggested": "Sugerido",
       "keep": "Conservar",
       "clear": "Borrar",
@@ -7546,7 +7550,8 @@
       "suggestedTags": "Etiquetas sugeridas",
       "suggestedLead": "Sugeridas:",
       "addSuggestedTag": "Añadir la etiqueta {title}",
-      "noTagFits": "Ninguna etiqueta existente encaja con esta entrada."
+      "noTagFits": "Ninguna etiqueta existente encaja con esta entrada.",
+      "decorativeImage": "Esta imagen parece decorativa, así que su texto alternativo se queda vacío."
     }
   },
   "contentLanguage": {

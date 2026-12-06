@@ -6,7 +6,7 @@ import { AI_ASSIST_FIELD, FIELD_DISPLAY } from '@shinefold/config/constants';
 import { toOptionSubset } from './option-subset';
 
 export const AI_SUGGESTED_FIELDS_FIELD = 'aiSuggestedFields';
-const ALT_SUGGESTED_FIELD = 'isAltSuggested';
+export const ALT_SUGGESTED_FIELD = 'isAltSuggested';
 
 export const POST_AI_ASSIST_FIELDS = values(AI_ASSIST_FIELD).filter(
   (assistField) => assistField !== AI_ASSIST_FIELD.IMAGE_ALT,

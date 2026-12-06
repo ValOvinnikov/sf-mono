@@ -16,6 +16,7 @@ import { isDeepEqual } from 'remeda';
 
 import { PostAiAssistContext } from './post-ai-assist-context';
 import { toAiFieldAssist } from './to-ai-field-assist';
+import { useAiImageAlts } from './use-ai-image-alts';
 import { usePostAiFields } from './use-post-ai-fields';
 
 export type TPostAiAssistSetup = {
@@ -40,6 +41,11 @@ export const PostAiAssistProvider = ({
 }: TPostAiAssistProviderProps) => {
   const t = useTranslations('postEditor.aiAssist');
   const ai = usePostAiFields(summary, suggest);
+  const imageAlts = useAiImageAlts({
+    suggest,
+    isAiOff: summary.current.isAiOff,
+    onAllowanceChanged: () => void summary.reload(),
+  });
   const idPrefix = useId();
 
   const findAssist = (path: TContentPath) => {
@@ -57,7 +63,7 @@ export const PostAiAssistProvider = ({
   const usedUpIdOf = (field: TAiSuggestField) => `${idPrefix}${field}`;
 
   return (
-    <PostAiAssistContext value={{ ai, plansHref, usedUpIdOf }}>
+    <PostAiAssistContext value={{ ai, imageAlts, plansHref, usedUpIdOf }}>
       <ContentFieldAssistContext value={findAssist}>
         {children}
       </ContentFieldAssistContext>

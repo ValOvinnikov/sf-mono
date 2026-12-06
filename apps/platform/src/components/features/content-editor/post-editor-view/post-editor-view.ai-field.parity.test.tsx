@@ -9,6 +9,10 @@ import { POST_FIELD, SEO_FIELD_NAME } from '@platform/constants/post-editor';
 import { POST_PUBLICATION } from '@platform/constants/post-summary';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import type { TSuggestPostFields } from '@platform/server/content/suggest-post-fields-action';
+import {
+  AiBoardCell,
+  type TAiBoardCellProps,
+} from '@platform/testing/content-editor/ai-board-cell';
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
 import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import {
@@ -34,13 +38,11 @@ import { ACTION_OUTCOME } from '@shinefold/config';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
 import type { TPostSummary } from '@shinefold/config/types';
 import { toOutcome } from '@shinefold/utils/to-outcome';
-import type { ReactNode } from 'react';
 import { page } from 'vitest/browser';
 
 import { SeoCard } from './components/seo-card/seo-card';
 import { SummaryCard } from './components/summary-card/summary-card';
 import { HeadingTextField } from './components/writing-card/components/heading-text-field/heading-text-field';
-import { type TPostSummaryControl, usePostSummary } from './use-post-summary';
 
 const CELL = {
   AT_REST: 'at-rest',
@@ -85,13 +87,7 @@ const SUGGEST_TAGS = t('suggestLabel', { field: AI_ASSIST_FIELD.TAGS });
 const TOPIC_LABEL = new RegExp(`^${tModel('blog_topic.title')}`);
 const [MOCK_FIRST_SUGGESTED_TAG] = MOCK_BOARD_SUGGESTED_TAGS;
 
-type TCellProps = {
-  cell: string;
-  width?: number;
-  summary?: ReturnType<typeof mockPostSummarySetup>;
-  aiAssist?: ReturnType<typeof mockPostAiAssistSetup>;
-  children?: (summary: TPostSummaryControl) => ReactNode;
-};
+type TCellProps = Partial<TAiBoardCellProps> & { cell: string };
 
 const metaDescriptionCard = () => (
   <Card>
@@ -102,24 +98,14 @@ const metaDescriptionCard = () => (
 );
 
 const AiCell = ({
-  cell,
   width = BOARD_CELL_WIDTH_PX,
-  summary = mockPostSummarySetup(),
-  aiAssist = mockPostAiAssistSetup(),
   children = metaDescriptionCard,
-}: TCellProps) => {
-  const control = usePostSummary(summary, MOCK_DOCUMENT_ID);
-
-  return (
-    <div data-testid={cell} style={{ width }}>
-      <PostAiAssistProvider summary={control} setup={aiAssist}>
-        {children(control)}
-      </PostAiAssistProvider>
-    </div>
-  );
-};
-
-const MOCK_DOCUMENT_ID = mockPostDocument()._id;
+  ...props
+}: TCellProps) => (
+  <AiBoardCell width={width} {...props}>
+    {children}
+  </AiBoardCell>
+);
 
 const renderCell = (
   props: TCellProps,

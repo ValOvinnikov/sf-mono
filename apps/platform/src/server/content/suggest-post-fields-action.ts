@@ -5,10 +5,6 @@ import {
   AI_SUGGEST_REFUSAL,
 } from '@platform/constants/ai-assistance';
 import { CONTENT_ACTION } from '@platform/constants/content-permissions';
-import {
-  AI_SUGGEST_FIELDS,
-  type TAiSuggestField,
-} from '@platform/constants/post-editor';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { canTakeContentAction } from '@platform/utils/content-permissions/content-permissions';
 import { toLoggableError } from '@platform/utils/loggable-error/loggable-error';
@@ -16,7 +12,12 @@ import { logger } from '@platform/utils/logger/logger';
 import { refusedOutcome } from '@platform/utils/refused-outcome/refused-outcome';
 import { tenantIdSchema } from '@platform/utils/tenant-id-schema/tenant-id-schema';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { LOCALE_ISO_CODES, POST_PAGE_TYPE } from '@shinefold/config/constants';
+import {
+  AI_ASSIST_FIELD,
+  LOCALE_ISO_CODES,
+  POST_PAGE_TYPE,
+  type TAiAssistField,
+} from '@shinefold/config/constants';
 import { toOutcome } from '@shinefold/utils/to-outcome';
 import { z } from 'zod';
 
@@ -28,27 +29,31 @@ import {
 
 export type TSuggestPostFields = (
   language: string,
-  fields: readonly TAiSuggestField[],
+  fields: readonly TAiAssistField[],
+  imageKey?: string,
 ) => Promise<TSuggestPostFieldsResult>;
 
 const suggestInputSchema = z.object({
   tenantId: tenantIdSchema,
   postId: z.string().min(1),
   language: z.enum(LOCALE_ISO_CODES),
-  fields: z.array(z.enum(AI_SUGGEST_FIELDS)).min(1),
+  fields: z.array(z.enum(AI_ASSIST_FIELD)).min(1),
+  imageKey: z.string().min(1).optional(),
 });
 
 export const suggestPostFieldsAction = async (
   tenantId: string,
   postId: string,
   language: string,
-  fields: readonly TAiSuggestField[],
+  fields: readonly TAiAssistField[],
+  imageKey?: string,
 ): Promise<TSuggestPostFieldsResult> => {
   const parsed = suggestInputSchema.safeParse({
     tenantId,
     postId,
     language,
     fields,
+    imageKey,
   });
   if (!parsed.success) return refusedOutcome(AI_SUGGEST_REFUSAL.NOT_FOUND);
 

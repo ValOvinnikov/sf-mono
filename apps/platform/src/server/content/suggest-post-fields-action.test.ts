@@ -58,6 +58,8 @@ const MOCK_TOPIC_ID = suggestFaker.string.uuid();
 const MOCK_TAG_ID = suggestFaker.string.uuid();
 const MOCK_UNKNOWN_TAG_ID = suggestFaker.string.uuid();
 const MOCK_TERM_FIELDS = [AI_ASSIST_FIELD.TAGS, AI_ASSIST_FIELD.TOPIC];
+const MOCK_IMAGE_KEY = suggestFaker.string.alphanumeric(12);
+const MOCK_IMAGE_ALT_FIELDS = [AI_ASSIST_FIELD.IMAGE_ALT];
 const MOCK_TERM_ROWS = [
   mockContentListRow({ id: MOCK_TOPIC_ID, type: 'blog_topic' }),
   mockContentListRow({ id: MOCK_TAG_ID, type: 'blog_tag' }),
@@ -85,6 +87,15 @@ const suggest = (
 
 const suggestTerms = () =>
   suggest(MOCK_TENANT_ID, LOCALE_ISO_CODES.EN, MOCK_TERM_FIELDS);
+
+const suggestImageAlt = () =>
+  suggestPostFieldsAction(
+    MOCK_TENANT_ID,
+    MOCK_CONTENT_DOCUMENT_ID,
+    LOCALE_ISO_CODES.EN,
+    MOCK_IMAGE_ALT_FIELDS,
+    MOCK_IMAGE_KEY,
+  );
 
 describe(suggestPostFieldsAction, () => {
   beforeEach(() => {
@@ -122,6 +133,34 @@ describe(suggestPostFieldsAction, () => {
       }),
     );
   });
+
+  it.each([
+    { answer: 'a description', alt: suggestFaker.lorem.sentence() },
+    { answer: 'nothing for a decorative image', alt: null },
+  ])(
+    'asks for one image’s alt text by its key and returns $answer',
+    async ({ alt }) => {
+      const suggestions = { [AI_ASSIST_FIELD.IMAGE_ALT]: alt };
+      answerWith(HTTP_STATUS.OK, { ok: true, suggestions, unfilled: [] });
+
+      await expect(suggestImageAlt()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.SUCCESS,
+        suggestions,
+        terms: [],
+      });
+      expect(fetchMock).toHaveBeenCalledExactlyOnceWith(
+        SUGGEST_URL,
+        expect.objectContaining({
+          body: JSON.stringify({
+            ...MOCK_LOG_CONTEXT,
+            language: LOCALE_ISO_CODES.EN,
+            fields: MOCK_IMAGE_ALT_FIELDS,
+            imageKey: MOCK_IMAGE_KEY,
+          }),
+        }),
+      );
+    },
+  );
 
   it('names the suggested topic and tags, keeping only ones the site still has', async () => {
     vi.mocked(listContentRows).mockResolvedValueOnce(MOCK_TERM_ROWS);

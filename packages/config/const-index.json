@@ -8382,6 +8382,12 @@
         "scope": "config",
         "from": "@shinefold/config/constants",
         "file": "packages/config/src/constants/text-role.ts"
+      },
+      {
+        "ref": "AI_SUGGEST_PLACEMENT.CAPTION",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-assistance",
+        "file": "apps/platform/src/constants/ai-assistance.ts"
       }
     ],
     "ATTRIBUTION": [
@@ -10313,6 +10319,22 @@
     "assist-count": [
       {
         "ref": "AI_PUBLISH_BOARD_PARITY_NAME.ASSIST_COUNT",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "image-alt-empty": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.IMAGE_ALT_EMPTY",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "image-alt-suggested": [
+      {
+        "ref": "AI_PUBLISH_BOARD_PARITY_NAME.IMAGE_ALT_SUGGESTED",
         "scope": "app:platform",
         "from": "@platform/constants/ai-parity",
         "file": "apps/platform/src/constants/ai-parity.ts"

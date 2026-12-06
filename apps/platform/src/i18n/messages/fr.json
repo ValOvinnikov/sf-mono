@@ -3521,7 +3521,11 @@
             "name": "Image",
             "hint": "Depuis les médias, ou à téléverser",
             "altText": "Texte alternatif : {alt}",
-            "noAltText": "Aucun texte alternatif"
+            "noAltText": "Aucun texte alternatif",
+            "noAltTextYet": "Texte alternatif : pas encore",
+            "writeAltText": "Rédiger",
+            "writeAltTextLabel": "Rédiger le texte alternatif",
+            "editAltTextLabel": "Modifier le texte alternatif"
           },
           "code": {
             "name": "Bloc de code",
@@ -7528,10 +7532,10 @@
       "suggest": "Suggérer",
       "suggestAgain": "Suggérer à nouveau",
       "againShort": "À nouveau",
-      "suggestLabel": "{field, select, INTRODUCTION {Suggérer une introduction} META_TITLE {Suggérer un méta-titre} META_DESCRIPTION {Suggérer une méta-description} SOCIAL_TITLE {Suggérer un titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {Suggérer une description pour les réseaux sociaux} TAGS {Suggérer des étiquettes} other {}}",
-      "suggestAgainLabel": "Suggérer à nouveau : {field, select, INTRODUCTION {introduction} META_TITLE {méta-titre} META_DESCRIPTION {méta-description} SOCIAL_TITLE {titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {description pour les réseaux sociaux} TAGS {étiquettes} other {}}",
+      "suggestLabel": "{field, select, INTRODUCTION {Suggérer une introduction} META_TITLE {Suggérer un méta-titre} META_DESCRIPTION {Suggérer une méta-description} SOCIAL_TITLE {Suggérer un titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {Suggérer une description pour les réseaux sociaux} TAGS {Suggérer des étiquettes} IMAGE_ALT {Suggérer un texte alternatif} other {}}",
+      "suggestAgainLabel": "Suggérer à nouveau : {field, select, INTRODUCTION {introduction} META_TITLE {méta-titre} META_DESCRIPTION {méta-description} SOCIAL_TITLE {titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {description pour les réseaux sociaux} TAGS {étiquettes} IMAGE_ALT {texte alternatif} other {}}",
       "writing": "Rédaction…",
-      "writingStatus": "Rédaction d’une suggestion : {field, select, INTRODUCTION {introduction} META_TITLE {méta-titre} META_DESCRIPTION {méta-description} SOCIAL_TITLE {titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {description pour les réseaux sociaux} TOPIC {thème} TAGS {étiquettes} other {}}",
+      "writingStatus": "Rédaction d’une suggestion : {field, select, INTRODUCTION {introduction} META_TITLE {méta-titre} META_DESCRIPTION {méta-description} SOCIAL_TITLE {titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {description pour les réseaux sociaux} TOPIC {thème} TAGS {étiquettes} IMAGE_ALT {texte alternatif} other {}}",
       "suggested": "Suggéré",
       "keep": "Garder",
       "clear": "Effacer",
@@ -7546,7 +7550,8 @@
       "suggestedTags": "Étiquettes suggérées",
       "suggestedLead": "Suggérées :",
       "addSuggestedTag": "Ajouter l’étiquette {title}",
-      "noTagFits": "Aucune étiquette existante ne correspond à cet article."
+      "noTagFits": "Aucune étiquette existante ne correspond à cet article.",
+      "decorativeImage": "Cette image semble décorative ; son texte alternatif reste donc vide."
     }
   },
   "contentLanguage": {

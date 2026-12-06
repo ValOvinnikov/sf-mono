@@ -5,6 +5,7 @@ import { ContentFieldWriteContext } from '@platform/components/features/content-
 import { RichTextBlockCardActions } from '@platform/components/features/content-editor/fields/rich-text-field/components/block-card-actions/rich-text-block-card-actions';
 import { useRichTextInsertsContext } from '@platform/components/features/content-editor/fields/rich-text-field/components/inserts-context/rich-text-inserts-context';
 import type { TRichTextInsert } from '@platform/components/features/content-editor/fields/rich-text-field/inserts/rich-text-insert';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { joinIds } from '@platform/utils/join-ids/join-ids';
 import type { BlockObjectRenderProps } from '@portabletext/editor';
 import { Suspense, useId, useRef } from 'react';
@@ -43,7 +44,7 @@ export const RichTextBlockCard = ({
       <div
         ref={cardRef}
         contentEditable={false}
-        role="group"
+        role={ARIA_ROLE.GROUP}
         aria-labelledby={joinIds(kindId, summaryId)}
         className={slots.card()}
       >
@@ -65,7 +66,9 @@ export const RichTextBlockCard = ({
             <Preview
               member={node}
               isReadOnly={isReadOnly}
+              form={{ id: formId, isOpen, toggle: card.toggle }}
               onChange={(next) => (next ? card.replace(next) : card.remove())}
+              onUpdate={card.update}
             />
           </Suspense>
         )}
@@ -73,14 +76,19 @@ export const RichTextBlockCard = ({
         {isOpen && Form && (
           <div
             id={formId}
-            role="group"
+            role={ARIA_ROLE.GROUP}
             aria-labelledby={kindId}
             className={slots.form()}
           >
             <ContentFieldWriteContext
-              value={(fieldPath, value) =>
-                card.update({ [String(fieldPath.at(-1))]: value })
-              }
+              value={(fieldPath, value) => {
+                const fieldName = String(fieldPath.at(-1));
+                card.update(
+                  insert.toFieldUpdate?.(fieldName, value) ?? {
+                    [fieldName]: value,
+                  },
+                );
+              }}
             >
               <Form
                 firstFieldId={firstFieldId}

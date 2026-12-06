@@ -1,7 +1,9 @@
-import type { TAiSuggestField } from '@platform/constants/post-editor';
-import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
+import {
+  AI_ASSIST_FIELD,
+  type TAiAssistField,
+} from '@shinefold/config/constants';
 
 const { TOPIC, TAGS } = AI_ASSIST_FIELD;
 
-export const countAssistsFor = (fields: readonly TAiSuggestField[]) =>
+export const countAssistsFor = (fields: readonly TAiAssistField[]) =>
   fields.filter((field) => field !== TOPIC || !fields.includes(TAGS)).length;

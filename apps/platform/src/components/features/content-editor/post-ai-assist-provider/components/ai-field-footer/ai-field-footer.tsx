@@ -1,20 +1,15 @@
 'use client';
 
-import { AiSuggestButton } from '@platform/components/features/content-editor/post-ai-assist-provider/components/ai-suggest-button/ai-suggest-button';
+import { AiAssistNotes } from '@platform/components/features/content-editor/post-ai-assist-provider/components/ai-assist-notes/ai-assist-notes';
+import { AiFieldSuggestButton } from '@platform/components/features/content-editor/post-ai-assist-provider/components/ai-field-suggest-button/ai-field-suggest-button';
 import { usePostAiAssist } from '@platform/components/features/content-editor/post-ai-assist-provider/post-ai-assist-context';
 import { Button } from '@platform/components/shared/button';
-import { TextLink } from '@platform/components/shared/text-link';
-import {
-  AI_SUGGEST_PLACEMENT,
-  AI_USED_UP_TEST_ID,
-} from '@platform/constants/ai-assistance';
-import { ARIA_ROLE } from '@platform/constants/aria-role';
+import { AI_SUGGEST_PLACEMENT } from '@platform/constants/ai-assistance';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import type { TAiSuggestField } from '@platform/constants/post-editor';
-import { allowanceResetsOn } from '@platform/utils/allowance-resets-on/allowance-resets-on';
 import { focusFieldEntry } from '@platform/utils/focus-field-entry/focus-field-entry';
 import { SIZE } from '@shinefold/config';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import type { MouseEvent } from 'react';
 
 import { aiFieldFooterVariants } from './ai-field-footer-variants';
@@ -25,8 +20,7 @@ type TAiFieldFooterProps = {
 
 export const AiFieldFooter = ({ field }: TAiFieldFooterProps) => {
   const t = useTranslations('postEditor.aiAssist');
-  const format = useFormatter();
-  const { ai, plansHref, usedUpIdOf } = usePostAiAssist();
+  const { ai, usedUpIdOf } = usePostAiAssist();
   const settle =
     (action: (each: TAiSuggestField) => void) =>
     ({ currentTarget }: MouseEvent<HTMLButtonElement>) => {
@@ -35,14 +29,11 @@ export const AiFieldFooter = ({ field }: TAiFieldFooterProps) => {
     };
   const isMarked = ai.isMarked(field) && !ai.isWriting(field);
   const canSuggest = ai.canSuggest(field);
-  const { row, status, failed, usedUp } = aiFieldFooterVariants({
-    isPhoneOnly: !isMarked,
-  });
 
   return (
     <>
       {(canSuggest || isMarked) && (
-        <div className={row()}>
+        <div className={aiFieldFooterVariants({ isPhoneOnly: !isMarked })}>
           {isMarked && (
             <>
               <Button
@@ -63,31 +54,20 @@ export const AiFieldFooter = ({ field }: TAiFieldFooterProps) => {
             </>
           )}
           {canSuggest && (
-            <AiSuggestButton
+            <AiFieldSuggestButton
               field={field}
               placement={AI_SUGGEST_PLACEMENT.ROW}
             />
           )}
         </div>
       )}
-      <span role={ARIA_ROLE.STATUS} className={status()}>
-        {ai.isWriting(field) ? t('writingStatus', { field }) : ''}
-      </span>
-      {ai.hasFailed(field) && (
-        <span role={ARIA_ROLE.ALERT} className={failed()}>
-          {t('failed')}
-        </span>
-      )}
-      {canSuggest && ai.isUsedUp && (
-        <span
-          id={usedUpIdOf(field)}
-          data-testid={AI_USED_UP_TEST_ID}
-          className={usedUp()}
-        >
-          {t('usedUp', { date: allowanceResetsOn(format) })}{' '}
-          {plansHref && <TextLink href={plansHref}>{t('plansLink')}</TextLink>}
-        </span>
-      )}
+      <AiAssistNotes
+        field={field}
+        isWriting={ai.isWriting(field)}
+        hasFailed={ai.hasFailed(field)}
+        canSuggest={canSuggest}
+        usedUpId={usedUpIdOf(field)}
+      />
     </>
   );
 };

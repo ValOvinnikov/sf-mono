@@ -9,7 +9,7 @@ import {
 import type { TAiSuggestions } from '@platform/server/content/ai-suggestions';
 import type { TSuggestPostFields } from '@platform/server/content/suggest-post-fields-action';
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
-import { hasLength, isOneOf } from '@shinefold/utils/primitives';
+import { hasLength, isOneOf, isUndefined } from '@shinefold/utils/primitives';
 import { useEffect, useRef } from 'react';
 import { unique } from 'remeda';
 
@@ -34,21 +34,24 @@ export const usePostAiFields = (
     current: { isAiOff, allowance },
     reload,
   } = summary;
-  const { writing, failed, forget, request } = useAiSuggestRequest({
-    suggest,
-    onSuggested: (suggestions: TAiSuggestions) => {
-      const { textFields: now, terms: nowTerms } = latest.current;
-      const filled = AI_TEXT_FIELDS.filter((field) => suggestions[field]);
-      filled.forEach((field) => now.fields[field]?.setText(suggestions[field]));
-      const { [TOPIC]: topicId, [TAGS]: tagIds } = suggestions;
-      if (topicId) nowTerms.topic?.choose(topicId);
-      if (tagIds) nowTerms.setSuggestedTagIds(tagIds);
-      now.setMarked(
-        unique([...now.marked, ...filled, ...(topicId ? [TOPIC] : [])]),
-      );
-    },
-    onAllowanceChanged: () => void reload(),
-  });
+  const { writing, failed, forget, request } =
+    useAiSuggestRequest<TAiSuggestField>({
+      ask: (language, fields) => suggest(language, fields),
+      answeredOf: (suggestions, fields) =>
+        fields.filter((field) => !isUndefined(suggestions[field])),
+      onAllowanceChanged: () => void reload(),
+    });
+  const applySuggestions = (suggestions: TAiSuggestions) => {
+    const { textFields: now, terms: nowTerms } = latest.current;
+    const filled = AI_TEXT_FIELDS.filter((field) => suggestions[field]);
+    filled.forEach((field) => now.fields[field]?.setText(suggestions[field]));
+    const { [TOPIC]: topicId, [TAGS]: tagIds } = suggestions;
+    if (topicId) nowTerms.topic?.choose(topicId);
+    if (tagIds) nowTerms.setSuggestedTagIds(tagIds);
+    now.setMarked(
+      unique([...now.marked, ...filled, ...(topicId ? [TOPIC] : [])]),
+    );
+  };
   const unmark = (field: TAiSuggestField) => {
     if (marked.includes(field)) {
       setMarked(marked.filter((each) => each !== field));
@@ -100,6 +103,7 @@ export const usePostAiFields = (
       const asked = requested.filter(canSuggest).slice(0, allowance.left);
       return request(
         asked.includes(TAGS) && isTopicAskable ? [...asked, TOPIC] : asked,
+        applySuggestions,
       );
     },
     keep: unmark,

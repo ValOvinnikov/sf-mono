@@ -902,7 +902,7 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   the web app writes from the stored draft, then calls
   `suggest-post-fields-action.ts`: it refuses a malformed request
   (`NOT_FOUND`), an archived site, AI Off or fewer assists left than fields
-  (a topic asked with tags counts as one, `countAssistsFor`), then `POST`s `{ tenantId, postId, language, fields }` to the web app's
+  (a topic asked with tags counts as one, `countAssistsFor`), then `POST`s `{ tenantId, postId, language, fields, imageKey }` to the web app's
   `/api/generate-skim/suggest` through `callPostWebRoute`
   (`server/web-request/`, 90 seconds, shared with Write again). A 403
   re-checks the refusal; anything else is logged as `ai_suggest.failed` (or
@@ -924,6 +924,20 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   the post holds the most tags it can (`POST_TAGS_MAX`), when the chips hide. When
   none fits the field says "No existing tag fits this post." With the mode
   Off the card is as it was.
+- An article image block (`inserts/image/components/image-alt-caption/`)
+  shows "Alt text: none yet" with Write and Suggest when it has no alt text,
+  and its alt text with Edit once it has; Write and Edit open the block's
+  form on the alt field. Suggest asks for that image alone
+  (`AI_ASSIST_FIELD.IMAGE_ALT` with the block's `_key` as `imageKey`, one
+  assist, `useAiImageAlts`); the web app describes it from the image and the
+  text around it. A suggestion fills the block's alt text with the hidden
+  `isAltSuggested` flag on the block, shown as "Suggested" with Keep, which
+  drops the flag; typing in the alt field drops it too (the insert's
+  `toFieldUpdate`). An image the web app finds decorative stays empty and
+  says so, and uses no assist. An image with alt text offers no Suggest.
+  With the mode Off, on a read-only post, or outside a post, the block shows
+  its alt text as before. Alt text saved in Media reaches a post when the
+  image is placed (`chooseImageValue`); Media's own Suggest is not built.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its

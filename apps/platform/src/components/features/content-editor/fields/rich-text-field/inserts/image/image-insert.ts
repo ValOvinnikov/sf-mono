@@ -4,7 +4,7 @@ import { PORTABLE_TEXT_BLOCK_TYPE } from '@shinefold/config/constants';
 import type { BodyImage } from '@shinefold/config/content-model/generated/content-types';
 import { lazy } from 'react';
 
-import { readBodyImageAlt } from './body-image-field';
+import { readBodyImageAlt, toBodyImageFieldUpdate } from './body-image-field';
 import { IMAGE_INSERT_COPY_KEY } from './image-insert-copy';
 import { ImageInsertForm } from './image-insert-form';
 
@@ -28,6 +28,7 @@ export const imageInsert = {
   build: (): BodyImage => ({ _type: BODY_IMAGE }),
   summary: (member, t) =>
     readBodyImageAlt(member) ?? t(IMAGE_INSERT_COPY_KEY.NO_ALT_TEXT),
+  toFieldUpdate: toBodyImageFieldUpdate,
   Form: ImageInsertForm,
   Chooser: ImageInsertChooser,
   Preview: ImageInsertPreview,

@@ -3521,7 +3521,11 @@
             "name": "Afbeelding",
             "hint": "Uit Media, of upload",
             "altText": "Alternatieve tekst: {alt}",
-            "noAltText": "Geen alternatieve tekst"
+            "noAltText": "Geen alternatieve tekst",
+            "noAltTextYet": "Alternatieve tekst: nog geen",
+            "writeAltText": "Schrijven",
+            "writeAltTextLabel": "Alternatieve tekst schrijven",
+            "editAltTextLabel": "Alternatieve tekst bewerken"
           },
           "code": {
             "name": "Codeblok",
@@ -7528,10 +7532,10 @@
       "suggest": "Voorstellen",
       "suggestAgain": "Opnieuw voorstellen",
       "againShort": "Opnieuw",
-      "suggestLabel": "{field, select, INTRODUCTION {Een inleiding voorstellen} META_TITLE {Een metatitel voorstellen} META_DESCRIPTION {Een metabeschrijving voorstellen} SOCIAL_TITLE {Een titel voor sociale media voorstellen} SOCIAL_DESCRIPTION {Een beschrijving voor sociale media voorstellen} TAGS {Tags voorstellen} other {}}",
-      "suggestAgainLabel": "Opnieuw voorstellen: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} TAGS {tags} other {}}",
+      "suggestLabel": "{field, select, INTRODUCTION {Een inleiding voorstellen} META_TITLE {Een metatitel voorstellen} META_DESCRIPTION {Een metabeschrijving voorstellen} SOCIAL_TITLE {Een titel voor sociale media voorstellen} SOCIAL_DESCRIPTION {Een beschrijving voor sociale media voorstellen} TAGS {Tags voorstellen} IMAGE_ALT {Alternatieve tekst voorstellen} other {}}",
+      "suggestAgainLabel": "Opnieuw voorstellen: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} TAGS {tags} IMAGE_ALT {alternatieve tekst} other {}}",
       "writing": "Bezig met schrijven…",
-      "writingStatus": "Voorstel schrijven voor: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} TOPIC {onderwerp} TAGS {tags} other {}}",
+      "writingStatus": "Voorstel schrijven voor: {field, select, INTRODUCTION {inleiding} META_TITLE {metatitel} META_DESCRIPTION {metabeschrijving} SOCIAL_TITLE {titel voor sociale media} SOCIAL_DESCRIPTION {beschrijving voor sociale media} TOPIC {onderwerp} TAGS {tags} IMAGE_ALT {alternatieve tekst} other {}}",
       "suggested": "Voorgesteld",
       "keep": "Houden",
       "clear": "Wissen",
@@ -7546,7 +7550,8 @@
       "suggestedTags": "Voorgestelde tags",
       "suggestedLead": "Voorgesteld:",
       "addSuggestedTag": "Tag {title} toevoegen",
-      "noTagFits": "Geen bestaande tag past bij dit bericht."
+      "noTagFits": "Geen bestaande tag past bij dit bericht.",
+      "decorativeImage": "Deze afbeelding lijkt decoratief, dus de alternatieve tekst blijft leeg."
     }
   },
   "contentLanguage": {
