@@ -91,6 +91,7 @@ describe(readPostSummaryAction, () => {
         total: aiAssistsPerMonth,
       },
       isAiOff: false,
+      isAiAutomatic: false,
     });
   });
 
@@ -101,6 +102,14 @@ describe(readPostSummaryAction, () => {
       expect.objectContaining({ isAiOff: true }),
     );
     expect(getAiAssistanceMode).toHaveBeenCalledWith(MOCK_TENANT_ID);
+  });
+
+  it('says AI assistance is automatic when the site chose Automatic', async () => {
+    getAiAssistanceMode.mockResolvedValueOnce(AI_ASSISTANCE_MODE.AUTOMATIC);
+
+    await expect(read()).resolves.toEqual(
+      expect.objectContaining({ isAiOff: false, isAiAutomatic: true }),
+    );
   });
 
   it.each([

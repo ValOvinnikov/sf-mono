@@ -3720,7 +3720,8 @@
       "unlinked": "Les articles que vous commencerez vous demanderont qui vous êtes.",
       "changeFailed": "La modification a échoué. Réessayez."
     },
-    "languageMissing": "{language} manquant"
+    "languageMissing": "{language} manquant",
+    "toReview": "À vérifier"
   },
   "contentTrash": {
     "moreActions": "Plus d’actions",
@@ -7547,6 +7548,21 @@
       "suggestedLead": "Suggérées :",
       "addSuggestedTag": "Ajouter l’étiquette {title}",
       "noTagFits": "Aucune étiquette existante ne correspond à cet article."
+    },
+    "aiPublish": {
+      "title": "Publier « {title} » ?",
+      "description": "{count, plural, one {# champ est vide. L’IA le remplira à partir de cet article, et il sera publié avec lui. Vous pourrez le modifier ensuite.} other {# champs sont vides. L’IA les remplira à partir de cet article, et ils seront publiés avec lui. Vous pourrez les modifier ensuite.}}",
+      "fieldName": "{field, select, INTRODUCTION {Introduction} META_TITLE {Méta-titre} META_DESCRIPTION {Méta-description} SOCIAL_TITLE {Titre pour les réseaux sociaux} SOCIAL_DESCRIPTION {Description pour les réseaux sociaux} TOPIC {Sujet} other {}}",
+      "cardName": "{field, select, INTRODUCTION {Article} TOPIC {Organiser} other {SEO et partage sur les réseaux}}",
+      "fill": "{count, plural, one {Remplir ce champ avec l’IA} other {Remplir ces # champs avec l’IA}}",
+      "cost": "Utilise {count} de vos {left} aides IA.",
+      "cancel": "Annuler",
+      "filling": "Remplissage…",
+      "filled": "{count, plural, one {# champ a été rempli à la publication.} other {# champs ont été remplis à la publication.}}",
+      "filledDetail": "{count, plural, one {Il est en ligne. Vérifiez-le quand vous aurez un moment.} other {Ils sont en ligne. Vérifiez-les quand vous aurez un moment.}}",
+      "unfilled": "{count, plural, one {{fields} n’a pas été rempli. Vous pouvez l’écrire vous-même.} other {{fields} n’ont pas été remplis. Vous pouvez les écrire vous-même.}}",
+      "review": "Vérifier",
+      "keepAll": "Tout garder"
     }
   },
   "contentLanguage": {

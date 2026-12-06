@@ -2,8 +2,10 @@
 
 import type { TPostSummaryControl } from '@platform/components/features/content-editor/post-editor-view/use-post-summary';
 import {
+  AI_PUBLISH_FILL_FIELDS,
   AI_SEO_FIELDS,
   AI_TEXT_FIELDS,
+  type TAiPublishFillField,
   type TAiSuggestField,
 } from '@platform/constants/post-editor';
 import type { TAiSuggestions } from '@platform/server/content/ai-suggestions';
@@ -11,8 +13,8 @@ import type { TSuggestPostFields } from '@platform/server/content/suggest-post-f
 import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
 import { hasLength, isOneOf } from '@shinefold/utils/primitives';
 import { useEffect, useRef } from 'react';
-import { unique } from 'remeda';
 
+import { applyAiSuggestions } from './apply-ai-suggestions';
 import { useAiSuggestRequest } from './use-ai-suggest-request';
 import { useAiTermFields } from './use-ai-term-fields';
 import { useAiTextFields } from './use-ai-text-fields';
@@ -31,22 +33,13 @@ export const usePostAiFields = (
   });
   const { fields, marked, setMarked } = textFields;
   const {
-    current: { isAiOff, allowance },
+    current: { isAiOff, isAiAutomatic, allowance },
     reload,
   } = summary;
   const { writing, failed, forget, request } = useAiSuggestRequest({
     suggest,
-    onSuggested: (suggestions: TAiSuggestions) => {
-      const { textFields: now, terms: nowTerms } = latest.current;
-      const filled = AI_TEXT_FIELDS.filter((field) => suggestions[field]);
-      filled.forEach((field) => now.fields[field]?.setText(suggestions[field]));
-      const { [TOPIC]: topicId, [TAGS]: tagIds } = suggestions;
-      if (topicId) nowTerms.topic?.choose(topicId);
-      if (tagIds) nowTerms.setSuggestedTagIds(tagIds);
-      now.setMarked(
-        unique([...now.marked, ...filled, ...(topicId ? [TOPIC] : [])]),
-      );
-    },
+    onSuggested: (suggestions: TAiSuggestions) =>
+      applyAiSuggestions(latest.current, suggestions),
     onAllowanceChanged: () => void reload(),
   });
   const unmark = (field: TAiSuggestField) => {
@@ -82,6 +75,12 @@ export const usePostAiFields = (
   return {
     allowance,
     isUsedUp: allowance.left <= 0,
+    isAutomatic: isAiAutomatic && !isAiOff,
+    fillable: AI_PUBLISH_FILL_FIELDS.filter(
+      (field) => isOffered(field) && isEmpty(field),
+    ),
+    fill: (fields: readonly TAiPublishFillField[]) =>
+      request(fields.slice(0, allowance.left)),
     isOffered,
     canSuggest,
     isMarked,
@@ -103,6 +102,8 @@ export const usePostAiFields = (
       );
     },
     keep: unmark,
+    keepAll: (fields: readonly TAiSuggestField[]) =>
+      setMarked(marked.filter((field) => !fields.includes(field))),
     clear: (field: TAiSuggestField) => {
       if (isOneOf(AI_TEXT_FIELDS, field)) fields[field]?.setText(undefined);
       else if (field === TOPIC) terms.topic?.choose(null);

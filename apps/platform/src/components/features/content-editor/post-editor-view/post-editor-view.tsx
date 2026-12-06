@@ -12,6 +12,8 @@ import {
   PostAiAssistProvider,
   type TPostAiAssistSetup,
 } from '@platform/components/features/content-editor/post-ai-assist-provider';
+import { AiPublishPrompt } from '@platform/components/features/content-editor/post-editor-view/components/ai-publish-dialog/ai-publish-prompt';
+import { AiReviewNotice } from '@platform/components/features/content-editor/post-editor-view/components/ai-review-notice/ai-review-notice';
 import type { TPostNewsletterSetup } from '@platform/components/features/content-editor/post-editor-view/components/newsletter-card/newsletter-card';
 import { PostEditorColumns } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-columns/post-editor-columns';
 import { PostEditorHeader } from '@platform/components/features/content-editor/post-editor-view/components/post-editor-header/post-editor-header';
@@ -102,33 +104,36 @@ export const PostEditorView = ({
     >
       <PublishSetContext value={postActions.publishSet}>
         <PostAiAssistProvider summary={postSummary} setup={aiAssist}>
-          <ModuleSectionsProvider {...sectionsSetup}>
-            <PageStack className={postEditorViewVariants()}>
-              {links.back && (
-                <BackLink href={links.back.href}>{links.back.label}</BackLink>
-              )}
-              <PostEditorHeader links={links} actions={postActions} />
-              <KeptLanguageNotice />
-              <DocumentProblemAlert />
-              {archivedAt && (
-                <ArchivedTenantNotice
-                  id={archivedNoticeId}
-                  archivedAt={archivedAt}
-                />
-              )}
-              <PostEditorColumns
-                summaryCard={
-                  <SummaryCard
-                    summary={postSummary}
-                    isArchived={Boolean(archivedAt)}
+          <AiPublishPrompt>
+            <ModuleSectionsProvider {...sectionsSetup}>
+              <PageStack className={postEditorViewVariants()}>
+                {links.back && (
+                  <BackLink href={links.back.href}>{links.back.label}</BackLink>
+                )}
+                <PostEditorHeader links={links} actions={postActions} />
+                <KeptLanguageNotice />
+                <AiReviewNotice />
+                <DocumentProblemAlert />
+                {archivedAt && (
+                  <ArchivedTenantNotice
+                    id={archivedNoticeId}
+                    archivedAt={archivedAt}
                   />
-                }
-                newsletter={newsletter}
-                sectionsCard={<SectionsCard templateSections={template} />}
-              />
-              <PublishBar previewHref={links.preview} />
-            </PageStack>
-          </ModuleSectionsProvider>
+                )}
+                <PostEditorColumns
+                  summaryCard={
+                    <SummaryCard
+                      summary={postSummary}
+                      isArchived={Boolean(archivedAt)}
+                    />
+                  }
+                  newsletter={newsletter}
+                  sectionsCard={<SectionsCard templateSections={template} />}
+                />
+                <PublishBar previewHref={links.preview} />
+              </PageStack>
+            </ModuleSectionsProvider>
+          </AiPublishPrompt>
         </PostAiAssistProvider>
       </PublishSetContext>
     </EditorDocumentProvider>

@@ -57,13 +57,18 @@ export const ContentListRow = ({
     href,
     publishedAt,
     topicTitle,
+    isToReview,
   } = row;
   const shownTitle = title ?? untitled(type);
   const hasKind = target.section === CONTENT_SECTION.REUSABLE_BLOCKS;
   const hasTopic = target.section === CONTENT_SECTION.POSTS;
   const hasUpdated = !isOneOf(SECTIONS_WITHOUT_UPDATED, target.section);
   const isLinked = personLink?.linkedPersonId === id;
-  const { title: titleClass, muted } = contentListRowVariants();
+  const {
+    title: titleClass,
+    status: statusClass,
+    muted,
+  } = contentListRowVariants();
 
   return (
     <DataTableShell.Row>
@@ -82,7 +87,12 @@ export const ContentListRow = ({
         </span>
       </DataTableShell.Cell>
       <DataTableShell.Cell column={CONTENT_LIST_COLUMN.STATUS}>
-        <ContentStatusBadge status={status} publishedAt={publishedAt} />
+        <span className={statusClass()}>
+          <ContentStatusBadge status={status} publishedAt={publishedAt} />
+          {isToReview && (
+            <StatusBadge tone={BADGE_TONE.BRAND}>{t('toReview')}</StatusBadge>
+          )}
+        </span>
       </DataTableShell.Cell>
       {cells}
       {hasKind && (

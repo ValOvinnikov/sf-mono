@@ -47,9 +47,11 @@ export const useAiSuggestRequest = ({
           ? current.filter((each) => each !== field)
           : current,
       ),
-    request: async (fields: readonly TAiSuggestField[]) => {
+    request: async (
+      fields: readonly TAiSuggestField[],
+    ): Promise<TAiSuggestField[]> => {
       const requested = difference(fields, writing);
-      if (!hasLength(requested)) return;
+      if (!hasLength(requested)) return [];
 
       setWriting((current) => [...current, ...requested]);
       setFailed((current) => difference(current, requested));
@@ -65,7 +67,7 @@ export const useAiSuggestRequest = ({
         );
         onSuggested(suggestions);
         onAllowanceChanged();
-        return;
+        return requested.filter((field) => Boolean(suggestions[field]));
       }
       if (
         result &&
@@ -74,9 +76,10 @@ export const useAiSuggestRequest = ({
       ) {
         setWriting((current) => difference(current, requested));
         onAllowanceChanged();
-        return;
+        return [];
       }
       settle(requested, []);
+      return [];
     },
   };
 };
