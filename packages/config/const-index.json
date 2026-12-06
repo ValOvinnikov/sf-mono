@@ -12308,6 +12308,14 @@
         "file": "apps/platform/src/constants/content-list.ts"
       }
     ],
+    "content.template_discard_failed": [
+      {
+        "ref": "CONTENT_DOCUMENT_LOG.TEMPLATE_DISCARD_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-list",
+        "file": "apps/platform/src/constants/content-list.ts"
+      }
+    ],
     "TITLE": [
       {
         "ref": "CONTENT_LIST_COLUMN.TITLE",

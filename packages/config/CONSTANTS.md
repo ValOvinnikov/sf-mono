@@ -695,7 +695,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **CONTENT_LIST_SEARCH_PARAM**: `STATUS`=`"status"`, `PAGE`=`"page"`
 - **CONTENT_LIST_FILTER_CONTROL**: `SEGMENTED`, `SELECT`
 - **CONTENT_DOCUMENT_REFUSAL**: `PERMANENT`, `AT_CEILING`
-- **CONTENT_DOCUMENT_LOG**: `CREATE_FAILED`=`"content.create_failed"`, `DUPLICATE_FAILED`=`"content.duplicate_failed"`, `RENAME_FAILED`=`"content.rename_failed"`
+- **CONTENT_DOCUMENT_LOG**: `CREATE_FAILED`=`"content.create_failed"`, `DUPLICATE_FAILED`=`"content.duplicate_failed"`, `RENAME_FAILED`=`"content.rename_failed"`, `TEMPLATE_DISCARD_FAILED`=`"content.template_discard_failed"`
 - **CONTENT_LIST_COLUMN**: `TITLE`, `FROM`, `TO`, `ADDED`, `STATUS`, `KIND`, `TOPIC`, `USED_ON`, `USED_BY`, `LANGUAGES`, `UPDATED`
 
 ### `@platform/constants/content-permissions` — `apps/platform/src/constants/content-permissions.ts`

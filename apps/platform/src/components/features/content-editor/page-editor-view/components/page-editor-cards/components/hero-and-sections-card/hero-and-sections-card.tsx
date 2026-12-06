@@ -1,11 +1,15 @@
 'use client';
 
-import { useRevealOpen } from '@platform/components/features/content-editor/content-document-form';
+import {
+  useContentDocumentForm,
+  useRevealOpen,
+} from '@platform/components/features/content-editor/content-document-form';
 import { InPlaceDocument } from '@platform/components/features/content-editor/fields/in-place-document';
 import type { TPageTemplateOption } from '@platform/components/features/content-editor/page-editor-view/page-editor-types';
 import { Card } from '@platform/components/shared/card';
 import { TextLink } from '@platform/components/shared/text-link';
 import type { TTemplateKindType } from '@platform/constants/template-kinds';
+import { contentDocumentTitle } from '@platform/utils/content-document-title/content-document-title';
 import { toContentPathKey } from '@platform/utils/content-path/content-path';
 import { useUntitledContentTitle } from '@platform/utils/use-untitled-content-title/use-untitled-content-title';
 import {
@@ -37,6 +41,7 @@ export const HeroAndSectionsCard = ({
 }: THeroAndSectionsCardProps) => {
   const t = useTranslations('pageEditor');
   const untitled = useUntitledContentTitle();
+  const { document, language } = useContentDocumentForm();
   const [revealPath, setRevealPath] = useState<TMaybeUndefined<TContentPath>>();
   const name = title ?? untitled(kind);
 
@@ -65,7 +70,14 @@ export const HeroAndSectionsCard = ({
           documentId={id}
           revealPath={revealPath}
           isFocusedOnLoad={false}
-          form={<HeroAndSectionsFields kind={kind} panel={panel} />}
+          form={
+            <HeroAndSectionsFields
+              kind={kind}
+              panel={panel}
+              pageTitle={contentDocumentTitle(document, language)}
+              isOnlyThisPage={otherPageCount === 0}
+            />
+          }
         />
       </Card.Body>
     </Card>

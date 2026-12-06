@@ -108,11 +108,28 @@ const TEMPLATE_SECTIONS_NAME = {
   name: messages.contentModel.template_landing.fields.modules.label,
 };
 
-const mockTemplateDocument = (id: string): TContentDocument => ({
+const templateNameCopy = makeEnTranslator('templateList.pageTemplateName');
+const MOCK_TYPED_TITLE = cardsFaker.string.alpha(4);
+
+const mockTemplateDocument = (
+  id: string,
+  title: string = cardsFaker.lorem.words(2),
+): TContentDocument => ({
   _id: id,
   _type: MOCK_LANDING_TEMPLATE_TYPE,
-  [TITLE_FIELD]: cardsFaker.lorem.words(2),
+  [TITLE_FIELD]: title,
   modules: [MOCK_CTA_MEMBER, MOCK_FAQ_MEMBER],
+});
+
+const loadedDocument = (id: string, templateTitle?: string) => ({
+  outcome: ACTION_OUTCOME.SUCCESS,
+  loaded: mockContentEditorDocument({
+    document:
+      id === MOCK_CTA.id
+        ? MOCK_CTA_MODULE
+        : mockTemplateDocument(id, templateTitle),
+  }),
+  referencedDocuments: { [MOCK_CTA.id]: MOCK_CTA, [MOCK_FAQ.id]: MOCK_FAQ },
 });
 
 let user: UserEvent;
@@ -127,10 +144,12 @@ const renderCards = ({
   templateId = MOCK_TEMPLATE.id,
   modulePages = {},
   viewer,
+  page = {},
 }: {
   templateId?: string;
   modulePages?: TModulePages;
   viewer?: typeof EDITOR_CONTENT_VIEWER;
+  page?: Partial<TContentDocument>;
 } = {}) => {
   const form = inContentDocumentForm(
     <InPlaceDocumentsContext
@@ -155,6 +174,7 @@ const renderCards = ({
     {
       saveDraft: savePage,
       document: mockLandingPageDocument({
+        ...page,
         [TEMPLATE_FIELD]: mockReference(templateId),
       }),
     },
@@ -174,13 +194,9 @@ beforeEach(() => {
   saveInPlace = mockSaveContentDraft();
   savePage = mockSaveContentDraft();
   focusModule = vi.fn();
-  loadDocument = vi.fn<TInPlaceDocumentActions['loadDocument']>(async (id) => ({
-    outcome: ACTION_OUTCOME.SUCCESS,
-    loaded: mockContentEditorDocument({
-      document: id === MOCK_CTA.id ? MOCK_CTA_MODULE : mockTemplateDocument(id),
-    }),
-    referencedDocuments: { [MOCK_CTA.id]: MOCK_CTA, [MOCK_FAQ.id]: MOCK_FAQ },
-  }));
+  loadDocument = vi.fn<TInPlaceDocumentActions['loadDocument']>(async (id) =>
+    loadedDocument(id),
+  );
   window.history.replaceState(null, '', window.location.pathname);
 });
 
@@ -502,6 +518,48 @@ describe(`<${PageEditorCards.name}/>`, () => {
     expect(headingField()).toHaveAccessibleDescription(
       expect.stringContaining(pageEditorCopy('headingCoveredByHero')),
     );
+  });
+
+  describe('on a new page with an untitled template', () => {
+    const typeTitle = async (templateId: string) => {
+      renderCards({ templateId, page: { [TITLE_FIELD]: undefined } });
+      await sectionList();
+      const title = screen.getByRole('textbox', {
+        name: landingFields.title.label,
+      });
+
+      await user.type(title, MOCK_TYPED_TITLE);
+      await user.tab();
+    };
+
+    beforeEach(() => {
+      loadDocument.mockImplementation(async (id) =>
+        loadedDocument(id, templateNameCopy('untitled')),
+      );
+    });
+
+    it('names the template after the page’s title when only this page uses it', async () => {
+      await typeTitle(MOCK_TEMPLATE.id);
+
+      await waitFor(() =>
+        expect(saveInPlace).toHaveBeenCalledWith(
+          expect.objectContaining({
+            document: expect.objectContaining({
+              [TITLE_FIELD]: templateNameCopy('named', {
+                title: MOCK_TYPED_TITLE,
+              }),
+            }),
+          }),
+        ),
+      );
+    });
+
+    it('keeps the name of a template other pages share', async () => {
+      await typeTitle(MOCK_SHARED_TEMPLATE.id);
+
+      await waitFor(() => expect(savePage).toHaveBeenCalled());
+      expect(saveInPlace).not.toHaveBeenCalled();
+    });
   });
 
   describe('for an editor', () => {

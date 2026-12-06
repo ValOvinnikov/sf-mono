@@ -19,6 +19,7 @@ import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 
 import { heroAndSectionsFieldsVariants } from './hero-and-sections-fields-variants';
+import { useFollowPageTitle } from './use-follow-page-title';
 import { useOpenTemplateSection } from './use-open-template-section';
 
 export type THeroAndSectionsPanel = {
@@ -31,16 +32,21 @@ export type THeroAndSectionsPanel = {
 type THeroAndSectionsFieldsProps = {
   kind: TTemplateKindType;
   panel: THeroAndSectionsPanel;
+  pageTitle: TMaybeUndefined<string>;
+  isOnlyThisPage: boolean;
 };
 
 export const HeroAndSectionsFields = ({
   kind,
   panel: { slot, revealPath, modulePages, onShownChange },
+  pageTitle,
+  isOnlyThisPage,
 }: THeroAndSectionsFieldsProps) => {
   const { kindPlural } = useTemplateKindCopy(kind);
   const { document } = useContentDocumentForm();
   const { section, close, isRemovable, remove } = useOpenTemplateSection();
   const isShown = Boolean(slot && section);
+  useFollowPageTitle(pageTitle, isOnlyThisPage);
 
   useEffect(() => {
     onShownChange(isShown);
