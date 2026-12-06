@@ -1,4 +1,5 @@
 import { CONTENT_DOCUMENT_LOG } from '@platform/constants/content-list';
+import { MOCK_SIGN_IN_USER_ID } from '@platform/testing/auth/fixtures';
 import { mockLandingPageDocument } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
@@ -14,14 +15,13 @@ vi.mock('@platform/utils/logger/logger');
 vi.mock('./discard-orphan-page-template');
 vi.mock('@shinefold/db');
 
-const MOCK_USER_ID = mockPageId();
 const MOCK_TEMPLATE_ID = mockPageId();
 const MOCK_PAGE = mockLandingPageDocument();
 
 const save = (createdTemplateIds: string[] = [MOCK_TEMPLATE_ID]) =>
   saveNewContentDocument({
     tenantId: MOCK_TENANT_ID,
-    userId: MOCK_USER_ID,
+    userId: MOCK_SIGN_IN_USER_ID,
     buildDocument: async (_id, onPageTemplateCreated) => {
       createdTemplateIds.forEach(onPageTemplateCreated);
       return MOCK_PAGE;
@@ -31,39 +31,36 @@ const save = (createdTemplateIds: string[] = [MOCK_TEMPLATE_ID]) =>
 
 const saveDraft = vi.mocked(queries.contentDocuments.saveContentDocumentDraft);
 
-describe(saveNewContentDocument, () => {
-  describe('when the page cannot save', () => {
-    beforeEach(() => {
-      saveDraft.mockResolvedValueOnce(errorResult(undefined));
-    });
+const failSave = {
+  'returns an error': () =>
+    saveDraft.mockResolvedValueOnce(errorResult(undefined)),
+  throws: () => saveDraft.mockRejectedValueOnce(new Error()),
+};
 
-    it('discards the template the build created', async () => {
+describe(saveNewContentDocument, () => {
+  it.each(Object.entries(failSave))(
+    'discards the template the build created when the save %s',
+    async (_failure, arrangeFailure) => {
+      arrangeFailure();
+
       await expect(save()).resolves.toEqual({
         outcome: ACTION_OUTCOME.SERVER_ERROR,
       });
       expect(discardOrphanPageTemplate).toHaveBeenCalledExactlyOnceWith(
         MOCK_TENANT_ID,
-        MOCK_USER_ID,
+        MOCK_SIGN_IN_USER_ID,
         MOCK_TEMPLATE_ID,
       );
-    });
+    },
+  );
+
+  describe('when the save throws', () => {
+    beforeEach(failSave.throws);
 
     it('discards nothing when the build created no template', async () => {
       await save([]);
 
       expect(discardOrphanPageTemplate).not.toHaveBeenCalled();
-    });
-  });
-
-  describe('when the save throws', () => {
-    beforeEach(() => {
-      saveDraft.mockRejectedValueOnce(new Error());
-    });
-
-    it('discards the template the build created, too', async () => {
-      await save();
-
-      expect(discardOrphanPageTemplate).toHaveBeenCalledOnce();
     });
 
     it('logs a template it could not discard, still answering the failure', async () => {

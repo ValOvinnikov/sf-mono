@@ -19,6 +19,7 @@ import {
 } from './content-trash-access';
 import { deleteTrashedFiles } from './delete-trashed-files';
 import { recordContentAuditEvent } from './record-content-audit-event';
+import { recordContentDeletedForever } from './record-content-removed';
 
 const deleteDocumentForever = async (
   tenantId: string,
@@ -30,11 +31,7 @@ const deleteDocumentForever = async (
   );
   if (!deleted) return contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
 
-  await recordContentAuditEvent(
-    tenantId,
-    AUDIT_ACTION.CONTENT_DELETED_FOREVER,
-    { documentId, documentType: deleted.type },
-  );
+  await recordContentDeletedForever(tenantId, documentId, deleted.type);
 
   return contentTrashSuccess();
 };

@@ -12,7 +12,6 @@ export const MOCK_TEMPLATE_BOARD_NEW_TITLE = 'Event';
 
 const MOCK_TEMPLATE_BOARD_SOURCE: TBoardRow[] = [
   { title: 'Blog index', type: 'template_postIndex', useCount: 1 },
-  { title: 'Blog post', type: 'template_post', useCount: 24 },
   {
     title: MOCK_TEMPLATE_BOARD_OPEN_MENU_TITLE,
     type: PAGE_TEMPLATE_TYPE,

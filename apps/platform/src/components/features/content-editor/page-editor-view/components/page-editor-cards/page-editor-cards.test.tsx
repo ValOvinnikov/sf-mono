@@ -8,6 +8,7 @@ import {
 } from '@platform/components/features/content-editor/fields/module-sections-field';
 import type { TModulePages } from '@platform/components/features/content-editor/page-editor-view/page-editor-types';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
+import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor-search-param';
 import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
@@ -33,6 +34,7 @@ import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures'
 import { mockReferenceCandidate } from '@platform/testing/content-editor/reference-fixtures';
 import { inContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import {
+  act,
   renderWithIntl,
   screen,
   waitFor,
@@ -110,6 +112,7 @@ const TEMPLATE_SECTIONS_NAME = {
 
 const templateNameCopy = makeEnTranslator('templateList.pageTemplateName');
 const MOCK_TYPED_TITLE = cardsFaker.string.alpha(4);
+const MOCK_OWN_TEMPLATE_NAME = cardsFaker.lorem.words(3);
 
 const mockTemplateDocument = (
   id: string,
@@ -131,6 +134,7 @@ const loadedDocument = (id: string, templateTitle?: string) => ({
   }),
   referencedDocuments: { [MOCK_CTA.id]: MOCK_CTA, [MOCK_FAQ.id]: MOCK_FAQ },
 });
+const MOCK_MODULE_SEARCH = `${CONTENT_EDITOR_SEARCH_PARAM.MODULE}=${MOCK_CTA_MEMBER._key}`;
 
 let user: UserEvent;
 let loadDocument: ReturnType<
@@ -452,9 +456,7 @@ describe(`<${PageEditorCards.name}/>`, () => {
   });
 
   it('opens the section named in the address', async () => {
-    mockSearchParams(
-      `${CONTENT_EDITOR_SEARCH_PARAM.MODULE}=${MOCK_CTA_MEMBER._key}`,
-    );
+    mockSearchParams(MOCK_MODULE_SEARCH);
     renderCards();
 
     const panel = await screen.findByRole('region', { name: MOCK_CTA_TITLE });
@@ -464,9 +466,7 @@ describe(`<${PageEditorCards.name}/>`, () => {
 
   it('shows the cards when the address names a section of a template that cannot load', async () => {
     loadDocument.mockRejectedValue(new Error());
-    mockSearchParams(
-      `${CONTENT_EDITOR_SEARCH_PARAM.MODULE}=${MOCK_CTA_MEMBER._key}`,
-    );
+    mockSearchParams(MOCK_MODULE_SEARCH);
     renderCards();
 
     await waitFor(() => expect(loadDocument).toHaveBeenCalled());
@@ -521,15 +521,41 @@ describe(`<${PageEditorCards.name}/>`, () => {
   });
 
   describe('on a new page with an untitled template', () => {
-    const typeTitle = async (templateId: string) => {
-      renderCards({ templateId, page: { [TITLE_FIELD]: undefined } });
+    const titleField = () =>
+      screen.getByRole('textbox', { name: landingFields.title.label });
+
+    const typeTitle = async () => {
+      await user.type(titleField(), MOCK_TYPED_TITLE);
+      await user.tab();
+    };
+
+    const renderNewPage = async ({
+      templateId = MOCK_TEMPLATE.id,
+      viewer,
+    }: {
+      templateId?: string;
+      viewer?: typeof EDITOR_CONTENT_VIEWER;
+    } = {}) => {
+      renderCards({ templateId, viewer, page: { [TITLE_FIELD]: undefined } });
       await sectionList();
-      const title = screen.getByRole('textbox', {
-        name: landingFields.title.label,
+    };
+
+    const renamedTemplateSave = () =>
+      expect.objectContaining({
+        document: expect.objectContaining({
+          [TITLE_FIELD]: templateNameCopy('named', { title: MOCK_TYPED_TITLE }),
+        }),
       });
 
-      await user.type(title, MOCK_TYPED_TITLE);
-      await user.tab();
+    const expectNoTemplateSave = async () => {
+      await waitFor(() => expect(savePage).toHaveBeenCalled());
+      await act(
+        () =>
+          new Promise((resolve) =>
+            setTimeout(resolve, CONTENT_DRAFT_SAVE_DELAY_MS),
+          ),
+      );
+      expect(saveInPlace).not.toHaveBeenCalled();
     };
 
     beforeEach(() => {
@@ -539,26 +565,53 @@ describe(`<${PageEditorCards.name}/>`, () => {
     });
 
     it('names the template after the page’s title when only this page uses it', async () => {
-      await typeTitle(MOCK_TEMPLATE.id);
+      await renderNewPage();
+      await typeTitle();
 
       await waitFor(() =>
-        expect(saveInPlace).toHaveBeenCalledWith(
-          expect.objectContaining({
-            document: expect.objectContaining({
-              [TITLE_FIELD]: templateNameCopy('named', {
-                title: MOCK_TYPED_TITLE,
-              }),
-            }),
-          }),
-        ),
+        expect(saveInPlace).toHaveBeenCalledWith(renamedTemplateSave()),
+      );
+    });
+
+    it('names the template after a title typed before the template loaded', async () => {
+      const { promise: templateLoaded, resolve: loadTemplate } =
+        Promise.withResolvers<ReturnType<typeof loadedDocument>>();
+      loadDocument.mockReturnValueOnce(templateLoaded);
+      renderCards({ page: { [TITLE_FIELD]: undefined } });
+      await typeTitle();
+
+      loadTemplate(
+        loadedDocument(MOCK_TEMPLATE.id, templateNameCopy('untitled')),
+      );
+
+      await waitFor(
+        () => expect(saveInPlace).toHaveBeenCalledWith(renamedTemplateSave()),
+        { timeout: CONTENT_DRAFT_SAVE_DELAY_MS * 2 },
       );
     });
 
     it('keeps the name of a template other pages share', async () => {
-      await typeTitle(MOCK_SHARED_TEMPLATE.id);
+      await renderNewPage({ templateId: MOCK_SHARED_TEMPLATE.id });
+      await typeTitle();
 
-      await waitFor(() => expect(savePage).toHaveBeenCalled());
-      expect(saveInPlace).not.toHaveBeenCalled();
+      await expectNoTemplateSave();
+    });
+
+    it('keeps a name the owner gave the template', async () => {
+      loadDocument.mockImplementation(async (id) =>
+        loadedDocument(id, MOCK_OWN_TEMPLATE_NAME),
+      );
+      await renderNewPage();
+      await typeTitle();
+
+      await expectNoTemplateSave();
+    });
+
+    it('leaves the template alone for an editor, who can only view it', async () => {
+      await renderNewPage({ viewer: EDITOR_CONTENT_VIEWER });
+      await typeTitle();
+
+      await expectNoTemplateSave();
     });
   });
 
@@ -569,9 +622,7 @@ describe(`<${PageEditorCards.name}/>`, () => {
     };
 
     it('opens no section from the address', async () => {
-      mockSearchParams(
-        `${CONTENT_EDITOR_SEARCH_PARAM.MODULE}=${MOCK_CTA_MEMBER._key}`,
-      );
+      mockSearchParams(MOCK_MODULE_SEARCH);
       await renderForEditor();
       const panel = screen.queryByRole('region', { name: MOCK_CTA_TITLE });
 

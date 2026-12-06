@@ -6,6 +6,11 @@ import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { hasLength } from '@shinefold/utils/primitives';
 
+import {
+  recordContentDeletedForever,
+  recordContentTrashed,
+} from './record-content-removed';
+
 const isUnused = async (tenantId: string, templateId: string) => {
   const counts = await Promise.all(
     [CONTENT_COPY.DRAFT, CONTENT_COPY.PUBLISHED].map((copy) =>
@@ -39,10 +44,16 @@ export const discardOrphanPageTemplate = async (
     templateId,
     userId,
   );
-  if (trashed.ok) {
-    await queries.contentDocuments.deleteContentDocumentForever(
-      tenantId,
-      templateId,
-    );
+  if (!trashed.ok) {
+    throw new Error(`The page template ${templateId} could not be trashed`);
+  }
+  await recordContentTrashed(tenantId, templateId, trashed.data);
+
+  const deleted = await queries.contentDocuments.deleteContentDocumentForever(
+    tenantId,
+    templateId,
+  );
+  if (deleted) {
+    await recordContentDeletedForever(tenantId, templateId, deleted.type);
   }
 };

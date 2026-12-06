@@ -8,11 +8,10 @@ import {
   CONTENT_TRASH_REFUSAL,
 } from '@platform/constants/content-trash';
 import { isContentDocumentSection } from '@platform/utils/content-editor-section/content-editor-section';
-import { AUDIT_ACTION } from '@shinefold/config';
 import { SANITY_WEBHOOK_OPERATION } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
-import { hasArrayGotItems, isUndefined } from '@shinefold/utils/primitives';
+import { hasArrayGotItems } from '@shinefold/utils/primitives';
 
 import { documentTypeRefusal } from './content-document-action-input';
 import {
@@ -25,7 +24,7 @@ import {
 } from './content-trash-access';
 import { findDocumentInUse } from './document-in-use/find-document-in-use';
 import { isLastTemplateOfKind } from './is-last-template-of-kind';
-import { recordContentAuditEvent } from './record-content-audit-event';
+import { recordContentTrashed } from './record-content-removed';
 import { revalidateContent } from './revalidate-content';
 
 export const moveContentDocumentToTrashAction = async (
@@ -79,7 +78,7 @@ export const moveContentDocumentToTrashAction = async (
       if (!moved.ok)
         return contentTrashRefusal(CONTENT_TRASH_REFUSAL.NOT_FOUND);
 
-      const { type, published } = moved.data;
+      const { published } = moved.data;
       if (published) {
         await revalidateContent({
           tenantId: tenant.id,
@@ -88,11 +87,7 @@ export const moveContentDocumentToTrashAction = async (
           after: null,
         });
       }
-      await recordContentAuditEvent(tenant.id, AUDIT_ACTION.CONTENT_TRASHED, {
-        documentId,
-        documentType: type,
-        wasPublished: !isUndefined(published),
-      });
+      await recordContentTrashed(tenant.id, documentId, moved.data);
 
       return contentTrashSuccess();
     },

@@ -3,6 +3,7 @@ import 'server-only';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { PAGE_TEMPLATE_TYPE } from '@platform/constants/template-kinds';
 import { contentDocumentTitle } from '@platform/utils/content-document-title/content-document-title';
+import { pageTemplateName } from '@platform/utils/page-template-name/page-template-name';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { templateTypeOf } from '@platform/utils/template-type-of/template-type-of';
 import { TEMPLATE_FIELD, TITLE_FIELD } from '@shinefold/config/content-model';
@@ -54,7 +55,7 @@ const createPageTemplate = async (
   const published = await publishNewDocument(tenant.id, userId, {
     _id: id,
     _type: PAGE_TEMPLATE_TYPE,
-    [TITLE_FIELD]: pageTitle ? t('named', { title: pageTitle }) : t('untitled'),
+    [TITLE_FIELD]: pageTemplateName(t, pageTitle),
   });
   if (!published) {
     throw new Error(`The page template ${id} could not be published`);

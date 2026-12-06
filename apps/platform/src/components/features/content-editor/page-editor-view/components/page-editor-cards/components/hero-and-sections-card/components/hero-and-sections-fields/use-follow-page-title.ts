@@ -1,33 +1,37 @@
 'use client';
 
 import { useContentField } from '@platform/components/features/content-editor/content-document-form/use-content-field';
+import { pageTemplateName } from '@platform/utils/page-template-name/page-template-name';
 import { TITLE_FIELD } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef } from 'react';
 
+export type TFollowedPageTitle = {
+  initial: TMaybeUndefined<string>;
+  current: TMaybeUndefined<string>;
+};
+
 export const useFollowPageTitle = (
-  pageTitle: TMaybeUndefined<string>,
+  { initial, current }: TFollowedPageTitle,
   isOnlyThisPage: boolean,
 ) => {
   const t = useTranslations('templateList.pageTemplateName');
   const titleField = useContentField([TITLE_FIELD]);
-  const followed = useRef(pageTitle);
+  const followed = useRef(initial);
 
   useEffect(() => {
     const previous = followed.current;
-    if (previous === pageTitle) return;
+    if (previous === current) return;
 
-    followed.current = pageTitle;
-    const nameFor = (title: TMaybeUndefined<string>) =>
-      title ? t('named', { title }) : t('untitled');
+    followed.current = current;
     if (
       isOnlyThisPage &&
       titleField &&
       !titleField.isReadOnly &&
-      titleField.value === nameFor(previous)
+      titleField.value === pageTemplateName(t, previous)
     ) {
-      titleField.setValue(nameFor(pageTitle));
+      titleField.setValue(pageTemplateName(t, current));
     }
-  }, [pageTitle, isOnlyThisPage, titleField, t]);
+  }, [current, isOnlyThisPage, titleField, t]);
 };

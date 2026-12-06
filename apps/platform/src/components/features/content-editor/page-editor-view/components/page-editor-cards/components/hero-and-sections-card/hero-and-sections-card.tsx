@@ -44,6 +44,8 @@ export const HeroAndSectionsCard = ({
   const { document, language } = useContentDocumentForm();
   const [revealPath, setRevealPath] = useState<TMaybeUndefined<TContentPath>>();
   const name = title ?? untitled(kind);
+  const pageTitle = contentDocumentTitle(document, language);
+  const [initialPageTitle] = useState(pageTitle);
 
   useRevealOpen((fieldPath, innerPath) => {
     if (
@@ -74,7 +76,7 @@ export const HeroAndSectionsCard = ({
             <HeroAndSectionsFields
               kind={kind}
               panel={panel}
-              pageTitle={contentDocumentTitle(document, language)}
+              pageTitle={{ initial: initialPageTitle, current: pageTitle }}
               isOnlyThisPage={otherPageCount === 0}
             />
           }
