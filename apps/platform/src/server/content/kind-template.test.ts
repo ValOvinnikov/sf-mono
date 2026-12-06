@@ -135,6 +135,19 @@ describe(withKindTemplate, () => {
       expect(recordContentPublished).toHaveBeenCalledOnce();
     });
 
+    it('reports the new template to its creator', async () => {
+      const onPageTemplateCreated = vi.fn();
+
+      await withKindTemplate(
+        { ...MOCK_CREATOR, onPageTemplateCreated },
+        MOCK_PAGE,
+      );
+
+      expect(onPageTemplateCreated).toHaveBeenCalledExactlyOnceWith(
+        savedTemplate()!._id,
+      );
+    });
+
     it('names an untitled page’s template as a new page’s', async () => {
       await withKindTemplate(MOCK_CREATOR, {
         _id: mockPageId(),

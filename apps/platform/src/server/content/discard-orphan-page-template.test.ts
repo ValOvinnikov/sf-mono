@@ -4,11 +4,10 @@ import {
   MOCK_LANDING_TEMPLATE_TYPE,
   mockLandingPageDocument,
   mockModuleMember,
-  mockReference,
 } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/tenant-identity';
-import { MODULES_FIELD, TEMPLATE_FIELD } from '@shinefold/config/content-model';
+import { MODULES_FIELD } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { okResult } from '@shinefold/utils';
@@ -19,9 +18,6 @@ vi.mock('@shinefold/db');
 
 const MOCK_USER_ID = mockPageId();
 const MOCK_TEMPLATE_ID = mockPageId();
-const MOCK_PAGE = mockLandingPageDocument({
-  [TEMPLATE_FIELD]: mockReference(MOCK_TEMPLATE_ID),
-});
 const MOCK_EMPTY_TEMPLATE: TContentDocument = {
   _id: MOCK_TEMPLATE_ID,
   _type: MOCK_LANDING_TEMPLATE_TYPE,
@@ -41,33 +37,31 @@ const arrangeTemplate = (template = MOCK_EMPTY_TEMPLATE, pageCount = 0) => {
   );
 };
 
-const discard = (page = MOCK_PAGE) =>
-  discardOrphanPageTemplate(MOCK_TENANT_ID, MOCK_USER_ID, page);
+const discard = () =>
+  discardOrphanPageTemplate(MOCK_TENANT_ID, MOCK_USER_ID, MOCK_TEMPLATE_ID);
 
 describe(discardOrphanPageTemplate, () => {
-  describe('with an empty template no page uses', () => {
-    beforeEach(() => {
-      arrangeTemplate();
-    });
+  it('trashes and deletes the empty template no page uses', async () => {
+    arrangeTemplate();
 
-    it('trashes and deletes the empty template no page uses', async () => {
-      await discard();
+    await discard();
 
-      expect(contentDocuments.moveContentDocumentToTrash).toHaveBeenCalledWith(
-        MOCK_TENANT_ID,
-        MOCK_TEMPLATE_ID,
-        MOCK_USER_ID,
-      );
-      expect(
-        contentDocuments.deleteContentDocumentForever,
-      ).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, MOCK_TEMPLATE_ID);
-    });
+    expect(contentDocuments.moveContentDocumentToTrash).toHaveBeenCalledWith(
+      MOCK_TENANT_ID,
+      MOCK_TEMPLATE_ID,
+      MOCK_USER_ID,
+    );
+    expect(
+      contentDocuments.deleteContentDocumentForever,
+    ).toHaveBeenCalledExactlyOnceWith(MOCK_TENANT_ID, MOCK_TEMPLATE_ID);
+  });
 
-    it('leaves the templates of other kinds of page alone', async () => {
-      await discard({ ...MOCK_PAGE, _type: MOCK_LANDING_TEMPLATE_TYPE });
+  it('leaves a document that is not a page template alone', async () => {
+    arrangeTemplate(mockLandingPageDocument({ _id: MOCK_TEMPLATE_ID }));
 
-      expect(contentDocuments.getContentDocument).not.toHaveBeenCalled();
-    });
+    await discard();
+
+    expect(contentDocuments.moveContentDocumentToTrash).not.toHaveBeenCalled();
   });
 
   it('keeps a template another page uses', async () => {

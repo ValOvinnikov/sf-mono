@@ -19,7 +19,10 @@ import { discardOrphanPageTemplate } from './discard-orphan-page-template';
 type TNewContentDocumentWrite = {
   tenantId: string;
   userId: string;
-  buildDocument: (id: string) => Promise<TContentDocument>;
+  buildDocument: (
+    id: string,
+    onPageTemplateCreated: (templateId: string) => void,
+  ) => Promise<TContentDocument>;
   failureEvent: TValueOf<typeof CONTENT_DOCUMENT_LOG>;
 };
 
@@ -30,7 +33,7 @@ export const saveNewContentDocument = async ({
   failureEvent,
 }: TNewContentDocumentWrite): Promise<TNewContentDocumentResult> => {
   const id = crypto.randomUUID();
-  let document: TMaybeUndefined<TContentDocument>;
+  let createdTemplateId: TMaybeUndefined<string>;
   const fail = async (error?: unknown) => {
     logger.error(failureEvent, {
       tenantId,
@@ -38,7 +41,9 @@ export const saveNewContentDocument = async ({
       ...(!isUndefined(error) && toLoggableError(error)),
     });
     try {
-      if (document) await discardOrphanPageTemplate(tenantId, userId, document);
+      if (createdTemplateId) {
+        await discardOrphanPageTemplate(tenantId, userId, createdTemplateId);
+      }
     } catch (discardError) {
       logger.error(CONTENT_DOCUMENT_LOG.TEMPLATE_DISCARD_FAILED, {
         tenantId,
@@ -50,7 +55,9 @@ export const saveNewContentDocument = async ({
   };
 
   try {
-    document = await buildDocument(id);
+    const document = await buildDocument(id, (templateId) => {
+      createdTemplateId = templateId;
+    });
     const result = await queries.contentDocuments.saveContentDocumentDraft(
       tenantId,
       document,

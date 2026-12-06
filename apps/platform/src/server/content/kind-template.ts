@@ -21,6 +21,7 @@ import { publishNewDocument } from './publish-new-document';
 export type TKindTemplateCreator = {
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
   userId: string;
+  onPageTemplateCreated?: (templateId: string) => void;
 };
 
 const kindTemplateId = async (
@@ -43,12 +44,13 @@ const kindTemplateId = async (
 };
 
 const createPageTemplate = async (
-  { tenant, userId }: TKindTemplateCreator,
+  { tenant, userId, onPageTemplateCreated }: TKindTemplateCreator,
   page: TContentDocument,
 ): Promise<string> => {
   const t = await getTranslations('templateList.pageTemplateName');
   const pageTitle = contentDocumentTitle(page, tenant.locale);
   const id = crypto.randomUUID();
+  onPageTemplateCreated?.(id);
   const published = await publishNewDocument(tenant.id, userId, {
     _id: id,
     _type: PAGE_TEMPLATE_TYPE,

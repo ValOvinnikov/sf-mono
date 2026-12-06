@@ -15,7 +15,7 @@ import { type TKindTemplateCreator, withKindTemplate } from './kind-template';
 export const buildNewKindDocument = async (
   {
     tenant,
-    userId,
+    ...creator
   }: Omit<TKindTemplateCreator, 'tenant'> & {
     tenant: TPlatformTenant;
   },
@@ -27,7 +27,7 @@ export const buildNewKindDocument = async (
   const hasLanguage = type.fields.some(({ name }) => name === LANGUAGE_FIELD);
 
   return withKindTemplate(
-    { tenant, userId },
+    { tenant, ...creator },
     {
       ...buildNewDocument(type, modelContext, findContentType),
       ...(hasLanguage && { [LANGUAGE_FIELD]: modelContext.defaultLanguage }),

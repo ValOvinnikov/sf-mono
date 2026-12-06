@@ -15,30 +15,44 @@ vi.mock('./discard-orphan-page-template');
 vi.mock('@shinefold/db');
 
 const MOCK_USER_ID = mockPageId();
+const MOCK_TEMPLATE_ID = mockPageId();
 const MOCK_PAGE = mockLandingPageDocument();
 
-const save = () =>
+const save = (createdTemplateIds: string[] = [MOCK_TEMPLATE_ID]) =>
   saveNewContentDocument({
     tenantId: MOCK_TENANT_ID,
     userId: MOCK_USER_ID,
-    buildDocument: async () => MOCK_PAGE,
+    buildDocument: async (_id, onPageTemplateCreated) => {
+      createdTemplateIds.forEach(onPageTemplateCreated);
+      return MOCK_PAGE;
+    },
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
   });
 
 const saveDraft = vi.mocked(queries.contentDocuments.saveContentDocumentDraft);
 
 describe(saveNewContentDocument, () => {
-  it('discards the page’s new template when the page cannot save', async () => {
-    saveDraft.mockResolvedValueOnce(errorResult(undefined));
-
-    await expect(save()).resolves.toEqual({
-      outcome: ACTION_OUTCOME.SERVER_ERROR,
+  describe('when the page cannot save', () => {
+    beforeEach(() => {
+      saveDraft.mockResolvedValueOnce(errorResult(undefined));
     });
-    expect(discardOrphanPageTemplate).toHaveBeenCalledExactlyOnceWith(
-      MOCK_TENANT_ID,
-      MOCK_USER_ID,
-      MOCK_PAGE,
-    );
+
+    it('discards the template the build created', async () => {
+      await expect(save()).resolves.toEqual({
+        outcome: ACTION_OUTCOME.SERVER_ERROR,
+      });
+      expect(discardOrphanPageTemplate).toHaveBeenCalledExactlyOnceWith(
+        MOCK_TENANT_ID,
+        MOCK_USER_ID,
+        MOCK_TEMPLATE_ID,
+      );
+    });
+
+    it('discards nothing when the build created no template', async () => {
+      await save([]);
+
+      expect(discardOrphanPageTemplate).not.toHaveBeenCalled();
+    });
   });
 
   describe('when the save throws', () => {
@@ -46,7 +60,7 @@ describe(saveNewContentDocument, () => {
       saveDraft.mockRejectedValueOnce(new Error());
     });
 
-    it('discards the page’s new template', async () => {
+    it('discards the template the build created, too', async () => {
       await save();
 
       expect(discardOrphanPageTemplate).toHaveBeenCalledOnce();

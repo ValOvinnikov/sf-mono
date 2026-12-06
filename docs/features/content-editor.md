@@ -508,7 +508,10 @@ order; nothing reorders while the tree is narrowed to Not translated.
   Template" when untitled), published at once with nothing in it so the
   page can publish (`server/content/kind-template.ts`). If the page itself
   then fails to save, that template goes too: `discardOrphanPageTemplate`
-  trashes and deletes it when no page uses it and it has no sections. While
+  trashes and deletes it when no page uses it and it has no sections. It
+  takes only the id `withKindTemplate` reports through `onPageTemplateCreated`
+  during that save, never a reference read from the page, so a client-built
+  page cannot point the clean-up at another document. While
   only this page uses the template and its name is still the one it was
   given, the page editor renames it as the page's title changes
   (`use-follow-page-title.ts`, through the template's own in-place draft),
