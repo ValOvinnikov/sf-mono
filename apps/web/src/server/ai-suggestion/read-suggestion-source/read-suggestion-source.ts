@@ -9,6 +9,7 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import { isStorePost } from '@web/server/ai-assistance/store-post/store-post';
 import {
   readSuggestionImage,
+  toSuggestionImage,
   type TSuggestionImage,
 } from '@web/server/ai-suggestion/read-suggestion-source/read-suggestion-image';
 import type { TSuggestionTerm } from '@web/server/ai-suggestion/read-suggestion-source/suggestion-term';
@@ -41,10 +42,32 @@ const readTerms = async (
   });
 };
 
+const readAssetSource = async ({
+  tenantId,
+  assetId,
+}: TSuggestionRequest): Promise<TMaybeUndefined<TSuggestionSource>> => {
+  if (!assetId) return undefined;
+
+  const [asset] = await queries.contentAssets.listContentAssetsByIds(tenantId, [
+    assetId,
+  ]);
+  if (!asset) return undefined;
+
+  return {
+    title: '',
+    bodyText: '',
+    topics: [],
+    tags: [],
+    image: toSuggestionImage(asset, ''),
+  };
+};
+
 export const readSuggestionSource = async (
   request: TSuggestionRequest,
 ): Promise<TMaybeUndefined<TSuggestionSource>> => {
   const { tenantId, postId, fields, imageKey } = request;
+  if (!postId) return readAssetSource(request);
+
   const entry = await queries.contentDocuments.getContentDocument(
     tenantId,
     postId,

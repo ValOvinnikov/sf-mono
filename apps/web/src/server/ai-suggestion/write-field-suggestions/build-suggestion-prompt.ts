@@ -43,9 +43,10 @@ export const buildSuggestionPrompt = (
   fields: readonly TAiAssistField[],
   language: TLocaleIsoCode,
   { title, bodyText, topics, tags, image }: TSuggestionSource,
-): string =>
-  [
-    `Suggest values for fields of the blog post below, written in ${LOCALE_NATIVE_LABEL[language]} (${LOCALE_BCP47_TAGS[language]}).`,
+): string => {
+  const hasPostText = Boolean(title || bodyText);
+  return [
+    `Suggest values for fields of the ${hasPostText ? 'blog post below' : 'attached image'}, written in ${LOCALE_NATIVE_LABEL[language]} (${LOCALE_BCP47_TAGS[language]}).`,
     'Write in the post\'s own voice, with no meta-commentary like "this post explains". Fill each field:',
     ...fields.map(
       (field) => `- ${field}: ${FIELD_INSTRUCTION[field]}${toLimit(field)}.`,
@@ -59,8 +60,6 @@ export const buildSuggestionPrompt = (
     ...(image && fields.includes(AI_ASSIST_FIELD.IMAGE_ALT)
       ? ['Text around the image:', '---', image.surroundingText, '---', '']
       : []),
-    `Title: ${title}`,
-    '---',
-    bodyText,
-    '---',
+    ...(hasPostText ? [`Title: ${title}`, '---', bodyText, '---'] : []),
   ].join('\n');
+};

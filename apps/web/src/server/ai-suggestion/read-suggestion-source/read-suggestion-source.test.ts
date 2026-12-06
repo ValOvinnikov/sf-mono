@@ -10,7 +10,10 @@ import { buildTestContentAsset } from '@shinefold/db/testing/content-assets/fixt
 import { buildTestContentDocument } from '@shinefold/db/testing/content-documents/fixtures';
 import { buildTestPost } from '@shinefold/db/testing/content-documents/post-fixtures';
 import { CLAUDE_IMAGE_MEDIA_TYPE } from '@web/constants/ai-suggestion';
-import { mockSuggestionRequest } from '@web/testing/server/ai-suggestion/fixtures';
+import {
+  mockAssetSuggestionRequest,
+  mockSuggestionRequest,
+} from '@web/testing/server/ai-suggestion/fixtures';
 import { mockPortableTextBlock } from '@web/testing/shared/portable-text/fixtures';
 import { MOCK_TENANT_ID } from '@web/testing/shared/tenant/fixtures';
 
@@ -175,5 +178,36 @@ describe(readSuggestionSource, () => {
     await expect(
       readSuggestionSource(mockSuggestionRequest()),
     ).resolves.toBeUndefined();
+  });
+
+  it("reads an asset of the tenant with no post, by the tenant's own id", async () => {
+    const source = await readSuggestionSource(
+      mockAssetSuggestionRequest({ assetId: MOCK_ASSET_ID }),
+    );
+
+    expect(source?.image?.url).toBe(MOCK_ASSET.url);
+    expect(listContentAssetsByIdsMock).toHaveBeenCalledWith(MOCK_TENANT_ID, [
+      MOCK_ASSET_ID,
+    ]);
+    expect(getContentDocumentMock).not.toHaveBeenCalled();
+  });
+
+  it('reads nothing for an asset the tenant does not have', async () => {
+    listContentAssetsByIdsMock.mockResolvedValue([]);
+
+    await expect(
+      readSuggestionSource(mockAssetSuggestionRequest()),
+    ).resolves.toBeUndefined();
+  });
+
+  it('keeps an asset Claude cannot read, with no image to send', async () => {
+    listContentAssetsByIdsMock.mockResolvedValue([
+      { ...MOCK_ASSET, mediaType: MEDIA_TYPE.SVG },
+    ]);
+
+    const source = await readSuggestionSource(mockAssetSuggestionRequest());
+
+    expect(source).toBeDefined();
+    expect(source?.image).toBeUndefined();
   });
 });

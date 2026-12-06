@@ -37,7 +37,7 @@ const refuse = (
 ): TSuggestPostFieldsResult => ({ isSuggested: false, message, status });
 
 const writeSuggestions = async (
-  { tenantId, postId, fields, language }: TSuggestionRequest,
+  { tenantId, postId, assetId, fields, language }: TSuggestionRequest,
   source: TSuggestionSource,
   apiKey: string,
 ): Promise<TMaybeUndefined<TFieldSuggestions>> => {
@@ -51,6 +51,7 @@ const writeSuggestions = async (
     logger.warn(AI_SUGGESTION_LOG.GENERATION_FAILED, {
       tenantId,
       postId,
+      assetId,
       error,
     });
     return undefined;
@@ -78,6 +79,7 @@ export const suggestPostFields = async (
     () => readSuggestionSource(request),
     AI_SUGGESTION_LOG.SOURCE_READ_FAILED,
     request,
+    postId ? 'post' : 'image',
   );
   if (!read.ok) {
     await releaseSkimGeneration(claim, postId);

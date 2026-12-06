@@ -2,6 +2,7 @@ import {
   HTTP_STATUS,
   type THttpStatus,
   type TMaybeNull,
+  type TMaybeUndefined,
 } from '@shinefold/config';
 import { queries } from '@shinefold/db';
 import type { TAiAssistsClaim } from '@shinefold/db/queries/ai-assists/claim-ai-assists';
@@ -32,7 +33,7 @@ const refuseInactive = (): TSkimWriteGate =>
   );
 
 const claimGeneration = async (
-  postId: string,
+  postId: TMaybeUndefined<string>,
   tenantId: string,
   tenant: TTenantContentContext,
   assists: number,
@@ -56,7 +57,7 @@ const claimGeneration = async (
 };
 
 export const gateSkimWrite = async (
-  postId: string,
+  postId: TMaybeUndefined<string>,
   { tenant, tenantId, isActive }: TTenantWriteContext,
   assists = 1,
 ): Promise<TSkimWriteGate> => {
@@ -83,7 +84,7 @@ export const gateSkimWrite = async (
 
 export const releaseSkimGeneration = async (
   claim: TMaybeNull<TAiAssistsClaim>,
-  postId: string,
+  postId: TMaybeUndefined<string>,
 ): Promise<void> => {
   if (!claim) return;
 

@@ -8,7 +8,7 @@ import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
 import { isBearerSecretMatch } from '@web/server/bearer-secret/is-bearer-secret-match/is-bearer-secret-match';
 import { toTenantContentContext } from '@web/server/content-store/to-tenant-content-context/to-tenant-content-context';
 import { parseJsonBody } from '@web/server/parse-json-body/parse-json-body';
-import type { TSkimPostRequest } from '@web/server/skim/go-live-request/go-live-request';
+import type { TSkimTenantRequest } from '@web/server/skim/go-live-request/go-live-request';
 import { resolveSkimTenant } from '@web/server/skim/resolve-skim-tenant/resolve-skim-tenant';
 import { respondEmpty } from '@web/utils/empty-response/empty-response';
 import { env } from '@web/utils/env/env';
@@ -16,14 +16,14 @@ import { logger } from '@web/utils/logger/logger';
 import { NextResponse } from 'next/server';
 import type { z } from 'zod';
 
-export type TStoreSkimRequest<TBody extends TSkimPostRequest> = {
+export type TStoreSkimRequest<TBody extends TSkimTenantRequest> = {
   body: TBody;
   tenant: TTenant;
   readTenant: TTenantStoreContext;
   apiKey: string;
 };
 
-export const readStoreSkimRequest = async <TBody extends TSkimPostRequest>(
+export const readStoreSkimRequest = async <TBody extends TSkimTenantRequest>(
   request: Request,
   schema: z.ZodType<TBody>,
 ): Promise<TStoreSkimRequest<TBody> | NextResponse> => {

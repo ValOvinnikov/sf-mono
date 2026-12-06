@@ -1,7 +1,7 @@
 import { HTTP_STATUS, type TMaybeUndefined } from '@shinefold/config';
 import type { TTenant } from '@shinefold/db/schema/tenants';
 import { GENERATE_SKIM_LOG } from '@web/constants/generate-skim';
-import type { TSkimPostRequest } from '@web/server/skim/go-live-request/go-live-request';
+import type { TSkimTenantRequest } from '@web/server/skim/go-live-request/go-live-request';
 import { resolveTenantById } from '@web/server/tenant/resolve-tenant/resolve-tenant';
 import { respondEmpty } from '@web/utils/empty-response/empty-response';
 import { logger } from '@web/utils/logger/logger';
@@ -10,7 +10,7 @@ import type { NextResponse } from 'next/server';
 export const resolveSkimTenant = async ({
   tenantId,
   postId,
-}: TSkimPostRequest): Promise<TTenant | NextResponse> => {
+}: TSkimTenantRequest): Promise<TTenant | NextResponse> => {
   let tenant: TMaybeUndefined<TTenant>;
   try {
     tenant = await resolveTenantById(tenantId);

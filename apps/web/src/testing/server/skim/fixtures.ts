@@ -1,5 +1,5 @@
 import { MOCK_POSTGRES_CONTENT_STORE } from '@shinefold/db/testing/tenants/content-store';
-import type { TSkimPostRequest } from '@web/server/skim/go-live-request/go-live-request';
+import type { TSkimTenantRequest } from '@web/server/skim/go-live-request/go-live-request';
 import type { TStoreSkimRequest } from '@web/server/skim/read-store-skim-request/read-store-skim-request';
 import { MOCK_SUGGESTION_API_KEY } from '@web/testing/server/ai-suggestion/fixtures';
 import {
@@ -7,7 +7,7 @@ import {
   mockTenant,
 } from '@web/testing/shared/tenant/fixtures';
 
-export const mockStoreSkimRequest = <TBody extends TSkimPostRequest>(
+export const mockStoreSkimRequest = <TBody extends TSkimTenantRequest>(
   body: TBody,
 ): TStoreSkimRequest<TBody> => ({
   body,
