@@ -30,6 +30,7 @@ export type TPostSummaryRead = {
   publication: TPostPublication;
   allowance: TPostSummaryAllowance;
   isAiOff: boolean;
+  isAiAutomatic: boolean;
 };
 
 export const readStoredTakeaways = (
@@ -86,5 +87,6 @@ export const loadPostSummary = async (
       total: aiAssistsPerMonth,
     },
     isAiOff: aiAssistanceMode === AI_ASSISTANCE_MODE.OFF,
+    isAiAutomatic: aiAssistanceMode === AI_ASSISTANCE_MODE.AUTOMATIC,
   };
 };

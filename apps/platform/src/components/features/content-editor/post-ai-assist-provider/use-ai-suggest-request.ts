@@ -29,7 +29,7 @@ export const useAiSuggestRequest = <TSlot extends string>({
   const [writing, setWriting] = useState<readonly TSlot[]>([]);
   const [failed, setFailed] = useState<readonly TSlot[]>([]);
 
-  const settle = (requested: TSlot[], answered: TSlot[]) => {
+  const settle = (requested: readonly TSlot[], answered: TSlot[]) => {
     setWriting((current) => difference(current, requested));
     setFailed((current) => [...current, ...difference(requested, answered)]);
   };
@@ -46,9 +46,9 @@ export const useAiSuggestRequest = <TSlot extends string>({
     request: async (
       slots: readonly TSlot[],
       onSuggested: (suggestions: TAiSuggestions) => void,
-    ) => {
+    ): Promise<TSlot[]> => {
       const requested = difference(slots, writing);
-      if (!hasLength(requested)) return;
+      if (!hasLength(requested)) return [];
 
       setWriting((current) => [...current, ...requested]);
       setFailed((current) => difference(current, requested));
@@ -58,10 +58,11 @@ export const useAiSuggestRequest = <TSlot extends string>({
       if (result && isOutcomeSuccess(result)) {
         const { suggestions, terms } = result;
         rememberReferences(terms);
-        settle(requested, answeredOf(suggestions, requested));
+        const answered = answeredOf(suggestions, requested);
+        settle(requested, answered);
         onSuggested(suggestions);
         onAllowanceChanged();
-        return;
+        return answered;
       }
       if (
         result &&
@@ -70,9 +71,10 @@ export const useAiSuggestRequest = <TSlot extends string>({
       ) {
         setWriting((current) => difference(current, requested));
         onAllowanceChanged();
-        return;
+        return [];
       }
       settle(requested, []);
+      return [];
     },
   };
 };

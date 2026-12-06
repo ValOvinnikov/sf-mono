@@ -1,13 +1,7 @@
-import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { POST_FIELD } from '@platform/constants/post-editor';
 import messages from '@platform/i18n/messages/en.json';
-import { mockContentEditorDocument } from '@platform/testing/content-editor/editor-view-fixtures';
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
 import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
-import {
-  mockPostEditorActions,
-  mockPostEditorViewProps,
-} from '@platform/testing/content-editor/post-editor-view-fixtures';
 import {
   MOCK_SUMMARY_ALLOWANCE,
   mockPostSummaryRead,
@@ -17,13 +11,8 @@ import {
   mockContentReferences,
   mockReferenceCandidate,
 } from '@platform/testing/content-editor/reference-fixtures';
-import {
-  act,
-  customRender,
-  screen,
-  waitFor,
-  within,
-} from '@platform/testing/custom-render';
+import { renderPostEditorWithAi } from '@platform/testing/content-editor/render-post-editor-with-ai';
+import { act, screen, waitFor, within } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { toReference } from '@platform/utils/reference-value/reference-value';
 import { LOCALE_ISO_CODES } from '@shinefold/config';
@@ -75,8 +64,6 @@ const mockTaggedPost = (count: number) =>
     })),
   });
 
-const renderView = customRender(PostEditorView, mockPostEditorViewProps());
-
 const setup = ({
   aiAssist = mockPostAiAssistSetup(
     {
@@ -85,28 +72,21 @@ const setup = ({
     },
     [MOCK_TOPIC, MOCK_TAG, MOCK_OTHER_TAG],
   ),
-  summary = mockPostSummarySetup(),
-  document = mockPostDocument(),
+  summary,
+  document,
 }: {
   aiAssist?: ReturnType<typeof mockPostAiAssistSetup>;
   summary?: ReturnType<typeof mockPostSummarySetup>;
   document?: TContentDocument;
-} = {}) => {
-  const props = mockPostEditorViewProps();
-  renderView({
+} = {}) =>
+  renderPostEditorWithAi({
+    aiAssist,
+    summary,
+    document,
     setup: {
-      ...props.setup,
       references: mockContentReferences({ [MOCK_TOPIC.id]: MOCK_TOPIC }),
     },
-    loaded: mockContentEditorDocument({
-      document,
-      status: CONTENT_DOCUMENT_STATUS.DRAFT,
-    }),
-    actions: mockPostEditorActions(),
-    post: { ...props.post, summary, aiAssist },
   });
-  return { aiAssist };
-};
 
 const suggestTags = async (user: UserEvent) => {
   const [suggest] = screen.getAllByRole('button', SUGGEST_TAGS);

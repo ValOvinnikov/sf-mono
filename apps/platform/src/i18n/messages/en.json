@@ -3725,7 +3725,8 @@
       "unlinked": "New posts you start will ask who you are.",
       "changeFailed": "Who you are couldn’t be changed. Try again."
     },
-    "languageMissing": "{language} missing"
+    "languageMissing": "{language} missing",
+    "toReview": "To review"
   },
   "contentTrash": {
     "moreActions": "More actions",
@@ -7574,6 +7575,22 @@
       "noTagFits": "No existing tag fits this post.",
       "decorativeImage": "This image looks decorative, so its alt text stays empty.",
       "imageAltSuggested": "Suggested alt text: {alt}"
+    },
+    "aiPublish": {
+      "title": "Publish “{title}”?",
+      "description": "{count, plural, one {# field is empty. AI will fill it from this post, and it goes live with it. You can change it afterwards.} other {# fields are empty. AI will fill them from this post, and they go live with it. You can change them afterwards.}}",
+      "fieldName": "{field, select, INTRODUCTION {Introduction} META_TITLE {Meta title} META_DESCRIPTION {Meta description} SOCIAL_TITLE {Social title} SOCIAL_DESCRIPTION {Social description} TOPIC {Topic} other {}}",
+      "cardName": "{field, select, INTRODUCTION {Article} TOPIC {Organise} other {SEO and social sharing}}",
+      "fill": "{count, plural, one {Fill this field with AI} other {Fill these # fields with AI}}",
+      "cost": "Uses {count} of your {left, plural, one {# AI assist} other {# AI assists}}.",
+      "cancel": "Cancel",
+      "filling": "Filling…",
+      "filled": "{count, plural, one {# field was filled when this published.} other {# fields were filled when this published.}}",
+      "filledDetail": "{count, plural, one {It is live. Check it when you have a moment.} other {They are live. Check them when you have a moment.}}",
+      "unfilled": "{count, plural, one {{fields} wasn’t filled. You can write it yourself.} other {{fields} weren’t filled. You can write them yourself.}}",
+      "review": "Review",
+      "keepAll": "Keep all",
+      "reviewed": "All filled fields are reviewed."
     }
   },
   "contentLanguage": {

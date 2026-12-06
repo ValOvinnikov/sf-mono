@@ -3725,7 +3725,8 @@
       "unlinked": "Las publicaciones que empieces te preguntarán quién eres.",
       "changeFailed": "No se ha podido cambiar. Inténtalo de nuevo."
     },
-    "languageMissing": "Falta {language}"
+    "languageMissing": "Falta {language}",
+    "toReview": "Por revisar"
   },
   "contentTrash": {
     "moreActions": "Más acciones",
@@ -7574,6 +7575,22 @@
       "noTagFits": "Ninguna etiqueta existente encaja con esta entrada.",
       "decorativeImage": "Esta imagen parece decorativa, así que su texto alternativo se queda vacío.",
       "imageAltSuggested": "Texto alternativo sugerido: {alt}"
+    },
+    "aiPublish": {
+      "title": "¿Publicar «{title}»?",
+      "description": "{count, plural, one {Hay # campo vacío. La IA lo rellenará a partir de esta entrada y se publicará con ella. Puedes cambiarlo después.} other {Hay # campos vacíos. La IA los rellenará a partir de esta entrada y se publicarán con ella. Puedes cambiarlos después.}}",
+      "fieldName": "{field, select, INTRODUCTION {Introducción} META_TITLE {Metatítulo} META_DESCRIPTION {Metadescripción} SOCIAL_TITLE {Título para redes sociales} SOCIAL_DESCRIPTION {Descripción para redes sociales} TOPIC {Tema} other {}}",
+      "cardName": "{field, select, INTRODUCTION {Artículo} TOPIC {Organizar} other {SEO y redes sociales}}",
+      "fill": "{count, plural, one {Rellenar este campo con IA} other {Rellenar estos # campos con IA}}",
+      "cost": "Usa {count} de {left, plural, one {tu # ayuda de IA} other {tus # ayudas de IA}}.",
+      "cancel": "Cancelar",
+      "filling": "Rellenando…",
+      "filled": "{count, plural, one {Se rellenó # campo al publicar.} other {Se rellenaron # campos al publicar.}}",
+      "filledDetail": "{count, plural, one {Ya está publicado. Revísalo cuando puedas.} other {Ya están publicados. Revísalos cuando puedas.}}",
+      "unfilled": "{count, plural, one {{fields} no se rellenó. Puedes escribirlo tú.} other {{fields} no se rellenaron. Puedes escribirlos tú.}}",
+      "review": "Revisar",
+      "keepAll": "Mantener todo",
+      "reviewed": "Todos los campos rellenados están revisados."
     }
   },
   "contentLanguage": {

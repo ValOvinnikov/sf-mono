@@ -12,8 +12,8 @@ import {
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import type { TContentDocumentListRow } from '@shinefold/db/queries/content-documents/content-document-rows';
 import type { TContentListRowWithValues } from '@shinefold/db/queries/content-documents/list-content-document-rows';
-import { isString } from '@shinefold/utils/primitives';
-import { groupByProp, isDefined, sortBy } from 'remeda';
+import { hasLength, isString } from '@shinefold/utils/primitives';
+import { groupByProp, isArray, isDefined, sortBy } from 'remeda';
 
 type TListDetails = Pick<
   TContentListRowWithValues,
@@ -30,6 +30,7 @@ export type TContentListRow = {
   updatedAt: Date;
   href: string;
   topicTitle?: string;
+  isToReview?: boolean;
 } & TContentRowStatus &
   Partial<TListDetails>;
 
@@ -78,6 +79,7 @@ export const toContentListRows = (
       const topicTitle = isString(topicId)
         ? titleOf(topicTitles[topicId])
         : undefined;
+      const aiMarks = row.values?.[CONTENT_LIST_VALUE.AI_SUGGESTED_FIELDS];
 
       return {
         id: row.id,
@@ -99,6 +101,7 @@ export const toContentListRows = (
         values: row.values,
         href: documentHref(row.id),
         ...(topicTitle && { topicTitle }),
+        ...(isArray(aiMarks) && hasLength(aiMarks) && { isToReview: true }),
       };
     }),
     [({ updatedAt }) => updatedAt.getTime(), 'desc'],

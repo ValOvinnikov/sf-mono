@@ -10,8 +10,8 @@ import { PARITY_POSITION_PROPERTIES } from '@platform/constants/parity-propertie
 import { POST_FIELD } from '@platform/constants/post-editor';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
 import { getFieldImagesAction } from '@platform/server/content/media/get-field-images-action';
-import { AiBoardCell } from '@platform/testing/content-editor/ai-board-cell';
 import { mockPostDocument } from '@platform/testing/content-editor/fixtures';
+import { PostAiAssistCell } from '@platform/testing/content-editor/post-ai-assist-cell';
 import { inContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import { mockMediaTile } from '@platform/testing/media/fixtures';
 import { mockFieldImagesResult } from '@platform/testing/media/picker-fixtures';
@@ -60,12 +60,14 @@ describe(`<${PostAiAssistProvider.name}/> against the AiPublish board`, () => {
     );
     await renderScreen(
       inContentDocumentForm(
-        <AiBoardCell
-          cell={AI_PUBLISH_BOARD_IMAGE_BLOCK_ANCHOR}
-          width={CELL_WIDTH_PX}
+        <div
+          data-testid={AI_PUBLISH_BOARD_IMAGE_BLOCK_ANCHOR}
+          style={{ width: CELL_WIDTH_PX }}
         >
-          {() => <ContentField path={[POST_FIELD.CONTENT]} />}
-        </AiBoardCell>,
+          <PostAiAssistCell>
+            <ContentField path={[POST_FIELD.CONTENT]} />
+          </PostAiAssistCell>
+        </div>,
         { document: MOCK_DOCUMENT },
       ),
       PREVIEW_DEVICE.DESKTOP,

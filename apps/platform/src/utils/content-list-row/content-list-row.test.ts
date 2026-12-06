@@ -13,7 +13,7 @@ import {
   mockContentDocumentHref,
   mockContentListRow,
 } from '@platform/testing/content-editor/list-fixtures';
-import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
+import { AI_ASSIST_FIELD, LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 
 import { toContentListRows } from './content-list-row';
@@ -88,6 +88,23 @@ describe(toContentListRows, () => {
       publishedAt: MOCK_SCHEDULED_AT,
       topicTitle: MOCK_TOPIC_TITLE,
     });
+  });
+
+  it.each([
+    {
+      case: 'holds a marked AI suggestion',
+      marks: [AI_ASSIST_FIELD.TOPIC],
+      expected: true,
+    },
+    { case: 'holds none', marks: [], expected: undefined },
+  ])('reads a post that $case as to review or not', ({ marks, expected }) => {
+    const [row] = toRows([
+      mockContentListRow({
+        values: { [CONTENT_LIST_VALUE.AI_SUGGESTED_FIELDS]: marks },
+      }),
+    ]);
+
+    expect(row?.isToReview).toBe(expected);
   });
 
   it('leaves a blank title for the untitled wording', () => {

@@ -91,15 +91,23 @@ describe(readPostSummaryAction, () => {
         total: aiAssistsPerMonth,
       },
       isAiOff: false,
+      isAiAutomatic: false,
     });
   });
 
-  it('says AI assistance is off when the site turned it off', async () => {
-    getAiAssistanceMode.mockResolvedValueOnce(AI_ASSISTANCE_MODE.OFF);
+  it.each([
+    {
+      mode: AI_ASSISTANCE_MODE.OFF,
+      expected: { isAiOff: true, isAiAutomatic: false },
+    },
+    {
+      mode: AI_ASSISTANCE_MODE.AUTOMATIC,
+      expected: { isAiOff: false, isAiAutomatic: true },
+    },
+  ])('reads the site’s AI mode $mode', async ({ mode, expected }) => {
+    getAiAssistanceMode.mockResolvedValueOnce(mode);
 
-    await expect(read()).resolves.toEqual(
-      expect.objectContaining({ isAiOff: true }),
-    );
+    await expect(read()).resolves.toEqual(expect.objectContaining(expected));
     expect(getAiAssistanceMode).toHaveBeenCalledWith(MOCK_TENANT_ID);
   });
 

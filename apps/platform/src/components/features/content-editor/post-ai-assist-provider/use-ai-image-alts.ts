@@ -23,10 +23,11 @@ export const useAiImageAlts = (
   return {
     isWriting: (imageKey) => writing.includes(imageKey),
     hasFailed: (imageKey) => failed.includes(imageKey),
-    suggest: (imageKey, write) =>
-      request([imageKey], (suggestions) => {
+    suggest: async (imageKey, write) => {
+      await request([imageKey], (suggestions) => {
         const alt = suggestions[IMAGE_ALT];
         if (!isUndefined(alt)) write(alt);
-      }),
+      });
+    },
   };
 };

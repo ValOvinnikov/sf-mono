@@ -59,6 +59,12 @@ export const AI_PUBLISH_BOARD_PARITY_NAME = {
   ASSIST_COUNT: 'assist-count',
   IMAGE_ALT_EMPTY: 'image-alt-empty',
   IMAGE_ALT_SUGGESTED: 'image-alt-suggested',
+  FILL_LIST: 'fill-list',
+  FILL_CHECKBOX: 'fill-checkbox',
+  FILL_COST: 'fill-cost',
+  REVIEW_NOTICE: 'review-notice',
+  REVIEW_BUTTON: 'review-button',
+  KEEP_ALL_BUTTON: 'keep-all-button',
 } as const;
 
 export const AI_PUBLISH_BOARD_SETTING_ANCHOR = 'setting-card';

@@ -216,6 +216,9 @@ rest of epic #8390.
   reading "Scheduled · {day month}". A Changed post never shows Scheduled.
   The editor's badge reads the same: `loadContentEditorDocument` reads the
   published copy's `publishedAt` with the row and hands it to the form.
+- A post whose draft still holds a marked AI suggestion (`aiSuggestedFields`)
+  shows a `brand` "To review" badge beside its status (`isToReview` on the
+  row).
 - A post's Topic is its topic's title (from the draft, else the published
   copy), read by one more `listContentDocumentRows` call over `blog_topic`;
   "None yet" in `platform-muted` when it has none. The extra row values a
@@ -960,6 +963,36 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   With the mode Off, on a read-only post, or outside a post, the block shows
   its alt text as before. Alt text saved in Media reaches a post when the
   image is placed (`chooseImageValue`); Media's own Suggest is not built.
+- With the mode Automatic (`isAiAutomatic` on the summary read), Publish (or
+  Schedule) first opens `ai-publish-dialog/` when an Introduction, Meta
+  title, Meta description, Social title, Social description or Topic AI can
+  fill is empty (`AI_PUBLISH_FILL_FIELDS`, offered and empty) and assists are
+  left: "Publish “{title}”?", the empty fields with their card, a ticked
+  "Fill these {n} fields with AI" box and "Uses {n} of your {left} AI
+  assists." Tags are never filled, since a suggested tag is added only when
+  pressed. The editor reaches it through `PublishPromptContext`
+  (`publish-action/`), which any editor can provide; without one Publish
+  publishes at once. Confirming with the box ticked asks for the fields in
+  one request (capped at the assists left), writes them in as marked
+  suggestions and only then publishes, so they go live with the post, a
+  scheduled one included; the publish runs after the filled values render,
+  so it sends them. Unticking publishes with the fields empty and asks
+  nothing. A field already being suggested is left out of the list. A
+  failed or partial fill still publishes. With nothing empty,
+  no assists left, or the mode On request or Off, Publish opens no dialog.
+- After a publish that filled fields, `ai-review-notice/` sits under the
+  header: "{n} fields were filled when this published. They are live. Check
+  them when you have a moment.", then which fields were not filled, if any.
+  Review opens the first marked field and moves to the next after Keep or
+  Clear; an edit drops the mark but leaves focus where the person is typing,
+  so focus never jumps mid-word, and Review again continues. Keep all drops
+  every mark on the post, earlier on-request suggestions included, so the
+  Posts list loses "To review", and moves focus to the first field it kept.
+  A visually hidden status, mounted with the editor, announces the fill,
+  the fields not filled, and "All filled fields are reviewed." once none is
+  left to review. The notice lives for the visit (`useAiPublishReport`,
+  shown once `publishCount` passes the count at the fill); marks left
+  unreviewed stay in the draft, so the Posts list keeps "To review".
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its

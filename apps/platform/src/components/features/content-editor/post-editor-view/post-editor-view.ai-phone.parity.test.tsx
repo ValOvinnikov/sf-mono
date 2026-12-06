@@ -1,8 +1,8 @@
-import { PostAiAssistProvider } from '@platform/components/features/content-editor/post-ai-assist-provider';
 import { SEO_AI_FOOTER_TEST_ID } from '@platform/constants/ai-assistance';
 import { AI_PHONE_BOARD_PARITY_NAME as NAME } from '@platform/constants/ai-parity';
 import { PARITY_BOARD, PARITY_BOARD_PATH } from '@platform/constants/parity';
 import { PREVIEW_DEVICE } from '@platform/constants/preview';
+import { PostAiAssistCell } from '@platform/testing/content-editor/post-ai-assist-cell';
 import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import {
   MOCK_BOARD_ALLOWANCE,
@@ -22,7 +22,6 @@ import { AI_ASSIST_FIELD } from '@shinefold/config/constants';
 import { page } from 'vitest/browser';
 
 import { SeoCard } from './components/seo-card/seo-card';
-import { usePostSummary } from './use-post-summary';
 
 const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.AI_PHONE];
 const BELOW_VIEW_TABS_AND_META_TITLE = ['top'] as const;
@@ -33,22 +32,22 @@ const tPost = makeEnTranslator('postEditor');
 const tModel = makeEnTranslator('contentModel');
 const MOCK_DOCUMENT = mockSuggestedSeoDocument();
 
-const PhoneSeoCard = () => {
+const mockWritingAiAssistSetup = () => {
   const aiAssist = mockPostAiAssistSetup();
   aiAssist.suggest.mockReturnValue(new Promise(() => {}));
-  const summary = usePostSummary(
-    mockPostSummarySetup(
-      mockPostSummaryRead({ allowance: MOCK_BOARD_ALLOWANCE }),
-    ),
-    MOCK_DOCUMENT._id,
-  );
-
-  return (
-    <PostAiAssistProvider summary={summary} setup={aiAssist}>
-      <SeoCard />
-    </PostAiAssistProvider>
-  );
+  return aiAssist;
 };
+
+const PhoneSeoCard = () => (
+  <PostAiAssistCell
+    summary={mockPostSummarySetup(
+      mockPostSummaryRead({ allowance: MOCK_BOARD_ALLOWANCE }),
+    )}
+    aiAssist={mockWritingAiAssistSetup()}
+  >
+    <SeoCard />
+  </PostAiAssistCell>
+);
 
 const textbox = (label: string) => page.getByRole('textbox', { name: label });
 

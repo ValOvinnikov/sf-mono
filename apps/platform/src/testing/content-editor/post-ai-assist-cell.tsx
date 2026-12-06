@@ -7,29 +7,24 @@ import { MOCK_CONTENT_DOCUMENT_ID } from '@platform/testing/content-editor/fixtu
 import { mockPostAiAssistSetup } from '@platform/testing/content-editor/post-ai-assist-fixtures';
 import { mockPostSummarySetup } from '@platform/testing/content-editor/post-summary-fixtures';
 import type { ReactNode } from 'react';
+import { isFunction } from 'remeda';
 
-export type TAiBoardCellProps = {
-  cell: string;
-  width: number;
+type TPostAiAssistCellProps = {
   summary?: ReturnType<typeof mockPostSummarySetup>;
   aiAssist?: ReturnType<typeof mockPostAiAssistSetup>;
-  children: (summary: TPostSummaryControl) => ReactNode;
+  children: ReactNode | ((summary: TPostSummaryControl) => ReactNode);
 };
 
-export const AiBoardCell = ({
-  cell,
-  width,
+export const PostAiAssistCell = ({
   summary = mockPostSummarySetup(),
   aiAssist = mockPostAiAssistSetup(),
   children,
-}: TAiBoardCellProps) => {
+}: TPostAiAssistCellProps) => {
   const control = usePostSummary(summary, MOCK_CONTENT_DOCUMENT_ID);
 
   return (
-    <div data-testid={cell} style={{ width }}>
-      <PostAiAssistProvider summary={control} setup={aiAssist}>
-        {children(control)}
-      </PostAiAssistProvider>
-    </div>
+    <PostAiAssistProvider summary={control} setup={aiAssist}>
+      {isFunction(children) ? children(control) : children}
+    </PostAiAssistProvider>
   );
 };

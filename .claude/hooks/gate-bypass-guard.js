@@ -345,6 +345,12 @@ function check(seg) {
     if (args.some((a) => /^\+.+/.test(a))) {
       return 'A leading + in a push refspec is a force push.';
     }
+    if (has('--delete') || has('-d') || args.some((a) => /^:[^:]+$/.test(a))) {
+      return "Deleting a remote branch is the owner's to do, never an agent's.";
+    }
+    if (has('--mirror') || has('--all') || has('--prune')) {
+      return 'An agent pushes only its own branch; --mirror, --all and --prune push or delete every ref at once.';
+    }
   }
   // --get*-style flags make this a read, not a write (#454) — `git config
   // --get core.hooksPath` only prints the current value. The bare form

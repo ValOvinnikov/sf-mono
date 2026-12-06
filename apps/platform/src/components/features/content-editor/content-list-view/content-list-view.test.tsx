@@ -472,6 +472,7 @@ describe(`<${ContentListView.name}/>`, () => {
               status: CONTENT_DOCUMENT_STATUS.SCHEDULED,
               publishedAt: MOCK_SCHEDULED_AT,
               topicTitle: MOCK_TOPIC_TITLE,
+              isToReview: true,
             }),
             mockContentListEntry({
               id: STARTER_DOCUMENT_IDS.BLOG_HERO,
@@ -489,6 +490,12 @@ describe(`<${ContentListView.name}/>`, () => {
 
       expect(topic).toBeInTheDocument();
       expect(noTopic).toBeInTheDocument();
+    });
+
+    it('marks only the post holding an AI suggestion as to review', () => {
+      const toReview = screen.getAllByText(t('toReview'));
+
+      expect(toReview).toHaveLength(1);
     });
 
     it('dates a scheduled post in its status', () => {
