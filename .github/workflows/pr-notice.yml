@@ -1,15 +1,15 @@
-name: Draft PR notice
+name: PR notice
 
 on:
   pull_request:
-    types: [opened, synchronize]
+    types: [opened, synchronize, closed]
 
 permissions: {}
 
 jobs:
   notify:
     name: Slack notice
-    if: ${{ github.event.pull_request.draft }}
+    if: ${{ github.event.action != 'closed' || github.event.pull_request.merged }}
     runs-on: ubuntu-latest
     timeout-minutes: 2
     steps:
@@ -19,7 +19,8 @@ jobs:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_URL: ${{ github.event.pull_request.html_url }}
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          ACTOR: ${{ github.actor }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
           EVENT_ACTION: ${{ github.event.action }}
         run: |
           set -euo pipefail
@@ -31,11 +32,13 @@ jobs:
             --arg title "$PR_TITLE" \
             --arg number "$PR_NUMBER" \
             --arg url "$PR_URL" \
-            --arg author "$PR_AUTHOR" \
+            --arg author "$ACTOR" \
+            --arg draft "$PR_DRAFT" \
             --arg action "$EVENT_ACTION" \
             '($title | gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;")) as $safe
-             | (if $action == "opened" then "opened" else "updated" end) as $verb
-             | {text: "Draft PR #\($number) \($verb) by \($author): <\($url)|\($safe)>"}')
+             | ({opened: "opened", synchronize: "updated", closed: "merged"}[$action] // $action) as $verb
+             | (if $draft == "true" and $action != "closed" then "Draft PR" else "PR" end) as $kind
+             | {text: "\($kind) #\($number) \($verb) by \($author): <\($url)|\($safe)>"}')
           curl --silent --show-error --fail --max-time 10 \
             --header 'Content-Type: application/json' \
             --data "$payload" \
