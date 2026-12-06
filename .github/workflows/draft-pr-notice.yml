@@ -2,7 +2,7 @@ name: Draft PR notice
 
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
 
 permissions: {}
 
@@ -20,6 +20,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_URL: ${{ github.event.pull_request.html_url }}
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          EVENT_ACTION: ${{ github.event.action }}
         run: |
           set -euo pipefail
           if [ -z "${WEBHOOK_URL}" ]; then
@@ -31,8 +32,10 @@ jobs:
             --arg number "$PR_NUMBER" \
             --arg url "$PR_URL" \
             --arg author "$PR_AUTHOR" \
+            --arg action "$EVENT_ACTION" \
             '($title | gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;")) as $safe
-             | {text: "Draft PR #\($number) by \($author): <\($url)|\($safe)>"}')
+             | (if $action == "opened" then "opened" else "updated" end) as $verb
+             | {text: "Draft PR #\($number) \($verb) by \($author): <\($url)|\($safe)>"}')
           curl --silent --show-error --fail --max-time 10 \
             --header 'Content-Type: application/json' \
             --data "$payload" \
