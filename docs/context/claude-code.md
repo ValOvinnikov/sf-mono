@@ -987,9 +987,7 @@ file` are all denied alike) — an earlier version only handled the
     `superpowers:systematic-debugging`, `superpowers:test-driven-development`,
     `superpowers:verification-before-completion`, `superpowers:writing-skills`,
     `superpowers:brainstorming` and `superpowers:using-git-worktrees` (invoked
-    by `develop-feature`), `vercel:nextjs`, `vercel:next-cache-components`,
-    `vercel:react-best-practices` (scoped by `react-component-practices`),
-    `vercel:deployments-cicd`, `frontend-design:frontend-design`.
+    by `develop-feature`), `frontend-design:frontend-design`.
 - **One home per rule.** Each convention is stated in full in one file; every
   other agent or skill that touches it carries a one-line pointer, so a
   change is made once and copies cannot drift. The homes of the rules

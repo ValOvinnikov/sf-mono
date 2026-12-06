@@ -23,7 +23,8 @@ and only then reports the number — one verified operation. Gather every field
 first — **title** (conventional-commit style), **body** (the template below),
 **labels including exactly one `prio:*`**, and the **parent issue number** for
 a sub-issue — asking the human for anything missing, since `board-keeper`
-cannot prompt. In the same pass, add `cloud-ok` when the ticket qualifies.
+cannot prompt. In the same pass, add `cloud-ok` and `model:opus` when the
+ticket qualifies.
 
 **Read the body against the skills before dispatching it.** A ticket body is
 the whole brief for whoever executes it — a cloud session's work is reviewed only once its PR is open, and
@@ -230,3 +231,17 @@ is all of:
   `.claude/settings.json`, so such a ticket runs to completion and delivers
   nothing there. Root `CLAUDE.md` and `docs/**` are writable; a ticket whose
   scope names an agent, skill or hook file is a local ticket.
+
+## `model:opus`
+
+**`model:opus` names the model that implements the ticket; a ticket without
+it runs on Sonnet.** It is a rule, not a judgement call — add it when the
+ticket is either:
+
+- a `feat` whose Scope carries a `Parity:` line (a designed screen built
+  against its board), or
+- one with more than 10 acceptance criteria.
+
+A cloud session for the ticket starts on Opus; a local orchestrator
+dispatches its implementing layer agent with `model: opus`. Review models
+never change with it — they stay as each reviewer's definition sets them.
