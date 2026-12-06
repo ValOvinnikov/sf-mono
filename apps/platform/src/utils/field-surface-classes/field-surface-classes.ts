@@ -1,3 +1,4 @@
+import { FIELD_TINT, type TFieldTint } from '@platform/constants/field-tint';
 import {
   FOCUS_RING_GROUND,
   FOCUS_RING_TRIGGER,
@@ -19,3 +20,9 @@ export const EDITABLE_SHELL_FOCUS_CLASSES = focusRingClasses(
   FOCUS_RING_GROUND.SURFACE,
   FOCUS_RING_TRIGGER.EDITABLE_FOCUS_VISIBLE,
 );
+
+export const FIELD_TINT_CLASSES = {
+  [FIELD_TINT.SUGGESTED]: 'bg-platform-brand-weak',
+  [FIELD_TINT.WRITING]:
+    'border-platform-control-line bg-platform-bg text-platform-muted',
+} as const satisfies Record<TFieldTint, string>;

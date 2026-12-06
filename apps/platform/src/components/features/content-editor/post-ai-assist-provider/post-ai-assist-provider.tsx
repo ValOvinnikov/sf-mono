@@ -3,9 +3,9 @@
 import { ContentFieldAssistContext } from '@platform/components/features/content-editor/content-document-form';
 import type { TPostSummaryControl } from '@platform/components/features/content-editor/post-editor-view/use-post-summary';
 import {
-  AI_TEXT_FIELD_PATH,
-  AI_TEXT_FIELDS,
-  type TAiTextField,
+  AI_SUGGEST_FIELD_PATH,
+  AI_SUGGEST_FIELDS,
+  type TAiSuggestField,
 } from '@platform/constants/post-editor';
 import type { TSuggestPostFields } from '@platform/server/content/suggest-post-fields-action';
 import type { TContentPath } from '@shinefold/config/content-model';
@@ -28,8 +28,10 @@ type TPostAiAssistProviderProps = IWithChildren & {
   setup: TPostAiAssistSetup;
 };
 
-const aiTextFieldAt = (path: TContentPath) =>
-  AI_TEXT_FIELDS.find((field) => isDeepEqual(AI_TEXT_FIELD_PATH[field], path));
+const aiSuggestFieldAt = (path: TContentPath) =>
+  AI_SUGGEST_FIELDS.find((field) =>
+    isDeepEqual(AI_SUGGEST_FIELD_PATH[field], path),
+  );
 
 export const PostAiAssistProvider = ({
   summary,
@@ -41,7 +43,7 @@ export const PostAiAssistProvider = ({
   const idPrefix = useId();
 
   const findAssist = (path: TContentPath) => {
-    const field = aiTextFieldAt(path);
+    const field = aiSuggestFieldAt(path);
     if (!field || !ai.isOffered(field)) return undefined;
 
     return toAiFieldAssist({
@@ -52,7 +54,7 @@ export const PostAiAssistProvider = ({
         : t('placeholder', { field }),
     });
   };
-  const usedUpIdOf = (field: TAiTextField) => `${idPrefix}${field}`;
+  const usedUpIdOf = (field: TAiSuggestField) => `${idPrefix}${field}`;
 
   return (
     <PostAiAssistContext value={{ ai, plansHref, usedUpIdOf }}>

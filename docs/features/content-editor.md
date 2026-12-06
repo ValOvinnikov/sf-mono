@@ -873,12 +873,14 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   left.
 - AI suggestions (`post-ai-assist-provider/`) reach Introduction, Meta
   title, Meta description, Social title and Social description
-  (`AI_TEXT_FIELDS`, located by `AI_TEXT_FIELD_PATH`). The provider hands
+  (`AI_TEXT_FIELDS`), and Topic and Tags (`AI_TERM_FIELDS`), each located
+  by `AI_SUGGEST_FIELD_PATH`. The provider hands
   each field its header action, mark, notes and control state through
-  `ContentFieldAssistContext`, which the string and text field kinds and
-  `HeadingTextField` read through `useContentFieldAssist(path)`; the
-  buttons and notes read `usePostAiAssist()`. The tint is `TextInput` and
-  `Textarea`'s `tint`, the busy look `Button`'s `isPending` with
+  `ContentFieldAssistContext`, which the string, text, reference and
+  array-of-references field kinds and `HeadingTextField` read through
+  `useContentFieldAssist(path)`; the buttons and notes read
+  `usePostAiAssist()`. The tint is the `tint` of `TextInput`, `Textarea`
+  and `ReferenceCombobox`, the busy look `Button`'s `isPending` with
   `hasPendingSpark`. Suggest shows only while the field is empty or
   still marked ("Suggest again"); a typed field has none. Writing keeps the
   button's place ("Writing…", its 104px floor from `md`; the field's own
@@ -899,14 +901,29 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   renders. Each press first flushes the draft (`draftSave.saveNow()`), since
   the web app writes from the stored draft, then calls
   `suggest-post-fields-action.ts`: it refuses a malformed request
-  (`NOT_FOUND`), an archived site, AI Off or fewer assists left than fields,
-  then `POST`s `{ tenantId, postId, language, fields }` to the web app's
+  (`NOT_FOUND`), an archived site, AI Off or fewer assists left than fields
+  (a topic asked with tags counts as one, `countAssistsFor`), then `POST`s `{ tenantId, postId, language, fields }` to the web app's
   `/api/generate-skim/suggest` through `callPostWebRoute`
   (`server/web-request/`, 90 seconds, shared with Write again). A 403
   re-checks the refusal; anything else is logged as `ai_suggest.failed` (or
   `_skipped`) and fails every field asked for. A
   field the answer leaves unfilled fails alone. The count re-reads after
   every answer.
+- The Organise card's Tags field carries the card's one Suggest ("Suggest
+  tags"); a press asks for the tags and, while the topic is empty or still
+  suggested, the topic too, in the same request (`AI_TERM_FIELDS`, located by
+  `AI_SUGGEST_FIELD_PATH`). Both come only from the site's existing topics
+  and tags: the web app picks from its published ones, and the action keeps
+  only ids `listContentRows` still finds, returning them as `terms` so the
+  editor can name them (`resolve-suggested-terms.ts`). A suggested topic
+  fills the topic picker as a draft change, tinted and marked like a text
+  field, with Keep and Clear; choosing another topic drops the mark.
+  Suggested tags never enter the field: they show after "Suggested:" as
+  dashed chips (`ai-suggested-tags/`), and pressing one adds that tag and
+  moves focus to the next chip, or to the Tags entry after the last or once
+  the post holds the most tags it can (`POST_TAGS_MAX`), when the chips hide. When
+  none fits the field says "No existing tag fits this post." With the mode
+  Off the card is as it was.
 - Below `lg` the columns become "Post" and "Details" tabs in `ViewTabs`,
   sticky under the topbar, with the publish bar at the foot of both. Choosing
   a publish problem switches to the tab that holds its field, unfolds its

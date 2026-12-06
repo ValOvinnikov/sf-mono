@@ -10094,6 +10094,38 @@
         "file": "apps/platform/src/constants/ai-parity.ts"
       }
     ],
+    "suggested-topic": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGESTED_TOPIC",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "suggested-tags": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGESTED_TAGS",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "suggested-tag-chip": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.SUGGESTED_TAG_CHIP",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
+    "no-tag-fits": [
+      {
+        "ref": "AI_FIELD_BOARD_PARITY_NAME.NO_TAG_FITS",
+        "scope": "app:platform",
+        "from": "@platform/constants/ai-parity",
+        "file": "apps/platform/src/constants/ai-parity.ts"
+      }
+    ],
     "phone-field-suggested": [
       {
         "ref": "AI_PHONE_BOARD_PARITY_NAME.FIELD_SUGGESTED",
@@ -10583,6 +10615,14 @@
     "alert": [
       {
         "ref": "ARIA_ROLE.ALERT",
+        "scope": "app:platform",
+        "from": "@platform/constants/aria-role",
+        "file": "apps/platform/src/constants/aria-role.ts"
+      }
+    ],
+    "group": [
+      {
+        "ref": "ARIA_ROLE.GROUP",
         "scope": "app:platform",
         "from": "@platform/constants/aria-role",
         "file": "apps/platform/src/constants/aria-role.ts"

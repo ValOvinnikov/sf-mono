@@ -7528,10 +7528,10 @@
       "suggest": "Suggest",
       "suggestAgain": "Suggest again",
       "againShort": "Again",
-      "suggestLabel": "{field, select, INTRODUCTION {Suggest an introduction} META_TITLE {Suggest a meta title} META_DESCRIPTION {Suggest a meta description} SOCIAL_TITLE {Suggest a social title} SOCIAL_DESCRIPTION {Suggest a social description} other {}}",
-      "suggestAgainLabel": "Suggest again for the {field, select, INTRODUCTION {introduction} META_TITLE {meta title} META_DESCRIPTION {meta description} SOCIAL_TITLE {social title} SOCIAL_DESCRIPTION {social description} other {}}",
+      "suggestLabel": "{field, select, INTRODUCTION {Suggest an introduction} META_TITLE {Suggest a meta title} META_DESCRIPTION {Suggest a meta description} SOCIAL_TITLE {Suggest a social title} SOCIAL_DESCRIPTION {Suggest a social description} TAGS {Suggest tags} other {}}",
+      "suggestAgainLabel": "Suggest again for the {field, select, INTRODUCTION {introduction} META_TITLE {meta title} META_DESCRIPTION {meta description} SOCIAL_TITLE {social title} SOCIAL_DESCRIPTION {social description} TAGS {tags} other {}}",
       "writing": "Writing…",
-      "writingStatus": "Writing a suggestion for the {field, select, INTRODUCTION {introduction} META_TITLE {meta title} META_DESCRIPTION {meta description} SOCIAL_TITLE {social title} SOCIAL_DESCRIPTION {social description} other {}}",
+      "writingStatus": "Writing a suggestion for the {field, select, INTRODUCTION {introduction} META_TITLE {meta title} META_DESCRIPTION {meta description} SOCIAL_TITLE {social title} SOCIAL_DESCRIPTION {social description} TOPIC {topic} TAGS {tags} other {}}",
       "suggested": "Suggested",
       "keep": "Keep",
       "clear": "Clear",
@@ -7542,7 +7542,11 @@
       "usedUpPlaceholder": "Write one",
       "count": "{left} of {total} AI assists left this month",
       "fillEmpty": "{count, plural, one {Suggest the empty field} other {Suggest the # empty fields}}",
-      "toReview": "{count} to review"
+      "toReview": "{count} to review",
+      "suggestedTags": "Suggested tags",
+      "suggestedLead": "Suggested:",
+      "addSuggestedTag": "Add the tag {title}",
+      "noTagFits": "No existing tag fits this post."
     }
   },
   "contentLanguage": {

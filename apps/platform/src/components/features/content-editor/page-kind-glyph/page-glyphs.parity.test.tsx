@@ -4,6 +4,7 @@ import { ModuleTypeGlyph } from '@platform/components/features/content-editor/mo
 import { PageTreeView } from '@platform/components/features/content-editor/page-tree-view/page-tree-view';
 import { LiveRegionProvider } from '@platform/components/shared/live-region';
 import { SortableRows } from '@platform/components/shared/sortable-rows';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import {
   CONTENT_GLYPH_SIZE,
   CONTENT_GLYPH_TEST_ID,
@@ -41,7 +42,7 @@ const MOCK_HOME_TREE = {
 type TSpecimenProps = IWithChildren & { name: string };
 
 const Specimen = ({ name, children }: TSpecimenProps) => (
-  <div role="group" aria-label={name}>
+  <div role={ARIA_ROLE.GROUP} aria-label={name}>
     {children}
   </div>
 );

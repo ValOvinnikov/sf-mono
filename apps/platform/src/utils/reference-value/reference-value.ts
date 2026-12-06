@@ -74,3 +74,13 @@ export const toReferenceMemberOf = (
 
   return memberField && toReferenceMember(id, memberField);
 };
+
+export const withReferenceMember = (
+  members: readonly TContentValue[],
+  memberFields: readonly TReferenceField[],
+  candidate: { id: string; type: string },
+): TMaybeUndefined<TContentValue[]> => {
+  const member = toReferenceMemberOf(memberFields, candidate);
+
+  return member && [...members, member];
+};
