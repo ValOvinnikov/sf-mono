@@ -425,7 +425,7 @@ merged shape and every review is of one layer against `main` — a later layer
 never bakes in a shape an earlier layer's review then changes.
 
 The sequence is: dispatch the current layer's agent → verify → review →
-commit → push and PR (each gate approved separately) → wait for the merge →
+commit → push and open the draft PR → wait for the merge →
 only then dispatch the next layer. Waiting for the merge is idle time on this
 feature, not a cue to branch the next layer off the open PR — that is a stack.
 **Two exceptions, and only two**, neither invoked silently:
