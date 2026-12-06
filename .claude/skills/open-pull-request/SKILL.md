@@ -9,7 +9,8 @@ description: >-
 # Open a pull request (branch → work → PR)
 
 `develop-feature` says how to _build_ a change; this skill says how to _ship it
-for review_. `CLAUDE.md` "Delivery gate sequence" is the summary; the full sequence ("Delivery gate sequence" below) and the mechanics are here.
+for review_: the delivery gate sequence ("Delivery gate sequence" below) and
+its mechanics.
 
 `<n>` is always the **issue** number; `<pr>` is the PR number `gh pr create`
 printed. Issues and PRs share one counter, so the two are almost never equal.
@@ -26,19 +27,19 @@ rule and the auto-close traps are under "PR body template" below.
 A stack is the user's call, never the orchestrator's. Once they ask for one,
 **read `stacked-prs.md` (beside this file) first** — the `gh stack` commands,
 what a non-interactive `submit` leaves to fix, and collapsing a stack. Three
-rules hold without it: every `gh stack` command that pushes needs its own
-Gate 3 approval (and `submit` Gate 4 too), never run `gh stack merge`, and
-never hand-roll a stack with `gh pr create --base <branch>`.
+rules hold without it: every `gh stack` command that force-pushes needs the
+user's explicit approval for that run, never run `gh stack merge`, and never
+hand-roll a stack with `gh pr create --base <branch>`.
 
 ## ABSOLUTE RULES — never violate
 
-- **Never push without explicit approval for that specific push.** No earlier
-  approval carries over — not another branch's, not an earlier push on this
-  one, not the original push before a Gate 5a CI fix. A `gh stack` command
-  that pushes is a push.
-- **Never create a PR without explicit approval**, asked separately after the
-  push succeeds.
-- **Committing needs no approval** — it is local and reversible.
+- **Commit, push and open the draft PR without asking** once review passes on
+  the final diff. Every PR opens as a draft, so nothing runs CI or reaches
+  `main` until the owner marks it ready.
+- **Never force-push without explicit approval for that specific push** — a
+  rebase, `--force-with-lease` and a `gh stack` push alike. No earlier
+  approval carries over.
+- **Never mark a PR ready for review** unless the owner asks for that PR.
 - **Never push before review passes on the final diff**: every dispatched
   reviewer's `APPROVE`/`PASS` (`develop-feature` §6), or for a docs-only diff
   the inline identifier check ("Delivery gate sequence" step 4 below). Any later
@@ -51,7 +52,8 @@ never hand-roll a stack with `gh pr create --base <branch>`.
 
 ## The gate sequence
 
-Committing is free; stop at Gates 3 and 4 and wait for the user.
+No gate waits for the user: once review passes, commit, push and open the
+draft PR in one go, then report the PR URL.
 
 ### Gate 0 — Set In Progress, then branch
 
@@ -99,18 +101,15 @@ never leave Gate 1 on red.
 
 Commit the reviewed work — no approval needed. Then Gate 3.
 
-### Gate 3 — Ask to push
+### Gate 3 — Push
 
-> "Changes committed. Ready to push branch `<type>/<n>-<short-slug>` to origin — shall I go ahead?"
+`git push -u origin <type>/<n>-<short-slug>` — never `--force`, which needs
+its own approval (ABSOLUTE RULES). A rejected push means the remote moved:
+merge `origin/<branch>` in, re-verify, and push again.
 
-For a docs-only diff, say it was docs-only and identifier-checked. Push only on
-an explicit yes.
+### Gate 4 — Open the draft PR
 
-### Gate 4 — Ask to open the PR
-
-> "Branch pushed. Shall I open the pull request now?"
-
-Only on an explicit yes. Always pass `--head`: without it `gh` uses the
+Always pass `--head`: without it `gh` uses the
 current branch, which is `main` in a checkout left there for
 worktree-delegated work. Always pass `--draft`: CI skips drafts, so the
 review-fix pushes that follow most reviews cost no CI minutes, and the owner
@@ -149,7 +148,7 @@ Runs once the PR is marked ready for review — never on a draft, where `CI`
 reports green with every job skipped, so a watch would report a pass that
 tested nothing. The owner marks it ready at final review: either in GitHub,
 then telling the session, or by asking the session to run `gh pr ready <pr>`.
-Every fix push still goes through a fresh Gate 3.
+A fix is pushed once it passes review again, as at Gate 3.
 
 1. **Dispatch `ci-watcher` in the background with `<pr>`** — the trailing
    number of the URL `gh pr create` printed, never the issue number or the
@@ -175,7 +174,7 @@ Every fix push still goes through a fresh Gate 3.
      required reviewer until each passes (`develop-feature` §5–§6) — for a
      docs-only fix, the inline identifier check instead. The fix is a new
      diff; the earlier pass does not cover it.
-   - Commit, then **ask to push afresh**, exactly as at Gate 3.
+   - Commit and push, as at Gate 3.
    - Re-dispatch `ci-watcher` on the same `<pr>` and return to step 2.
 4. **Stop and ask** rather than push a speculative fix when the failure needs
    a design or behaviour decision, is flaky or infra-only and doesn't
@@ -251,11 +250,11 @@ can be edited at merge time and diverge from the reviewed body.
 
 ## Delivery gate sequence (mandatory — never skip or bundle)
 
-Every issue follows this exact order. **Committing is free (no approval
-needed); stop and wait for explicit user approval at the push and PR gates.**
-(In a solo cloud session, steps 1 and 7's board writes and step 4's `reviewer`
-dispatch are replaced as `CLAUDE.md` "Solo-session mode" describes — every other step,
-including both approval gates, is unchanged.)
+Every issue follows this exact order. **Once review passes, commit, push and
+open the draft PR without stopping**; marking it ready, merging and deploying
+stay the owner's. (In a solo cloud session, steps 1 and 7's board writes and
+step 4's `reviewer` dispatch are replaced as `CLAUDE.md` "Solo-session mode"
+describes — every other step is unchanged.)
 
 The steps are the gates above, numbered for citation: steps 1–2 are Gate 0,
 3–4 Gate 1, 5 Gate 2, 6 Gate 3, 7 Gates 4–5a, and step 8 follows Gate 3.
@@ -285,15 +284,12 @@ The steps are the gates above, numbered for citation: steps 1–2 are Gate 0,
    before committing: grep every code identifier, path and issue number the
    diff names against `origin/main` and `gh`, and re-read any sibling doc the
    change duplicates a decision into (a feature page, `docs/ROADMAP.md`, an
-   epic body). State in the push ask that the diff was docs-only and
+   epic body). State in the PR body that the diff was docs-only and
    identifier-checked.
 
-5. **Commit** the reviewed work — no approval needed; committing is free (local
-   and reversible). Don't push it yet.
-6. **Ask to push** — explicit approval required; separate question; wait for
-   answer.
-7. **Ask to open PR** — separate question, after push; wait for answer. Once
-   approved: run `gh pr create --draft`, then **immediately** set the issue →
+5. **Commit** the reviewed work.
+6. **Push** the branch — never a force push without its own approval.
+7. **Open the PR as a draft**: run `gh pr create --draft`, then **immediately** set the issue →
    Code Review on the board — do not report the PR URL until that update is
    done — and tag the PR `job:<session-name>` so concurrent background jobs stay
    tellable apart in the PR list: the session's slugified **name**, never its
@@ -304,7 +300,7 @@ The steps are the gates above, numbered for citation: steps 1–2 are Gate 0,
    subagent. CI skips drafts; the owner marks the PR ready at final review,
    and only then dispatch `ci-watcher` (background) to watch CI to completion,
    and diagnose and fix any failure it reports (Gate 5a above) —
-   a fix push still needs its own fresh push-approval ask, same as any push.
+   a fix is pushed once it passes review again, like any push.
 
 8. **Remove the subagent worktrees you created** (no gate — just do it;
    `worktree-agent-*` branches are never pushed, so nothing else sweeps them).
