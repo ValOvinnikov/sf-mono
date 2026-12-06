@@ -52,7 +52,13 @@ export const followPageTitlesOnPublish = async (
         before && contentDocumentTitle(before, language),
       );
       const to = pageTemplateName(t, contentDocumentTitle(after, language));
-      if (!templateId || from === to) return;
+      if (
+        !templateId ||
+        from === to ||
+        (before && readReferenceId(before[TEMPLATE_FIELD]) !== templateId)
+      ) {
+        return;
+      }
 
       try {
         await renameOwnPageTemplate({ tenantId, userId, templateId, from, to });

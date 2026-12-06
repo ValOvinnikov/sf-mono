@@ -544,7 +544,8 @@ order; nothing reorders in a flat result.
   (`follow-page-title-on-publish.ts`, run by every page publish) sets the
   template's name from the page's title in its draft and published copy
   while no other page uses it and it still carries the name made from the
-  page's previously published title. A new page of
+  page's previously published title. Once the page has a published copy,
+  only the template that copy references is renamed. A new page of
   another kind takes the template most of its kind's published pages use. A
   duplicate keeps the original's template and a translation takes the
   default language's. A post has no template. Deleting a page leaves its
