@@ -98,6 +98,12 @@ process.stdin.on("end", async () => {
       return false;
     }
   };
+  if (destinations.some((d) => d.branch === "main")) {
+    process.stderr.write(
+      "Blocked: agents never push to main. An admin bypasses the main ruleset, so only this guard stops it; push a feature branch and open a PR.",
+    );
+    process.exit(2);
+  }
   const refused = destinations.filter(
     (d) => d.branch !== "" && !isAllowedBranch(d.branch) && !existsOnRemote(d),
   );

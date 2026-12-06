@@ -49,7 +49,10 @@ block 'git push -o skip-ci origin'
 block 'git push --push-option skip-ci origin'
 block 'git push --force-with-lease origin'
 allow 'git push origin HEAD:feat/3952-team-single-member'
-allow 'git push origin main'
+block 'git push origin main'
+block 'git push origin HEAD:main'
+block 'git push origin HEAD:refs/heads/main'
+block 'git push origin feat/3952-team-single-member main'
 allow 'git push origin v1.2.3:refs/tags/v1.2.3'
 block 'git push origin HEAD:tooling/branch-name-push-guard'
 allow 'git push origin --delete claude/optimistic-noether-isuljn'
@@ -91,6 +94,11 @@ block 'git push -u origin HEAD'
 
 on_branch dependabot/npm_and_yarn/next-16.1.0
 allow 'git push'
+
+on_branch main
+block 'git push'
+block 'git push -u origin HEAD'
+allow 'git push origin HEAD:feat/3952-team-single-member'
 
 git -C "$repo" switch -q --detach
 allow 'git push origin HEAD:refs/heads/fix/1-x'
