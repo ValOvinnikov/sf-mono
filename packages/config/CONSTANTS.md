@@ -1004,6 +1004,7 @@ Every key/value const an agent should reuse before writing a literal. The
 ### `@platform/constants/page-tree` — `apps/platform/src/constants/page-tree.ts`
 
 - **PAGE_TREE_GROUP**: `SITE`, `ADDED`, `LEGAL`
+- **PAGE_TREE_SORT**: `UPDATED`, `TITLE`
 
 ### `@platform/constants/parity` — `apps/platform/src/constants/parity.ts`
 
@@ -1011,6 +1012,7 @@ Every key/value const an agent should reuse before writing a literal. The
 - **MEDIA_BOARD_PARITY_NAME**: `PAGE_TITLE`=`"page-title"`, `UPLOAD_BUTTON`=`"upload-button"`, `STORAGE_METER`=`"storage-meter"`, `DROP_TILE`=`"drop-tile"`, `DROP_TILE_ICON`=`"drop-tile-icon"`, `DROP_TILE_TITLE`=`"drop-tile-title"`, `DROP_TILE_LIMIT`=`"drop-tile-limit"`, `IMAGE_TILE`=`"image-tile"`, `IMAGE_NAME`=`"image-name"`, `SELECTED_TILE`=`"selected-tile"`, `FOCAL_POINT`=`"focal-point"`, `CROP_PREVIEWS`=`"crop-previews"`, `ALT_TEXT`=`"alt-text"`
 - **PAGE_EDITOR_BOARD_PARITY_NAME**: `MISSING_TRANSLATION_NOTE`=`"missing-translation-note"`
 - **PAGE_GLYPHS_BOARD_PARITY_NAME**: `PAGE_ICON`=`"page-icon"`, `SECTION_ROW_ICON`=`"section-row-icon"`, `PAGE_OPTION_ICON`=`"page-option-icon"`
+- **PAGES_BOARD_PARITY_NAME**: `PAGE_CATEGORIES`=`"page-categories"`, `PAGE_CATEGORY`=`"page-category"`, `LIST_TOOLBAR`=`"list-toolbar"`, `FIND`=`"find"`, `STATUS_FILTER`=`"status-filter"`, `SORT`=`"sort"`, `PAGE_ROW`=`"page-row"`, `FOUND_ROW`=`"found-row"`, `LIST_FOOT`=`"list-foot"`
 - **PARITY_PRESENCE**: `PRESENT`, `ABSENT`
 
 ### `@platform/constants/plan-change` — `apps/platform/src/constants/plan-change.ts`

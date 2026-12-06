@@ -6,6 +6,7 @@ import {
 } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
   MOCK_ADDED_PAGE_TITLE,
+  mockPageTreeInitial,
   mockPageTreeRow,
   mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
@@ -25,6 +26,7 @@ vi.mock('@platform/server/content/move-content-document-to-trash-action');
 vi.mock('@platform/server/content/move-page-action');
 vi.mock('@platform/server/content/reorder-section-pages-action');
 
+const t = makeEnTranslator('pageTree');
 const tList = makeEnTranslator('contentList');
 const tEditor = makeEnTranslator('contentEditor');
 
@@ -47,6 +49,8 @@ describe(`<${PageTreeView.name}/> for an editor`, () => {
           added: [mockPageTreeRow({ title: MOCK_ADDED_PAGE_TITLE })],
           legal: [],
         }}
+        initial={mockPageTreeInitial()}
+        translationLanguage={undefined}
         trash={mockContentTrashLink()}
       />,
     );
@@ -60,7 +64,12 @@ describe(`<${PageTreeView.name}/> for an editor`, () => {
     expect(newPage).toBeInTheDocument();
   });
 
-  it('offers no row menu on an owner-only row', () => {
+  it('offers no row menu on an owner-only row', async () => {
+    const siteTab = screen.getByRole('tab', {
+      name: new RegExp(`^${t('groups.SITE')}`),
+    });
+
+    await user.click(siteTab);
     const row = screen.getByRole('link', { name: MOCK_PAGE_TITLE });
     const rowMenu = screen.queryByRole('button', rowMenuName(MOCK_PAGE_TITLE));
 

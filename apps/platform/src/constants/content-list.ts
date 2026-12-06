@@ -24,13 +24,6 @@ export const CONTENT_LIST_FILTER_STATUSES = [
   CONTENT_LIST_STATUS.CHANGED,
 ] as const satisfies readonly TContentListStatus[];
 
-export const PAGE_TREE_FILTER_STATUSES = [
-  CONTENT_LIST_STATUS.ALL,
-  CONTENT_LIST_STATUS.UNTRANSLATED,
-] as const satisfies readonly TContentListStatus[];
-
-export type TPageTreeFilterStatus = (typeof PAGE_TREE_FILTER_STATUSES)[number];
-
 export const CONTENT_LIST_SECTION_FILTER_STATUSES: Partial<
   Record<TEditableContentSection, readonly TContentListStatus[]>
 > = {

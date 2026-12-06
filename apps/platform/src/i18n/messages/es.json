@@ -7413,7 +7413,26 @@
     "movedUnder": "{title} movida bajo {parent}.",
     "movedToTopLevel": "{title} movida al nivel superior.",
     "moveFailed": "No se ha podido mover. Inténtalo de nuevo.",
-    "changedElsewhere": "Esta página se ha cambiado en otro lugar. Vuelve a cargar la página para ver lo último."
+    "changedElsewhere": "Esta página se ha cambiado en otro lugar. Vuelve a cargar la página para ver lo último.",
+    "groupsLabel": "Tipos de página",
+    "attention": {
+      "DRAFT": "{count, plural, one {# borrador} other {# borradores}}",
+      "CHANGED": "{count, plural, one {# modificada} other {# modificadas}}"
+    },
+    "groupSummary": "{pages}. {attention}",
+    "nothingWaiting": "Nada pendiente de publicar",
+    "findLabel": "Buscar una página",
+    "findPlaceholder": "Busca por título o dirección",
+    "sortLabel": "Ordenar las páginas que añadiste: {sort}",
+    "sort": {
+      "UPDATED": "Última edición",
+      "TITLE": "Título"
+    },
+    "showMore": "Mostrar más",
+    "matches": "{count, plural, one {# página coincide con «{search}»} other {# páginas coinciden con «{search}»}}",
+    "noMatches": "Ninguna página coincide con «{search}».",
+    "noStatusMatches": "Ninguna página tiene este estado.",
+    "clear": "Borrar"
   },
   "guide": {
     "sidebar": "Barra lateral",

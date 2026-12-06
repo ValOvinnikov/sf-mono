@@ -14,7 +14,7 @@ export const sortPagesByTitle = <
 >(
   rows: readonly T[],
 ): T[] => {
-  const { compare } = new Intl.Collator(rows[0]?.language);
+  const { compare } = new Intl.Collator(rows[0]?.language, { numeric: true });
 
   return rows.toSorted((a, b) => compare(a.title ?? '', b.title ?? ''));
 };
