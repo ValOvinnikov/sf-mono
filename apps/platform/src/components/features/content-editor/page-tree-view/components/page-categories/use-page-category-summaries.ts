@@ -2,6 +2,7 @@ import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import { PAGE_TREE_GROUP } from '@platform/constants/page-tree';
 import type { TPageTree } from '@platform/utils/page-tree/page-tree';
 import {
+  asListedPages,
   countPageStatuses,
   flattenPages,
 } from '@platform/utils/page-tree-browse/page-tree-browse';
@@ -13,7 +14,7 @@ import { values } from 'remeda';
 
 const { DRAFT, CHANGED } = CONTENT_LIST_STATUS;
 
-export const usePageCategorySummaries = (tree: TPageTree) => {
+export const usePageCategorySummaries = (tree: TPageTree, listPath: string) => {
   const t = useTranslations('pageTree');
   const titleOf = usePageTreeTitle();
   const languageTag = LOCALE_BCP47_TAGS[useLocale()];
@@ -25,7 +26,10 @@ export const usePageCategorySummaries = (tree: TPageTree) => {
 
   return values(PAGE_TREE_GROUP).map((group) => {
     const rows = pageTreeGroupRows(tree, group);
-    const counts = countPageStatuses(flattenPages(rows), [DRAFT, CHANGED]);
+    const counts = countPageStatuses(
+      flattenPages(asListedPages(rows, listPath)),
+      [DRAFT, CHANGED],
+    );
     const attention = parts.format([
       ...(counts[DRAFT]
         ? [t('attention.DRAFT', { count: counts[DRAFT] })]

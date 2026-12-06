@@ -48,7 +48,7 @@ export const PageTreeBrowser = ({
       }
       className={classes.root()}
     >
-      <PageCategories tree={tree} />
+      <PageCategories tree={tree} listPath={target.listPath} />
       <Tabs.Panel value={group} className={classes.panel()}>
         <PageTreeToolbar
           search={search}

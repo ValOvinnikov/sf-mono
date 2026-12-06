@@ -1,7 +1,6 @@
 'use client';
 
 import type { TPageTreeBrowser } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-browser/use-page-tree-browser';
-import { usePageTreeSummary } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-browser/use-page-tree-summary';
 import { PageTreeFooter } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-footer/page-tree-footer';
 import { PageTreeRows } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-rows/page-tree-rows';
 import type { TContentTrashLink } from '@platform/server/content-editor/load-content-trash';
@@ -12,6 +11,7 @@ import type {
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 
+import { usePageTreeSummary } from './use-page-tree-summary';
 import { useShownAddedPages } from './use-shown-added-pages';
 
 export type TPageTreeListProps = {

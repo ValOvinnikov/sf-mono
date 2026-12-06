@@ -108,6 +108,8 @@ const MOCK_SUB_PAGE_TITLES = [
 ];
 
 const button = (name: string) => screen.getByRole('button', { name });
+const rowMenuButton = (title: string) =>
+  button(tList('rowActionsLabel', { title }));
 
 const subPageTitles = () =>
   screen
@@ -157,11 +159,7 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
 
     it('opens a new sub-page from the row menu', async () => {
-      const rowMenu = button(
-        tList('rowActionsLabel', { title: MOCK_ADDED_PAGE_TITLE }),
-      );
-
-      await user.click(rowMenu);
+      await user.click(rowMenuButton(MOCK_ADDED_PAGE_TITLE));
       const addSubPage = await screen.findByRole('menuitem', {
         name: t('addSubPage'),
       });
@@ -309,6 +307,17 @@ describe(`<${PageTreeView.name}/>`, () => {
   describe('with a guide', () => {
     const MOCK_GUIDE_HREF = guideHref(MOCK_PAGE_TREE_PATH, MOCK_GUIDE.id);
 
+    const expectOpensGuide = async () => {
+      const title = screen.getByRole('link', { name: MOCK_GUIDE_PAGE_TITLE });
+      await user.click(rowMenuButton(MOCK_GUIDE_PAGE_TITLE));
+      const open = await screen.findByRole('menuitem', {
+        name: tGuide('openGuide'),
+      });
+
+      expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
+      expect(open).toHaveAttribute('href', MOCK_GUIDE_HREF);
+    };
+
     beforeEach(() => {
       setup({
         tree: {
@@ -334,16 +343,17 @@ describe(`<${PageTreeView.name}/>`, () => {
     });
 
     it('opens the guide from its title and from Open guide in its row menu', async () => {
-      const title = screen.getByRole('link', { name: MOCK_GUIDE_PAGE_TITLE });
-      await user.click(
-        button(tList('rowActionsLabel', { title: MOCK_GUIDE_PAGE_TITLE })),
-      );
-      const open = await screen.findByRole('menuitem', {
-        name: tGuide('openGuide'),
-      });
+      await expectOpensGuide();
+    });
 
-      expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
-      expect(open).toHaveAttribute('href', MOCK_GUIDE_HREF);
+    it('counts the guide as changed on its kind card, as the filter does', () => {
+      const card = screen.getByText(t('attention.CHANGED', { count: 1 }));
+      const draftCard = screen.queryByText(t('attention.DRAFT', { count: 1 }));
+      const changedFilter = button(tList(CHANGED_STATUS_KEY, { count: 1 }));
+
+      expect(card).toBeVisible();
+      expect(draftCard).not.toBeInTheDocument();
+      expect(changedFilter).toBeVisible();
     });
 
     it('is listed under Changed as the guide alone', async () => {
@@ -361,16 +371,8 @@ describe(`<${PageTreeView.name}/>`, () => {
       });
 
       await user.type(findField, `${MOCK_GUIDE_PAGE_TITLE}{Enter}`);
-      const title = screen.getByRole('link', { name: MOCK_GUIDE_PAGE_TITLE });
-      await user.click(
-        button(tList('rowActionsLabel', { title: MOCK_GUIDE_PAGE_TITLE })),
-      );
-      const open = await screen.findByRole('menuitem', {
-        name: tGuide('openGuide'),
-      });
 
-      expect(title).toHaveAttribute('href', MOCK_GUIDE_HREF);
-      expect(open).toHaveAttribute('href', MOCK_GUIDE_HREF);
+      await expectOpensGuide();
     });
   });
 

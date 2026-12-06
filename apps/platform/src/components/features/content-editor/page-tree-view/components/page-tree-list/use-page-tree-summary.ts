@@ -1,4 +1,4 @@
-import type { TShownAddedPages } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-list/use-shown-added-pages';
+import type { TPageTreeBrowser } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-browser/use-page-tree-browser';
 import { CONTENT_LIST_STATUS } from '@platform/constants/content-list';
 import {
   PAGE_TREE_GROUP,
@@ -7,7 +7,7 @@ import {
 import { toPageRange } from '@platform/utils/pagination/pagination';
 import { useTranslations } from 'next-intl';
 
-import type { TPageTreeBrowser } from './use-page-tree-browser';
+import type { TShownAddedPages } from './use-shown-added-pages';
 
 export const usePageTreeSummary = (
   { group, isFound, search, found, foundTotal, counts }: TPageTreeBrowser,

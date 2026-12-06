@@ -10,11 +10,12 @@ import { usePageCategorySummaries } from './use-page-category-summaries';
 
 export type TPageCategoriesProps = {
   tree: TPageTree;
+  listPath: string;
 };
 
-export const PageCategories = ({ tree }: TPageCategoriesProps) => {
+export const PageCategories = ({ tree, listPath }: TPageCategoriesProps) => {
   const t = useTranslations('pageTree');
-  const summaries = usePageCategorySummaries(tree);
+  const summaries = usePageCategorySummaries(tree, listPath);
 
   return (
     <Tabs.List
