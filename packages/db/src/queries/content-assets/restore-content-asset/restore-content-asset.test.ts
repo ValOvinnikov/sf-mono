@@ -1,8 +1,8 @@
 import { getContentAsset } from '@shinefold/db/queries/content-assets/get-content-asset';
+import { MOCK_ALT_TEXT } from '@shinefold/db/testing/content-assets/alt-text-fixtures';
 import { useContentAssetTestDb } from '@shinefold/db/testing/content-assets/content-asset-test-db';
 import {
   insertTestContentAsset,
-  MOCK_ALT_TEXT,
   MOCK_FOCAL_POINT,
   MOCK_TRASHED_ASSET_STATE,
 } from '@shinefold/db/testing/content-assets/fixtures';

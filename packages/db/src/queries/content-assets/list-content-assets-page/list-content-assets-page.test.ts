@@ -4,11 +4,14 @@ import {
   MEDIA_USAGE,
 } from '@shinefold/config/constants';
 import * as schema from '@shinefold/db/schema';
+import {
+  MOCK_ALT_TEXT,
+  MOCK_ALT_TEXT_SEARCH,
+  MOCK_SUGGESTED_ALT_LOCALES,
+} from '@shinefold/db/testing/content-assets/alt-text-fixtures';
 import { useContentAssetTestDb } from '@shinefold/db/testing/content-assets/content-asset-test-db';
 import {
   insertTestContentAsset,
-  MOCK_ALT_TEXT,
-  MOCK_ALT_TEXT_SEARCH,
   MOCK_EARLIER_CREATED_AT,
   MOCK_FOCAL_POINT,
   MOCK_MEDIA_FIRST_PAGE,
@@ -50,6 +53,7 @@ describe(listContentAssetsPage, () => {
   it('returns each image’s Media details and nothing else', async () => {
     const asset = await insertTestContentAsset(db(), tenant().id, {
       altText: MOCK_ALT_TEXT,
+      altSuggestedLocales: MOCK_SUGGESTED_ALT_LOCALES,
       focalX: MOCK_FOCAL_POINT.x,
       focalY: MOCK_FOCAL_POINT.y,
     });
@@ -73,6 +77,7 @@ describe(listContentAssetsPage, () => {
           focalX: asset.focalX,
           focalY: asset.focalY,
           altText: asset.altText,
+          altSuggestedLocales: asset.altSuggestedLocales,
           isUsed: false,
         },
       ],

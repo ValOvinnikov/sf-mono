@@ -7,6 +7,7 @@ import {
 import { getDb } from '@shinefold/db/client';
 import { liveDocumentsUsingAsset } from '@shinefold/db/queries/content-assets/content-asset-trash';
 import { liveContentAssets } from '@shinefold/db/queries/content-assets/live-content-assets';
+import { MEDIA_CONTENT_ASSET_COLUMNS } from '@shinefold/db/queries/content-assets/media-content-asset-columns';
 import {
   contentAssets,
   type TContentAssetRow,
@@ -47,6 +48,7 @@ export type TMediaContentAsset = Pick<
   | 'focalX'
   | 'focalY'
   | 'altText'
+  | 'altSuggestedLocales'
 >;
 
 export type TMediaContentAssetWithUsage = TMediaContentAsset & {
@@ -106,17 +108,7 @@ export async function listContentAssetsPage(
   const [rows, [totalRow]] = await Promise.all([
     db
       .select({
-        id: contentAssets.id,
-        url: contentAssets.url,
-        mediaType: contentAssets.mediaType,
-        sizeBytes: contentAssets.sizeBytes,
-        width: contentAssets.width,
-        height: contentAssets.height,
-        blurPlaceholder: contentAssets.blurPlaceholder,
-        originalFilename: contentAssets.originalFilename,
-        focalX: contentAssets.focalX,
-        focalY: contentAssets.focalY,
-        altText: contentAssets.altText,
+        ...MEDIA_CONTENT_ASSET_COLUMNS,
         isUsed: exists(
           liveDocumentsUsingAsset(tenantId, contentAssets.id),
         ).mapWith(Boolean),

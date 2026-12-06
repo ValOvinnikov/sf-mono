@@ -46,6 +46,7 @@ const MOCK_DOCUMENT_ENTRY: TContentDocumentEntry = {
 
 const MOCK_ASSET_ROW: TContentAssetRow = {
   altText: null,
+  altSuggestedLocales: null,
   focalX: null,
   focalY: null,
   createdBy: null,

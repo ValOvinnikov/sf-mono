@@ -1,4 +1,4 @@
-import { LOCALE_ISO_CODES, MEDIA_SORT } from '@shinefold/config/constants';
+import { MEDIA_SORT } from '@shinefold/config/constants';
 import { CONTENT_ASSET_ID_PREFIX } from '@shinefold/db/queries/content-assets/content-asset-id';
 import type { TContentAssetDetails } from '@shinefold/db/queries/content-assets/get-content-asset';
 import type {
@@ -25,13 +25,6 @@ export const MOCK_EARLIER_CREATED_AT = assetFaker.date.past({
   refDate: MOCK_NOW,
 });
 export const MOCK_STARTER_IMAGE_URL = '/starter-images/placeholder-logo.svg';
-export const MOCK_ALT_TEXT_SEARCH = 'lighthouse';
-export const MOCK_ALT_TEXT = {
-  [LOCALE_ISO_CODES.EN]: `A ${MOCK_ALT_TEXT_SEARCH}`,
-};
-export const MOCK_TRANSLATED_ALT_TEXT = {
-  [LOCALE_ISO_CODES.NL]: 'Een vuurtoren',
-};
 export const MOCK_TRASHED_ASSET_STATE = { deletedAt: MOCK_DELETED_AT };
 export const MOCK_STORAGE_LIMIT_BYTES = Number.MAX_SAFE_INTEGER;
 export const MOCK_FOCAL_POINT: TFocalPoint = { x: 0.25, y: 0.75 };
@@ -102,6 +95,7 @@ export function mockContentAssetRow(
     height: height ?? null,
     blurPlaceholder: blurPlaceholder ?? null,
     altText: null,
+    altSuggestedLocales: null,
     focalX: null,
     focalY: null,
     createdAt: MOCK_NOW,

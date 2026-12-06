@@ -1,0 +1,1 @@
+ALTER TABLE "content_assets" ADD COLUMN "alt_suggested_locales" jsonb;
