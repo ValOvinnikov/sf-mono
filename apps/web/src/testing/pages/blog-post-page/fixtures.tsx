@@ -72,7 +72,6 @@ export const MOCK_POST_DETAIL: TPostDetail = {
   featured: false,
   body: [mockPortableTextBlock(MOCK_POST_DETAIL_BODY_TEXT)],
   postTakeaways: undefined,
-  hero: undefined,
   modules: [{ id: mockFaker.string.uuid(), type: 'module_postRelated' }],
   seo: mockSeo({
     title: MOCK_POST_TITLE,

@@ -12,7 +12,6 @@ import { mockRawAuthor } from '@shinefold/service/testing/entities/author';
 import { mockRawTopic } from '@shinefold/service/testing/entities/fixtures';
 import {
   mockRawCtaRef,
-  mockRawHeroRef,
   mockRawPostLatestRef,
   mockSlugPageDocument,
 } from '@shinefold/service/testing/pages/fixtures';
@@ -278,7 +277,7 @@ describe('postPageQuery', () => {
     });
   });
 
-  describe('template layout', () => {
+  describe('sections', () => {
     const { EN } = LOCALE_ISO_CODES;
 
     function run(fields: Record<string, unknown> = {}): Promise<unknown> {
@@ -309,21 +308,15 @@ describe('postPageQuery', () => {
       );
     }
 
-    it('resolves the template hero, its modules, then the post own modules', async () => {
+    it('resolves only the post own modules when it references a template', async () => {
       const result = await run({ template: MOCK_TEMPLATE_REFERENCE });
 
-      expect(result).toHaveProperty('hero', mockRawHeroRef());
-      expect(result).toHaveProperty('modules', [
-        mockRawCtaRef(),
-        mockRawPostLatestRef(),
-      ]);
+      expect(result).toHaveProperty('modules', [mockRawPostLatestRef()]);
+      expect(result).not.toHaveProperty('hero');
     });
 
-    it('resolves no hero and only its own modules without a template', async () => {
-      const result = await run();
-
-      expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', [mockRawPostLatestRef()]);
+    it('resolves the post own modules without a template', async () => {
+      expect(await run()).toHaveProperty('modules', [mockRawPostLatestRef()]);
     });
   });
 });

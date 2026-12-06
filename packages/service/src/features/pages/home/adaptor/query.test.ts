@@ -2,15 +2,12 @@ import { faker } from '@faker-js/faker';
 import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import {
   HEADING_TEXT_PATH,
-  mockRawCtaRef,
-  mockRawFaqRef,
   mockRawHeroRef,
   mockRawHomePage,
   mockRawPostLatestRef,
 } from '@shinefold/service/testing/pages/fixtures';
 import {
   MOCK_TEMPLATE_REFERENCE,
-  mockModuleReferences,
   mockTemplatedPageDocument,
   mockTemplateLayoutDocuments,
 } from '@shinefold/service/testing/pages/template-layout/fixtures';
@@ -149,35 +146,5 @@ describe('homePageQuery', () => {
         expect(result).toHaveProperty('modules', [mockRawPostLatestRef()]);
       },
     );
-
-    it('resolves the template hero and modules, then the Home own modules', async () => {
-      const result = await run(
-        [
-          mockHomeDocument(MOCK_EN_HOME_ID, EN, {
-            ...templated,
-            modules: mockModuleReferences([mockRawFaqRef()]),
-          }),
-          ...mockTemplateLayoutDocuments({
-            _type: 'template_home',
-            modules: [mockRawCtaRef()],
-          }),
-          mockRawFaqRef(),
-        ],
-        EN,
-      );
-
-      expect(result).toHaveProperty('hero', mockRawHeroRef());
-      expect(result).toHaveProperty('modules', [
-        mockRawCtaRef(),
-        mockRawFaqRef(),
-      ]);
-    });
-
-    it('resolves no hero and no modules for a Home without a template', async () => {
-      const result = await run([mockHomeDocument(MOCK_EN_HOME_ID, EN)], EN);
-
-      expect(result).toHaveProperty('hero', null);
-      expect(result).toHaveProperty('modules', []);
-    });
   });
 });
