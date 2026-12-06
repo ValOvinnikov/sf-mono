@@ -3721,7 +3721,8 @@
       "unlinked": "Bei neuen Beiträgen, die du beginnst, wirst du gefragt, wer du bist.",
       "changeFailed": "Das konnte nicht geändert werden. Versuche es erneut."
     },
-    "languageMissing": "{language} fehlt"
+    "languageMissing": "{language} fehlt",
+    "toReview": "Zu prüfen"
   },
   "contentTrash": {
     "moreActions": "Weitere Aktionen",
@@ -7557,6 +7558,22 @@
       "suggestedLead": "Vorgeschlagen:",
       "addSuggestedTag": "Schlagwort {title} hinzufügen",
       "noTagFits": "Kein vorhandenes Schlagwort passt zu diesem Beitrag."
+    },
+    "aiPublish": {
+      "title": "„{title}“ veröffentlichen?",
+      "description": "{count, plural, one {# Feld ist leer. Die KI füllt es aus diesem Beitrag, und es geht mit ihm online. Du kannst es danach ändern.} other {# Felder sind leer. Die KI füllt sie aus diesem Beitrag, und sie gehen mit ihm online. Du kannst sie danach ändern.}}",
+      "fieldName": "{field, select, INTRODUCTION {Einleitung} META_TITLE {Meta-Titel} META_DESCRIPTION {Meta-Beschreibung} SOCIAL_TITLE {Social-Media-Titel} SOCIAL_DESCRIPTION {Social-Media-Beschreibung} TOPIC {Thema} other {}}",
+      "cardName": "{field, select, INTRODUCTION {Artikel} TOPIC {Ordnen} other {SEO und Teilen in sozialen Medien}}",
+      "fill": "{count, plural, one {Dieses Feld mit KI füllen} other {Diese # Felder mit KI füllen}}",
+      "cost": "Verbraucht {count} {left, plural, one {deiner # KI-Hilfe} other {deiner # KI-Hilfen}}.",
+      "cancel": "Abbrechen",
+      "filling": "Wird gefüllt …",
+      "filled": "{count, plural, one {# Feld wurde beim Veröffentlichen gefüllt.} other {# Felder wurden beim Veröffentlichen gefüllt.}}",
+      "filledDetail": "{count, plural, one {Es ist online. Prüfe es, wenn du Zeit hast.} other {Sie sind online. Prüfe sie, wenn du Zeit hast.}}",
+      "unfilled": "{count, plural, one {{fields} wurde nicht gefüllt. Du kannst es selbst schreiben.} other {{fields} wurden nicht gefüllt. Du kannst sie selbst schreiben.}}",
+      "review": "Prüfen",
+      "keepAll": "Alle behalten",
+      "reviewed": "Alle ausgefüllten Felder sind geprüft."
     }
   },
   "contentLanguage": {

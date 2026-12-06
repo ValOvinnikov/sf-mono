@@ -12,7 +12,7 @@ import type { Locator } from 'vitest/browser';
 
 export const MOCK_BOARD_ALLOWANCE = { left: 183, total: 200 };
 
-const MOCK_META_TITLE = 'Pricing, explained | Northwind';
+export const MOCK_BOARD_META_TITLE = 'Pricing, explained | Northwind';
 
 const MOCK_SUGGESTED_DESCRIPTION =
   'See what each Northwind plan includes, what it costs, and the point at which Free stops being enough.';
@@ -20,16 +20,11 @@ const MOCK_SUGGESTED_DESCRIPTION =
 export const mockSuggestedSeoDocument = () =>
   mockPostDocument({
     [POST_FIELD.SEO]: {
-      [SEO_FIELD_NAME.META_TITLE]: MOCK_META_TITLE,
+      [SEO_FIELD_NAME.META_TITLE]: MOCK_BOARD_META_TITLE,
       [SEO_FIELD_NAME.META_DESCRIPTION]: MOCK_SUGGESTED_DESCRIPTION,
     },
     [AI_SUGGESTED_FIELDS_FIELD]: [AI_ASSIST_FIELD.META_DESCRIPTION],
   });
-
-export const MOCK_BOARD_TOPIC = mockReferenceCandidate({
-  type: 'blog_topic',
-  title: 'Product',
-});
 
 const MOCK_BOARD_CHOSEN_TAG = mockReferenceCandidate({
   type: 'blog_tag',

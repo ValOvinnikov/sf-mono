@@ -28,6 +28,7 @@ export const mockPostSummaryRead = (
   publication: POST_PUBLICATION.UNPUBLISHED,
   allowance: MOCK_SUMMARY_ALLOWANCE,
   isAiOff: false,
+  isAiAutomatic: false,
   ...overrides,
 });
 

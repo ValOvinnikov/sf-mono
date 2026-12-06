@@ -87,6 +87,13 @@ export const AI_SUGGEST_FIELDS = [
 
 export type TAiSuggestField = (typeof AI_SUGGEST_FIELDS)[number];
 
+export const AI_PUBLISH_FILL_FIELDS = [
+  ...AI_TEXT_FIELDS,
+  AI_ASSIST_FIELD.TOPIC,
+] as const;
+
+export type TAiPublishFillField = (typeof AI_PUBLISH_FILL_FIELDS)[number];
+
 export const AI_SEO_FIELDS = AI_TEXT_FIELDS.filter(
   (field) => field !== AI_ASSIST_FIELD.INTRODUCTION,
 );

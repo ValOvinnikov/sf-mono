@@ -1,11 +1,12 @@
 'use client';
 
 import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
+import type { IWithDataTestId } from '@shinefold/config/types';
 import { type ReactNode, useId } from 'react';
 
 import { checkboxVariants, type TCheckboxVariants } from './checkbox-variants';
 
-export type TCheckboxProps = {
+export type TCheckboxProps = IWithDataTestId & {
   isChecked: boolean;
   onCheckedChange: (checked: boolean) => void;
   label: ReactNode;
@@ -21,6 +22,7 @@ export const Checkbox = ({
   error,
   isDisabled = false,
   size,
+  dataTestId,
 }: TCheckboxProps) => {
   const errorId = useId();
   const {
@@ -32,7 +34,7 @@ export const Checkbox = ({
   } = checkboxVariants({ size });
 
   return (
-    <div className={root()}>
+    <div className={root()} data-testid={dataTestId}>
       <label className={labelSlot()}>
         <BaseCheckbox.Root
           checked={isChecked}

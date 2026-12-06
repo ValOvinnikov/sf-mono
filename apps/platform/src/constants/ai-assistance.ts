@@ -7,6 +7,10 @@ export const AI_USED_UP_TEST_ID = 'ai-used-up';
 
 export const SEO_AI_FOOTER_TEST_ID = 'seo-ai-footer';
 
+export const AI_PUBLISH_FILL_TEST_ID = 'ai-publish-fill';
+
+export const AI_REVIEW_NOTICE_TEST_ID = 'ai-review-notice';
+
 export const AI_SUGGEST_PATH = '/api/generate-skim/suggest';
 
 export const AI_SUGGEST_REFUSAL = {

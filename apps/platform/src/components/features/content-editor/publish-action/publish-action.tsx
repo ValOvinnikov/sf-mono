@@ -16,6 +16,7 @@ import { publishActionVariants } from './publish-action-variants';
 import { usePublishSet } from './publish-set-context';
 import { useHasDraft } from './use-has-draft';
 import { usePublish } from './use-publish';
+import { usePublishPromptFlow } from './use-publish-prompt-flow';
 import { useSharedChangeCopy } from './use-shared-change-copy';
 
 export type TPublishActionProps = {
@@ -38,6 +39,8 @@ export const PublishAction = ({ reasonId, publish }: TPublishActionProps) => {
   const { isAhead } = usePublishDate();
   const hasDraft = useHasDraft();
   const sharedCopy = useSharedChangeCopy(sharedChanges);
+  const actionLabel = t(isAhead ? 'scheduleAction' : 'publishAction');
+  const prompt = usePublishPromptFlow(() => start(), actionLabel);
   const { root, button } = publishActionVariants();
 
   return (
@@ -50,10 +53,11 @@ export const PublishAction = ({ reasonId, publish }: TPublishActionProps) => {
         aria-describedby={joinIds(readOnlyNoticeId, !hasDraft && reasonId)}
         isPending={isPending}
         pendingLabel={isAhead ? t('scheduling') : t('publishing')}
-        onClick={() => void start()}
+        onClick={prompt.press}
       >
-        {t(isAhead ? 'scheduleAction' : 'publishAction')}
+        {actionLabel}
       </Button>
+      {prompt.dialog}
       <PublishProblemsDialog problems={problems} onClose={closeProblems} />
       {publishSet && (
         <SharedChangeDialog
