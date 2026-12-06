@@ -74,12 +74,17 @@ export const createSubPageAction = async (
       tenantId: tenant.id,
       userId: membership.userId,
       failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
-      buildDocument: (id) =>
-        buildNewKindDocument(tenant, type, id, {
-          [LANGUAGE_FIELD]: parent.language,
-          [LANDING_PARENT_FIELD]: reference(parentId),
-          ...titledFields(title),
-        }),
+      buildDocument: (id, onPageTemplateCreated) =>
+        buildNewKindDocument(
+          { tenant, userId: membership.userId, onPageTemplateCreated },
+          type,
+          id,
+          {
+            [LANGUAGE_FIELD]: parent.language,
+            [LANDING_PARENT_FIELD]: reference(parentId),
+            ...titledFields(title),
+          },
+        ),
     });
     if (!isOutcomeSuccess(result)) break;
 

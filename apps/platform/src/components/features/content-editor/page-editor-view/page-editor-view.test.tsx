@@ -34,7 +34,8 @@ const setup = async () => {
   renderInContentDocumentForm(
     <PageEditorView
       templates={undefined}
-      moduleUses={{}}
+      templateModulePages={{}}
+      loadTemplateModulePages={vi.fn()}
       siteColorMode={COLOR_MODE.READER}
       inPlaceActions={mockInPlaceActions()}
       pickerActions={mockModulePickerActions()}
@@ -86,12 +87,12 @@ describe(`<${PageEditorView.name}/>`, () => {
       const preview = screen.getByRole('region', {
         name: tPreview('paneHeading'),
       });
-      const sections = screen.getByRole('heading', {
-        name: tPageEditor('sections'),
+      const pageCard = screen.getByRole('heading', {
+        name: tPageEditor('pageCard'),
       });
       const tabPanels = screen.queryAllByRole('tabpanel');
 
-      expect(sections).toBeInTheDocument();
+      expect(pageCard).toBeInTheDocument();
       expect(preview).toBeInTheDocument();
       expect(tabPanels).toHaveLength(0);
     });

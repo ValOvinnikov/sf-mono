@@ -1723,16 +1723,78 @@
         <section class="card">
           <div class="card-h">
             <div class="card-tg">
-              <h2 class="card-t">Sections on this page</h2>
+              <h2 class="card-t">Hero and sections</h2>
+              <span class="card-d"
+                >From the Home template. Only this page uses it.</span
+              >
             </div>
-            <div class="card-a"><span class="meta">3 sections</span></div>
+            <div class="card-a"><span class="meta">5 sections</span></div>
           </div>
           <div class="card-b slist">
-            <div class="srow srow-fixed">
-              <span class="srow-t">Hero &#183; from the template</span
-              ><span class="badge b-neutral nodot">Fixed</span>
+            <div class="srow">
+              <span class="srow-t">Hero &#183; Blog hero</span
+              ><button
+                class="btn btn-xs"
+                type="button"
+                aria-label="Edit Blog hero"
+              >
+                Edit
+              </button>
             </div>
             <ul class="slist">
+              <li class="srow prow">
+                <span class="srow-t">Featured post</span
+                ><button
+                  class="btn btn-xs"
+                  type="button"
+                  aria-label="Edit Featured post"
+                >
+                  Edit</button
+                ><button
+                  class="solo"
+                  type="button"
+                  aria-label="Move Featured post up"
+                  aria-disabled="true"
+                >
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 15 6-6 6 6" />
+                  </svg></button
+                ><button
+                  class="solo"
+                  type="button"
+                  aria-label="Move Featured post down"
+                >
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </li>
+              <li class="srow prow">
+                <span class="srow-t">Browse by topic</span
+                ><button
+                  class="btn btn-xs"
+                  type="button"
+                  aria-label="Edit Browse by topic"
+                >
+                  Edit</button
+                ><button
+                  class="solo"
+                  type="button"
+                  aria-label="Move Browse by topic up"
+                >
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 15 6-6 6 6" />
+                  </svg></button
+                ><button
+                  class="solo"
+                  type="button"
+                  aria-label="Move Browse by topic down"
+                >
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </li>
               <li class="srow prow">
                 <span class="srow-t">Latest posts</span
                 ><button
@@ -1745,10 +1807,9 @@
                   class="solo"
                   type="button"
                   aria-label="Move Latest posts up"
-                  aria-disabled="true"
                 >
                   <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 19V5M6 11l6-6 6 6" />
+                    <path d="m6 15 6-6 6 6" />
                   </svg></button
                 ><button
                   class="solo"
@@ -1756,52 +1817,36 @@
                   aria-label="Move Latest posts down"
                 >
                   <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M6 13l6 6 6-6" />
+                    <path d="m6 9 6 6 6-6" />
                   </svg>
                 </button>
               </li>
-              <li class="sopen" aria-label="Call to action">
-                <div class="srow">
-                  <span class="srow-t">Call to action</span
-                  ><span class="badge b-brand nodot">Used on 3 pages</span
-                  ><button
-                    class="btn btn-xs"
-                    type="button"
-                    aria-expanded="true"
-                    aria-controls="ph-form"
-                    aria-label="Close Call to action"
-                  >
-                    <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M18 6 6 18M6 6l12 12" /></svg
-                    >Close
-                  </button>
-                </div>
-                <div class="sopen-panel" id="ph-form">
-                  <div class="ff">
-                    <label class="ff-label" for="ph-h">Heading</label
-                    ><input class="inp" id="ph-h" value="Start writing today" />
-                  </div>
-                  <div class="ff">
-                    <label class="ff-label" for="ph-b">Button label</label
-                    ><input class="inp" id="ph-b" value="Create your site" />
-                  </div>
-                  <div class="ff">
-                    <span class="ff-label" id="ph-l">Button link</span
-                    ><button
-                      class="sel"
-                      type="button"
-                      role="combobox"
-                      aria-expanded="false"
-                      aria-labelledby="ph-l"
-                    >
-                      <span class="ref-v"
-                        >Sign up<span class="sel-kind">Page</span></span
-                      ><svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m6 9 6 6 6-6" />
-                      </svg>
-                    </button>
-                  </div>
-                </div>
+              <li class="srow prow">
+                <span class="srow-t">Call to action</span
+                ><span class="badge b-brand nodot">3 pages</span
+                ><button
+                  class="btn btn-xs"
+                  type="button"
+                  aria-label="Edit Call to action"
+                >
+                  Edit</button
+                ><button
+                  class="solo"
+                  type="button"
+                  aria-label="Move Call to action up"
+                >
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 15 6-6 6 6" />
+                  </svg></button
+                ><button
+                  class="solo"
+                  type="button"
+                  aria-label="Move Call to action down"
+                >
+                  <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
               </li>
               <li class="srow prow">
                 <span class="srow-t">Questions and answers</span
@@ -1817,7 +1862,7 @@
                   aria-label="Move Questions and answers up"
                 >
                   <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 19V5M6 11l6-6 6 6" />
+                    <path d="m6 15 6-6 6 6" />
                   </svg></button
                 ><button
                   class="solo"
@@ -1826,7 +1871,7 @@
                   aria-disabled="true"
                 >
                   <svg class="i" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 5v14M6 13l6 6 6-6" />
+                    <path d="m6 9 6 6 6-6" />
                   </svg>
                 </button>
               </li>

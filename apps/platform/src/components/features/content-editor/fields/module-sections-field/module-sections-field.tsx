@@ -57,7 +57,8 @@ export const ModuleSectionsField = ({
   const { statuses } = useEditorDraftSave();
   const { document } = useContentDocumentForm();
   const isViewOnly = Boolean(useViewOnlySection(document._type));
-  const { rows, revealed, open } = useOpenModuleSection(path, sections);
+  const { rows, revealed, open, openKey, hasInlinePanel } =
+    useOpenModuleSection(path, sections);
   const { root, list } = moduleSectionsFieldVariants();
 
   const titleOf = (key: string) =>
@@ -91,7 +92,7 @@ export const ModuleSectionsField = ({
                 )}
                 position={{ index, total: sections.length }}
                 disclosure={{
-                  isOpen: rows.openKey === section.key,
+                  isOpen: openKey === section.key,
                   onOpenChange: (isOpen) => open(isOpen ? section : undefined),
                 }}
                 remove={{
@@ -103,9 +104,10 @@ export const ModuleSectionsField = ({
                   isReorderable: Boolean(onMove),
                   isPanelKeptMounted: true,
                   isOpenable: !isViewOnly,
+                  hasInlinePanel,
                 }}
               >
-                {rows.hasOpened(section.key) && (
+                {hasInlinePanel && rows.hasOpened(section.key) && (
                   <InPlaceDocument
                     documentId={section.id}
                     revealPath={

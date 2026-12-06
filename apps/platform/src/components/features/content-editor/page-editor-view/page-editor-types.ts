@@ -1,15 +1,14 @@
+import type { TTemplateKindType } from '@platform/constants/template-kinds';
 import type { TPageTemplateChoice } from '@platform/server/content-editor/load-page-templates';
-import type { TTemplateType } from '@shinefold/config/content-model';
-import type { ReactNode } from 'react';
 
-export type TPageTemplateOption = TPageTemplateChoice & {
-  editHref: string;
-  hasHero: boolean;
-  sectionsCard: ReactNode;
-};
+import type { TTemplateModulePages } from './template-module-pages';
+
+export type TPageTemplateOption = TPageTemplateChoice & { editHref: string };
 
 export type TPageTemplates = {
-  type: TTemplateType;
+  type: TTemplateKindType;
   options: readonly TPageTemplateOption[];
   listPath: string;
 };
+
+export type TModulePages = TTemplateModulePages['modulePages'];

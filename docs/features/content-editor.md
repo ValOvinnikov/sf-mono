@@ -528,8 +528,36 @@ order; nothing reorders in a flat result.
   left and "Trash ({count})" with Previous and Next on the right. New page offers Guide after Page: `createGuideAction` saves a
   landing page draft with `sectionNavigation` on through the same save as
   New page, then opens the guide.
-- New page, sub-page and post drafts get the template most of their kind's
-  published pages use (`server/content/kind-template.ts`).
+- A new added page — New page, New guide, a page added under another — gets
+  a new, empty `template_landing` named "{page title} Template" ("New page
+  Template" when untitled), published at once with nothing in it so the
+  page can publish (`server/content/kind-template.ts`). If the page itself
+  then fails to save, that template goes too: `discardOrphanPageTemplate`
+  trashes and deletes it when no page uses it and it has no sections,
+  recording `CONTENT_TRASHED` and `CONTENT_DELETED_FOREVER` as the Trash
+  does (`record-content-removed.ts`). It takes only the id `withKindTemplate`
+  reports through `onPageTemplateCreated` during that save, never a
+  reference read from the page, so a client-built page cannot point the
+  clean-up at another document. While only this page uses the template and
+  its name is still the one it was given (`pageTemplateName`, from the
+  title the page opened with), the page editor renames it as an owner
+  changes the page's title (`use-follow-page-title.ts`, through the
+  template's own in-place draft). Publishing the page renames it too,
+  whoever publishes, an editor included: `followPageTitlesOnPublish`
+  (`follow-page-titles-on-publish.ts`, run by every page publish) sets the
+  template's name from the page's title in its draft and published copy
+  while no other page uses it and it still carries the name made from the
+  page's previously published title. Once the page has a published copy,
+  only the template that copy references is renamed. A page created with a
+  title ("Add a sub-page") and retitled before its first publish keeps its
+  template's name, unless an owner renames it in place. Neither rename
+  records an audit event or revalidates the site, by design: a template's
+  name shows only in the platform. The rename never fails the publish; a
+  failure logs `content.template_rename_failed`. A new page of
+  another kind takes the template most of its kind's published pages use. A
+  duplicate keeps the original's template and a translation takes the
+  default language's. A post has no template. Deleting a page leaves its
+  template in Templates as "Not used yet".
 - An archived site shows the tree with no grip, moves, menu or New page.
 
 Every page row carries an icon of its kind (`page-kind-glyph/`, drawings in
@@ -652,14 +680,15 @@ page's own language).
   revision of each counted page as the editor last saw or saved it. Of the
   guide's changed pages (`changedGuidePages`, sidebar order) it takes those
   sent; with none it refuses `NOTHING_TO_PUBLISH`. It gathers each page's
-  publish set as the page editor's Publish does (the page and each of its own
-  sections with a draft, `gatherPublishSets`), refuses `OWNER_ONLY` unless the
+  publish set with no sections (`gatherPublishSets` over
+  `load-guide-publish-sets.ts`): a page's hero and sections are its
+  template's, which the page editor's Publish or the template editor
+  publishes, so no page is held back for a section. It refuses `OWNER_ONLY` unless the
   viewer may publish every document in them (`isPublishSetPermitted`), and
   refuses `CHANGED_ELSEWHERE`, writing nothing, when a page moved past the
   revision sent. Each set is then checked (`holdGuideSets`): one failing the
   page publish's checks (`checkDocumentSet`: validation, the plan gate and
-  lookup rules), or with a changed section other pages use
-  (`findSharedChanges`), is held back. A check that cannot run answers the
+  lookup rules) is held back. A check that cannot run answers the
   check-failure server error and publishes nothing. The rest are published
   together in one statement (`publishListedDocuments`), and the site is told
   once per published document. The refusal log and failure catch are the page
@@ -668,11 +697,7 @@ page's own language).
   page was held back) and refreshes the screen. Each held-back page stays a
   draft and is listed under the header in a warning `Alert`, "{count} pages
   were not published", as a link to its editor, keeping `?language=`:
-  "{title}: fix {count} things" for problems, "{title}: also changes {count}
-  other pages" for a shared section, which its own editor publishes through
-  the shared-change dialog. Two pages of the same guide sharing a changed
-  section hold each other back too: the dialog is where a shared change is
-  confirmed, never the guide's button. The list lives in
+  "{title}: fix {count} things" for problems. The list lives in
   `GuidePublishProvider`, outside the view's key, so it survives the refresh,
   and clears on the next publish. A publish also reloads the chosen page, so
   its next save starts from the published revision.
@@ -796,25 +821,21 @@ and Publish as the standard view, laid out in two columns.
   body through `ContentField`, whose "Text" label and hint are for screen
   readers only. Title and Introduction are outlined in `platform-line` at
   rest, the field border on hover and the focus ring on focus.
-- Under it `sections-card/` holds two cards: "From the template" (below) for
-  the post's `template`, with the placement line "Each post's own title and
-  body always come first. These sections follow them on every post.", and a
-  post with no `template` (one made before posts had one) reads "This post
-  has no template yet." there; then `ModuleSectionsCard` titled with the
+- Under it `sections-card/` holds `ModuleSectionsCard` titled with the
   `modules` field's label, "Sections after this post", with "{count}
   sections" and the post's own `modules` in the module sections field: its
   rows open in place, "Add section" opens the module picker with only the
   modules a post accepts, and a second related-posts section is a problem on
-  that row. The page editor's "Sections on this page" is the same card. On a
-  phone both sit on the Post tab under the body.
+  that row. A post has no template. On a phone the card sits on the Post tab
+  under the body.
 - From `lg`, on a viewport at least 42rem tall, the editor fills the viewport
   under the topbar and the page does not scroll: the columns carry
   `data-viewport-pinned`, and the shell's `viewport-pinned` variant
   (`platform-theme.css`) pins `main` to the viewport whenever it holds one.
   The header and the actions stay put, and the writing column scrolls on its
   own. The body starts at its minimum height (`min-h-60`, about eight lines)
-  and grows with its text, so "From the template" and "Sections after this
-  post" sit directly under a short post; inside the pinned column the body's
+  and grows with its text, so "Sections after this post" sits directly
+  under a short post; inside the pinned column the body's
   toolbar sticks flush to the column's top edge, offset by the column's ring
   clearance (`--platform-scroll-column-inset`), so no text shows above it (the
   `in-viewport-pinned` variant).
@@ -993,19 +1014,21 @@ postId }` to the web app's `/api/generate-skim/regenerate`
 
 ### The page editor
 
-- `PageEditorView` keeps the standard header and, for a page type with
-  sections (`modules`), arranges four cards in one order on every such type,
-  Home and the other once-only pages as a landing page: "Page", "From the
-  template", "Sections on this page", "SEO and social sharing"; a page in a
-  guide adds `GuideCard` straight after "Page". A legal or cookie
-  page has none and keeps the standard form. Below `lg` "Page" is first on
+- `PageEditorView` keeps the standard header and, for a page type with a
+  `template`, arranges three cards in one order on every such type, Home and
+  the other once-only pages as a landing page: "Page", "Hero and sections",
+  "SEO and social sharing"; a page in a guide adds `GuideCard` straight
+  after "Page". A page has no sections of its own: its hero and sections are
+  its template's. A page stored with `modules` of its own still opens, saves
+  and publishes, with no card for them. A type with no `template` keeps the
+  standard form. Below `lg` "Page" is first on
   the Edit tab.
 - "Page" is open and never folds, so the fields that block publishing are in
   view on a new page. It holds every field the other cards do not, in the
   type's order — title, parent, address, heading, supporting text, heading
   alignment, as the type has them. Title's hint reads "The name of this page
   in your Pages list. Readers never see it." When the page's template has a
-  hero (the chosen template's `hasHero`, from the data "From the template" shows), Heading
+  hero (the chosen template's `hasHero`), Heading
   adds "This page's template has a hero, so readers see that instead of this
   heading.", since the site shows the page heading only on a template with
   no hero. The lines reach the fields through `ContentDocumentCard`'s and
@@ -1014,48 +1037,43 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   with a `template`: a select showing the chosen template's name and "Used by
   {count} pages" ("Not used yet" at none), its list holding every template
   made for this kind of page and none other, with no empty choice. Its hint
-  reads "Its hero and sections come before this page's own." with "Edit this
+  reads "Its hero and sections are what this page shows." with "Edit this
   template" opening the chosen template's editor. An owner's list ends with
   "New template", which opens the Templates list's New template dialog with
   the kind already set; an editor can choose but not make one. Choosing is a
-  draft change like any other and goes live on Publish; the page's own
-  sections are untouched. The server loads the kind's templates with their
-  use counts and sections (`load-page-templates.ts`) and renders a "From the
-  template" card for each, so that card, the hero note under Heading and the
-  preview follow the choice at once. A new page still starts on the template
-  most pages of its kind use (`server/content/kind-template.ts`).
-- "From the template" (`template-sections-card/`, a server component taking
-  the template's sections, a placement line, an optional empty note and an
-  optional edit link, so the post editor shows the same card), with "Edit
-  template" in its header on both editors opening the template in the
-  Templates section: a fixed row for the hero ("Hero · {type}") and one per
-  template section, each led by its module's icon (`ModuleTypeGlyph`,
-  decorative), on `platform-surface-2` in `platform-muted` with a
-  neutral "Fixed" badge and `LOCK`, plus "Changed in the template" when that
-  module has a draft, then the placement line ("Shared by every page that
-  uses this template."). A template with neither reads "This page's template
-  adds nothing yet." It is read on the server with `getContentDocument` and
-  the section rows (`server/content-editor/load-template-sections.ts`),
-  alongside the page's other loads (`load-page-editor.ts`).
-- "Sections on this page" with "{count} sections" in its header ("No
-  sections" at none) and "Optional. Only this page shows these, after the
-  template's." under its title. With none of its own it reads "This page has
-  no sections of its own. It shows its template's." and still publishes. The
-  card holds the
-  `modules` field, which the form engine shows as `ARRAY_OF_MODULES`
-  (an array whose members are `ENTITLED_MODULE` references) through
-  `fields/module-sections-field/`, on the sortable list. Each row shows the
-  module's icon (`ModuleTypeGlyph`, the one its type has in "Add a section",
-  decorative), its title and, on the right, its type name, or "Used on {count}
-  pages" in `brand` when other pages or posts use it, draft-or-published,
-  through templates too, leaving out this page and its translations and
-  counting a page in several languages once (`load-module-section-uses.ts`,
-  whose holder filter and own-ids step the publish's shared changes reuse). A section with a problem — one outside
+  draft change like any other and goes live on Publish. The server loads the
+  kind's templates with their use counts, the count of other pages using
+  each (leaving out this page and its translations), whether each has a hero
+  and its section ids, in one read of the templates (`load-page-templates.ts`),
+  so "Hero and sections", the hero note under Heading and the preview follow
+  the choice at once. It reads which pages show the sections of the chosen
+  template only; choosing another fetches its sections' pages then
+  (`loadTemplateModulePagesAction`, `use-template-module-pages.ts`). A new added page starts
+  on a template of its own (see [Pages](#pages)).
+- "Hero and sections" (`hero-and-sections-card/`) edits the page's template
+  without leaving the page. Under its title a line names the template and
+  who shares it: "From {template}. Only this page uses it." or "From
+  {template}. {count} other pages use it, and they change too."; "Edit
+  template" in its header opens the template in the Templates section. Its
+  body is the template loaded in place (`InPlaceDocument` with its own form:
+  the template editor's `TemplateHeroField` and the template's `modules`
+  field), so every change saves to the template's draft, never the page's,
+  through the Pages section's `inPlaceTypes` (the template kinds and every
+  module type). The hero row chooses, edits and removes the hero, offering
+  only the heroes the template's kind allows; the sections reorder, add and
+  remove as in the template editor. For an editor, who can only view
+  templates, the body is read-only under the owner-only notice, and a
+  `?module=` link opens no panel. Each row shows the module's icon
+  (`ModuleTypeGlyph`, decorative), its title and its type name, or "Used on
+  {count} pages" in `brand` when more than one page or post shows it,
+  through templates too, counting a page in several languages once
+  (`load-template-module-pages.ts`). A section with a problem — one outside
   the plan (`MODULES_ENTITLED`) or over its once-per-page limit — shows the
-  rule's message in `platform-warn`. Rows reorder by grip or keyboard, with
-  Move up and Move down below `md`. A row with a draft shows Draft or
+  rule's message in `platform-warn`. A row with a draft shows Draft or
   Changed beside its title, from the module's stored status until its
   section saves.
+- An editor, who cannot change templates, sees the same rows read-only with
+  the Templates note "Only the site owner can change templates."
 - "+ Add section" under the rows opens "Add a section"
   (`module-picker/`, the shared `Dialog` wide; a bottom sheet with tiles two
   per row below `md`), with Close and two tabs. "New module" groups the
@@ -1080,30 +1098,42 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   (`requireContentEditor`, refusing a locked type, a non-module type and an
   archived site), which saves a draft with the type's defaults titled
   "{type} for {page title}"; a library module is added as a reference only,
-  never copied. Either way the reference is appended to the page's own
-  draft, which autosaves, and the new row opens in place.
-- Edit opens a section in place, pushing the rows below down; Close (or ×
-  below `md`) folds it, and one section is open at a time. Each toggle is
-  named for its row ("Edit {title}", "Close {title}", "Fix {title}"), and the
-  × carries the same expanded state. A section's form stays mounted once
-  opened, so folding it never drops a pending save, and "Remove from page"
-  saves anything pending first and keeps the row when that save fails. The row asks
-  `loadContentDocumentAction` (`server/content/`) for the module — its draft
-  if there is one, else the published copy — with its revision and the
-  documents it points to, through `reloadContentDocument`, which the
-  changed-elsewhere load shares. The section's form is the standard
-  `ContentDocumentForm` inside an `EditorDocumentProvider` of its own
-  (`fields/in-place-document/`, which any list of references can render
-  given an `InPlaceDocumentsContext`), so it autosaves against the module's
-  own id and revision through `saveContentDraftAction`, which accepts a
-  section's `inPlaceTypes` (`CONTENT_SECTION_EDITORS`: every type in
-  `MODULE_PACK_BY_TYPE` for Pages). The action refuses, as not found, a save
-  whose `_type` is not the stored document's, so a module can never be
-  written over a page, link or person. "Opening…" shows while it loads, and "Couldn't open it." with Try
-  again if that fails. Its foot holds "Remove from page", which drops the
-  reference from this page only and leaves the module in the library. A
-  module is shared, so an edit shows on every page that uses it, in the
-  preview at once and on the site after it is published.
+  never copied. Either way the reference is appended to the template's
+  draft, which autosaves, and the new section opens.
+- Edit on a row of "Hero and sections" opens that module as a panel in place
+  of the page's cards (`module-panel/`, rendered into a slot above the
+  cards, which stay mounted and hidden), with the preview still beside it;
+  below `lg` the panel is the Edit tab's whole screen. It holds "Hero and
+  sections" as the way back, the module's title, type and status, "Used on
+  {count} pages" and "{pages} show this section. A change here changes all
+  of them." when other pages share it, the module's form, "Remove from this
+  template" and Done. One module is open at a time; its key is in the
+  address (`?module=`, `CONTENT_EDITOR_SEARCH_PARAM.MODULE`), so a reload
+  opens it again, and a publish problem's link reveals it at the field.
+  The cards hide only while a module's panel is showing, so a key naming
+  no section of the template, or a template that cannot load, leaves the
+  cards in view; a key naming no section is cleared. Back and Done return to the cards with focus on the row's Edit, and
+  "Remove from this template" saves anything pending first. The post editor
+  and the template editor keep opening a section inline: a
+  `ModuleSectionPanelContext` is what switches `ModuleSectionsField` to the
+  panel.
+- A module's form, inline or in the panel, asks `loadContentDocumentAction`
+  (`server/content/`) for the module — its draft if there is one, else the
+  published copy — with its revision and the documents it points to,
+  through `reloadContentDocument`, which the changed-elsewhere load shares.
+  It is the standard `ContentDocumentForm` inside an `EditorDocumentProvider`
+  of its own (`fields/in-place-document/`, which any list of references can
+  render given an `InPlaceDocumentsContext`; its `InPlaceForm` keeps the
+  host form's read-only notice, or else shows the owner-only notice and
+  turns read-only when the viewer can only view the loaded document's
+  type), so it autosaves against the
+  module's own id and revision through `saveContentDraftAction`, which
+  accepts a section's `inPlaceTypes` (`CONTENT_SECTION_EDITORS`). The action
+  refuses, as not found, a save whose `_type` is not the stored document's,
+  so a module can never be written over a page, link or person. "Opening…"
+  shows while it loads, and "Couldn't open it." with Try again if that
+  fails. A module is shared, so an edit shows on every page that uses it,
+  in the preview at once and on the site after it is published.
 - "SEO and social sharing" starts folded and holds `seo`, labelled Meta
   title, Meta description and Social sharing (Open Graph). A landing page's
   five section settings are in no card — the Guide builder edits them.
@@ -1158,7 +1188,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   `platform-highlight`, read from the platform's theme; no focus posts an
   empty one. The pane takes a `focusedModuleId`: opening a section sets it,
   so the frame outlines that section and scrolls it into view, and closing
-  it clears it.
+  it clears it. The page's preview reads the template's draft, so a change
+  in "Hero and sections" shows at once.
 - In an editor with a preview, an icon button in the preview's header, "Open
   the preview in a new tab", opens the preview page of the page the frame
   shows (`PreviewBasePathContext`, the drafts' base path the route passes as
@@ -1271,9 +1302,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   section" offering only the template's hero types. The hero is a one-row
   `ModuleSectionsField` with no reordering, its add control replaced by that
   line. "Sections on every {kind}" holds the `modules` field on the sortable
-  list, as on a page, under the placement line — a post's template reads
-  "Each post's own title and body always come first. These sections follow
-  them on every post."
+  list under the placement line. A page edits the same hero and sections
+  from its editor's "Hero and sections".
 - The pages come from `load-template-pages.ts`: those that use the template,
   a page in several languages once.
 - The preview, "Preview", shows one of those pages and dims everything but
@@ -1506,8 +1536,9 @@ post editors hand `PublishAction` a publish set (`actions.publishSet`, read
 through `PublishSetContext`): `publishWithSectionsAction` and
 `copySectionsForPageAction` (`server/content/`), bound to the editor's
 section, which admits only that section's document types
-(`bindModuleSectionActions`). The template editor takes only the publish,
-since a template has no "copy for this page". The post editor
+(`bindModuleSectionActions`). The page and template editors take only the
+publish, since their sections are the template's and a template has no
+"copy for this page". The post editor
 wraps both so a successful publish reads the post's summary again, and keeps
 its publish-date stamping and scheduling: a scheduled post's changed
 sections publish with it.
@@ -1520,8 +1551,11 @@ sections publish with it.
   refuse `OWNER_ONLY` unless the viewer may publish the page and every
   gathered section (`canTakeContentAction`), then gather the set (`server/content/publish-set/`): the
   page when it has a draft, and each module its own `modules` and `hero`
-  refer to that has a draft (`utils/section-members/`), never its template or
-  the template's modules. `gatherPublishSet` gathers the set, and
+  refer to that has a draft (`utils/section-members/`). A page also gathers
+  its template and the template's hero and sections that have drafts
+  (`page-publish-members.ts`), with problem paths under `template`, unless
+  the viewer may not publish the template: then the page publishes without
+  it and its sections. A post has no template. `gatherPublishSet` gathers the set, and
   `publishDocumentSet` validates it and writes it, taking the checks to run
   before the write; both actions call them through `runPagePublishSet`, which
   logs each refusal it makes before the write as `PUBLISH_REFUSED`.
@@ -1540,8 +1574,11 @@ sections publish with it.
   `AlertDialogShell`) shows "This also changes {count} other pages", per
   module "“{title}” is used on more than this page." and "Publishing updates
   it everywhere.", its pages with a new-tab "View" each, and "Publish
-  everywhere" (primary, focused), "Make a copy for this page" and "Cancel".
-  On a phone it is a bottom sheet with the buttons stacked, Publish
+  everywhere" (primary, focused), "Make a copy for this page" (the post
+  editor only) and "Cancel". On a page, a changed template comes first with
+  the other pages that use it (`shared-change-scope.ts`), as in the template
+  editor, and the template's own pages are not listed again under each of
+  its sections. On a phone it is a bottom sheet with the buttons stacked, Publish
   everywhere on top. Its title line and each module's line are props, so
   every caller words its own. An untitled module or page is named by
   `untitledContentTitle` ("Untitled {type}") here, in a problem's label and
@@ -2528,7 +2565,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/page-editor-view/`
 - `apps/platform/src/components/features/content-editor/content-preview-pane/`
 - `apps/platform/src/server/content/resolve-content-preview-action.ts`
-- `apps/platform/src/components/features/content-editor/template-sections-card/`
+- `apps/platform/src/server/content/load-template-module-pages-action.ts` and
+  `apps/platform/src/server/content-editor/load-template-module-pages.ts`
 - `apps/platform/src/components/features/content-editor/module-sections-card/`
 - `apps/platform/src/components/features/content-editor/post-editor-page/` and
   `apps/platform/src/server/content-editor/bind-module-section-actions.ts`

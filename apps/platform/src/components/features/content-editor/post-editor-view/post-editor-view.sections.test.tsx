@@ -26,7 +26,6 @@ import {
   within,
 } from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
-import { createMockFaker } from '@shinefold/config/testing/mock-faker';
 import type { TContentDocument } from '@shinefold/config/types';
 import userEvent from '@testing-library/user-event';
 
@@ -43,8 +42,6 @@ const SCHEDULED_TOAST = makeEnTranslator('contentEditor.publish')(
   'scheduledToast',
   { date: formatMockPublishDate(MOCK_SCHEDULED_AT) },
 );
-const sectionsFaker = createMockFaker(8505);
-const MOCK_TEMPLATE_CARD = sectionsFaker.lorem.words(3);
 const MOCK_SECTIONS = [
   mockModuleMember(MOCK_CTA_MODULE_TYPE),
   mockModuleMember(MOCK_FAQ_MODULE_TYPE),
@@ -63,10 +60,6 @@ const setup = (
       status: CONTENT_DOCUMENT_STATUS.DRAFT,
     }),
     actions: mockPostEditorActions({ publishContent, publishSet }),
-    sections: {
-      ...mockPostEditorViewProps().sections,
-      template: <p>{MOCK_TEMPLATE_CARD}</p>,
-    },
   });
 
 const headerButton = (name: string) =>
@@ -75,10 +68,8 @@ const headerButton = (name: string) =>
 describe(`<${PostEditorView.name}/> sections`, () => {
   const user = userEvent.setup();
 
-  it('lists the template’s sections, then the post’s own in site order', () => {
+  it('lists the post’s own sections in site order', () => {
     setup();
-    const templateCard = screen.getByText(MOCK_TEMPLATE_CARD);
-    const ownHeading = screen.getByRole('heading', { name: SECTIONS_LABEL });
     const count = screen.getByText(
       sectionCountCopy('sectionCount', { count: MOCK_SECTIONS.length }),
     );
@@ -86,10 +77,6 @@ describe(`<${PostEditorView.name}/> sections`, () => {
       screen.getByRole('list', { name: SECTIONS_LABEL }),
     ).getAllByRole('listitem');
 
-    expect(
-      templateCard.compareDocumentPosition(ownHeading) &
-        Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
     expect(count).toBeInTheDocument();
     expect(rows[0]).toHaveTextContent(CTA_NAME);
     expect(rows[1]).toHaveTextContent(FAQ_NAME);

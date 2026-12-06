@@ -1,8 +1,5 @@
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
-import {
-  GUIDE_PUBLISH_HOLD,
-  GUIDE_SEARCH_PARAM,
-} from '@platform/constants/guide';
+import { GUIDE_SEARCH_PARAM } from '@platform/constants/guide';
 import { createSubPageAction } from '@platform/server/content/create-sub-page-action';
 import { loadGuidePageAction } from '@platform/server/content/load-guide-page-action';
 import { movePageAction } from '@platform/server/content/move-page-action';
@@ -312,12 +309,8 @@ describe(`<${GuideBuilderView.name}/>`, () => {
           outcome: ACTION_OUTCOME.SUCCESS,
           publishedCount: 0,
           unpublished: [
-            { id: MOCK_PAGE.id, hold: GUIDE_PUBLISH_HOLD.PROBLEMS, count: 2 },
-            {
-              id: MOCK_SECOND_PAGE.id,
-              hold: GUIDE_PUBLISH_HOLD.SHARED_CHANGES,
-              count: 3,
-            },
+            { id: MOCK_PAGE.id, count: 2 },
+            { id: MOCK_SECOND_PAGE.id, count: 3 },
           ],
         });
 
@@ -325,19 +318,19 @@ describe(`<${GuideBuilderView.name}/>`, () => {
         const notice = await screen.findByText(
           t('unpublishedTitle', { count: 2 }),
         );
-        const problems = screen.getByRole('link', {
+        const first = screen.getByRole('link', {
           name: t('unpublishedPage', { title: MOCK_SUB_PAGE_TITLE, count: 2 }),
         });
-        const shared = screen.getByRole('link', {
-          name: t('unpublishedShared', {
+        const second = screen.getByRole('link', {
+          name: t('unpublishedPage', {
             title: MOCK_SECOND_PAGE_TITLE,
             count: 3,
           }),
         });
 
         expect(notice).toBeVisible();
-        expect(problems).toHaveAttribute('href', MOCK_PAGE.href);
-        expect(shared).toHaveAttribute('href', MOCK_SECOND_PAGE.href);
+        expect(first).toHaveAttribute('href', MOCK_PAGE.href);
+        expect(second).toHaveAttribute('href', MOCK_SECOND_PAGE.href);
       });
 
       it('says so when the publish fails', async () => {

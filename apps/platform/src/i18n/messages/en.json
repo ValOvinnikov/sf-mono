@@ -3885,6 +3885,10 @@
       "createAction": "Create template",
       "cancel": "Cancel",
       "close": "Close"
+    },
+    "pageTemplateName": {
+      "named": "{title} Template",
+      "untitled": "New page Template"
     }
   },
   "moduleEditor": {
@@ -3892,16 +3896,19 @@
     "previewOn": "Preview on"
   },
   "pageEditor": {
-    "templatePlacement": "Shared by every page that uses this template.",
     "pageCard": "Page",
     "titleHint": "The name of this page in your Pages list. Readers never see it.",
-    "templateHint": "Its hero and sections come before this page’s own.",
+    "templateHint": "Its hero and sections are what this page shows.",
     "editThisTemplate": "Edit this template",
     "headingCoveredByHero": "This page’s template has a hero, so readers see that instead of this heading.",
-    "sections": "Sections on this page",
-    "sectionsOptional": "Optional. Only this page shows these, after the template’s.",
-    "noSections": "This page has no sections of its own. It shows its template’s.",
-    "searchAndSharing": "SEO and social sharing"
+    "searchAndSharing": "SEO and social sharing",
+    "heroAndSections": "Hero and sections",
+    "templateOnlyThisPage": "From {template}. Only this page uses it.",
+    "templateShared": "From {template}. {count, plural, one {# other page uses it, and it changes too.} other {# other pages use it, and they change too.}}",
+    "editTemplate": "Edit template",
+    "sharedModule": "{pages} show this section. A change here changes all of them.",
+    "removeFromTemplate": "Remove from this template",
+    "done": "Done"
   },
   "moduleSectionsCard": {
     "sectionCount": "{count, plural, =0 {No sections} one {# section} other {# sections}}"
@@ -3912,25 +3919,12 @@
     "frameTitle": "Preview of {title}",
     "note": "The real site, reading your draft. Readers see it after you publish."
   },
-  "templateSectionsCard": {
-    "title": "From the template",
-    "editTemplate": "Edit template",
-    "hero": "Hero · {type}",
-    "fixed": "Fixed",
-    "changed": "Changed in the template",
-    "empty": "This page’s template adds nothing yet."
-  },
   "templateEditor": {
     "kinds": {
       "template_home": {
         "name": "Home",
         "one": "home page",
         "other": "home pages"
-      },
-      "template_post": {
-        "name": "Blog post",
-        "one": "post",
-        "other": "posts"
       },
       "template_postIndex": {
         "name": "Blog index",
@@ -3973,8 +3967,6 @@
         "other": "legal pages"
       }
     },
-    "postPlacement": "Each post’s own title and body always come first. These sections follow them on every post.",
-    "pagePlacement": "These sections come before each page’s own sections.",
     "hero": "Hero",
     "noHero": "No hero on {kindPlural}.",
     "chooseHero": "Choose one",
@@ -7469,7 +7461,6 @@
     "publishedPages": "{count, plural, one {# page} other {# pages}} published.",
     "unpublishedTitle": "{count, plural, one {# page was} other {# pages were}} not published",
     "unpublishedPage": "{title}: fix {count, plural, one {# thing} other {# things}}",
-    "unpublishedShared": "{title}: also changes {count, plural, one {# other page} other {# other pages}}",
     "showPagesOf": "Show the pages of {title}",
     "hidePagesOf": "Hide the pages of {title}",
     "addPageUnder": "Add a page under {title}"
@@ -7507,8 +7498,6 @@
     "organise": "Organise",
     "searchAndSharing": "SEO and social sharing",
     "layout": "Layout",
-    "templatePlacement": "Each post’s own title and body always come first. These sections follow them on every post.",
-    "noTemplate": "This post has no template yet.",
     "summary": {
       "title": "Summary",
       "notPublished": "Not published",

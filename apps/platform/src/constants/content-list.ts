@@ -66,6 +66,8 @@ export const CONTENT_DOCUMENT_LOG = {
   CREATE_FAILED: 'content.create_failed',
   DUPLICATE_FAILED: 'content.duplicate_failed',
   RENAME_FAILED: 'content.rename_failed',
+  TEMPLATE_DISCARD_FAILED: 'content.template_discard_failed',
+  TEMPLATE_RENAME_FAILED: 'content.template_rename_failed',
 } as const;
 
 export const CONTENT_LIST_COLUMN = {

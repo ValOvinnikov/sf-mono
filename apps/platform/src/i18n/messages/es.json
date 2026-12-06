@@ -3885,6 +3885,10 @@
       "createAction": "Crear plantilla",
       "cancel": "Cancelar",
       "close": "Cerrar"
+    },
+    "pageTemplateName": {
+      "named": "Plantilla {title}",
+      "untitled": "Plantilla de página nueva"
     }
   },
   "moduleEditor": {
@@ -3892,16 +3896,19 @@
     "previewOn": "Vista previa en"
   },
   "pageEditor": {
-    "templatePlacement": "Compartida por todas las páginas que usan esta plantilla.",
     "pageCard": "Página",
     "titleHint": "El nombre de esta página en tu lista de páginas. Los lectores nunca lo ven.",
-    "templateHint": "Su cabecera y sus secciones van antes de las propias de esta página.",
+    "templateHint": "Su hero y sus secciones son lo que muestra esta página.",
     "editThisTemplate": "Editar esta plantilla",
     "headingCoveredByHero": "La plantilla de esta página tiene una cabecera, así que los lectores ven eso en lugar de este encabezado.",
-    "sections": "Secciones de esta página",
-    "sectionsOptional": "Opcional. Solo esta página las muestra, después de las de la plantilla.",
-    "noSections": "Esta página no tiene secciones propias. Muestra las de su plantilla.",
-    "searchAndSharing": "SEO y redes sociales"
+    "searchAndSharing": "SEO y redes sociales",
+    "heroAndSections": "Hero y secciones",
+    "templateOnlyThisPage": "De {template}. Solo esta página la usa.",
+    "templateShared": "De {template}. {count, plural, one {# página más la usa y también cambia.} other {# páginas más la usan y también cambian.}}",
+    "editTemplate": "Editar plantilla",
+    "sharedModule": "{pages} muestran esta sección. Un cambio aquí las cambia todas.",
+    "removeFromTemplate": "Quitar de esta plantilla",
+    "done": "Listo"
   },
   "moduleSectionsCard": {
     "sectionCount": "{count, plural, =0 {Sin secciones} one {# sección} other {# secciones}}"
@@ -3912,25 +3919,12 @@
     "frameTitle": "Vista previa de {title}",
     "note": "El sitio real, con tu borrador. Los lectores lo verán cuando publiques."
   },
-  "templateSectionsCard": {
-    "title": "De la plantilla",
-    "editTemplate": "Editar plantilla",
-    "hero": "Cabecera · {type}",
-    "fixed": "Fija",
-    "changed": "Cambiada en la plantilla",
-    "empty": "La plantilla de esta página aún no añade nada."
-  },
   "templateEditor": {
     "kinds": {
       "template_home": {
         "name": "Inicio",
         "one": "página de inicio",
         "other": "páginas de inicio"
-      },
-      "template_post": {
-        "name": "Entrada del blog",
-        "one": "entrada",
-        "other": "entradas"
       },
       "template_postIndex": {
         "name": "Índice del blog",
@@ -3973,8 +3967,6 @@
         "other": "páginas legales"
       }
     },
-    "postPlacement": "El título y el cuerpo de cada entrada siempre van primero. Estas secciones los siguen en cada entrada.",
-    "pagePlacement": "Estas secciones van antes de las secciones propias de cada página.",
     "hero": "Cabecera",
     "noHero": "Sin cabecera en {kindPlural}.",
     "chooseHero": "Elegir una",
@@ -7469,7 +7461,6 @@
     "publishedPages": "{count, plural, one {# página publicada} other {# páginas publicadas}}.",
     "unpublishedTitle": "{count, plural, one {# página no se publicó} other {# páginas no se publicaron}}",
     "unpublishedPage": "{title}: corrige {count, plural, one {# cosa} other {# cosas}}",
-    "unpublishedShared": "{title}: también cambia {count, plural, one {# otra página} other {# otras páginas}}",
     "showPagesOf": "Mostrar las páginas de {title}",
     "hidePagesOf": "Ocultar las páginas de {title}",
     "addPageUnder": "Añadir una página en {title}"
@@ -7507,8 +7498,6 @@
     "organise": "Organizar",
     "searchAndSharing": "SEO y redes sociales",
     "layout": "Diseño",
-    "templatePlacement": "El título y el cuerpo de cada entrada siempre van primero. Estas secciones los siguen en todas las entradas.",
-    "noTemplate": "Esta entrada aún no tiene plantilla.",
     "summary": {
       "title": "Resumen",
       "notPublished": "Sin publicar",

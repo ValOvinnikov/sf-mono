@@ -1,7 +1,6 @@
 'use client';
 
 import { TextLink } from '@platform/components/shared/text-link';
-import { GUIDE_PUBLISH_HOLD } from '@platform/constants/guide';
 import { useContentLanguageHref } from '@platform/context/content-language-provider';
 import type { TUnpublishedGuidePage } from '@platform/server/content/publish-guide-result';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
@@ -15,19 +14,15 @@ export type TGuideUnpublishedPageLinkProps = {
 
 export const GuideUnpublishedPageLink = ({
   page,
-  held: { hold, count },
+  held: { count },
 }: TGuideUnpublishedPageLinkProps) => {
   const t = useTranslations('guide');
   const title = usePageTreeTitle()(page);
   const href = useContentLanguageHref(page.href);
-  const label =
-    hold === GUIDE_PUBLISH_HOLD.SHARED_CHANGES
-      ? t('unpublishedShared', { title, count })
-      : t('unpublishedPage', { title, count });
 
   return (
     <li>
-      <TextLink href={href}>{label}</TextLink>
+      <TextLink href={href}>{t('unpublishedPage', { title, count })}</TextLink>
     </li>
   );
 };

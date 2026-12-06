@@ -3885,6 +3885,10 @@
       "createAction": "Sjabloon maken",
       "cancel": "Annuleren",
       "close": "Sluiten"
+    },
+    "pageTemplateName": {
+      "named": "Sjabloon {title}",
+      "untitled": "Sjabloon nieuwe pagina"
     }
   },
   "moduleEditor": {
@@ -3892,16 +3896,19 @@
     "previewOn": "Voorbeeld op"
   },
   "pageEditor": {
-    "templatePlacement": "Gedeeld door elke pagina die deze sjabloon gebruikt.",
     "pageCard": "Pagina",
     "titleHint": "De naam van deze pagina in je lijst met pagina’s. Lezers zien hem nooit.",
-    "templateHint": "De hero en secties ervan staan vóór de eigen secties van deze pagina.",
+    "templateHint": "De hero en secties ervan zijn wat deze pagina toont.",
     "editThisTemplate": "Deze sjabloon bewerken",
     "headingCoveredByHero": "De sjabloon van deze pagina heeft een hero, dus lezers zien die in plaats van deze kop.",
-    "sections": "Secties op deze pagina",
-    "sectionsOptional": "Optioneel. Alleen deze pagina toont ze, na die van de sjabloon.",
-    "noSections": "Deze pagina heeft geen eigen secties. Ze toont die van haar sjabloon.",
-    "searchAndSharing": "SEO en delen op sociale media"
+    "searchAndSharing": "SEO en delen op sociale media",
+    "heroAndSections": "Hero en secties",
+    "templateOnlyThisPage": "Uit {template}. Alleen deze pagina gebruikt het.",
+    "templateShared": "Uit {template}. {count, plural, one {# andere pagina gebruikt het en verandert mee.} other {# andere pagina’s gebruiken het en veranderen mee.}}",
+    "editTemplate": "Sjabloon bewerken",
+    "sharedModule": "{pages} tonen deze sectie. Een wijziging hier wijzigt ze allemaal.",
+    "removeFromTemplate": "Uit dit sjabloon verwijderen",
+    "done": "Klaar"
   },
   "moduleSectionsCard": {
     "sectionCount": "{count, plural, =0 {Geen secties} one {# sectie} other {# secties}}"
@@ -3912,25 +3919,12 @@
     "frameTitle": "Voorbeeld van {title}",
     "note": "De echte site, met je concept. Lezers zien het nadat je publiceert."
   },
-  "templateSectionsCard": {
-    "title": "Uit de sjabloon",
-    "editTemplate": "Sjabloon bewerken",
-    "hero": "Hero · {type}",
-    "fixed": "Vast",
-    "changed": "Gewijzigd in de sjabloon",
-    "empty": "De sjabloon van deze pagina voegt nog niets toe."
-  },
   "templateEditor": {
     "kinds": {
       "template_home": {
         "name": "Home",
         "one": "homepagina",
         "other": "homepagina’s"
-      },
-      "template_post": {
-        "name": "Blogbericht",
-        "one": "bericht",
-        "other": "berichten"
       },
       "template_postIndex": {
         "name": "Blogoverzicht",
@@ -3973,8 +3967,6 @@
         "other": "juridische pagina’s"
       }
     },
-    "postPlacement": "De eigen titel en tekst van elk bericht komen altijd eerst. Deze secties volgen erop in elk bericht.",
-    "pagePlacement": "Deze secties staan vóór de eigen secties van elke pagina.",
     "hero": "Hero",
     "noHero": "Geen hero op {kindPlural}.",
     "chooseHero": "Kies er een",
@@ -7469,7 +7461,6 @@
     "publishedPages": "{count, plural, one {# pagina} other {# pagina’s}} gepubliceerd.",
     "unpublishedTitle": "{count, plural, one {# pagina is} other {# pagina’s zijn}} niet gepubliceerd",
     "unpublishedPage": "{title}: los {count, plural, one {# punt} other {# punten}} op",
-    "unpublishedShared": "{title}: wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}",
     "showPagesOf": "Pagina’s van {title} tonen",
     "hidePagesOf": "Pagina’s van {title} verbergen",
     "addPageUnder": "Pagina toevoegen onder {title}"
@@ -7507,8 +7498,6 @@
     "organise": "Ordenen",
     "searchAndSharing": "SEO en delen op sociale media",
     "layout": "Opmaak",
-    "templatePlacement": "De eigen titel en tekst van elk bericht komen altijd eerst. Deze secties volgen erop in elk bericht.",
-    "noTemplate": "Dit bericht heeft nog geen sjabloon.",
     "summary": {
       "title": "Samenvatting",
       "notPublished": "Niet gepubliceerd",

@@ -11,24 +11,34 @@ import {
   ModuleSectionsProvider,
   type TModuleSectionsSetup,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
+import type { TLoadTemplateModulePages } from '@platform/server/content/load-template-module-pages-action';
+import { readReferenceId } from '@platform/utils/reference-value/reference-value';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import type { TColorMode } from '@shinefold/config';
+import { TEMPLATE_FIELD } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { type ReactNode, useState } from 'react';
 
 import { PageEditorCards } from './components/page-editor-cards/page-editor-cards';
 import type { TPageTemplates } from './page-editor-types';
+import {
+  type TTemplateModulePagesById,
+  useTemplateModulePages,
+} from './use-template-module-pages';
 
-type TPageEditorViewProps = TModuleSectionsSetup & {
+type TPageEditorViewProps = Omit<TModuleSectionsSetup, 'moduleUses'> & {
   guideCard?: ReactNode;
   templates: TMaybeUndefined<TPageTemplates>;
+  templateModulePages: TTemplateModulePagesById;
+  loadTemplateModulePages: TLoadTemplateModulePages;
   siteColorMode: TColorMode;
 };
 
 export const PageEditorView = ({
   guideCard,
   templates,
-  moduleUses,
+  templateModulePages,
+  loadTemplateModulePages,
   siteColorMode,
   inPlaceActions,
   pickerActions,
@@ -42,6 +52,11 @@ export const PageEditorView = ({
     combined: { savedAt },
   } = useEditorDraftSave();
   const pageTitle = useContentDocumentTitle(document, language);
+  const { moduleUses, modulePages } = useTemplateModulePages(
+    readReferenceId(document[TEMPLATE_FIELD]),
+    templateModulePages,
+    loadTemplateModulePages,
+  );
   const [focusedModuleId, setFocusedModuleId] =
     useState<TMaybeUndefined<string>>();
 
@@ -53,7 +68,13 @@ export const PageEditorView = ({
     >
       <ModuleSectionFocusContext value={setFocusedModuleId}>
         <EditorViewSplit
-          edit={<PageEditorCards guideCard={guideCard} templates={templates} />}
+          edit={
+            <PageEditorCards
+              guideCard={guideCard}
+              templates={templates}
+              modulePages={modulePages}
+            />
+          }
           preview={
             <ContentPreviewPane
               tenantId={tenantId}

@@ -1,5 +1,5 @@
 import { ContentField } from '@platform/components/features/content-editor/content-document-form/content-field/content-field';
-import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor-search-param';
 import { CONTENT_LANGUAGE_SEARCH_PARAM } from '@platform/constants/content-language';
 import messages from '@platform/i18n/messages/en.json';
 import { mockContentLanguageState } from '@platform/testing/content-editor/content-language-fixtures';

@@ -10,10 +10,15 @@ import {
 } from '@shinefold/config/content-model';
 import type { TContentDocument } from '@shinefold/config/types';
 
-import { withKindTemplate } from './kind-template';
+import { type TKindTemplateCreator, withKindTemplate } from './kind-template';
 
 export const buildNewKindDocument = async (
-  tenant: TPlatformTenant,
+  {
+    tenant,
+    ...creator
+  }: Omit<TKindTemplateCreator, 'tenant'> & {
+    tenant: TPlatformTenant;
+  },
   type: TDocumentType,
   id: string,
   extraFields: Record<string, unknown> = {},
@@ -21,11 +26,14 @@ export const buildNewKindDocument = async (
   const modelContext = await buildContentModelContext(tenant);
   const hasLanguage = type.fields.some(({ name }) => name === LANGUAGE_FIELD);
 
-  return withKindTemplate(tenant.id, {
-    ...buildNewDocument(type, modelContext, findContentType),
-    ...(hasLanguage && { [LANGUAGE_FIELD]: modelContext.defaultLanguage }),
-    ...extraFields,
-    _type: type.name,
-    _id: id,
-  });
+  return withKindTemplate(
+    { tenant, ...creator },
+    {
+      ...buildNewDocument(type, modelContext, findContentType),
+      ...(hasLanguage && { [LANGUAGE_FIELD]: modelContext.defaultLanguage }),
+      ...extraFields,
+      _type: type.name,
+      _id: id,
+    },
+  );
 };

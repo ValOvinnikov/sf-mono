@@ -102,10 +102,6 @@ export const DOCUMENT_PROBLEM_ALERT_TEST_ID = 'document-problem-alert';
 export const REVEALED_FIELDS_TEST_ID = 'revealed-fields';
 export const TEMPLATE_USED_BY_TEST_ID = 'template-used-by';
 
-export const CONTENT_EDITOR_SEARCH_PARAM = {
-  FIELD: 'field',
-} as const;
-
 export const CONTENT_EDITOR_LOG = {
   PUBLISH_FAILED: 'content_editor.publish_failed',
   PUBLISH_CHECK_FAILED: 'content_editor.publish_check_failed',
@@ -119,6 +115,7 @@ export const CONTENT_EDITOR_LOG = {
   REFERENCE_CANDIDATES_FAILED: 'content_editor.reference_candidates_failed',
   PAGE_LANGUAGES_FAILED: 'content_editor.page_languages_failed',
   MODULE_LIBRARY_FAILED: 'content_editor.module_library_failed',
+  TEMPLATE_MODULE_PAGES_FAILED: 'content_editor.template_module_pages_failed',
   LOAD_DRAFT_FAILED: 'content_editor.load_draft_failed',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
   MATCHING_DRAFT_DISCARD_FAILED: 'content_editor.matching_draft_discard_failed',

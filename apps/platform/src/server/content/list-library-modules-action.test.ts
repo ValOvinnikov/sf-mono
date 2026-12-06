@@ -72,8 +72,13 @@ describe(listLibraryModulesAction, () => {
     ]);
     vi.mocked(listModuleUses).mockResolvedValueOnce({
       [MOCK_CTA_ID]: {
-        referrers: [mockPageListRow({ id: MOCK_PAGE_ID })],
-        templatePages: [],
+        referrers: [],
+        templatePages: [
+          {
+            ...mockPageListRow({ id: MOCK_PAGE_ID }),
+            templateId: mockPageId(),
+          },
+        ],
       },
     });
 

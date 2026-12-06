@@ -1,6 +1,7 @@
-import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor-search-param';
 import { revealedFieldPath } from '@platform/utils/content-field-reveal/content-field-reveal';
 import { fromContentPathKey } from '@platform/utils/content-path/content-path';
+import { replaceSearchParam } from '@platform/utils/replace-search-param/replace-search-param';
 import { CONTENT_TYPE_KIND } from '@shinefold/config/constants';
 import {
   findContentType,
@@ -51,9 +52,7 @@ export const useRevealTarget = (document: TContentDocument) => {
 
   useEffect(() => {
     if (!linkedField) return;
-    const url = new URL(window.location.href);
-    url.searchParams.delete(CONTENT_EDITOR_SEARCH_PARAM.FIELD);
-    window.history.replaceState(null, '', url);
+    replaceSearchParam(CONTENT_EDITOR_SEARCH_PARAM.FIELD, undefined);
   }, [linkedField]);
 
   return {

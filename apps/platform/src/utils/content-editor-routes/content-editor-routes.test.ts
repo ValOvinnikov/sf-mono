@@ -1,7 +1,5 @@
-import {
-  CONTENT_EDITOR_SEARCH_PARAM,
-  CONTENT_SECTION,
-} from '@platform/constants/content-editor';
+import { CONTENT_SECTION } from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor-search-param';
 import { ADDED_PAGE_TYPE } from '@platform/constants/page-tree';
 import { DUTCH_QUERY } from '@platform/testing/content-editor/content-language-fixtures';
 import {

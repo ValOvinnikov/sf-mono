@@ -1,38 +1,45 @@
 import 'server-only';
 
-import { TEMPLATE_KIND_TYPES } from '@platform/constants/template-kinds';
-import { listContentRows } from '@platform/server/content-editor/list-content-rows';
-import { loadTemplatePageGroups } from '@platform/server/content-editor/load-template-pages';
 import {
-  loadTemplateSections,
-  type TTemplateSections,
-} from '@platform/server/content-editor/load-template-sections';
+  TEMPLATE_KIND_TYPES,
+  type TTemplateKindType,
+} from '@platform/constants/template-kinds';
+import { listContentRows } from '@platform/server/content-editor/list-content-rows';
+import { loadOwnIds } from '@platform/server/content-editor/load-module-section-uses';
+import { loadTemplatePageGroups } from '@platform/server/content-editor/load-template-pages';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import { readReferenceId } from '@platform/utils/reference-value/reference-value';
+import { sectionMembers } from '@platform/utils/section-members/section-members';
 import { templateTypeOf } from '@platform/utils/template-type-of/template-type-of';
-import type { TTemplateType } from '@shinefold/config/content-model';
-import type { TMaybeUndefined } from '@shinefold/config/types';
+import { HERO_FIELD } from '@shinefold/config/content-model';
+import type {
+  TContentDocument,
+  TMaybeUndefined,
+} from '@shinefold/config/types';
+import { queries } from '@shinefold/db';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import { hasLength, isOneOf } from '@shinefold/utils/primitives';
-import { sortBy } from 'remeda';
+import { indexBy, sortBy } from 'remeda';
 
 export type TPageTemplateChoice = {
   id: string;
   title: TMaybeUndefined<string>;
   useCount: number;
+  otherPageCount: number;
+  hasHero: boolean;
 };
 
 type TPageTemplatesOfKind = {
-  type: TTemplateType;
-  templates: (TPageTemplateChoice & {
-    sections: TMaybeUndefined<TTemplateSections>;
-  })[];
+  type: TTemplateKindType;
+  templates: (TPageTemplateChoice & { sectionIds: string[] })[];
 };
 
 export const loadPageTemplates = async (
   tenant: TPlatformTenant,
-  pageType: string,
+  page: Pick<TContentDocument, '_id' | '_type'>,
 ): Promise<TMaybeUndefined<TPageTemplatesOfKind>> => {
-  const type = templateTypeOf(pageType);
+  const type = templateTypeOf(page._type);
 
   if (!isOneOf(TEMPLATE_KIND_TYPES, type)) {
     return undefined;
@@ -44,19 +51,35 @@ export const loadPageTemplates = async (
     return undefined;
   }
 
-  const [pageGroupsOf, sections] = await Promise.all([
-    loadTemplatePageGroups(
+  const ids = rows.map(({ id }) => id);
+  const [pageGroupsOf, ownIds, entries] = await Promise.all([
+    loadTemplatePageGroups(tenant.id, ids),
+    loadOwnIds(tenant.id, page._id),
+    queries.contentDocuments.getContentDocuments(
       tenant.id,
-      rows.map(({ id }) => id),
+      ids,
+      CONTENT_COPY.DRAFT,
     ),
-    Promise.all(rows.map(({ id }) => loadTemplateSections(tenant, id))),
   ]);
-  const templates = rows.map(({ id, title }, index) => ({
-    id,
-    title: contentTitleText(title, tenant.locale),
-    useCount: pageGroupsOf(id).length,
-    sections: sections[index],
-  }));
+  const documentById = indexBy(
+    entries.map(({ document }) => document),
+    ({ _id }) => _id,
+  );
+  const templates = rows.map(({ id, title }) => {
+    const pageGroups = pageGroupsOf(id);
+    const document = documentById[id];
+
+    return {
+      id,
+      title: contentTitleText(title, tenant.locale),
+      useCount: pageGroups.length,
+      otherPageCount: pageGroups.filter(
+        (group) => !group.some((row) => ownIds.has(row.id)),
+      ).length,
+      hasHero: Boolean(readReferenceId(document?.[HERO_FIELD])),
+      sectionIds: document ? sectionMembers(document).map(({ id }) => id) : [],
+    };
+  });
 
   return {
     type,

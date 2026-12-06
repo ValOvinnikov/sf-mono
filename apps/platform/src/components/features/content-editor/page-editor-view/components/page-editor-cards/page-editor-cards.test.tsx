@@ -1,31 +1,27 @@
-import { DraftSaveStatus } from '@platform/components/features/content-editor/editor-header-actions/components/draft-save-status/draft-save-status';
-import { InPlaceDocumentsContext } from '@platform/components/features/content-editor/fields/in-place-document';
+import {
+  InPlaceDocumentsContext,
+  type TInPlaceDocumentActions,
+} from '@platform/components/features/content-editor/fields/in-place-document';
 import {
   ModuleSectionFocusContext,
   ModuleSectionUsesContext,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
+import type { TModulePages } from '@platform/components/features/content-editor/page-editor-view/page-editor-types';
 import { ARIA_ATTRIBUTE } from '@platform/constants/aria-attribute';
-import {
-  CONTENT_DOCUMENT_STATUS,
-  CONTENT_SAVE_STATUS_TEST_ID,
-} from '@platform/constants/content-editor';
+import { CONTENT_DRAFT_SAVE_DELAY_MS } from '@platform/constants/content-draft-save';
+import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor-search-param';
+import { ContentViewerProvider } from '@platform/context/content-viewer-provider';
 import messages from '@platform/i18n/messages/en.json';
-import type { TSaveContentDraftResult } from '@platform/server/content/save-content-draft-result';
-import {
-  MOCK_DRAFT_SAVED,
-  mockSaveContentDraft,
-} from '@platform/testing/content-editor/action-fixtures';
-import { mockChangedElsewhere } from '@platform/testing/content-editor/editor-view-fixtures';
-import {
-  MOCK_CONTENT_MODEL_CONTEXT,
-  MOCK_CONTENT_REVISION,
-} from '@platform/testing/content-editor/fixtures';
+import { mockSaveContentDraft } from '@platform/testing/content-editor/action-fixtures';
+import { EDITOR_CONTENT_VIEWER } from '@platform/testing/content-editor/content-viewers';
+import { mockContentEditorDocument } from '@platform/testing/content-editor/editor-view-fixtures';
+import { MOCK_CONTENT_REVISION } from '@platform/testing/content-editor/fixtures';
 import {
   MOCK_CTA_MODULE_TYPE,
   MOCK_FAQ_MODULE_TYPE,
-  MOCK_PRICING_MODULE_TYPE,
+  MOCK_LANDING_TEMPLATE_TYPE,
   mockCtaModuleDocument,
-  mockInPlaceActions,
   mockLandingPageDocument,
   mockModuleMember,
   mockReference,
@@ -35,39 +31,36 @@ import {
   mockPageTemplates,
 } from '@platform/testing/content-editor/page-template-fixtures';
 import { mockPageId } from '@platform/testing/content-editor/page-tree-fixtures';
+import { mockReferenceCandidate } from '@platform/testing/content-editor/reference-fixtures';
+import { inContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
 import {
-  mockContentReferences,
-  mockReferenceCandidate,
-} from '@platform/testing/content-editor/reference-fixtures';
-import { renderInContentDocumentForm } from '@platform/testing/content-editor/render-in-content-document-form';
-import { act, screen, waitFor, within } from '@platform/testing/custom-render';
+  act,
+  renderWithIntl,
+  screen,
+  waitFor,
+  within,
+} from '@platform/testing/custom-render';
 import { makeEnTranslator } from '@platform/testing/en-translator';
 import { USER_EVENT_KEY } from '@platform/testing/keyboard';
-import {
-  CONTENT_RULE,
-  MODULE_PACK,
-  RULE_LEVEL,
-} from '@shinefold/config/constants';
-import { TEMPLATE_FIELD } from '@shinefold/config/content-model';
+import { mockSearchParams } from '@platform/testing/search-params';
+import { ACTION_OUTCOME } from '@shinefold/config';
+import { TEMPLATE_FIELD, TITLE_FIELD } from '@shinefold/config/content-model';
 import { createMockFaker } from '@shinefold/config/testing/mock-faker';
+import type { TContentDocument } from '@shinefold/config/types';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 
 import { PageEditorCards } from './page-editor-cards';
 
 vi.mock('@platform/i18n/base-navigation');
 
-const cardsFaker = createMockFaker(8481);
+const cardsFaker = createMockFaker(9033);
 
-const MOCK_TEMPLATE_CARD = cardsFaker.lorem.words(3);
-const MOCK_HERO_TEMPLATE_CARD = cardsFaker.lorem.words(3);
-const MOCK_TEMPLATE = mockPageTemplateOption({
-  sectionsCard: <p>{MOCK_TEMPLATE_CARD}</p>,
+const MOCK_TEMPLATE = mockPageTemplateOption();
+const MOCK_HERO_TEMPLATE = mockPageTemplateOption({ hasHero: true });
+const MOCK_OTHER_PAGE_COUNT = 2;
+const MOCK_SHARED_TEMPLATE = mockPageTemplateOption({
+  otherPageCount: MOCK_OTHER_PAGE_COUNT,
 });
-const MOCK_HERO_TEMPLATE = mockPageTemplateOption({
-  hasHero: true,
-  sectionsCard: <p>{MOCK_HERO_TEMPLATE_CARD}</p>,
-});
-const MOCK_USE_COUNT = 3;
 const MOCK_CTA_TITLE = cardsFaker.lorem.words(2);
 const MOCK_CTA = mockReferenceCandidate({
   type: MOCK_CTA_MODULE_TYPE,
@@ -77,54 +70,107 @@ const MOCK_FAQ = mockReferenceCandidate({
   type: MOCK_FAQ_MODULE_TYPE,
   status: CONTENT_DOCUMENT_STATUS.DRAFT,
 });
-const MOCK_PRICING_ID = mockPageId();
+const MOCK_CTA_MEMBER = mockModuleMember(MOCK_CTA_MODULE_TYPE, MOCK_CTA.id);
+const MOCK_FAQ_MEMBER = mockModuleMember(MOCK_FAQ_MODULE_TYPE, MOCK_FAQ.id);
+const MOCK_CTA_MODULE = mockCtaModuleDocument({
+  _id: MOCK_CTA.id,
+  title: MOCK_CTA_TITLE,
+});
+const MOCK_SHARED_PAGES = [
+  {
+    id: mockPageId(),
+    type: MOCK_LANDING_TEMPLATE_TYPE,
+    title: cardsFaker.lorem.words(2),
+  },
+  {
+    id: mockPageId(),
+    type: MOCK_LANDING_TEMPLATE_TYPE,
+    title: cardsFaker.lorem.words(2),
+  },
+];
+const MOCK_SECTION_EDIT = cardsFaker.string.alpha(1);
+const MOCK_EDITED_CTA_SAVE = {
+  document: {
+    ...MOCK_CTA_MODULE,
+    title: `${MOCK_CTA_TITLE}${MOCK_SECTION_EDIT}`,
+  },
+  revision: MOCK_CONTENT_REVISION,
+};
 const pageEditorCopy = makeEnTranslator('pageEditor');
-const templateEditorCopy = makeEnTranslator('templateEditor');
-const sectionCountCopy = makeEnTranslator('moduleSectionsCard');
 const sectionsCopy = makeEnTranslator('moduleSectionsField');
+const templateEditorCopy = makeEnTranslator('templateEditor');
 const listCopy = makeEnTranslator('sortableListField');
-const rulesCopy = makeEnTranslator('contentModel.rules');
+const ownerOnlyCopy = makeEnTranslator('contentEditor.ownerOnly');
 const landingFields = messages.contentModel.page_landing.fields;
 const headingCopy = messages.contentModel.pageHeadingBlock.fields;
 const MODULE_TITLE_NAME = {
   name: messages.contentModel.module_cta.fields.title.label,
 };
-const MOCK_SECTION_EDIT = cardsFaker.string.alpha(1);
-const MOCK_SAVED_BY = cardsFaker.person.fullName();
-const {
-  saveStatus: SAVE_STATUS,
-  status: STATUS,
-  changedElsewhere: ELSEWHERE,
-} = messages.contentEditor;
-const [DRAFT_SAVED_PREFIX = ''] = SAVE_STATUS.SAVED.split('{time}');
+const TEMPLATE_SECTIONS_NAME = {
+  name: messages.contentModel.template_landing.fields.modules.label,
+};
 
-const MOCK_CTA_MODULE = mockCtaModuleDocument({
-  _id: MOCK_CTA.id,
-  title: MOCK_CTA_TITLE,
+const templateNameCopy = makeEnTranslator('templateList.pageTemplateName');
+const MOCK_TYPED_TITLE = cardsFaker.string.alpha(4);
+const MOCK_OWN_TEMPLATE_NAME = cardsFaker.lorem.words(3);
+
+const mockTemplateDocument = (
+  id: string,
+  title: string = cardsFaker.lorem.words(2),
+): TContentDocument => ({
+  _id: id,
+  _type: MOCK_LANDING_TEMPLATE_TYPE,
+  [TITLE_FIELD]: title,
+  modules: [MOCK_CTA_MEMBER, MOCK_FAQ_MEMBER],
 });
 
-const MOCK_MODULES = [
-  mockModuleMember(MOCK_CTA_MODULE_TYPE, MOCK_CTA.id),
-  mockModuleMember(MOCK_FAQ_MODULE_TYPE, MOCK_FAQ.id),
-  mockModuleMember(MOCK_PRICING_MODULE_TYPE, MOCK_PRICING_ID),
-];
+const loadedDocument = (id: string, templateTitle?: string) => ({
+  outcome: ACTION_OUTCOME.SUCCESS,
+  loaded: mockContentEditorDocument({
+    document:
+      id === MOCK_CTA.id
+        ? MOCK_CTA_MODULE
+        : mockTemplateDocument(id, templateTitle),
+  }),
+  referencedDocuments: { [MOCK_CTA.id]: MOCK_CTA, [MOCK_FAQ.id]: MOCK_FAQ },
+});
+const MOCK_MODULE_SEARCH = `${CONTENT_EDITOR_SEARCH_PARAM.MODULE}=${MOCK_CTA_MEMBER._key}`;
 
 let user: UserEvent;
-let inPlace: ReturnType<typeof mockInPlaceActions>;
+let loadDocument: ReturnType<
+  typeof vi.fn<TInPlaceDocumentActions['loadDocument']>
+>;
+let saveInPlace: ReturnType<typeof mockSaveContentDraft>;
 let savePage: ReturnType<typeof mockSaveContentDraft>;
 let focusModule: (moduleId?: string) => void;
 
 const renderCards = ({
   templateId = MOCK_TEMPLATE.id,
-  modules = MOCK_MODULES,
-} = {}) =>
-  renderInContentDocumentForm(
-    <InPlaceDocumentsContext value={inPlace}>
+  modulePages = {},
+  viewer,
+  page = {},
+}: {
+  templateId?: string;
+  modulePages?: TModulePages;
+  viewer?: typeof EDITOR_CONTENT_VIEWER;
+  page?: Partial<TContentDocument>;
+} = {}) => {
+  const form = inContentDocumentForm(
+    <InPlaceDocumentsContext
+      value={{
+        loadDocument,
+        saveDraft: (_id, input) => saveInPlace(input),
+      }}
+    >
       <ModuleSectionFocusContext value={focusModule}>
-        <ModuleSectionUsesContext value={{ [MOCK_CTA.id]: MOCK_USE_COUNT }}>
-          <DraftSaveStatus />
+        <ModuleSectionUsesContext value={{}}>
           <PageEditorCards
-            templates={mockPageTemplates([MOCK_TEMPLATE, MOCK_HERO_TEMPLATE])}
+            templates={mockPageTemplates([
+              MOCK_TEMPLATE,
+              MOCK_HERO_TEMPLATE,
+              MOCK_SHARED_TEMPLATE,
+            ])}
+            modulePages={modulePages}
           />
         </ModuleSectionUsesContext>
       </ModuleSectionFocusContext>
@@ -132,101 +178,103 @@ const renderCards = ({
     {
       saveDraft: savePage,
       document: mockLandingPageDocument({
-        modules,
+        ...page,
         [TEMPLATE_FIELD]: mockReference(templateId),
-      }),
-      context: {
-        ...MOCK_CONTENT_MODEL_CONTEXT,
-        entitledModulePacks: [MODULE_PACK.CORE],
-      },
-      references: mockContentReferences({
-        [MOCK_CTA.id]: MOCK_CTA,
-        [MOCK_FAQ.id]: MOCK_FAQ,
       }),
     },
   );
 
+  return renderWithIntl(
+    viewer ? (
+      <ContentViewerProvider value={viewer}>{form}</ContentViewerProvider>
+    ) : (
+      form
+    ),
+  );
+};
+
 beforeEach(() => {
   user = userEvent.setup();
-  inPlace = mockInPlaceActions(MOCK_CTA_MODULE);
+  saveInPlace = mockSaveContentDraft();
   savePage = mockSaveContentDraft();
   focusModule = vi.fn();
+  loadDocument = vi.fn<TInPlaceDocumentActions['loadDocument']>(async (id) =>
+    loadedDocument(id),
+  );
+  window.history.replaceState(null, '', window.location.pathname);
 });
 
-const sectionList = () =>
-  within(screen.getByRole('list', { name: landingFields.modules.label }));
+const sectionList = async () =>
+  within(await screen.findByRole('list', TEMPLATE_SECTIONS_NAME));
 
-const sectionRows = () => sectionList().getAllByRole('listitem');
-
-const openFirstSection = async () => {
-  const firstEdit = screen.getByRole('button', {
+const editButton = () =>
+  screen.findByRole('button', {
     name: listCopy('editItem', { title: MOCK_CTA_TITLE }),
   });
-  await user.click(firstEdit);
-  return sectionList().findByRole('textbox', MODULE_TITLE_NAME);
-};
 
-const typeInFirstSection = async () => {
-  const title = await openFirstSection();
-  await user.type(title, MOCK_SECTION_EDIT);
+const openSection = async () => {
+  await user.click(await editButton());
+  return screen.findByRole('region', { name: MOCK_CTA_TITLE });
 };
-
-const editFirstSection = async () => {
-  await typeInFirstSection();
-  await user.tab();
-};
-
-const closeFirstSection = async () => {
-  const [closeButton] = screen.getAllByRole('button', {
-    name: listCopy('closeItem', { title: MOCK_CTA_TITLE }),
-  });
-  await user.click(closeButton!);
-};
-
-const saveStatus = () => screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
 
 const headingField = () =>
   screen.getByRole('textbox', { name: headingCopy.heading.label });
 
 describe(`<${PageEditorCards.name}/>`, () => {
-  describe('on a page with sections of its own', () => {
-    beforeEach(() => {
+  describe('on a page', () => {
+    beforeEach(async () => {
       renderCards();
+      await sectionList();
     });
 
-    it('opens with the Page card first, then the template’s, the sections and search', () => {
+    it('shows Page, Hero and sections, and SEO, and no sections of its own', () => {
       const cardTitles = screen
         .getAllByRole('heading', { level: 2 })
         .map(({ textContent }) => textContent);
-      const templateCard = screen.getByText(MOCK_TEMPLATE_CARD);
-      const sectionsHeading = screen.getByRole('heading', {
-        name: pageEditorCopy('sections'),
-      });
 
       expect(cardTitles).toEqual([
         pageEditorCopy('pageCard'),
-        pageEditorCopy('sections'),
+        pageEditorCopy('heroAndSections'),
         pageEditorCopy('searchAndSharing'),
       ]);
-      expect(templateCard.compareDocumentPosition(sectionsHeading)).toBe(
-        Node.DOCUMENT_POSITION_FOLLOWING,
-      );
     });
 
-    it('shows the Page card’s fields without a way to fold it', () => {
+    it('names the template and says only this page uses it', () => {
+      const from = screen.getByText(
+        pageEditorCopy('templateOnlyThisPage', {
+          template: MOCK_TEMPLATE.title!,
+        }),
+      );
+      const editTemplate = screen.getByRole('link', {
+        name: pageEditorCopy('editTemplate'),
+      });
+
+      expect(from).toBeInTheDocument();
+      expect(editTemplate).toHaveAttribute('href', MOCK_TEMPLATE.editHref);
+    });
+
+    it('lists the template’s sections in the order the site shows them', async () => {
+      const rows = (await sectionList()).getAllByRole('listitem');
+      const [ctaRow, faqRow] = rows;
+
+      expect(loadDocument).toHaveBeenCalledWith(MOCK_TEMPLATE.id);
+      expect(rows).toHaveLength(2);
+      expect(ctaRow).toHaveTextContent(MOCK_CTA_TITLE);
+      expect(faqRow).toHaveTextContent(MOCK_FAQ.title!);
+    });
+
+    it('shows the Page card’s fields, described, without a way to fold it', () => {
       const foldPage = screen.queryByRole('button', {
         name: pageEditorCopy('pageCard'),
       });
       const title = screen.getByRole('textbox', {
         name: landingFields.title.label,
       });
-      const parentLabel = screen.getByText(landingFields.parent.label);
       const addressLabel = screen.getByText(landingFields.slug.label);
 
       expect(foldPage).not.toBeInTheDocument();
       expect(title).toBeVisible();
       expect(title).toHaveAccessibleDescription(pageEditorCopy('titleHint'));
-      expect(parentLabel).toBeVisible();
       expect(addressLabel).toBeVisible();
       expect(headingField()).toBeVisible();
     });
@@ -237,201 +285,100 @@ describe(`<${PageEditorCards.name}/>`, () => {
       );
     });
 
-    it('marks its own sections optional and counts them', () => {
-      const optional = screen.getByText(pageEditorCopy('sectionsOptional'));
-      const sectionCount = screen.getByText(
-        sectionCountCopy('sectionCount', { count: MOCK_MODULES.length }),
-      );
-      const noSections = screen.queryByText(pageEditorCopy('noSections'));
+    describe('with a section opened', () => {
+      let panel: HTMLElement;
+      let title: HTMLElement;
 
-      expect(optional).toBeInTheDocument();
-      expect(sectionCount).toBeInTheDocument();
-      expect(noSections).not.toBeInTheDocument();
-    });
+      beforeEach(async () => {
+        panel = await openSection();
+        title = await within(panel).findByRole('textbox', MODULE_TITLE_NAME);
+      });
 
-    it('lists the page’s sections in the order the site shows them', () => {
-      const titles = sectionRows().map(
-        (row) => within(row).getAllByText(/./)[0]?.textContent,
-      );
+      it('shows the section’s form in place of the cards and outlines it', async () => {
+        const pageCard = screen.queryByRole('heading', {
+          name: pageEditorCopy('pageCard'),
+        });
 
-      expect(titles).toEqual([
-        MOCK_CTA_TITLE,
-        MOCK_FAQ.title,
-        messages.contentModel.module_pricing.title,
-      ]);
-    });
-
-    it('marks a section used elsewhere and names the type of one used here', () => {
-      const usedOn = screen.getByText(
-        sectionsCopy('usedOn', { count: MOCK_USE_COUNT }),
-      );
-      const typeName = screen.getByText(messages.contentModel.module_faq.title);
-
-      expect(usedOn).toBeInTheDocument();
-      expect(typeName).toBeInTheDocument();
-    });
-
-    it('marks a section with a draft before it is opened', () => {
-      const [, faqRow] = sectionRows();
-      const draftBadge = within(faqRow!).getByText(STATUS.DRAFT);
-
-      expect(draftBadge).toBeInTheDocument();
-    });
-
-    it('marks a section outside the plan with the plan’s reason', () => {
-      const reason = screen.getByText(
-        rulesCopy(CONTENT_RULE.MODULES_ENTITLED, { level: RULE_LEVEL.WARNING }),
-      );
-
-      expect(reason).toBeInTheDocument();
-    });
-
-    describe('a section opened in place', () => {
-      it('loads the section, shows its form and outlines it in the preview', async () => {
-        const title = await openFirstSection();
-
-        expect(inPlace.loadDocument).toHaveBeenCalledExactlyOnceWith(
-          MOCK_CTA.id,
-        );
         expect(title).toBeVisible();
+        expect(pageCard).not.toBeInTheDocument();
         expect(focusModule).toHaveBeenLastCalledWith(MOCK_CTA.id);
       });
 
+      it('puts the open section in the address', () => {
+        const linked = new URLSearchParams(window.location.search).get(
+          CONTENT_EDITOR_SEARCH_PARAM.MODULE,
+        );
+
+        expect(linked).toBe(MOCK_CTA_MEMBER._key);
+      });
+
       it.each([
-        ['Close', 0],
-        ['×', 1],
-      ])('folds on %s and clears the outline', async (_label, index) => {
-        await openFirstSection();
-        const closeButton = screen.getAllByRole('button', {
-          name: listCopy('closeItem', { title: MOCK_CTA_TITLE }),
-        })[index];
+        ['Back', () => pageEditorCopy('heroAndSections')],
+        ['Done', () => pageEditorCopy('done')],
+      ])(
+        'returns to the cards on %s with focus on the row',
+        async (_label, name) => {
+          const back = screen.getByRole('button', { name: name() });
 
-        await user.click(closeButton!);
-        const title = sectionList().queryByRole('textbox', MODULE_TITLE_NAME);
+          await user.click(back);
+          const edit = await editButton();
 
-        expect(title).not.toBeInTheDocument();
-        expect(focusModule).toHaveBeenLastCalledWith(undefined);
-      });
+          await waitFor(() => expect(edit).toHaveFocus());
+          expect(focusModule).toHaveBeenLastCalledWith(undefined);
+          expect(window.location.search).toBe('');
+        },
+      );
 
-      it('saves an edit to the section, not the page, and shows it changed', async () => {
-        await editFirstSection();
-        const changedBadge = screen.getByText(STATUS.CHANGED);
-        const usedOn = screen.getByText(
-          sectionsCopy('usedOn', { count: MOCK_USE_COUNT }),
-        );
-
-        expect(inPlace.saveDraft).toHaveBeenCalledExactlyOnceWith(MOCK_CTA.id, {
-          document: {
-            ...MOCK_CTA_MODULE,
-            title: `${MOCK_CTA_TITLE}${MOCK_SECTION_EDIT}`,
-          },
-          revision: MOCK_CONTENT_REVISION,
-        });
-        expect(savePage).not.toHaveBeenCalled();
-        expect(saveStatus()).toHaveTextContent(DRAFT_SAVED_PREFIX);
-        expect(changedBadge).toBeInTheDocument();
-        expect(usedOn).toBeInTheDocument();
-      });
-
-      describe('when a section’s save fails', () => {
-        beforeEach(() => {
-          inPlace.saveDraft.mockRejectedValueOnce(new Error());
+      describe('with an edit typed', () => {
+        beforeEach(async () => {
+          await user.type(title, MOCK_SECTION_EDIT);
         });
 
-        it('says it couldn’t save and saves it on Retry', async () => {
-          await editFirstSection();
-          const failedStatus = saveStatus().textContent;
-          const retryButton = screen.getByRole('button', {
-            name: SAVE_STATUS.retry,
+        it('saves the edit to the section, not the page', async () => {
+          await user.tab();
+
+          await waitFor(() =>
+            expect(saveInPlace).toHaveBeenCalledWith(MOCK_EDITED_CTA_SAVE),
+          );
+          expect(savePage).not.toHaveBeenCalled();
+        });
+
+        it('saves the edit before removing the section', async () => {
+          const remove = within(panel).getByRole('button', {
+            name: pageEditorCopy('removeFromTemplate'),
           });
 
-          await user.click(retryButton);
+          await user.click(remove);
+          const rows = (await sectionList()).getAllByRole('listitem');
 
-          expect(failedStatus).toContain(SAVE_STATUS.FAILED);
-          expect(inPlace.saveDraft).toHaveBeenCalledTimes(2);
-          expect(saveStatus()).toHaveTextContent(DRAFT_SAVED_PREFIX);
-        });
-
-        it('keeps the failure after the section is closed', async () => {
-          await typeInFirstSection();
-          await closeFirstSection();
-          const retryButton = await screen.findByRole('button', {
-            name: SAVE_STATUS.retry,
-          });
-
-          expect(saveStatus()).toHaveTextContent(SAVE_STATUS.FAILED);
-          expect(retryButton).toBeInTheDocument();
+          expect(saveInPlace).toHaveBeenCalledWith(MOCK_EDITED_CTA_SAVE);
+          expect(rows).toHaveLength(1);
         });
       });
 
-      it('names the section when someone else saved it first, offering only their version', async () => {
-        inPlace.saveDraft.mockResolvedValueOnce(
-          mockChangedElsewhere({ savedBy: MOCK_SAVED_BY }),
-        );
-        await editFirstSection();
-
-        const dialog = await screen.findByRole('alertdialog');
-        const loadTheirs = within(dialog).queryByRole('button', {
-          name: ELSEWHERE.loadTheirs,
-        });
-        const keepMine = within(dialog).queryByRole('button', {
-          name: ELSEWHERE.keepMine,
+      it('keeps the section when its pending edit cannot save', async () => {
+        saveInPlace.mockRejectedValueOnce(new Error());
+        await user.type(title, MOCK_SECTION_EDIT);
+        const remove = within(panel).getByRole('button', {
+          name: pageEditorCopy('removeFromTemplate'),
         });
 
-        expect(dialog).toHaveTextContent(MOCK_SAVED_BY);
-        expect(dialog).toHaveTextContent(ELSEWHERE.things.section);
-        expect(loadTheirs).toBeInTheDocument();
-        expect(keepMine).not.toBeInTheDocument();
+        await user.click(remove);
+
+        await waitFor(() => expect(saveInPlace).toHaveBeenCalled());
+        expect(panel).toBeInTheDocument();
       });
 
-      it('keeps a section’s save in the header after it is closed', async () => {
-        const { promise: moduleSave, resolve: finishModuleSave } =
-          Promise.withResolvers<TSaveContentDraftResult>();
-        inPlace.saveDraft.mockReturnValueOnce(moduleSave);
-        await typeInFirstSection();
-        await closeFirstSection();
-        const statusWhileSaving = saveStatus().textContent;
-
-        await act(async () => {
-          finishModuleSave(MOCK_DRAFT_SAVED);
-        });
-        const changedBadge = await screen.findByText(STATUS.CHANGED);
-
-        expect(statusWhileSaving).toContain(SAVE_STATUS.SAVING);
-        expect(saveStatus()).toHaveTextContent(DRAFT_SAVED_PREFIX);
-        expect(changedBadge).toBeInTheDocument();
-      });
-
-      it('saves a section’s pending edit before removing it', async () => {
-        await typeInFirstSection();
-        const removeButton = screen.getByRole('button', {
-          name: sectionsCopy('remove'),
+      it('removes the section from the template and goes back', async () => {
+        const remove = within(panel).getByRole('button', {
+          name: pageEditorCopy('removeFromTemplate'),
         });
 
-        await user.click(removeButton);
+        await user.click(remove);
+        const rows = (await sectionList()).getAllByRole('listitem');
 
-        await waitFor(() => expect(sectionRows()).toHaveLength(2));
-        expect(inPlace.saveDraft).toHaveBeenCalledWith(MOCK_CTA.id, {
-          document: {
-            ...MOCK_CTA_MODULE,
-            title: `${MOCK_CTA_TITLE}${MOCK_SECTION_EDIT}`,
-          },
-          revision: MOCK_CONTENT_REVISION,
-        });
-      });
-
-      it('removes the section from this page only', async () => {
-        await openFirstSection();
-        const removeButton = screen.getByRole('button', {
-          name: sectionsCopy('remove'),
-        });
-
-        await user.click(removeButton);
-        const removedTitle = screen.queryByText(MOCK_CTA_TITLE);
-
-        expect(sectionRows()).toHaveLength(2);
-        expect(removedTitle).not.toBeInTheDocument();
-        expect(inPlace.saveDraft).not.toHaveBeenCalled();
+        expect(rows).toHaveLength(1);
+        expect(rows[0]).toHaveTextContent(MOCK_FAQ.title!);
       });
     });
 
@@ -488,31 +435,73 @@ describe(`<${PageEditorCards.name}/>`, () => {
           const sectionNavigation = screen.queryByText(
             landingFields.sectionNavigation.label,
           );
-          const showSectionNavigation = screen.queryByText(
-            landingFields.showSectionNavigation.label,
-          );
 
           expect(sectionNavigation).not.toBeInTheDocument();
-          expect(showSectionNavigation).not.toBeInTheDocument();
         });
       });
     });
   });
 
-  describe('on a page whose template has a hero', () => {
-    beforeEach(() => {
-      renderCards({ templateId: MOCK_HERO_TEMPLATE.id });
-    });
+  it('names the pages that change with a shared section', async () => {
+    renderCards({ modulePages: { [MOCK_CTA.id]: MOCK_SHARED_PAGES } });
 
-    it('says under Heading that readers see the hero instead', () => {
-      expect(headingField()).toHaveAccessibleDescription(
-        expect.stringContaining(pageEditorCopy('headingCoveredByHero')),
-      );
-    });
+    const panel = await openSection();
+
+    expect(panel).toHaveTextContent(
+      sectionsCopy('usedOn', { count: MOCK_SHARED_PAGES.length }),
+    );
+    MOCK_SHARED_PAGES.forEach(({ title }) =>
+      expect(panel).toHaveTextContent(title),
+    );
   });
 
-  it('follows another template chosen in the Page card', async () => {
+  it('opens the section named in the address', async () => {
+    mockSearchParams(MOCK_MODULE_SEARCH);
     renderCards();
+
+    const panel = await screen.findByRole('region', { name: MOCK_CTA_TITLE });
+
+    expect(panel).toBeInTheDocument();
+  });
+
+  it('shows the cards when the address names a section of a template that cannot load', async () => {
+    loadDocument.mockRejectedValue(new Error());
+    mockSearchParams(MOCK_MODULE_SEARCH);
+    renderCards();
+
+    await waitFor(() => expect(loadDocument).toHaveBeenCalled());
+    const pageCard = screen.getByRole('heading', {
+      name: pageEditorCopy('pageCard'),
+    });
+
+    expect(pageCard).toBeVisible();
+  });
+
+  it('says how many other pages share the template', async () => {
+    renderCards({ templateId: MOCK_SHARED_TEMPLATE.id });
+    await sectionList();
+    const from = screen.getByText(
+      pageEditorCopy('templateShared', {
+        template: MOCK_SHARED_TEMPLATE.title!,
+        count: MOCK_OTHER_PAGE_COUNT,
+      }),
+    );
+
+    expect(from).toBeInTheDocument();
+  });
+
+  it('says under Heading that readers see the template’s hero instead', async () => {
+    renderCards({ templateId: MOCK_HERO_TEMPLATE.id });
+    await sectionList();
+
+    expect(headingField()).toHaveAccessibleDescription(
+      expect.stringContaining(pageEditorCopy('headingCoveredByHero')),
+    );
+  });
+
+  it('shows another template’s sections once it is chosen', async () => {
+    renderCards();
+    await sectionList();
     const templateSelect = screen.getByRole('combobox', {
       name: templateEditorCopy('template'),
     });
@@ -522,33 +511,136 @@ describe(`<${PageEditorCards.name}/>`, () => {
       name: new RegExp(MOCK_HERO_TEMPLATE.title!),
     });
     await user.click(heroTemplate);
-    const heroCard = screen.getByText(MOCK_HERO_TEMPLATE_CARD);
-    const previousCard = screen.queryByText(MOCK_TEMPLATE_CARD);
 
-    expect(heroCard).toBeInTheDocument();
-    expect(previousCard).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(loadDocument).toHaveBeenLastCalledWith(MOCK_HERO_TEMPLATE.id),
+    );
     expect(headingField()).toHaveAccessibleDescription(
       expect.stringContaining(pageEditorCopy('headingCoveredByHero')),
     );
   });
 
-  describe('on a page with no sections of its own', () => {
+  describe('on a new page with an untitled template', () => {
+    const titleField = () =>
+      screen.getByRole('textbox', { name: landingFields.title.label });
+
+    const typeTitle = async () => {
+      await user.type(titleField(), MOCK_TYPED_TITLE);
+      await user.tab();
+    };
+
+    const renderNewPage = async ({
+      templateId = MOCK_TEMPLATE.id,
+      viewer,
+    }: {
+      templateId?: string;
+      viewer?: typeof EDITOR_CONTENT_VIEWER;
+    } = {}) => {
+      renderCards({ templateId, viewer, page: { [TITLE_FIELD]: undefined } });
+      await sectionList();
+    };
+
+    const renamedTemplateSave = () =>
+      expect.objectContaining({
+        document: expect.objectContaining({
+          [TITLE_FIELD]: templateNameCopy('named', { title: MOCK_TYPED_TITLE }),
+        }),
+      });
+
+    const expectNoTemplateSave = async () => {
+      await waitFor(() => expect(savePage).toHaveBeenCalled());
+      await act(() => vi.advanceTimersByTimeAsync(CONTENT_DRAFT_SAVE_DELAY_MS));
+      expect(saveInPlace).not.toHaveBeenCalled();
+    };
+
     beforeEach(() => {
-      renderCards({ modules: [] });
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      loadDocument.mockImplementation(async (id) =>
+        loadedDocument(id, templateNameCopy('untitled')),
+      );
     });
 
-    it('keeps the sections card and says the template’s show instead', () => {
-      const sectionsHeading = screen.getByRole('heading', {
-        name: pageEditorCopy('sections'),
-      });
-      const sectionCount = screen.getByText(
-        sectionCountCopy('sectionCount', { count: 0 }),
-      );
-      const noSections = screen.getByText(pageEditorCopy('noSections'));
+    afterEach(() => {
+      vi.useRealTimers();
+    });
 
-      expect(sectionsHeading).toBeInTheDocument();
-      expect(sectionCount).toBeInTheDocument();
-      expect(noSections).toBeInTheDocument();
+    it('names the template after the page’s title when only this page uses it', async () => {
+      await renderNewPage();
+      await typeTitle();
+
+      await waitFor(() =>
+        expect(saveInPlace).toHaveBeenCalledWith(renamedTemplateSave()),
+      );
+    });
+
+    it('names the template after a title typed before the template loaded', async () => {
+      const { promise: templateLoaded, resolve: loadTemplate } =
+        Promise.withResolvers<ReturnType<typeof loadedDocument>>();
+      loadDocument.mockReturnValueOnce(templateLoaded);
+      renderCards({ page: { [TITLE_FIELD]: undefined } });
+      await typeTitle();
+
+      loadTemplate(
+        loadedDocument(MOCK_TEMPLATE.id, templateNameCopy('untitled')),
+      );
+
+      await waitFor(
+        () => expect(saveInPlace).toHaveBeenCalledWith(renamedTemplateSave()),
+        { timeout: CONTENT_DRAFT_SAVE_DELAY_MS * 2 },
+      );
+    });
+
+    it('keeps the name of a template other pages share', async () => {
+      await renderNewPage({ templateId: MOCK_SHARED_TEMPLATE.id });
+      await typeTitle();
+
+      await expectNoTemplateSave();
+    });
+
+    it('keeps a name the owner gave the template', async () => {
+      loadDocument.mockImplementation(async (id) =>
+        loadedDocument(id, MOCK_OWN_TEMPLATE_NAME),
+      );
+      await renderNewPage();
+      await typeTitle();
+
+      await expectNoTemplateSave();
+    });
+
+    it('leaves the template alone for an editor, who can only view it', async () => {
+      await renderNewPage({ viewer: EDITOR_CONTENT_VIEWER });
+      await typeTitle();
+
+      await expectNoTemplateSave();
+    });
+  });
+
+  describe('for an editor', () => {
+    const renderForEditor = async () => {
+      renderCards({ viewer: EDITOR_CONTENT_VIEWER });
+      await sectionList();
+    };
+
+    it('opens no section from the address', async () => {
+      mockSearchParams(MOCK_MODULE_SEARCH);
+      await renderForEditor();
+      const panel = screen.queryByRole('region', { name: MOCK_CTA_TITLE });
+
+      expect(panel).not.toBeInTheDocument();
+    });
+
+    it('shows the template’s sections with no way to change them', async () => {
+      await renderForEditor();
+      const rowButtons = (await sectionList()).queryAllByRole('button');
+      const notice = screen.getByText(
+        ownerOnlyCopy('notice', {
+          section: ownerOnlyCopy('sections.TEMPLATES'),
+        }),
+      );
+
+      expect(rowButtons).toEqual([]);
+      expect(notice).toBeInTheDocument();
     });
   });
 });

@@ -27,6 +27,7 @@ import { createModuleAction } from './create-module-action';
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/server/content-editor/build-content-model-context');
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./discard-orphan-page-template');
 vi.mock('./kind-template');
 vi.mock('@shinefold/db');
 vi.mock(

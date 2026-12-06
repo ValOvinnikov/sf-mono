@@ -11,6 +11,7 @@ import {
   useSortableRow,
 } from '@platform/components/shared/sortable-rows';
 import { StatusBadge } from '@platform/components/shared/status-badge';
+import { ARIA_ROLE } from '@platform/constants/aria-role';
 import { BADGE_TONE } from '@platform/constants/badge-tone';
 import { BUTTON_VARIANT } from '@platform/constants/button';
 import { SIZE } from '@shinefold/config';
@@ -21,23 +22,19 @@ import type { TListRowMember } from './list-row-member';
 import { listRowVariants } from './list-row-variants';
 import { useListRowFocus } from './use-list-row-focus';
 
-type TListRowRemove = {
-  label: string;
-  onRemove: () => void;
-};
-
 type TListRowMode = {
   isReadOnly: boolean;
   isPanelKeptMounted?: boolean;
   isReorderable?: boolean;
   isOpenable?: boolean;
+  hasInlinePanel?: boolean;
 };
 
 type TListRowProps = IWithChildren & {
   member: TListRowMember;
   position: { index: number; total: number };
   disclosure: { isOpen: boolean; onOpenChange: (isOpen: boolean) => void };
-  remove: TListRowRemove;
+  remove: { label: string; onRemove: () => void };
   mode: TListRowMode;
 };
 
@@ -61,6 +58,7 @@ export const ListRow = ({
     isPanelKeptMounted,
     isReorderable = true,
     isOpenable = true,
+    hasInlinePanel = true,
   },
   children,
 }: TListRowProps) => {
@@ -70,15 +68,18 @@ export const ListRow = ({
   const titleId = useId();
   const panelId = useId();
   const hasProblem = Boolean(problem) && !isOpen;
+  const isInlineOpen = isOpen && hasInlinePanel;
   const classes = listRowVariants({
-    isOpen,
+    isOpen: isInlineOpen,
     hasProblem,
     isProblemWarning: hasProblem && isProblemWarning,
     isPlaceholder,
     isHeld,
   });
   const editKey =
-    (isOpen && 'close') || (hasProblem && !isProblemWarning && 'fix') || 'edit';
+    (isInlineOpen && 'close') ||
+    (hasProblem && !isProblemWarning && 'fix') ||
+    'edit';
 
   return (
     <li ref={rowRef} style={rowStyle} className={classes.row()}>
@@ -109,10 +110,10 @@ export const ListRow = ({
             {isOpenable && (
               <ListRowToggle
                 title={title}
-                panelId={panelId}
+                panelId={hasInlinePanel ? panelId : undefined}
                 editKey={editKey}
                 editRef={editRef}
-                disclosure={{ isOpen, onOpenChange }}
+                disclosure={{ isOpen: isInlineOpen, onOpenChange }}
                 classNames={{
                   edit: classes.editButton(),
                   close: classes.closeButton(),
@@ -121,29 +122,31 @@ export const ListRow = ({
             )}
           </div>
         </div>
-        <Collapsible.Panel id={panelId} keepMounted={isPanelKeptMounted}>
-          <div
-            ref={panelRef}
-            role="group"
-            aria-labelledby={titleId}
-            className={classes.panel()}
-          >
-            <ParentMemberTitleContext value={title}>
-              {children}
-            </ParentMemberTitleContext>
-            {!isReadOnly && (
-              <div className={classes.foot()}>
-                <Button
-                  size={SIZE.XS}
-                  variant={BUTTON_VARIANT.SECONDARY}
-                  onClick={onRemove}
-                >
-                  {removeLabel}
-                </Button>
-              </div>
-            )}
-          </div>
-        </Collapsible.Panel>
+        {hasInlinePanel && (
+          <Collapsible.Panel id={panelId} keepMounted={isPanelKeptMounted}>
+            <div
+              ref={panelRef}
+              role={ARIA_ROLE.GROUP}
+              aria-labelledby={titleId}
+              className={classes.panel()}
+            >
+              <ParentMemberTitleContext value={title}>
+                {children}
+              </ParentMemberTitleContext>
+              {!isReadOnly && (
+                <div className={classes.foot()}>
+                  <Button
+                    size={SIZE.XS}
+                    variant={BUTTON_VARIANT.SECONDARY}
+                    onClick={onRemove}
+                  >
+                    {removeLabel}
+                  </Button>
+                </div>
+              )}
+            </div>
+          </Collapsible.Panel>
+        )}
       </Collapsible.Root>
     </li>
   );

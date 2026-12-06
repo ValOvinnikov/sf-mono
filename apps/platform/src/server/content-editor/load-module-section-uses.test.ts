@@ -10,6 +10,7 @@ import {
   mockPageListRow,
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
+import { POST_PAGE_TYPE } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 
 import {
@@ -75,15 +76,16 @@ describe(loadModuleSectionUses, () => {
 
   it('counts a page in several languages once', async () => {
     const translationGroupId = mockPageId();
+    const templateId = mockPageId();
     vi.mocked(
       queries.contentDocuments.listContentDocumentUses,
     ).mockResolvedValueOnce({
       [MOCK_MODULE_ID]: {
-        referrers: [
-          mockPageListRow({ translationGroupId }),
-          mockPageListRow({ translationGroupId }),
+        referrers: [],
+        templatePages: [
+          { ...mockPageListRow({ translationGroupId }), templateId },
+          { ...mockPageListRow({ translationGroupId }), templateId },
         ],
-        templatePages: [],
       },
     });
     vi.mocked(
@@ -97,9 +99,20 @@ describe(loadModuleSectionUses, () => {
 });
 
 describe(otherPageGroups, () => {
+  it('counts a post holding a section, and not a page holding it itself', () => {
+    const post = mockPageListRow({ type: POST_PAGE_TYPE });
+
+    expect(
+      otherPageGroups(
+        { referrers: [post, mockPageListRow()], templatePages: [] },
+        new Set(),
+      ),
+    ).toEqual([[post]]);
+  });
+
   it('leaves out the pages that use a section only through an own template', () => {
     const ownTemplateId = mockPageId();
-    const outsidePage = mockPageListRow();
+    const outsidePage = mockPageListRow({ type: POST_PAGE_TYPE });
 
     expect(
       otherPageGroups(

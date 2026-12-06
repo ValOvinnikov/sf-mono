@@ -3,7 +3,7 @@ import {
   ModuleSectionFocusContext,
   ModuleSectionUsesContext,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
-import { PageEditorCards } from '@platform/components/features/content-editor/page-editor-view/components/page-editor-cards/page-editor-cards';
+import { ModuleSectionsCard } from '@platform/components/features/content-editor/module-sections-card';
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import messages from '@platform/i18n/messages/en.json';
@@ -104,7 +104,7 @@ const setup = (publishActions: TPublishSetActions = publishSet) =>
       <InPlaceDocumentsContext value={inPlace}>
         <ModuleSectionFocusContext value={vi.fn()}>
           <ModuleSectionUsesContext value={{}}>
-            <PageEditorCards templates={undefined} />
+            <ModuleSectionsCard title={SECTIONS_NAME.name} />
           </ModuleSectionUsesContext>
         </ModuleSectionFocusContext>
       </InPlaceDocumentsContext>

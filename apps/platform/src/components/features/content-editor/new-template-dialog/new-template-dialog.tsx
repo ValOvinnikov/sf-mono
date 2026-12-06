@@ -8,11 +8,13 @@ import { FormField } from '@platform/components/shared/form-field';
 import { OptionSelect } from '@platform/components/shared/option-select';
 import { RadioRowOption } from '@platform/components/shared/radio-row-option';
 import { TextInput } from '@platform/components/shared/text-input';
-import { PAGE_TEMPLATE_TYPE } from '@platform/constants/template-kinds';
+import {
+  PAGE_TEMPLATE_TYPE,
+  type TTemplateKindType,
+} from '@platform/constants/template-kinds';
 import { createTemplateAction } from '@platform/server/content/create-template-action';
 import type { TTemplateCopySource } from '@platform/utils/template-list-page/template-list-page';
 import { useNewContentDocument } from '@platform/utils/use-new-content-document/use-new-content-document';
-import type { TTemplateType } from '@shinefold/config/content-model';
 import { isOneOf } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -24,7 +26,7 @@ const BLANK_START = '';
 export type TNewTemplateDialogProps = {
   tenantId: string;
   listPath: string;
-  kinds: readonly TTemplateType[];
+  kinds: readonly TTemplateKindType[];
   copySources: readonly TTemplateCopySource[];
   isOpen: boolean;
   onClose: () => void;
@@ -46,7 +48,7 @@ export const NewTemplateDialog = ({
     ? PAGE_TEMPLATE_TYPE
     : firstKind;
   const [name, setName] = useState('');
-  const [kind, setKind] = useState<TTemplateType>(initialKind);
+  const [kind, setKind] = useState<TTemplateKindType>(initialKind);
   const [start, setStart] = useState(BLANK_START);
   const { isPending, open } = useNewContentDocument(listPath);
   const trimmed = name.trim();
@@ -66,7 +68,7 @@ export const NewTemplateDialog = ({
     onClose();
   };
 
-  const chooseKind = (next: TTemplateType) => {
+  const chooseKind = (next: TTemplateKindType) => {
     setKind(next);
     setStart(BLANK_START);
   };
@@ -105,7 +107,7 @@ export const NewTemplateDialog = ({
           <TextInput value={name} onChange={setName} />
         </FormField>
         <FormField label={t('usedForLabel')}>
-          <OptionSelect<TTemplateType>
+          <OptionSelect<TTemplateKindType>
             options={kinds.map((type) => ({
               value: type,
               label: tKinds(`${type}.name`),

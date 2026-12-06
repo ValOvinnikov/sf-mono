@@ -1,10 +1,7 @@
 import 'server-only';
 
-import { CONTENT_SECTION } from '@platform/constants/content-editor';
-import { inPlaceTypesOf } from '@platform/utils/content-editor-section/content-editor-section';
 import type { TPageTreeRow } from '@platform/utils/page-tree/page-tree';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
-import { sectionMembers } from '@platform/utils/section-members/section-members';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { indexBy } from 'remeda';
@@ -40,10 +37,10 @@ export const loadGuidePublishSets = async (
             document,
             stored: { revision: storedRevision, updatedAt },
           },
-          members: sectionMembers(document),
+          members: [],
         },
       ];
     }),
-    memberTypes: inPlaceTypesOf(CONTENT_SECTION.PAGES),
+    memberTypes: [],
   });
 };

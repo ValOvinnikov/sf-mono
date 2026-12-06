@@ -114,12 +114,7 @@ export const ContentEditorPage = async ({
 
   if (post) {
     return inLanguage(
-      <PostEditorPage
-        tenant={tenant}
-        listPath={listPath}
-        viewProps={viewProps}
-        post={post}
-      />,
+      <PostEditorPage tenant={tenant} viewProps={viewProps} post={post} />,
     );
   }
 

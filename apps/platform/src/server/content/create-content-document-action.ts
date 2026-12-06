@@ -68,13 +68,17 @@ export const createContentDocumentAction = async (
     tenantId: context.tenant.id,
     userId: context.membership.userId,
     failureEvent: CONTENT_DOCUMENT_LOG.CREATE_FAILED,
-    buildDocument: async (id) => {
+    buildDocument: async (id, onPageTemplateCreated) => {
       if (parsedEdits?.success) {
         return duplicateContentDocument(parsedEdits.data, id);
       }
 
       const document = await buildNewKindDocument(
-        context.tenant,
+        {
+          tenant: context.tenant,
+          userId: context.membership.userId,
+          onPageTemplateCreated,
+        },
         type,
         id,
         await memberAuthorFields(context, type.name),

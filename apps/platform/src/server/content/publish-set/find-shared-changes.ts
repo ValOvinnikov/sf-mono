@@ -3,9 +3,9 @@ import 'server-only';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
 import { documentTitlePathsByType } from '@platform/server/content-editor/list-content-rows';
 import {
-  loadOwnIds,
   otherPageGroups,
-  SECTION_HOLDER_TYPES,
+  placeTypesOf,
+  TEMPLATE_PLACES,
 } from '@platform/server/content-editor/load-module-section-uses';
 import {
   loadModuleUses,
@@ -14,7 +14,6 @@ import {
 import { contentDocumentTitle } from '@platform/utils/content-document-title/content-document-title';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import { ACTION_OUTCOME } from '@shinefold/config';
-import { contentTypes } from '@shinefold/config/content-model';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -26,51 +25,44 @@ import type {
   TPublishSetResult,
   TSharedChange,
 } from './publish-set-types';
+import {
+  LINK_SCOPE,
+  memberPlacesOf,
+  SECTION_SCOPE,
+  type TSharedChangeScope,
+  withTemplateMemberIds,
+} from './shared-change-scope';
 
 type TSharedChangeLookup = {
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
   set: TPublishDocumentSet;
 };
 
-type TSharedChangeScope = {
-  holderTypes: readonly string[];
-  loadOwnIds: (
-    tenantId: string,
-    rootId: string,
-  ) => Promise<ReadonlySet<string>>;
-};
-
-const SECTION_SCOPE: TSharedChangeScope = {
-  holderTypes: SECTION_HOLDER_TYPES,
-  loadOwnIds,
-};
-
-const LINK_SCOPE: TSharedChangeScope = {
-  holderTypes: contentTypes.map(({ name }) => name),
-  loadOwnIds: async (_tenantId, rootId) => new Set([rootId]),
-};
-
 export const findSharedChanges = async (
   { tenant, set: { root, members } }: TSharedChangeLookup,
-  { holderTypes, loadOwnIds: loadOwn }: TSharedChangeScope = SECTION_SCOPE,
+  { places, loadOwnIds: loadOwn }: TSharedChangeScope = SECTION_SCOPE,
 ): Promise<TSharedChange[]> => {
   if (!hasArrayGotItems(members)) return [];
 
-  const [uses, ownIds] = await Promise.all([
+  const [uses, rootIds] = await Promise.all([
     queries.contentDocuments.listContentDocumentUses(
       tenant.id,
       members.map(({ id }) => id),
       CONTENT_COPY.PUBLISHED,
-      documentTitlePathsByType(holderTypes),
+      documentTitlePathsByType([
+        ...placeTypesOf(places),
+        ...placeTypesOf(TEMPLATE_PLACES),
+      ]),
     ),
     loadOwn(tenant.id, root.id),
   ]);
+  const ownIds = withTemplateMemberIds(rootIds, members);
 
   return members.flatMap(({ id, title, document: { _type: type } }) => {
     const use = uses[id];
     const pages = use
-      ? otherPageGroups(use, ownIds, holderTypes).flatMap((group) =>
-          representativePage(group, tenant),
+      ? otherPageGroups(use, ownIds, memberPlacesOf(type, places)).flatMap(
+          (group) => representativePage(group, tenant),
         )
       : [];
 

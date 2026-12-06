@@ -12,6 +12,7 @@ import { useContext, useState } from 'react';
 
 import type { TModuleSection } from './module-section';
 import { ModuleSectionFocusContext } from './module-section-focus-context';
+import { ModuleSectionPanelContext } from './module-section-panel-context';
 
 type TRevealedSection = { key: string; path: TContentPath };
 
@@ -20,14 +21,23 @@ export const useOpenModuleSection = (
   sections: readonly TModuleSection[],
 ) => {
   const focusModule = useContext(ModuleSectionFocusContext);
+  const panel = useContext(ModuleSectionPanelContext);
   const rows = useOpenListRows(() => focusModule(undefined));
   const [revealed, setRevealed] = useState<TMaybeUndefined<TRevealedSection>>();
 
   const open = (
     section: TMaybeUndefined<Pick<TModuleSection, 'key' | 'id'>>,
+    revealPath?: TContentPath,
   ) => {
-    rows.open(section?.key);
     focusModule(section?.id);
+    if (panel) {
+      panel.open(section?.key, revealPath);
+      return;
+    }
+    rows.open(section?.key);
+    if (section && revealPath) {
+      setRevealed({ key: section.key, path: revealPath });
+    }
   };
 
   useRevealOpen((fieldPath, innerPath) => {
@@ -40,9 +50,14 @@ export const useOpenModuleSection = (
       ? sections.find(({ key }) => member._key === key)
       : undefined;
     if (!section) return;
-    open(section);
-    setRevealed({ key: section.key, path: inner });
+    open(section, inner);
   });
 
-  return { rows, revealed, open };
+  return {
+    rows,
+    revealed,
+    open,
+    openKey: panel ? panel.openKey : rows.openKey,
+    hasInlinePanel: !panel,
+  };
 };

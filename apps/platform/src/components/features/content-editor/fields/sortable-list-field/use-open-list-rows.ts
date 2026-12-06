@@ -1,5 +1,7 @@
-import { useEditorDraftSave } from '@platform/components/features/content-editor/content-document-form';
-import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
+import {
+  ensureSaved,
+  useEditorDraftSave,
+} from '@platform/components/features/content-editor/content-document-form';
 import type { TMaybeUndefined } from '@shinefold/config/types';
 import { useState } from 'react';
 
@@ -18,10 +20,7 @@ export const useOpenListRows = (onClose?: () => void) => {
     open,
     hasOpened: (key: string) => openedKeys.includes(key),
     removeAfterSaving: async (key: string, onRemove: () => void) => {
-      const isSaved =
-        combined.state === CONTENT_DRAFT_SAVE_STATE.SAVED ||
-        (await combined.saveNow());
-      if (!isSaved) return;
+      if (!(await ensureSaved(combined))) return;
       if (openKey === key) {
         open(undefined);
         onClose?.();

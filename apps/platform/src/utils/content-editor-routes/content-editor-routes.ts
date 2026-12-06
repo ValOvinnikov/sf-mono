@@ -1,9 +1,9 @@
 import {
-  CONTENT_EDITOR_SEARCH_PARAM,
   CONTENT_SECTION,
   CONTENT_SEGMENT,
   type TContentSection,
 } from '@platform/constants/content-editor';
+import { CONTENT_EDITOR_SEARCH_PARAM } from '@platform/constants/content-editor-search-param';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
 import { GUIDE_SEARCH_PARAM, GUIDE_SEGMENT } from '@platform/constants/guide';
 import {

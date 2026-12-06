@@ -45,6 +45,7 @@ import { isStoredAutomaticRedirect } from './stored-automatic-redirect';
 
 vi.mock('@platform/server/auth/require-content-editor');
 vi.mock('@platform/utils/logger/logger');
+vi.mock('./discard-orphan-page-template');
 vi.mock('./is-at-content-ceiling');
 vi.mock('./stored-automatic-redirect');
 vi.mock('@shinefold/db', () => ({

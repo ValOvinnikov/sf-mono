@@ -7,6 +7,7 @@ import { MOCK_TENANT_ID } from '@platform/testing/tenants/fixtures';
 import {
   LOCALE_ISO_CODES,
   type TLocaleIsoCode,
+  POST_PAGE_TYPE,
 } from '@shinefold/config/constants';
 import { queries } from '@shinefold/db';
 import { CONTENT_COPY } from '@shinefold/db/constants';
@@ -32,10 +33,18 @@ describe(loadModuleUses, () => {
     await expect(loadUses()).resolves.toEqual({ pages: [], templates: [] });
   });
 
-  it('lists a page and its translations once, by the shown language’s title', async () => {
+  it('lists a post and its translations once, by the shown language’s title', async () => {
     const translationGroupId = mockPageId();
-    const english = mockPageListRow({ translationGroupId, language: EN });
-    const dutch = mockPageListRow({ translationGroupId, language: NL });
+    const english = mockPageListRow({
+      translationGroupId,
+      language: EN,
+      type: POST_PAGE_TYPE,
+    });
+    const dutch = mockPageListRow({
+      translationGroupId,
+      language: NL,
+      type: POST_PAGE_TYPE,
+    });
     vi.mocked(
       queries.contentDocuments.listContentDocumentUses,
     ).mockResolvedValueOnce({
