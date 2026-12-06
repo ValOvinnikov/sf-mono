@@ -5,7 +5,10 @@ import { ContentRowMenu } from '@platform/components/features/content-editor/con
 import { pageTreeListVariants } from '@platform/components/features/content-editor/page-tree-view/components/fixed-pages/fixed-pages-variants';
 import { PageTreeGripSpacer } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-grip-spacer/page-tree-grip-spacer';
 import { PageTreeLine } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-line/page-tree-line';
+import { usePageTreeOpenContext } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-open/page-tree-open-context';
 import { PageTreeToggle } from '@platform/components/features/content-editor/page-tree-view/components/page-tree-toggle/page-tree-toggle';
+import { ShowMoreRow } from '@platform/components/features/content-editor/page-tree-view/components/show-more-row/show-more-row';
+import { useSubPageBatch } from '@platform/components/features/content-editor/page-tree-view/components/show-more-row/use-sub-page-batch';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import type {
   TPageTreeRow,
@@ -15,7 +18,6 @@ import { usePageTreeTitle } from '@platform/utils/use-page-tree-title/use-page-t
 import { isPermanentContentType } from '@shinefold/config/content-model';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
 
 export type TFixedPageItemProps = {
   row: TPageTreeRow;
@@ -26,8 +28,11 @@ export type TFixedPageItemProps = {
 export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
   const t = useTranslations('pageTree');
   const titleOf = usePageTreeTitle();
-  const [isOpen, setIsOpen] = useState(false);
   const { id, type, status, children } = row;
+  const open = usePageTreeOpenContext();
+  const isOpen = open.isOpen(id);
+  const { listRef, shownRows, hiddenRows, showMore } =
+    useSubPageBatch(children);
   const { tenantId, listPath, isArchived, hasLanguages } = target;
   const title = titleOf(row);
   const countKey = `childCounts.${type}`;
@@ -35,16 +40,19 @@ export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
 
   return (
     <li>
-      <Collapsible.Root open={isOpen} onOpenChange={setIsOpen}>
+      <Collapsible.Root
+        open={isOpen}
+        onOpenChange={(next) => open.setIsOpen(id, next)}
+      >
         <PageTreeLine
           row={row}
           depth={depth}
           hasLanguages={hasLanguages}
-          detail={
-            t.has(countKey)
+          heading={{
+            detail: t.has(countKey)
               ? t(countKey, { count: children.length })
-              : undefined
-          }
+              : undefined,
+          }}
           leading={
             <>
               <PageTreeGripSpacer />
@@ -65,8 +73,11 @@ export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
           }
         />
         <Collapsible.Panel>
-          <ul className={pageTreeListVariants({ isNested: true })}>
-            {children.map((child) => (
+          <ul
+            ref={listRef}
+            className={pageTreeListVariants({ isNested: true })}
+          >
+            {shownRows.map((child) => (
               <FixedPageItem
                 key={child.id}
                 row={child}
@@ -74,6 +85,9 @@ export const FixedPageItem = ({ row, target, depth }: TFixedPageItemProps) => {
                 depth={depth + 1}
               />
             ))}
+            {hasArrayGotItems(hiddenRows) && (
+              <ShowMoreRow depth={depth + 1} onShowMore={showMore} />
+            )}
           </ul>
         </Collapsible.Panel>
       </Collapsible.Root>

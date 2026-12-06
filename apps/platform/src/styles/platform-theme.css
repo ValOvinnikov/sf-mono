@@ -453,6 +453,7 @@
   --spacing-platform-row-y: 7px;
   --spacing-platform-content: 26px;
   --spacing-platform-sidebar: 264px;
+  --spacing-platform-pages-panel: 18.25rem;
   --spacing-platform-rail: 76px;
   /* Keep equal to LOOK_LAYOUT_LIMIT.DOCKED_SAVE_BAR_HEIGHT and _CLEARANCE in constants/look-layout.ts. */
   --spacing-platform-dock: 64px;
@@ -467,6 +468,7 @@
   /* Keep equal to LOOK_LAYOUT_LIMIT.TWO_COLUMN_MIN_WIDTH in constants/look-layout.ts. */
   --container-look-split: 900px;
   --container-page-tree-columns: 46rem;
+  --container-page-tree-updated: 60rem;
 
   --radius-platform: 6px;
   --radius-platform-control: 4px;

@@ -5,13 +5,12 @@ import {
   useEditorDraftSave,
 } from '@platform/components/features/content-editor/content-document-form';
 import { ContentPreviewPane } from '@platform/components/features/content-editor/content-preview-pane';
+import { EditorViewSplit } from '@platform/components/features/content-editor/editor-view-split';
 import {
   ModuleSectionFocusContext,
   ModuleSectionsProvider,
   type TModuleSectionsSetup,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
-import { ViewSplit } from '@platform/components/shared/view-split';
-import { useViewTabs } from '@platform/components/shared/view-tabs';
 import { useContentDocumentTitle } from '@platform/utils/use-content-document-title/use-content-document-title';
 import type { TColorMode } from '@shinefold/config';
 import type { TMaybeUndefined } from '@shinefold/config/types';
@@ -43,7 +42,6 @@ export const PageEditorView = ({
     combined: { savedAt },
   } = useEditorDraftSave();
   const pageTitle = useContentDocumentTitle(document, language);
-  const tabs = useViewTabs();
   const [focusedModuleId, setFocusedModuleId] =
     useState<TMaybeUndefined<string>>();
 
@@ -54,8 +52,7 @@ export const PageEditorView = ({
       pickerActions={pickerActions}
     >
       <ModuleSectionFocusContext value={setFocusedModuleId}>
-        <ViewSplit
-          tabs={tabs}
+        <EditorViewSplit
           edit={<PageEditorCards guideCard={guideCard} templates={templates} />}
           preview={
             <ContentPreviewPane
@@ -67,7 +64,6 @@ export const PageEditorView = ({
               savedAt={savedAt}
             />
           }
-          isPreviewSticky={true}
         />
       </ModuleSectionFocusContext>
     </ModuleSectionsProvider>

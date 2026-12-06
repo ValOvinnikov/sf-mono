@@ -4,8 +4,10 @@ set -u
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 guard="$script_dir/neon-dev-branch-guard.sh"
 
-DEV="br-curly-wildflower-za0la71g"
-PROD="br-old-salad-zapbn0xi"
+DEV="br-cool-credit-bjl0q2wc"
+PROD="br-fancy-term-bjktw7d3"
+DEV_PROJECT="ancient-surf-75872317"
+PROD_PROJECT="frosty-frog-92765016"
 NEON="mcp__80850c2b-fa62-4fbe-9c57-9a387fb89e7e"
 
 pass=0
@@ -46,10 +48,14 @@ check "mcp__another-uuid__run_sql" '{"sql":"select 1"}' deny "suffix match under
 check "${NEON}__run_sql" "{\"sql\":\"select 1\",\"branch_id\":\"$DEV\\n$DEV\"}" deny "two dev ids joined by a newline"
 check "${NEON}__run_sql" "{\"sql\":\"select 1\",\"branch_id\":[\"$DEV\"]}" deny "branch id as an array"
 check "${NEON}__run_sql" "\"$DEV\"" deny "tool input that is not an object"
-check "${NEON}__delete_project" '{"project_id":"muddy-morning-49047000"}' deny "delete the project"
+check "${NEON}__delete_project" "{\"project_id\":\"$DEV_PROJECT\"}" deny "delete the project"
 check "${NEON}__set_default_branch" "{\"branch_id\":\"$DEV\"}" deny "set default to development"
 check "${NEON}__provision_neon_auth" '{}' deny "provision auth on the default branch"
 check "${NEON}__provision_neon_data_api" "{\"branch_id\":\"$PROD\"}" deny "provision data api on production"
+check "${NEON}__run_sql" "{\"sql\":\"select 1\",\"branch_id\":\"$DEV\"}" deny "run_sql on the dev branch without a project"
+check "${NEON}__run_sql" "{\"sql\":\"select 1\",\"project_id\":\"$PROD_PROJECT\",\"branch_id\":\"$DEV\"}" deny "dev branch id under the production project"
+check "${NEON}__run_sql" "{\"sql\":\"select 1\",\"project_id\":\"$PROD_PROJECT\",\"branch_id\":\"$PROD\"}" deny "run_sql on the production project"
+check "${NEON}__run_sql" "{\"sql\":\"select 1\",\"project_id\":\"$DEV_PROJECT\"}" deny "dev project without a branch"
 
 malformed_exit=0
 printf '{"tool_name":"%s__run_sql", broken' "$NEON" | "$guard" 2>/dev/null || malformed_exit=$?
@@ -69,13 +75,13 @@ else
   printf 'FAIL: malformed unguarded call\n  expected exit: 0\n  got:           %s\n' "$unrelated_exit" >&2
 fi
 
-check "${NEON}__run_sql" "{\"sql\":\"select 1\",\"branch_id\":\"$DEV\"}" allow "run_sql on development"
-check "${NEON}__run_sql_transaction" "{\"sql_statements\":[\"select 1\"],\"branch_id\":\"$DEV\"}" allow "transaction on development"
-check "${NEON}__reset_from_parent" "{\"branch_id\":\"$DEV\"}" allow "reset development"
-check "${NEON}__provision_neon_auth" "{\"branch_id\":\"$DEV\"}" allow "provision auth on development"
+check "${NEON}__run_sql" "{\"project_id\":\"$DEV_PROJECT\",\"sql\":\"select 1\",\"branch_id\":\"$DEV\"}" allow "run_sql on development"
+check "${NEON}__run_sql_transaction" "{\"project_id\":\"$DEV_PROJECT\",\"sql_statements\":[\"select 1\"],\"branch_id\":\"$DEV\"}" allow "transaction on development"
+check "${NEON}__reset_from_parent" "{\"project_id\":\"$DEV_PROJECT\",\"branch_id\":\"$DEV\"}" allow "reset development"
+check "${NEON}__provision_neon_auth" "{\"project_id\":\"$DEV_PROJECT\",\"branch_id\":\"$DEV\"}" allow "provision auth on development"
 check "${NEON}__get_connection_string" '{}' allow "get tool is not a write"
-check "${NEON}__restore_snapshot" "{\"snapshot_id\":\"snap-1\",\"target_branch_id\":\"$DEV\"}" allow "restore onto development"
-check "${NEON}__complete_database_migration" "{\"migration_id\":\"m\",\"migration_sql\":\"s\",\"database_name\":\"neondb\",\"temporary_branch_id\":\"br-tmp\",\"parent_branch_id\":\"$DEV\"}" allow "complete migration onto development"
+check "${NEON}__restore_snapshot" "{\"project_id\":\"$DEV_PROJECT\",\"snapshot_id\":\"snap-1\",\"target_branch_id\":\"$DEV\"}" allow "restore onto development"
+check "${NEON}__complete_database_migration" "{\"project_id\":\"$DEV_PROJECT\",\"migration_id\":\"m\",\"migration_sql\":\"s\",\"database_name\":\"neondb\",\"temporary_branch_id\":\"br-tmp\",\"parent_branch_id\":\"$DEV\"}" allow "complete migration onto development"
 check "${NEON}__list_branches" '{}' allow "list tool"
 check "${NEON}__describe_branch" "{\"branch_id\":\"$PROD\"}" allow "describe production"
 check "${NEON}__get_database_tables" '{}' allow "get tool"

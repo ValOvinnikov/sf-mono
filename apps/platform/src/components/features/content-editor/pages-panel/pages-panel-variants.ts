@@ -5,7 +5,7 @@ export const pagesPanelVariants = tv({
   slots: {
     root: [
       'grid grid-cols-1 items-start gap-platform-split',
-      'lg:grid-cols-[18.25rem_minmax(0,1fr)]',
+      'lg:grid-cols-[var(--spacing-platform-pages-panel)_minmax(0,1fr)]',
     ],
     column: ['max-lg:hidden', SPLIT_STICKY_CLASSES],
     card: [

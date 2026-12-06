@@ -10,5 +10,6 @@ export const editorHeaderActionsVariants = tv({
     language: ['max-md:min-w-0 max-md:flex-1'],
     more: ['max-md:ml-auto'],
     desktopOnly: ['hidden md:contents'],
+    twoColumnOnly: ['hidden lg:contents'],
   },
 });

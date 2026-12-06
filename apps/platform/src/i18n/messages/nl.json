@@ -3605,6 +3605,7 @@
       }
     },
     "openPreview": "Voorbeeld openen",
+    "previewToggle": "Voorbeeld",
     "inUse": {
       "title": "‘{title}’ is nog gelinkt",
       "description": {
@@ -3910,6 +3911,7 @@
   },
   "contentPreview": {
     "paneHeading": "Voorbeeld · concept",
+    "openInNewTab": "Voorbeeld openen in een nieuw tabblad",
     "frameTitle": "Voorbeeld van {title}",
     "note": "De echte site, met je concept. Lezers zien het nadat je publiceert."
   },
@@ -7415,7 +7417,26 @@
     "movedUnder": "{title} verplaatst onder {parent}.",
     "movedToTopLevel": "{title} verplaatst naar het hoogste niveau.",
     "moveFailed": "Verplaatsen is niet gelukt. Probeer het opnieuw.",
-    "changedElsewhere": "Deze pagina is elders gewijzigd. Laad de pagina opnieuw om de nieuwste versie te zien."
+    "changedElsewhere": "Deze pagina is elders gewijzigd. Laad de pagina opnieuw om de nieuwste versie te zien.",
+    "groupsLabel": "Soorten pagina’s",
+    "attention": {
+      "DRAFT": "{count, plural, one {# concept} other {# concepten}}",
+      "CHANGED": "{count, number} gewijzigd"
+    },
+    "groupSummary": "{pages}. {attention}",
+    "nothingWaiting": "Niets wacht op publicatie",
+    "findLabel": "Een pagina zoeken",
+    "findPlaceholder": "Zoek op titel of adres",
+    "sortLabel": "Jouw toegevoegde pagina’s sorteren: {sort}",
+    "sort": {
+      "UPDATED": "Laatst bewerkt",
+      "TITLE": "Titel"
+    },
+    "showMore": "Meer tonen",
+    "matches": "{count, plural, one {# pagina komt overeen met ‘{search}’} other {# pagina’s komen overeen met ‘{search}’}}",
+    "noMatches": "Geen pagina komt overeen met ‘{search}’.",
+    "noStatusMatches": "Geen pagina heeft deze status.",
+    "clear": "Wissen"
   },
   "guide": {
     "sidebar": "Zijbalk",

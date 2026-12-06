@@ -1,4 +1,17 @@
 import {
+  PAGE_TREE_FOOTER_TEST_ID,
+  PAGE_TREE_GROUP,
+  PAGE_TREE_PAGE_SIZE,
+  PAGE_TREE_TOOLBAR_TEST_ID,
+  type TPageTreeGroup,
+} from '@platform/constants/page-tree';
+import {
+  PAGES_BOARD_PARITY_NAME as NAME,
+  PARITY_BOARD,
+  PARITY_BOARD_PATH,
+} from '@platform/constants/parity';
+import { PARITY_WIDTH_PROPERTIES } from '@platform/constants/parity-properties';
+import {
   PREVIEW_DEVICE,
   PREVIEW_DEVICE_HEIGHT,
   PREVIEW_DEVICE_WIDTH,
@@ -14,10 +27,13 @@ import {
   MOCK_INDEX_PAGE_ADDRESS,
   MOCK_SUB_PAGE_TITLE,
   mockPageId,
+  mockPageTreeInitial,
   mockPageTreeRow,
   mockPageTreeViewTarget,
 } from '@platform/testing/content-editor/page-tree-fixtures';
 import { makeEnTranslator } from '@platform/testing/en-translator';
+import { USER_EVENT_KEY } from '@platform/testing/keyboard';
+import { expectScreenMatchesBoard } from '@platform/testing/parity/expect-screen-matches-board';
 import { renderScreen } from '@platform/testing/parity/render-screen';
 import { page, userEvent } from 'vitest/browser';
 
@@ -70,7 +86,30 @@ const COLUMN_NAMES = [
   tList('columnLanguages'),
   tList('columnStatus'),
 ];
-const GROUP_TITLES = [t('groups.SITE'), t('groups.ADDED'), t('groups.LEGAL')];
+const BOARD = PARITY_BOARD_PATH[PARITY_BOARD.PAGES];
+const MOCK_OLDER_PAGE_DATE = new Date(2000, 0, 1);
+const MOCK_PAGED_TREE = {
+  ...MOCK_TREE,
+  added: [
+    ...MOCK_TREE.added,
+    ...Array.from({ length: PAGE_TREE_PAGE_SIZE }, () =>
+      mockPageTreeRow({ updatedAt: MOCK_OLDER_PAGE_DATE }),
+    ),
+  ],
+};
+const BELOW_PAGE_HEADER_PROPERTIES = ['top'] as const;
+const ROW_AS_TABLE_ROW_PROPERTIES = [
+  ...BELOW_PAGE_HEADER_PROPERTIES,
+  'height',
+  'background-color',
+  'border-bottom-color',
+] as const;
+const FIND_CLEAR_PROPERTIES = [
+  ...BELOW_PAGE_HEADER_PROPERTIES,
+  ...PARITY_WIDTH_PROPERTIES,
+  'padding-right',
+] as const;
+const MOCK_FIND = MOCK_SUB_PAGE_TITLE.slice(0, 4);
 
 const boxOf = (text: string) =>
   page
@@ -107,41 +146,139 @@ const isApart = (a: DOMRect, b: DOMRect) =>
   a.bottom <= b.top ||
   b.bottom <= a.top;
 
-const renderTree = async (device: TPreviewDevice) => {
+const OPENED_TITLES: Record<TPageTreeGroup, string[]> = {
+  [PAGE_TREE_GROUP.SITE]: [MOCK_TOPICS_TITLE],
+  [PAGE_TREE_GROUP.ADDED]: [MOCK_ADDED_PAGE_TITLE, MOCK_SUB_PAGE_TITLE],
+  [PAGE_TREE_GROUP.LEGAL]: [],
+};
+
+const renderTree = async (
+  device: TPreviewDevice,
+  group: TPageTreeGroup = PAGE_TREE_GROUP.ADDED,
+  tree = MOCK_TREE,
+) => {
   await renderScreen(
     <PageTreeView
       target={mockPageTreeViewTarget()}
-      tree={MOCK_TREE}
+      tree={tree}
+      initial={mockPageTreeInitial({ group })}
+      translationLanguage={undefined}
       trash={mockContentTrashLink()}
     />,
     device,
   );
-  for (const title of [
-    MOCK_TOPICS_TITLE,
-    MOCK_ADDED_PAGE_TITLE,
-    MOCK_SUB_PAGE_TITLE,
-  ]) {
+  for (const title of OPENED_TITLES[group]) {
     await openSubPages(title);
   }
 };
+
+const rowOf = (title: string) =>
+  page
+    .getByRole('listitem')
+    .filter({ has: page.getByRole('link', { name: title, exact: true }) })
+    .last();
+
+const listElements = () => [
+  {
+    name: NAME.PAGE_CATEGORIES,
+    locator: page.getByRole('tablist', { name: t('groupsLabel') }),
+    skipped: BELOW_PAGE_HEADER_PROPERTIES,
+  },
+  {
+    name: NAME.PAGE_CATEGORY,
+    locator: page.getByRole('tab').first(),
+    skipped: [...BELOW_PAGE_HEADER_PROPERTIES, ...PARITY_WIDTH_PROPERTIES],
+  },
+  {
+    name: NAME.LIST_TOOLBAR,
+    locator: page.getByTestId(PAGE_TREE_TOOLBAR_TEST_ID),
+    skipped: BELOW_PAGE_HEADER_PROPERTIES,
+  },
+  {
+    name: NAME.FIND,
+    locator: page.getByRole('searchbox', { name: t('findLabel') }),
+    skipped: FIND_CLEAR_PROPERTIES,
+  },
+  {
+    name: NAME.STATUS_FILTER,
+    locator: page.getByRole('group', { name: tList('columnStatus') }),
+    skipped: [...BELOW_PAGE_HEADER_PROPERTIES, ...PARITY_WIDTH_PROPERTIES],
+  },
+  {
+    name: NAME.SORT,
+    locator: page.getByRole('combobox').first(),
+    skipped: [...BELOW_PAGE_HEADER_PROPERTIES, ...PARITY_WIDTH_PROPERTIES],
+  },
+  {
+    name: NAME.PAGE_ROW,
+    locator: rowOf(MOCK_GUIDE_PAGE_TITLE),
+    skipped: ROW_AS_TABLE_ROW_PROPERTIES,
+  },
+  {
+    name: NAME.LIST_FOOT,
+    locator: page.getByTestId(PAGE_TREE_FOOTER_TEST_ID),
+    skipped: BELOW_PAGE_HEADER_PROPERTIES,
+  },
+];
 
 const subPageStep = () =>
   linkBox(MOCK_TOPIC_TITLE).left - linkBox(MOCK_TOPICS_TITLE).left;
 
 describe(`<${PageTreeView.name}/> in a browser`, () => {
+  beforeEach(() => {
+    localStorage.clear();
+  });
+
+  it('matches the Pages board’s kind cards, toolbar, rows and foot', async () => {
+    await renderTree(
+      PREVIEW_DEVICE.DESKTOP,
+      PAGE_TREE_GROUP.ADDED,
+      MOCK_PAGED_TREE,
+    );
+
+    await expectScreenMatchesBoard({
+      board: BOARD,
+      device: PREVIEW_DEVICE.DESKTOP,
+      elements: listElements(),
+    });
+  });
+
+  it('matches the Pages board’s found row', async () => {
+    await renderTree(PREVIEW_DEVICE.DESKTOP);
+    const find = page.getByRole('searchbox', { name: t('findLabel') });
+
+    await userEvent.fill(find, MOCK_FIND);
+    await userEvent.keyboard(USER_EVENT_KEY.ENTER);
+
+    await expectScreenMatchesBoard({
+      board: BOARD,
+      device: PREVIEW_DEVICE.DESKTOP,
+      elements: [
+        {
+          name: NAME.FOUND_ROW,
+          locator: rowOf(MOCK_SUB_PAGE_TITLE),
+          skipped: ROW_AS_TABLE_ROW_PROPERTIES,
+        },
+      ],
+    });
+  });
+
   it.each([
     PREVIEW_DEVICE.DESKTOP,
     PREVIEW_DEVICE.TABLET,
     PREVIEW_DEVICE.PHONE,
   ])(
-    'shows the three groups by their headings in one card at the %s width',
+    'shows the three kinds as tabs without scrolling sideways at the %s width',
     async (device) => {
       await renderTree(device);
+      const tabs = page.getByRole('tab').elements();
+      const [first] = tabs;
 
-      for (const name of GROUP_TITLES) {
-        await expect
-          .element(page.getByRole('heading', { level: 2, name }))
-          .toBeVisible();
+      expect(tabs).toHaveLength(Object.keys(PAGE_TREE_GROUP).length);
+      for (const tab of tabs) {
+        expect(tab.getBoundingClientRect().top).toBe(
+          first?.getBoundingClientRect().top,
+        );
       }
       expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(
         PREVIEW_DEVICE_WIDTH[device],
@@ -162,32 +299,24 @@ describe(`<${PageTreeView.name}/> in a browser`, () => {
     },
   );
 
-  it.each([PREVIEW_DEVICE.DESKTOP, PREVIEW_DEVICE.PHONE])(
-    'lines up fixed, added and legal page titles at the %s width',
-    async (device) => {
-      await renderTree(device);
-      const homeLeft = linkBox(MOCK_HOME_TITLE).left;
-
-      expect(linkBox(MOCK_GUIDE_PAGE_TITLE).left).toBe(homeLeft);
-      expect(linkBox(MOCK_COOKIES_TITLE).left).toBe(homeLeft);
-    },
-  );
-
   describe('on a tablet', () => {
     beforeEach(async () => {
       await renderTree(PREVIEW_DEVICE.TABLET);
     });
 
-    it('ends a deep page’s title before the URL column', () => {
-      expect(linkBox(MOCK_DEEP_PAGE_TITLE).right).toBeLessThanOrEqual(
-        boxOf(t('columnUrl')).left,
-      );
+    it('cuts a deep page’s title short before the URL column', () => {
+      const shownTitle = page
+        .getByTitle(MOCK_DEEP_PAGE_TITLE, { exact: true })
+        .element()
+        .getBoundingClientRect();
+
+      expect(shownTitle.right).toBeLessThanOrEqual(boxOf(t('columnUrl')).left);
     });
   });
 
   describe('on the desktop', () => {
     beforeEach(async () => {
-      await renderTree(PREVIEW_DEVICE.DESKTOP);
+      await renderTree(PREVIEW_DEVICE.DESKTOP, PAGE_TREE_GROUP.SITE);
     });
 
     it('puts each row’s address under the URL column', async () => {
@@ -214,11 +343,8 @@ describe(`<${PageTreeView.name}/> in a browser`, () => {
   });
 
   describe('on a phone', () => {
-    beforeEach(async () => {
-      await renderTree(PREVIEW_DEVICE.PHONE);
-    });
-
     it('hides the column headings and lines the second line up under the title', async () => {
+      await renderTree(PREVIEW_DEVICE.PHONE, PAGE_TREE_GROUP.SITE);
       const topicsTitle = linkBox(MOCK_TOPICS_TITLE);
       const topicsAddress = boxOf(MOCK_INDEX_PAGE_ADDRESS);
       const homeTitle = linkBox(MOCK_HOME_TITLE);
@@ -233,7 +359,8 @@ describe(`<${PageTreeView.name}/> in a browser`, () => {
       expect(homeAddress.left).toBe(homeTitle.left);
     });
 
-    it('keeps a top-level page’s menu on its title line, with no moves', () => {
+    it('keeps a top-level page’s menu on its title line, with no moves', async () => {
+      await renderTree(PREVIEW_DEVICE.PHONE);
       const title = linkBox(MOCK_ADDED_PAGE_TITLE);
       const titleMiddle = (title.top + title.bottom) / 2;
       const menu = page
@@ -254,7 +381,8 @@ describe(`<${PageTreeView.name}/> in a browser`, () => {
       expect(moveUp).toBeNull();
     });
 
-    it('puts the lock note on line two and Locked as the status', () => {
+    it('puts the lock note on line two and Locked as the status', async () => {
+      await renderTree(PREVIEW_DEVICE.PHONE, PAGE_TREE_GROUP.LEGAL);
       const title = linkBox(MOCK_COOKIES_TITLE);
       const note = boxOf(t('keptUpToDate'));
       const locked = boxOf(t('locked'));

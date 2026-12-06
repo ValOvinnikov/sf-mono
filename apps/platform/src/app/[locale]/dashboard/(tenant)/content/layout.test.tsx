@@ -1,6 +1,8 @@
 import { requireDashboardContentEditor } from '@platform/server/auth/require-content-editor';
+import { renderWithIntl, screen } from '@platform/testing/custom-render';
 import { MOCK_LAYOUT_CHILD } from '@platform/testing/layout/fixtures';
 import { mockMembershipContext } from '@platform/testing/memberships/fixtures';
+import { mockCookies } from '@platform/testing/mock-cookies';
 import { mockReadyTenant } from '@platform/testing/tenants/fixtures';
 import { NEXT_NAVIGATION_ERROR } from '@shinefold/config';
 
@@ -24,8 +26,12 @@ describe(DashboardContentLayout, () => {
       mockMembershipContext(mockReadyTenant()),
     );
 
-    await expect(
-      DashboardContentLayout({ children: MOCK_LAYOUT_CHILD }),
-    ).resolves.toBe(MOCK_LAYOUT_CHILD);
+    mockCookies({});
+    renderWithIntl(
+      await DashboardContentLayout({ children: MOCK_LAYOUT_CHILD }),
+    );
+    const page = screen.getByText(MOCK_LAYOUT_CHILD);
+
+    expect(page).toBeInTheDocument();
   });
 });

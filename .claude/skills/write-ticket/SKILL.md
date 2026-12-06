@@ -11,7 +11,6 @@ description: >-
 # Write a ticket
 
 How an issue is created, what its body says, and how it is prioritised.
-`CLAUDE.md` "Ticket priority & triage" is the summary; the rules are here.
 
 ## Creating an issue
 

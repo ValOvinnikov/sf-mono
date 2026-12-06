@@ -36,6 +36,6 @@ export default async function TenantContentTemplatePage({
     listPath,
     listHref: listPath,
     language,
-    previewHrefOf: (id) => adminRoutes.tenantDraftPreview(tenantId, id),
+    previewTarget: { basePath: adminRoutes.tenantDraftPreviews(tenantId) },
   });
 }

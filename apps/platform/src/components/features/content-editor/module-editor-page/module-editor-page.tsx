@@ -7,6 +7,7 @@ import { publishModuleAction } from '@platform/server/content/publish-module-act
 import { loadModuleEditor } from '@platform/server/content-editor/load-module-editor';
 import { contentSectionPathOf } from '@platform/utils/content-editor-routes/content-editor-routes';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import { adminRoutes } from '@platform/utils/routes/routes';
 import type { TLocaleIsoCode } from '@shinefold/config/constants';
 
 import { ModuleUsedOnCard } from './components/module-used-on-card/module-used-on-card';
@@ -16,7 +17,7 @@ type TModuleEditorPageProps = {
   documentId: string;
   listPath: string;
   language: TLocaleIsoCode;
-  previewHrefOf: (documentId: string) => string;
+  previewBasePath: string;
   viewProps: TContentEditorViewProps;
 };
 
@@ -25,7 +26,7 @@ export const ModuleEditorPage = async ({
   documentId,
   listPath,
   language,
-  previewHrefOf,
+  previewBasePath,
   viewProps,
 }: TModuleEditorPageProps) => {
   const { uses, siteColorMode } = await loadModuleEditor(
@@ -40,7 +41,8 @@ export const ModuleEditorPage = async ({
       {...viewProps}
       links={{
         ...viewProps.links,
-        preview: firstPage && previewHrefOf(firstPage.id),
+        preview:
+          firstPage && adminRoutes.draftPreview(previewBasePath, firstPage.id),
       }}
       hasPreviewPane={true}
       actions={{
