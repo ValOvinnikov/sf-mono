@@ -33,6 +33,9 @@ export const contentAssets = pgTable(
     blurPlaceholder: text('blur_placeholder'),
     originalFilename: text('original_filename').notNull(),
     altText: jsonb('alt_text').$type<TPartialByLocale<string>>(),
+    altSuggestedLocales: jsonb('alt_suggested_locales').$type<
+      TPartialByLocale<true>
+    >(),
     focalX: real('focal_x'),
     focalY: real('focal_y'),
     ...timestampColumns,

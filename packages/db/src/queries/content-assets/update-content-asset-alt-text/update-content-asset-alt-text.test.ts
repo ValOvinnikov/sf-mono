@@ -1,9 +1,14 @@
+import { LOCALE_ISO_CODES } from '@shinefold/config/constants';
 import * as schema from '@shinefold/db/schema';
 import {
-  insertTestContentAsset,
   MOCK_ALT_TEXT,
-  MOCK_EARLIER_CREATED_AT,
+  MOCK_SUGGESTED_ALT_LOCALES,
+  MOCK_TYPED_ALT,
   MOCK_TRANSLATED_ALT_TEXT,
+} from '@shinefold/db/testing/content-assets/alt-text-fixtures';
+import {
+  insertTestContentAsset,
+  MOCK_EARLIER_CREATED_AT,
   readTestContentAssets,
 } from '@shinefold/db/testing/content-assets/fixtures';
 import { MOCK_DELETED_AT } from '@shinefold/db/testing/content-documents/fixtures';
@@ -64,6 +69,43 @@ describe(updateContentAssetAltText, () => {
 
     const [stored] = await readTestContentAssets(db(), tenant().id);
     expect(stored?.altText).toBeNull();
+  });
+
+  it('stores and returns the languages saved as suggested', async () => {
+    const { id } = await insertTestContentAsset(db(), tenant().id);
+
+    await updateContentAssetAltText(tenant().id, id, MOCK_TRANSLATED_ALT_TEXT, {
+      [LOCALE_ISO_CODES.NL]: true,
+    });
+
+    const [stored] = await readTestContentAssets(db(), tenant().id);
+    expect(stored?.altSuggestedLocales).toEqual({
+      [LOCALE_ISO_CODES.NL]: true,
+    });
+  });
+
+  it('clears the mark of a language saved without it and keeps the others', async () => {
+    const { id } = await insertTestContentAsset(db(), tenant().id, {
+      altText: { ...MOCK_ALT_TEXT, ...MOCK_TRANSLATED_ALT_TEXT },
+      altSuggestedLocales: MOCK_SUGGESTED_ALT_LOCALES,
+    });
+
+    await updateContentAssetAltText(tenant().id, id, {
+      ...MOCK_ALT_TEXT,
+      [LOCALE_ISO_CODES.NL]: MOCK_TYPED_ALT,
+    });
+
+    const [stored] = await readTestContentAssets(db(), tenant().id);
+    expect(stored?.altSuggestedLocales).toEqual({
+      [LOCALE_ISO_CODES.EN]: true,
+    });
+  });
+
+  it('reads an asset saved before the mark existed as not suggested', async () => {
+    await insertTestContentAsset(db(), tenant().id, { altText: MOCK_ALT_TEXT });
+
+    const [stored] = await readTestContentAssets(db(), tenant().id);
+    expect(stored?.altSuggestedLocales).toBeNull();
   });
 
   it('changes nothing for another tenant’s image', async () => {

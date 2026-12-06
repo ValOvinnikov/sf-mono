@@ -2319,6 +2319,10 @@ grid or the panel.
   the field saves every language that is within 250 characters
   (`MEDIA_ALT_TEXT_MAX_LENGTH`) through the panel's save status, keeping a
   longer one at its last saved text, and saves nothing when nothing changed.
+  The asset stores a per-language "suggested" mark beside the text
+  (`content_assets.alt_suggested_locales`, absent for older assets);
+  `updateContentAssetAltText` sets it for the languages saved as suggested
+  and clears it for a language whose text changed without it.
   A too-long text shows "Alt text is at most 250 characters." under the
   field, or "{language} alt text is at most 250 characters." while another
   language is shown. `updateAssetAltTextAction` re-checks the content-editor

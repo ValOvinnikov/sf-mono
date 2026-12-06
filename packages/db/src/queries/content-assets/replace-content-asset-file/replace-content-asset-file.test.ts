@@ -2,10 +2,10 @@ import { ERROR_CODE } from '@shinefold/config/constants';
 import { sumContentAssetStorageBytes } from '@shinefold/db/queries/content-assets/sum-content-asset-storage-bytes';
 import * as schema from '@shinefold/db/schema';
 import type { TNewContentAsset } from '@shinefold/db/schema/content-assets';
+import { MOCK_ALT_TEXT } from '@shinefold/db/testing/content-assets/alt-text-fixtures';
 import {
   buildTestContentAssetFile,
   insertTestContentAsset,
-  MOCK_ALT_TEXT,
   MOCK_EARLIER_CREATED_AT,
   MOCK_FOCAL_POINT,
   MOCK_STARTER_IMAGE_URL,
