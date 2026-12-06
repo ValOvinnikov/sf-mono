@@ -1,0 +1,45 @@
+name: PR notice
+
+on:
+  pull_request:
+    types: [opened, synchronize, closed]
+
+permissions: {}
+
+jobs:
+  notify:
+    name: Slack notice
+    if: ${{ github.event.action != 'closed' || github.event.pull_request.merged }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Post to Slack
+        env:
+          WEBHOOK_URL: ${{ secrets.SLACK_PR_WEBHOOK_URL }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          ACTOR: ${{ github.actor }}
+          PR_DRAFT: ${{ github.event.pull_request.draft }}
+          EVENT_ACTION: ${{ github.event.action }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WEBHOOK_URL}" ]; then
+            echo "SLACK_PR_WEBHOOK_URL is not set; nothing posted."
+            exit 0
+          fi
+          payload=$(jq -n \
+            --arg title "$PR_TITLE" \
+            --arg number "$PR_NUMBER" \
+            --arg url "$PR_URL" \
+            --arg author "$ACTOR" \
+            --arg draft "$PR_DRAFT" \
+            --arg action "$EVENT_ACTION" \
+            '($title | gsub("&"; "&amp;") | gsub("<"; "&lt;") | gsub(">"; "&gt;")) as $safe
+             | ({opened: "opened", synchronize: "updated", closed: "merged"}[$action] // $action) as $verb
+             | (if $draft == "true" and $action != "closed" then "Draft PR" else "PR" end) as $kind
+             | {text: "\($kind) #\($number) \($verb) by \($author): <\($url)|\($safe)>"}')
+          curl --silent --show-error --fail --max-time 10 \
+            --header 'Content-Type: application/json' \
+            --data "$payload" \
+            "$WEBHOOK_URL"

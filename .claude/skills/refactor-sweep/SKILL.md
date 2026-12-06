@@ -132,8 +132,9 @@ sweep: it returns the same findings.
    skills" before dispatch. Labels: `refactor`, `layer:<agent>` (the owning
    agent's name — `layer:config` for `utils`, `layer:platform-app`), and
    `prio:later`, or `prio:someday` if speculative. A user-facing bug is
-   `bug`, not `refactor`, and takes its priority from "Ticket priority &
-   triage". Add `cloud-ok` when the issue meets that section's criteria —
+   `bug`, not `refactor`, and takes its priority from `write-ticket` §
+   "Priority labels". Add `cloud-ok` when the issue meets `write-ticket` §
+   "`cloud-ok`" —
    most single-layer findings do, and a cleanup batch over its file limit is
    split until each part does.
 
