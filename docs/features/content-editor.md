@@ -948,7 +948,7 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   them when you have a moment.", then which fields were not filled, if any.
   Review opens the first marked field and moves to the next after Keep or
   Clear; an edit drops the mark but leaves focus where the person is typing,
-  and Review again continues. Keep all drops every mark the fill made and
+  so focus never jumps mid-word, and Review again continues. Keep all drops every mark the fill made and
   the notice. The notice lives for the visit (`useAiPublishReport`, shown
   once `publishCount` passes the count at the fill); the marks themselves
   stay in the draft, so the Posts list keeps "To review".
