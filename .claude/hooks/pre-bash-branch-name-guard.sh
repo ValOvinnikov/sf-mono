@@ -63,14 +63,16 @@ process.stdin.on("end", async () => {
     }
     if (words[i] !== "push") continue;
     const rest = words.slice(i + 1);
-    if (rest.some((w) => ["--delete", "-d", "--tags"].includes(w))) continue;
+    if (rest.some((w) => ["--delete", "-d"].includes(w))) continue;
     const valueFlags = ["-o", "--push-option", "--receive-pack", "--exec"];
     const positional = rest.filter(
       (w, j) => !w.startsWith("-") && !valueFlags.includes(rest[j - 1]),
     );
-    const remote = positional[0] ?? "origin";
-    const refspecs = positional.slice(1);
+    const repoFlag = rest.find((w) => w.startsWith("--repo="));
+    const remote = repoFlag ? repoFlag.slice("--repo=".length) : (positional[0] ?? "origin");
+    const refspecs = repoFlag ? positional : positional.slice(1);
     if (refspecs.length === 0) {
+      if (rest.includes("--tags")) continue;
       destinations.push({ branch: currentBranch(dir), dir, remote });
       continue;
     }
@@ -79,7 +81,8 @@ process.stdin.on("end", async () => {
       if (dst !== undefined && (src === "" || dst === "")) continue;
       const target = dst ?? src;
       if (target.startsWith("refs/tags/")) continue;
-      const branch = target === "HEAD" ? currentBranch(dir) : target.replace(/^refs\/heads\//, "");
+      const branch =
+        target === "HEAD" ? currentBranch(dir) : target.replace(/^(refs\/)?heads\//, "");
       destinations.push({ branch, dir, remote });
     }
   }
