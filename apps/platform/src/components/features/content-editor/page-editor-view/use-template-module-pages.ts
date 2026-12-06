@@ -16,8 +16,10 @@ export const useTemplateModulePages = (
   initial: TTemplateModulePagesById,
   load: TLoadTemplateModulePages,
 ): TTemplateModulePages => {
-  const [loaded, setLoaded] = useState(initial);
-  const current = templateId ? loaded[templateId] : undefined;
+  const [loaded, setLoaded] = useState<TTemplateModulePagesById>({});
+  const current = templateId
+    ? (initial[templateId] ?? loaded[templateId])
+    : undefined;
 
   useEffect(() => {
     if (!templateId || current) return;

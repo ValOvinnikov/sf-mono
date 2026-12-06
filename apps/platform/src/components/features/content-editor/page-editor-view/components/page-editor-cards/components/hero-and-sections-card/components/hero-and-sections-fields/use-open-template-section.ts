@@ -11,6 +11,7 @@ import {
   ModuleSectionPanelContext,
   useModuleSectionOf,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
+import { useViewOnlySection } from '@platform/context/content-viewer-provider';
 import {
   readReferenceId,
   readReferenceMembers,
@@ -30,13 +31,14 @@ export const useOpenTemplateSection = () => {
   const heroField = useContentField([HERO_FIELD]);
   const modulesField = useContentField([MODULES_FIELD]);
   const sectionOf = useModuleSectionOf();
+  const isViewOnly = Boolean(useViewOnlySection(document._type));
   const openKey = panel?.openKey;
   const heroId = readReferenceId(document[HERO_FIELD]);
   const members = readReferenceMembers(document[MODULES_FIELD]);
   const member = members.find(({ _key: key }) => key === openKey);
   const id = openKey === heroId ? heroId : member?._ref;
   const section =
-    openKey && isString(id)
+    openKey && isString(id) && !isViewOnly
       ? sectionOf({
           key: openKey,
           id,

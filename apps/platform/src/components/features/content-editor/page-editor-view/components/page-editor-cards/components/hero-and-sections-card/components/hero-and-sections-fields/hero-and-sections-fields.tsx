@@ -1,10 +1,6 @@
 'use client';
 
-import {
-  ContentField,
-  useContentDocumentForm,
-} from '@platform/components/features/content-editor/content-document-form';
-import { OwnerOnlyNotice } from '@platform/components/features/content-editor/owner-only-notice/owner-only-notice';
+import { ContentField } from '@platform/components/features/content-editor/content-document-form';
 import { ModulePanel } from '@platform/components/features/content-editor/page-editor-view/components/page-editor-cards/components/hero-and-sections-card/components/module-panel/module-panel';
 import type { TModulePages } from '@platform/components/features/content-editor/page-editor-view/page-editor-types';
 import { TemplateHeroField } from '@platform/components/features/content-editor/template-editor-view/components/template-hero-field/template-hero-field';
@@ -43,7 +39,6 @@ export const HeroAndSectionsFields = ({
   isOnlyThisPage,
 }: THeroAndSectionsFieldsProps) => {
   const { kindPlural } = useTemplateKindCopy(kind);
-  const { document } = useContentDocumentForm();
   const { section, close, isRemovable, remove } = useOpenTemplateSection();
   const isShown = Boolean(slot && section);
   useFollowPageTitle(pageTitle, isOnlyThisPage);
@@ -55,7 +50,6 @@ export const HeroAndSectionsFields = ({
 
   return (
     <div className={heroAndSectionsFieldsVariants()}>
-      <OwnerOnlyNotice type={document._type} />
       <TemplateHeroField kindPlural={kindPlural} />
       <ContentField path={[MODULES_FIELD]} />
       {slot &&

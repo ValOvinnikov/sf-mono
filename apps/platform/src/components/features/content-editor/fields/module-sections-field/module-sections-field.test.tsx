@@ -155,7 +155,7 @@ const closeFirstSection = async () => {
 
 const saveStatus = () => screen.getByTestId(CONTENT_SAVE_STATUS_TEST_ID);
 
-const EDITED_CTA_SAVE = {
+const MOCK_EDITED_CTA_SAVE = {
   document: {
     ...MOCK_CTA_MODULE,
     title: `${MOCK_CTA_TITLE}${MOCK_SECTION_EDIT}`,
@@ -195,7 +195,7 @@ describe(`<${ModuleSectionsField.name}/>`, () => {
 
     expect(inPlace.saveDraft).toHaveBeenCalledExactlyOnceWith(
       MOCK_CTA.id,
-      EDITED_CTA_SAVE,
+      MOCK_EDITED_CTA_SAVE,
     );
     expect(saveTemplate).not.toHaveBeenCalled();
     expect(saveStatus()).toHaveTextContent(DRAFT_SAVED_PREFIX);
@@ -284,7 +284,7 @@ describe(`<${ModuleSectionsField.name}/>`, () => {
     await waitFor(() => expect(sectionRows()).toHaveLength(2));
     expect(inPlace.saveDraft).toHaveBeenCalledWith(
       MOCK_CTA.id,
-      EDITED_CTA_SAVE,
+      MOCK_EDITED_CTA_SAVE,
     );
   });
 });

@@ -563,22 +563,31 @@ describe(`<${PageEditorCards.name}/>`, () => {
   });
 
   describe('for an editor', () => {
-    beforeEach(async () => {
+    const renderForEditor = async () => {
       renderCards({ viewer: EDITOR_CONTENT_VIEWER });
       await sectionList();
+    };
+
+    it('opens no section from the address', async () => {
+      mockSearchParams(
+        `${CONTENT_EDITOR_SEARCH_PARAM.MODULE}=${MOCK_CTA_MEMBER._key}`,
+      );
+      await renderForEditor();
+      const panel = screen.queryByRole('region', { name: MOCK_CTA_TITLE });
+
+      expect(panel).not.toBeInTheDocument();
     });
 
-    it('shows the template’s sections with no way to change them', () => {
-      const edit = screen.queryByRole('button', {
-        name: listCopy('editItem', { title: MOCK_CTA_TITLE }),
-      });
+    it('shows the template’s sections with no way to change them', async () => {
+      await renderForEditor();
+      const rowButtons = (await sectionList()).queryAllByRole('button');
       const notice = screen.getByText(
         ownerOnlyCopy('notice', {
           section: ownerOnlyCopy('sections.TEMPLATES'),
         }),
       );
 
-      expect(edit).not.toBeInTheDocument();
+      expect(rowButtons).toEqual([]);
       expect(notice).toBeInTheDocument();
     });
   });

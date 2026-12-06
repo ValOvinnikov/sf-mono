@@ -976,7 +976,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   through the Pages section's `inPlaceTypes` (the template kinds and every
   module type). The hero row chooses, edits and removes the hero, offering
   only the heroes the template's kind allows; the sections reorder, add and
-  remove as in the template editor. Each row shows the module's icon
+  remove as in the template editor. For an editor, who can only view
+  templates, the body is read-only under the owner-only notice, and a
+  `?module=` link opens no panel. Each row shows the module's icon
   (`ModuleTypeGlyph`, decorative), its title and its type name, or "Used on
   {count} pages" in `brand` when more than one page or post shows it,
   through templates too, counting a page in several languages once
@@ -1036,7 +1038,10 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   through `reloadContentDocument`, which the changed-elsewhere load shares.
   It is the standard `ContentDocumentForm` inside an `EditorDocumentProvider`
   of its own (`fields/in-place-document/`, which any list of references can
-  render given an `InPlaceDocumentsContext`), so it autosaves against the
+  render given an `InPlaceDocumentsContext`; its `InPlaceForm` keeps the
+  host form's read-only notice, or else shows the owner-only notice and
+  turns read-only when the viewer can only view the loaded document's
+  type), so it autosaves against the
   module's own id and revision through `saveContentDraftAction`, which
   accepts a section's `inPlaceTypes` (`CONTENT_SECTION_EDITORS`). The action
   refuses, as not found, a save whose `_type` is not the stored document's,

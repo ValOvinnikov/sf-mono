@@ -14,7 +14,7 @@ import { checkDocumentSet } from './check-document-set';
 import type { TPublishDocumentSet } from './publish-set-types';
 
 type TGuideSetsHolding = {
-  tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
+  tenant: Pick<TPlatformTenant, 'id'>;
   sets: readonly TPublishDocumentSet[];
   context: TContentModelContext;
 };
