@@ -55,6 +55,9 @@ export const combineDraftSaves = (
     (await Promise.all(saves.map((save) => save.saveNow()))).every(Boolean),
 });
 
+export const ensureSaved = async ({ state, saveNow }: TGroupedDraftSave) =>
+  state === CONTENT_DRAFT_SAVE_STATE.SAVED || saveNow();
+
 export const DraftSaveGroupContext =
   createContext<TMaybeUndefined<TDraftSaveGroup>>(undefined);
 

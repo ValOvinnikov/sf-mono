@@ -1,39 +1,27 @@
 import 'server-only';
 
-import type { TSharedChangePage } from '@platform/server/content/publish-set/publish-set-types';
+import {
+  NO_TEMPLATE_MODULE_PAGES,
+  type TTemplateModulePages,
+} from '@platform/components/features/content-editor/page-editor-view/template-module-pages';
 import { listModuleUses } from '@platform/server/content-editor/load-module-section-uses';
-import type { TTemplateSections } from '@platform/server/content-editor/load-template-sections';
 import {
   MODULE_PLACE_TITLE_PATHS,
   toModuleUses,
 } from '@platform/server/content-editor/module-uses';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
-import type { TMaybeUndefined } from '@shinefold/config/types';
 import { CONTENT_COPY } from '@shinefold/db/constants';
 import { hasArrayGotItems } from '@shinefold/utils/primitives';
-import { isDefined, mapValues, pickBy, unique } from 'remeda';
+import { mapValues, pickBy } from 'remeda';
 
 const SHARED_PAGE_COUNT = 2;
 
-export type TTemplateModulePages = {
-  moduleUses: Record<string, number>;
-  modulePages: Record<string, TSharedChangePage[]>;
-};
-
 export const loadTemplateModulePages = async (
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>,
-  templates: readonly { sections: TMaybeUndefined<TTemplateSections> }[],
+  moduleIds: string[],
 ): Promise<TTemplateModulePages> => {
-  const moduleIds = unique(
-    templates.flatMap(({ sections }) =>
-      [sections?.hero, ...(sections?.modules ?? [])]
-        .filter(isDefined)
-        .map(({ id }) => id),
-    ),
-  );
-
   if (!hasArrayGotItems(moduleIds)) {
-    return { moduleUses: {}, modulePages: {} };
+    return NO_TEMPLATE_MODULE_PAGES;
   }
 
   const uses = await listModuleUses(

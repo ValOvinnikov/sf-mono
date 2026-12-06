@@ -3964,7 +3964,6 @@
         "other": "Rechtsseiten"
       }
     },
-    "pagePlacement": "Diese Abschnitte stehen vor den eigenen Abschnitten jeder Seite.",
     "hero": "Hero",
     "noHero": "Kein Hero auf {kindPlural}.",
     "chooseHero": "Einen auswählen",
@@ -7440,7 +7439,6 @@
     "publishedPages": "{count, plural, one {# Seite} other {# Seiten}} veröffentlicht.",
     "unpublishedTitle": "{count, plural, one {# Seite wurde} other {# Seiten wurden}} nicht veröffentlicht",
     "unpublishedPage": "{title}: {count, plural, one {# Sache} other {# Dinge}} beheben",
-    "unpublishedShared": "{title}: ändert auch {count, plural, one {# andere Seite} other {# andere Seiten}}",
     "showPagesOf": "Seiten von {title} einblenden",
     "hidePagesOf": "Seiten von {title} ausblenden",
     "addPageUnder": "Seite unter {title} hinzufügen"

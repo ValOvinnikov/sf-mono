@@ -64,7 +64,7 @@ export const admitPagePublish = async (
 };
 
 export const loadPagePublishSet = async (
-  { tenant }: TTenantMembershipContext,
+  { tenant, viewer }: TTenantMembershipContext,
   section: TEditableContentSection,
   documentId: string,
   { revision, memberRevisions }: TPublishSetInput,
@@ -83,7 +83,12 @@ export const loadPagePublishSet = async (
       document: entry.document,
       stored: { revision: entry.revision, updatedAt: entry.updatedAt },
     },
-    members: await pagePublishMembers(tenant.id, section, entry.document),
+    members: await pagePublishMembers(
+      tenant.id,
+      viewer,
+      section,
+      entry.document,
+    ),
     memberTypes: inPlaceTypesOf(section),
     memberRevisions,
   });

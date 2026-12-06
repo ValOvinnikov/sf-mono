@@ -1,6 +1,7 @@
 'use client';
 
 import {
+  ensureSaved,
   useContentDocumentForm,
   useEditorDraftSave,
 } from '@platform/components/features/content-editor/content-document-form';
@@ -10,7 +11,6 @@ import {
   ModuleSectionPanelContext,
   useModuleSectionOf,
 } from '@platform/components/features/content-editor/fields/module-sections-field';
-import { CONTENT_DRAFT_SAVE_STATE } from '@platform/constants/content-draft-save';
 import {
   readReferenceId,
   readReferenceMembers,
@@ -67,10 +67,7 @@ export const useOpenTemplateSection = () => {
     close,
     isRemovable: Boolean(field && !field.isReadOnly),
     remove: async () => {
-      const isSaved =
-        combined.state === CONTENT_DRAFT_SAVE_STATE.SAVED ||
-        (await combined.saveNow());
-      if (!isSaved || !section) return;
+      if (!section || !(await ensureSaved(combined))) return;
       close();
       if (field === heroField) {
         heroField?.setValue(undefined);

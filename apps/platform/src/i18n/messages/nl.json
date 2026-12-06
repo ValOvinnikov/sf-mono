@@ -3964,7 +3964,6 @@
         "other": "juridische pagina’s"
       }
     },
-    "pagePlacement": "Deze secties staan vóór de eigen secties van elke pagina.",
     "hero": "Hero",
     "noHero": "Geen hero op {kindPlural}.",
     "chooseHero": "Kies er een",
@@ -7440,7 +7439,6 @@
     "publishedPages": "{count, plural, one {# pagina} other {# pagina’s}} gepubliceerd.",
     "unpublishedTitle": "{count, plural, one {# pagina is} other {# pagina’s zijn}} niet gepubliceerd",
     "unpublishedPage": "{title}: los {count, plural, one {# punt} other {# punten}} op",
-    "unpublishedShared": "{title}: wijzigt ook {count, plural, one {# andere pagina} other {# andere pagina’s}}",
     "showPagesOf": "Pagina’s van {title} tonen",
     "hidePagesOf": "Pagina’s van {title} verbergen",
     "addPageUnder": "Pagina toevoegen onder {title}"

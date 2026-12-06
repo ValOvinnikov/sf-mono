@@ -949,9 +949,12 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   the kind already set; an editor can choose but not make one. Choosing is a
   draft change like any other and goes live on Publish. The server loads the
   kind's templates with their use counts, the count of other pages using
-  each (leaving out this page and its translations) and their sections
-  (`load-page-templates.ts`), so "Hero and sections", the hero note under
-  Heading and the preview follow the choice at once. A new added page starts
+  each (leaving out this page and its translations), whether each has a hero
+  and its section ids, in one read of the templates (`load-page-templates.ts`),
+  so "Hero and sections", the hero note under Heading and the preview follow
+  the choice at once. It reads which pages show the sections of the chosen
+  template only; choosing another fetches its sections' pages then
+  (`loadTemplateModulePagesAction`, `use-template-module-pages.ts`). A new added page starts
   on a template of its own (see [Pages](#pages)).
 - "Hero and sections" (`hero-and-sections-card/`) edits the page's template
   without leaving the page. Under its title a line names the template and
@@ -1011,7 +1014,9 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   template" and Done. One module is open at a time; its key is in the
   address (`?module=`, `CONTENT_EDITOR_SEARCH_PARAM.MODULE`), so a reload
   opens it again, and a publish problem's link reveals it at the field.
-  Back and Done return to the cards with focus on the row's Edit, and
+  The cards hide only while a module's panel is showing, so a key naming
+  no section of the template, or a template that cannot load, leaves the
+  cards in view; a key naming no section is cleared. Back and Done return to the cards with focus on the row's Edit, and
   "Remove from this template" saves anything pending first. The post editor
   and the template editor keep opening a section inline: a
   `ModuleSectionPanelContext` is what switches `ModuleSectionsField` to the
@@ -1426,8 +1431,9 @@ sections publish with it.
   page when it has a draft, and each module its own `modules` and `hero`
   refer to that has a draft (`utils/section-members/`). A page also gathers
   its template and the template's hero and sections that have drafts
-  (`page-publish-members.ts`), with problem paths under `template`; a post
-  has no template. `gatherPublishSet` gathers the set, and
+  (`page-publish-members.ts`), with problem paths under `template`, unless
+  the viewer may not publish the template: then the page publishes without
+  it and its sections. A post has no template. `gatherPublishSet` gathers the set, and
   `publishDocumentSet` validates it and writes it, taking the checks to run
   before the write; both actions call them through `runPagePublishSet`, which
   logs each refusal it makes before the write as `PUBLISH_REFUSED`.
@@ -2437,7 +2443,8 @@ Postgres source is `@shinefold/db`'s `isPostgresContentSource`.
 - `apps/platform/src/components/features/content-editor/page-editor-view/`
 - `apps/platform/src/components/features/content-editor/content-preview-pane/`
 - `apps/platform/src/server/content/resolve-content-preview-action.ts`
-- `apps/platform/src/components/features/content-editor/template-sections-card/`
+- `apps/platform/src/server/content/load-template-module-pages-action.ts` and
+  `apps/platform/src/server/content-editor/load-template-module-pages.ts`
 - `apps/platform/src/components/features/content-editor/module-sections-card/`
 - `apps/platform/src/components/features/content-editor/post-editor-page/` and
   `apps/platform/src/server/content-editor/bind-module-section-actions.ts`

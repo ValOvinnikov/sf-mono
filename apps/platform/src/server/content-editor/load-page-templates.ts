@@ -7,32 +7,32 @@ import {
 import { listContentRows } from '@platform/server/content-editor/list-content-rows';
 import { loadOwnIds } from '@platform/server/content-editor/load-module-section-uses';
 import { loadTemplatePageGroups } from '@platform/server/content-editor/load-template-pages';
-import {
-  loadTemplateSections,
-  type TTemplateSections,
-} from '@platform/server/content-editor/load-template-sections';
 import { contentTitleText } from '@platform/utils/content-document-title/content-document-title';
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
+import { readReferenceId } from '@platform/utils/reference-value/reference-value';
+import { sectionMembers } from '@platform/utils/section-members/section-members';
 import { templateTypeOf } from '@platform/utils/template-type-of/template-type-of';
+import { HERO_FIELD } from '@shinefold/config/content-model';
 import type {
   TContentDocument,
   TMaybeUndefined,
 } from '@shinefold/config/types';
+import { queries } from '@shinefold/db';
+import { CONTENT_COPY } from '@shinefold/db/constants';
 import { hasLength, isOneOf } from '@shinefold/utils/primitives';
-import { sortBy } from 'remeda';
+import { indexBy, sortBy } from 'remeda';
 
 export type TPageTemplateChoice = {
   id: string;
   title: TMaybeUndefined<string>;
   useCount: number;
   otherPageCount: number;
+  hasHero: boolean;
 };
 
 type TPageTemplatesOfKind = {
   type: TTemplateKindType;
-  templates: (TPageTemplateChoice & {
-    sections: TMaybeUndefined<TTemplateSections>;
-  })[];
+  templates: (TPageTemplateChoice & { sectionIds: string[] })[];
 };
 
 export const loadPageTemplates = async (
@@ -51,16 +51,23 @@ export const loadPageTemplates = async (
     return undefined;
   }
 
-  const [pageGroupsOf, ownIds, sections] = await Promise.all([
-    loadTemplatePageGroups(
-      tenant.id,
-      rows.map(({ id }) => id),
-    ),
+  const ids = rows.map(({ id }) => id);
+  const [pageGroupsOf, ownIds, entries] = await Promise.all([
+    loadTemplatePageGroups(tenant.id, ids),
     loadOwnIds(tenant.id, page._id),
-    Promise.all(rows.map(({ id }) => loadTemplateSections(tenant, id))),
+    queries.contentDocuments.getContentDocuments(
+      tenant.id,
+      ids,
+      CONTENT_COPY.DRAFT,
+    ),
   ]);
-  const templates = rows.map(({ id, title }, index) => {
+  const documentById = indexBy(
+    entries.map(({ document }) => document),
+    ({ _id }) => _id,
+  );
+  const templates = rows.map(({ id, title }) => {
     const pageGroups = pageGroupsOf(id);
+    const document = documentById[id];
 
     return {
       id,
@@ -69,7 +76,8 @@ export const loadPageTemplates = async (
       otherPageCount: pageGroups.filter(
         (group) => !group.some((row) => ownIds.has(row.id)),
       ).length,
-      sections: sections[index],
+      hasHero: Boolean(readReferenceId(document?.[HERO_FIELD])),
+      sectionIds: document ? sectionMembers(document).map(({ id }) => id) : [],
     };
   });
 

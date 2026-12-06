@@ -115,6 +115,7 @@ export const CONTENT_EDITOR_LOG = {
   REFERENCE_CANDIDATES_FAILED: 'content_editor.reference_candidates_failed',
   PAGE_LANGUAGES_FAILED: 'content_editor.page_languages_failed',
   MODULE_LIBRARY_FAILED: 'content_editor.module_library_failed',
+  TEMPLATE_MODULE_PAGES_FAILED: 'content_editor.template_module_pages_failed',
   LOAD_DRAFT_FAILED: 'content_editor.load_draft_failed',
   SAVE_DRAFT_FAILED: 'content_editor.save_draft_failed',
   MATCHING_DRAFT_DISCARD_FAILED: 'content_editor.matching_draft_discard_failed',

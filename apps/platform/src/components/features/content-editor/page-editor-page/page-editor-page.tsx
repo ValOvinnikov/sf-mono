@@ -7,6 +7,7 @@ import { PageEditorView } from '@platform/components/features/content-editor/pag
 import { PagesPanel } from '@platform/components/features/content-editor/pages-panel';
 import { CONTENT_SECTION } from '@platform/constants/content-editor';
 import type { TEditableContentSection } from '@platform/constants/content-section-editors';
+import { loadTemplateModulePagesAction } from '@platform/server/content/load-template-module-pages-action';
 import { bindModuleSectionActions } from '@platform/server/content-editor/bind-module-section-actions';
 import { loadPageEditor } from '@platform/server/content-editor/load-page-editor';
 import {
@@ -18,6 +19,7 @@ import { withContentLanguageParam } from '@platform/utils/content-language-param
 import type { TPlatformTenant } from '@platform/utils/platform-tenant/platform-tenant';
 import type { TLocaleBcp47Tag } from '@shinefold/config/constants';
 import type { TMaybeUndefined } from '@shinefold/config/types';
+import { omit } from 'remeda';
 
 type TPageEditorPageProps = {
   tenant: TPlatformTenant;
@@ -43,8 +45,7 @@ export const PageEditorPage = async ({
     pickerActions,
   } = bindModuleSectionActions(tenant.id, section, documentId);
   const {
-    moduleUses,
-    modulePages,
+    templateModulePages,
     pageSite,
     guide,
     pagesPanelTop,
@@ -57,8 +58,11 @@ export const PageEditorPage = async ({
 
   const editor = (
     <PageEditorView
-      moduleUses={moduleUses}
-      modulePages={modulePages}
+      templateModulePages={templateModulePages}
+      loadTemplateModulePages={loadTemplateModulePagesAction.bind(
+        null,
+        tenant.id,
+      )}
       siteColorMode={siteColorMode}
       guideCard={
         guide && (
@@ -78,10 +82,9 @@ export const PageEditorPage = async ({
         templates && {
           type: templates.type,
           listPath: templatesPath,
-          options: templates.templates.map(({ sections, ...choice }) => ({
-            ...choice,
+          options: templates.templates.map((choice) => ({
+            ...omit(choice, ['sectionIds']),
             editHref: contentDocumentHref(templatesPath, choice.id),
-            hasHero: Boolean(sections?.hero),
           })),
         }
       }

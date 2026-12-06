@@ -53,10 +53,10 @@ export const PageEditorCards = ({
   const { document } = useContentDocumentForm();
   const panel = useModulePanelAddress();
   const [panelSlot, setPanelSlot] = useState<TMaybeNull<HTMLDivElement>>(null);
+  const [isPanelOpen, setPanelOpen] = useState(false);
   const fieldNames = contentTypeFields(document._type).map(({ name }) => name);
   const templateId = readReferenceId(document[TEMPLATE_FIELD]);
   const template = templates?.options.find(({ id }) => id === templateId);
-  const isPanelOpen = Boolean(panel.openKey);
   const { root, group } = pageEditorCardsVariants();
 
   if (!fieldNames.includes(TEMPLATE_FIELD)) {
@@ -92,6 +92,7 @@ export const PageEditorCards = ({
               kind={templates.type}
               panel={{
                 slot: panelSlot,
+                onShownChange: setPanelOpen,
                 revealPath: panel.revealPath,
                 modulePages,
               }}

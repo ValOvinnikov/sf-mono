@@ -3964,7 +3964,6 @@
         "other": "legal pages"
       }
     },
-    "pagePlacement": "These sections come before each page’s own sections.",
     "hero": "Hero",
     "noHero": "No hero on {kindPlural}.",
     "chooseHero": "Choose one",
@@ -7440,7 +7439,6 @@
     "publishedPages": "{count, plural, one {# page} other {# pages}} published.",
     "unpublishedTitle": "{count, plural, one {# page was} other {# pages were}} not published",
     "unpublishedPage": "{title}: fix {count, plural, one {# thing} other {# things}}",
-    "unpublishedShared": "{title}: also changes {count, plural, one {# other page} other {# other pages}}",
     "showPagesOf": "Show the pages of {title}",
     "hidePagesOf": "Hide the pages of {title}",
     "addPageUnder": "Add a page under {title}"

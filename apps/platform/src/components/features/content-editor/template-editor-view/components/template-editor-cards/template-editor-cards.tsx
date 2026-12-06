@@ -56,7 +56,6 @@ export const TemplateEditorCards = ({
             kind: copy.kind,
             kindPlural: copy.kindPlural,
           })}
-          supportingText={t('pagePlacement')}
           actions={
             <Text variant="meta" as="span">
               {t('sectionCount', { count: sectionCount })}

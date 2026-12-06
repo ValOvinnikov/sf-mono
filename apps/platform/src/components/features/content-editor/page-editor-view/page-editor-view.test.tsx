@@ -34,8 +34,8 @@ const setup = async () => {
   renderInContentDocumentForm(
     <PageEditorView
       templates={undefined}
-      moduleUses={{}}
-      modulePages={{}}
+      templateModulePages={{}}
+      loadTemplateModulePages={vi.fn()}
       siteColorMode={COLOR_MODE.READER}
       inPlaceActions={mockInPlaceActions()}
       pickerActions={mockModulePickerActions()}

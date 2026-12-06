@@ -111,6 +111,24 @@ const usedOn = (...pages: ReturnType<typeof mockPageListRow>[]) => ({
   },
 });
 
+const arrangePageWithTemplate = () =>
+  vi
+    .mocked(queries.contentDocuments.getContentDocument)
+    .mockResolvedValueOnce(
+      mockStoredContentDocument({
+        document: {
+          ...MOCK_SECTION_PAGE,
+          [MODULES_FIELD]: [],
+          [TEMPLATE_FIELD]: mockReference(MOCK_TEMPLATE_ID),
+        },
+      }),
+    )
+    .mockResolvedValueOnce(
+      mockStoredContentDocument({
+        document: { ...MOCK_SECTION_TEMPLATE, _id: MOCK_TEMPLATE_ID },
+      }),
+    );
+
 describe(publishWithSectionsAction, () => {
   beforeEach(() => {
     vi.mocked(requireContentEditor).mockResolvedValue(MOCK_CONTEXT);
@@ -313,27 +331,29 @@ describe(publishWithSectionsAction, () => {
   });
 
   it('gathers the page’s template and the template’s sections', async () => {
-    vi.mocked(queries.contentDocuments.getContentDocument)
-      .mockResolvedValueOnce(
-        mockStoredContentDocument({
-          document: {
-            ...MOCK_SECTION_PAGE,
-            [MODULES_FIELD]: [],
-            [TEMPLATE_FIELD]: mockReference(MOCK_TEMPLATE_ID),
-          },
-        }),
-      )
-      .mockResolvedValueOnce(
-        mockStoredContentDocument({
-          document: { ...MOCK_SECTION_TEMPLATE, _id: MOCK_TEMPLATE_ID },
-        }),
-      );
+    arrangePageWithTemplate();
 
     await publish();
 
     expect(queries.contentDocuments.getContentDocuments).toHaveBeenCalledWith(
       MOCK_TENANT_ID,
       [MOCK_TEMPLATE_ID, MOCK_SECTION_ID],
+      expect.anything(),
+    );
+  });
+
+  it('publishes the page without a template the viewer may not publish', async () => {
+    vi.mocked(canTakeContentAction).mockImplementation(
+      (_viewer, type) => type !== MOCK_SECTION_TEMPLATE._type,
+    );
+    arrangePageWithTemplate();
+
+    await expect(publish()).resolves.toMatchObject({
+      outcome: ACTION_OUTCOME.SUCCESS,
+    });
+    expect(queries.contentDocuments.getContentDocuments).toHaveBeenCalledWith(
+      MOCK_TENANT_ID,
+      [],
       expect.anything(),
     );
   });

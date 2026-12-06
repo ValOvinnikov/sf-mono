@@ -1,6 +1,5 @@
 import 'server-only';
 
-import { GUIDE_PUBLISH_HOLD } from '@platform/constants/guide';
 import type { TPublishCheckFailure } from '@platform/server/content/publish-content-result';
 import type { TUnpublishedGuidePage } from '@platform/server/content/publish-guide-result';
 import { isErrorProblem } from '@platform/utils/content-field-problem/content-field-problem';
@@ -12,7 +11,6 @@ import { errorResult, okResult, type TResult } from '@shinefold/utils';
 import { isDefined } from 'remeda';
 
 import { checkDocumentSet } from './check-document-set';
-import { findSharedChanges } from './find-shared-changes';
 import type { TPublishDocumentSet } from './publish-set-types';
 
 type TGuideSetsHolding = {
@@ -37,20 +35,11 @@ const holdOf = async (
     return isOutcomeInvalid(error)
       ? okResult({
           id,
-          hold: GUIDE_PUBLISH_HOLD.PROBLEMS,
           count: error.problems.filter(isErrorProblem).length,
         })
       : errorResult(error);
   }
-  const sharedChanges = await findSharedChanges({ tenant, set });
-  const pageIds = new Set(
-    sharedChanges.flatMap(({ pages }) => pages.map((page) => page.id)),
-  );
-  return okResult(
-    pageIds.size
-      ? { id, hold: GUIDE_PUBLISH_HOLD.SHARED_CHANGES, count: pageIds.size }
-      : undefined,
-  );
+  return okResult(undefined);
 };
 
 export const holdGuideSets = async ({

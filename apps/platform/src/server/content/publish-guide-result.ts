@@ -1,4 +1,3 @@
-import type { TGuidePublishHold } from '@platform/constants/guide';
 import type { ACTION_OUTCOME } from '@shinefold/config';
 import { z } from 'zod';
 
@@ -13,7 +12,6 @@ export type TPublishGuideInput = z.infer<typeof publishGuideInputSchema>;
 
 export type TUnpublishedGuidePage = {
   id: string;
-  hold: TGuidePublishHold;
   count: number;
 };
 

@@ -87,6 +87,13 @@ const MOCK_SHARED_PAGES = [
   },
 ];
 const MOCK_SECTION_EDIT = cardsFaker.string.alpha(1);
+const MOCK_EDITED_CTA_SAVE = {
+  document: {
+    ...MOCK_CTA_MODULE,
+    title: `${MOCK_CTA_TITLE}${MOCK_SECTION_EDIT}`,
+  },
+  revision: MOCK_CONTENT_REVISION,
+};
 const pageEditorCopy = makeEnTranslator('pageEditor');
 const sectionsCopy = makeEnTranslator('moduleSectionsField');
 const templateEditorCopy = makeEnTranslator('templateEditor');
@@ -236,6 +243,22 @@ describe(`<${PageEditorCards.name}/>`, () => {
       expect(faqRow).toHaveTextContent(MOCK_FAQ.title!);
     });
 
+    it('shows the Page card’s fields, described, without a way to fold it', () => {
+      const foldPage = screen.queryByRole('button', {
+        name: pageEditorCopy('pageCard'),
+      });
+      const title = screen.getByRole('textbox', {
+        name: landingFields.title.label,
+      });
+      const addressLabel = screen.getByText(landingFields.slug.label);
+
+      expect(foldPage).not.toBeInTheDocument();
+      expect(title).toBeVisible();
+      expect(title).toHaveAccessibleDescription(pageEditorCopy('titleHint'));
+      expect(addressLabel).toBeVisible();
+      expect(headingField()).toBeVisible();
+    });
+
     it('says nothing of a hero under Heading', () => {
       expect(headingField()).not.toHaveAccessibleDescription(
         expect.stringContaining(pageEditorCopy('headingCoveredByHero')),
@@ -286,20 +309,44 @@ describe(`<${PageEditorCards.name}/>`, () => {
         },
       );
 
-      it('saves an edit to the section, not the page', async () => {
-        await user.type(title, MOCK_SECTION_EDIT);
-        await user.tab();
+      describe('with an edit typed', () => {
+        beforeEach(async () => {
+          await user.type(title, MOCK_SECTION_EDIT);
+        });
 
-        await waitFor(() =>
-          expect(saveInPlace).toHaveBeenCalledWith({
-            document: {
-              ...MOCK_CTA_MODULE,
-              title: `${MOCK_CTA_TITLE}${MOCK_SECTION_EDIT}`,
-            },
-            revision: MOCK_CONTENT_REVISION,
-          }),
-        );
-        expect(savePage).not.toHaveBeenCalled();
+        it('saves the edit to the section, not the page', async () => {
+          await user.tab();
+
+          await waitFor(() =>
+            expect(saveInPlace).toHaveBeenCalledWith(MOCK_EDITED_CTA_SAVE),
+          );
+          expect(savePage).not.toHaveBeenCalled();
+        });
+
+        it('saves the edit before removing the section', async () => {
+          const remove = within(panel).getByRole('button', {
+            name: pageEditorCopy('removeFromTemplate'),
+          });
+
+          await user.click(remove);
+          const rows = (await sectionList()).getAllByRole('listitem');
+
+          expect(saveInPlace).toHaveBeenCalledWith(MOCK_EDITED_CTA_SAVE);
+          expect(rows).toHaveLength(1);
+        });
+      });
+
+      it('keeps the section when its pending edit cannot save', async () => {
+        saveInPlace.mockRejectedValueOnce(new Error());
+        await user.type(title, MOCK_SECTION_EDIT);
+        const remove = within(panel).getByRole('button', {
+          name: pageEditorCopy('removeFromTemplate'),
+        });
+
+        await user.click(remove);
+
+        await waitFor(() => expect(saveInPlace).toHaveBeenCalled());
+        expect(panel).toBeInTheDocument();
       });
 
       it('removes the section from the template and goes back', async () => {
@@ -344,13 +391,33 @@ describe(`<${PageEditorCards.name}/>`, () => {
         },
       );
 
-      it('shows no section navigation setting once opened', async () => {
-        await user.click(header);
-        const sectionNavigation = screen.queryByText(
-          landingFields.sectionNavigation.label,
-        );
+      describe('once opened', () => {
+        beforeEach(async () => {
+          await user.click(header);
+        });
 
-        expect(sectionNavigation).not.toBeInTheDocument();
+        it('titles the card once, with Meta title first under it', () => {
+          const [card] = screen.getAllByRole('region', {
+            name: pageEditorCopy('searchAndSharing'),
+          });
+          const titles = within(card!).getAllByText(
+            pageEditorCopy('searchAndSharing'),
+          );
+          const [firstField] = within(card!).getAllByRole('textbox');
+
+          expect(titles).toHaveLength(1);
+          expect(firstField).toHaveAccessibleName(
+            messages.contentModel.seo.fields.metaTitle.label,
+          );
+        });
+
+        it('shows no section navigation setting', () => {
+          const sectionNavigation = screen.queryByText(
+            landingFields.sectionNavigation.label,
+          );
+
+          expect(sectionNavigation).not.toBeInTheDocument();
+        });
       });
     });
   });
@@ -377,6 +444,21 @@ describe(`<${PageEditorCards.name}/>`, () => {
     const panel = await screen.findByRole('region', { name: MOCK_CTA_TITLE });
 
     expect(panel).toBeInTheDocument();
+  });
+
+  it('shows the cards when the address names a section of a template that cannot load', async () => {
+    loadDocument.mockRejectedValue(new Error());
+    mockSearchParams(
+      `${CONTENT_EDITOR_SEARCH_PARAM.MODULE}=${MOCK_CTA_MEMBER._key}`,
+    );
+    renderCards();
+
+    await waitFor(() => expect(loadDocument).toHaveBeenCalled());
+    const pageCard = screen.getByRole('heading', {
+      name: pageEditorCopy('pageCard'),
+    });
+
+    expect(pageCard).toBeVisible();
   });
 
   it('says how many other pages share the template', async () => {

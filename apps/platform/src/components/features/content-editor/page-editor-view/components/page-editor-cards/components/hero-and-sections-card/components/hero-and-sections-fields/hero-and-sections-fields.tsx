@@ -5,6 +5,7 @@ import {
   useContentDocumentForm,
 } from '@platform/components/features/content-editor/content-document-form';
 import { OwnerOnlyNotice } from '@platform/components/features/content-editor/owner-only-notice/owner-only-notice';
+import { ModulePanel } from '@platform/components/features/content-editor/page-editor-view/components/page-editor-cards/components/hero-and-sections-card/components/module-panel/module-panel';
 import type { TModulePages } from '@platform/components/features/content-editor/page-editor-view/page-editor-types';
 import { TemplateHeroField } from '@platform/components/features/content-editor/template-editor-view/components/template-hero-field/template-hero-field';
 import { useTemplateKindCopy } from '@platform/components/features/content-editor/template-editor-view/use-template-kind-copy';
@@ -14,9 +15,8 @@ import {
   type TContentPath,
 } from '@shinefold/config/content-model';
 import type { TMaybeNull, TMaybeUndefined } from '@shinefold/config/types';
+import { useEffect } from 'react';
 import { createPortal } from 'react-dom';
-
-import { ModulePanel } from '../module-panel/module-panel';
 
 import { heroAndSectionsFieldsVariants } from './hero-and-sections-fields-variants';
 import { useOpenTemplateSection } from './use-open-template-section';
@@ -25,6 +25,7 @@ export type THeroAndSectionsPanel = {
   slot: TMaybeNull<HTMLElement>;
   revealPath: TMaybeUndefined<TContentPath>;
   modulePages: TModulePages;
+  onShownChange: (isShown: boolean) => void;
 };
 
 type THeroAndSectionsFieldsProps = {
@@ -34,11 +35,17 @@ type THeroAndSectionsFieldsProps = {
 
 export const HeroAndSectionsFields = ({
   kind,
-  panel: { slot, revealPath, modulePages },
+  panel: { slot, revealPath, modulePages, onShownChange },
 }: THeroAndSectionsFieldsProps) => {
   const { kindPlural } = useTemplateKindCopy(kind);
   const { document } = useContentDocumentForm();
   const { section, close, isRemovable, remove } = useOpenTemplateSection();
+  const isShown = Boolean(slot && section);
+
+  useEffect(() => {
+    onShownChange(isShown);
+    return () => onShownChange(false);
+  }, [isShown, onShownChange]);
 
   return (
     <div className={heroAndSectionsFieldsVariants()}>

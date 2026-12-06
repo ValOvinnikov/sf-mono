@@ -11952,6 +11952,14 @@
         "file": "apps/platform/src/constants/content-editor.ts"
       }
     ],
+    "content_editor.template_module_pages_failed": [
+      {
+        "ref": "CONTENT_EDITOR_LOG.TEMPLATE_MODULE_PAGES_FAILED",
+        "scope": "app:platform",
+        "from": "@platform/constants/content-editor",
+        "file": "apps/platform/src/constants/content-editor.ts"
+      }
+    ],
     "content_editor.load_draft_failed": [
       {
         "ref": "CONTENT_EDITOR_LOG.LOAD_DRAFT_FAILED",
@@ -12552,12 +12560,6 @@
         "scope": "app:platform",
         "from": "@platform/constants/content-publish",
         "file": "apps/platform/src/constants/content-publish.ts"
-      },
-      {
-        "ref": "GUIDE_PUBLISH_HOLD.SHARED_CHANGES",
-        "scope": "app:platform",
-        "from": "@platform/constants/guide",
-        "file": "apps/platform/src/constants/guide.ts"
       }
     ],
     "ASK": [
@@ -14151,14 +14153,6 @@
       },
       {
         "ref": "GUIDE_TREE_ADD_PLACE.CHAPTER",
-        "scope": "app:platform",
-        "from": "@platform/constants/guide",
-        "file": "apps/platform/src/constants/guide.ts"
-      }
-    ],
-    "PROBLEMS": [
-      {
-        "ref": "GUIDE_PUBLISH_HOLD.PROBLEMS",
         "scope": "app:platform",
         "from": "@platform/constants/guide",
         "file": "apps/platform/src/constants/guide.ts"

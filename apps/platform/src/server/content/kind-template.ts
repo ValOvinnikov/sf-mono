@@ -16,7 +16,7 @@ import { CONTENT_COPY } from '@shinefold/db/constants';
 import { getTranslations } from 'next-intl/server';
 import { firstBy } from 'remeda';
 
-import { recordContentPublished } from './record-content-audit-event';
+import { publishNewDocument } from './publish-new-document';
 
 export type TKindTemplateCreator = {
   tenant: Pick<TPlatformTenant, 'id' | 'locale'>;
@@ -49,34 +49,14 @@ const createPageTemplate = async (
   const t = await getTranslations('templateList.pageTemplateName');
   const pageTitle = contentDocumentTitle(page, tenant.locale);
   const id = crypto.randomUUID();
-  const saved = await queries.contentDocuments.saveContentDocumentDraft(
-    tenant.id,
-    {
-      _id: id,
-      _type: PAGE_TEMPLATE_TYPE,
-      [TITLE_FIELD]: pageTitle
-        ? t('named', { title: pageTitle })
-        : t('untitled'),
-    },
-    undefined,
-    userId,
-  );
-  const published =
-    saved.ok &&
-    (await queries.contentDocuments.publishContentDocument(
-      tenant.id,
-      id,
-      saved.data.revision,
-      userId,
-    ));
-  if (!published || !published.ok) {
+  const published = await publishNewDocument(tenant.id, userId, {
+    _id: id,
+    _type: PAGE_TEMPLATE_TYPE,
+    [TITLE_FIELD]: pageTitle ? t('named', { title: pageTitle }) : t('untitled'),
+  });
+  if (!published) {
     throw new Error(`The page template ${id} could not be published`);
   }
-  await recordContentPublished(tenant.id, {
-    rootId: id,
-    documents: [published.data],
-    redirects: [],
-  });
 
   return id;
 };

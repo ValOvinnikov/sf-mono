@@ -1,7 +1,4 @@
-import {
-  MOCK_CTA_MODULE_TYPE,
-  MOCK_LANDING_TEMPLATE_TYPE,
-} from '@platform/testing/content-editor/page-editor-fixtures';
+import { MOCK_LANDING_TEMPLATE_TYPE } from '@platform/testing/content-editor/page-editor-fixtures';
 import {
   mockPageId,
   mockPageListRow,
@@ -18,13 +15,6 @@ const MOCK_TEMPLATE_ID = mockPageId();
 const MOCK_SHARED_ID = mockPageId();
 const MOCK_ONE_PAGE_ID = mockPageId();
 
-const mockSection = (id: string) => ({
-  id,
-  type: MOCK_CTA_MODULE_TYPE,
-  title: undefined,
-  isChanged: false,
-});
-
 const templatePagesOf = (count: number) =>
   Array.from({ length: count }, () => ({
     ...mockPageListRow(),
@@ -34,10 +24,8 @@ const templatePagesOf = (count: number) =>
 const MOCK_SHARED_PAGES = templatePagesOf(2);
 
 describe(loadTemplateModulePages, () => {
-  it('reads nothing for templates with no sections', async () => {
-    const loaded = await loadTemplateModulePages(MOCK_TENANT, [
-      { sections: undefined },
-    ]);
+  it('reads nothing for a template with no sections', async () => {
+    const loaded = await loadTemplateModulePages(MOCK_TENANT, []);
 
     expect(loaded).toEqual({ moduleUses: {}, modulePages: {} });
     expect(
@@ -57,12 +45,8 @@ describe(loadTemplateModulePages, () => {
     });
 
     const loaded = await loadTemplateModulePages(MOCK_TENANT, [
-      {
-        sections: {
-          hero: mockSection(MOCK_ONE_PAGE_ID),
-          modules: [mockSection(MOCK_SHARED_ID)],
-        },
-      },
+      MOCK_ONE_PAGE_ID,
+      MOCK_SHARED_ID,
     ]);
 
     expect(loaded).toEqual({

@@ -3964,7 +3964,6 @@
         "other": "páginas legales"
       }
     },
-    "pagePlacement": "Estas secciones van antes de las secciones propias de cada página.",
     "hero": "Cabecera",
     "noHero": "Sin cabecera en {kindPlural}.",
     "chooseHero": "Elegir una",
@@ -7440,7 +7439,6 @@
     "publishedPages": "{count, plural, one {# página publicada} other {# páginas publicadas}}.",
     "unpublishedTitle": "{count, plural, one {# página no se publicó} other {# páginas no se publicaron}}",
     "unpublishedPage": "{title}: corrige {count, plural, one {# cosa} other {# cosas}}",
-    "unpublishedShared": "{title}: también cambia {count, plural, one {# otra página} other {# otras páginas}}",
     "showPagesOf": "Mostrar las páginas de {title}",
     "hidePagesOf": "Ocultar las páginas de {title}",
     "addPageUnder": "Añadir una página en {title}"

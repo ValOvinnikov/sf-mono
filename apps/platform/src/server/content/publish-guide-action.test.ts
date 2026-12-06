@@ -1,6 +1,5 @@
 import { CONTENT_DOCUMENT_STATUS } from '@platform/constants/content-editor';
 import { CONTENT_PUBLISH_REFUSAL } from '@platform/constants/content-publish';
-import { GUIDE_PUBLISH_HOLD } from '@platform/constants/guide';
 import { recordAuditEvent } from '@platform/server/audit/record-audit-event';
 import { requireContentEditor } from '@platform/server/auth/require-content-editor';
 import { loadPageFamily } from '@platform/server/content-editor/load-page-family';
@@ -187,9 +186,7 @@ describe(publishGuideAction, () => {
     await expect(publish()).resolves.toEqual({
       outcome: ACTION_OUTCOME.SUCCESS,
       publishedCount: 1,
-      unpublished: [
-        { id: MOCK_PAGE._id, hold: GUIDE_PUBLISH_HOLD.PROBLEMS, count: 2 },
-      ],
+      unpublished: [{ id: MOCK_PAGE._id, count: 2 }],
     });
     expect(contentDocuments.publishContentDocuments).toHaveBeenCalledWith(
       MOCK_TENANT_ID,

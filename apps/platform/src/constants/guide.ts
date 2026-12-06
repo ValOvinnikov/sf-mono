@@ -33,13 +33,6 @@ export const GUIDE_SWITCH_FIELDS = [
 
 export type TGuideSwitchField = (typeof GUIDE_SWITCH_FIELDS)[number];
 
-export const GUIDE_PUBLISH_HOLD = {
-  PROBLEMS: 'PROBLEMS',
-  SHARED_CHANGES: 'SHARED_CHANGES',
-} as const;
-
-export type TGuidePublishHold = TValueOf<typeof GUIDE_PUBLISH_HOLD>;
-
 export const GUIDE_TREE_ADD_PLACE = {
   LIST_END: 'LIST_END',
   CHAPTER: 'CHAPTER',
