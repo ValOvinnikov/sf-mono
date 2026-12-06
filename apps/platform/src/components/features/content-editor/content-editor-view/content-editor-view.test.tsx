@@ -112,7 +112,10 @@ const { push } = vi.mocked(useRouter)();
 const OPEN_PREVIEW_NAME = {
   name: new RegExp(messages.contentEditor.openPreview),
 };
-const MOCK_PREVIEW_HREF = adminRoutes.dashboardDraftPreview(MOCK_LINK_TITLE);
+const MOCK_PREVIEW_HREF = adminRoutes.draftPreview(
+  adminRoutes.dashboardDraftPreviews(),
+  MOCK_LINK_TITLE,
+);
 
 type TSetupOptions = {
   document?: TContentDocument;

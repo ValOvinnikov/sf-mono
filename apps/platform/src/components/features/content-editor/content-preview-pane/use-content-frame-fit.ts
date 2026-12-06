@@ -10,11 +10,26 @@ import {
   useStageAvailableHeight,
 } from '@platform/utils/use-stage-available-height/use-stage-available-height';
 
+// Sized for where the pane sticks, so once the page scrolls its bottom stays inside the window.
+const stuckStageTop = (stageRect: DOMRect, root: Element) => {
+  for (let node = root.parentElement; node; node = node.parentElement) {
+    const { position, top } = getComputedStyle(node);
+    if (position === 'sticky') {
+      return parseFloat(top) + stageRect.top - node.getBoundingClientRect().top;
+    }
+  }
+  return stageRect.top;
+};
+
 export const useContentFrameFit = (device: TPreviewDevice) => {
   const isScrollingWithPage = !useMediaQuery(MEDIA_QUERY.LG_UP);
   const { rootRef, stageRef, availableHeight } = useStageAvailableHeight(
     device,
-    { isScrollingWithPage, bottomRoom: pageBottomPadding },
+    {
+      isScrollingWithPage,
+      bottomRoom: pageBottomPadding,
+      stageTop: isScrollingWithPage ? undefined : stuckStageTop,
+    },
   );
   const fit = {
     mode: DEVICE_FRAME_FIT.PAGE,

@@ -161,7 +161,10 @@ describe(`<${ContentPreviewPane.name}/>`, () => {
 
     expect(link).toHaveAttribute(
       'href',
-      adminRoutes.dashboardDraftPreview(MOCK_CONTENT_DOCUMENT_ID),
+      adminRoutes.draftPreview(
+        adminRoutes.dashboardDraftPreviews(),
+        MOCK_CONTENT_DOCUMENT_ID,
+      ),
     );
   });
 

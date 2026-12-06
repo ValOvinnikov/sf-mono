@@ -1066,8 +1066,8 @@ postId }` to the web app's `/api/generate-skim/regenerate`
   refusal (`components/shared/draft-preview-refusal/`, shared with the
   preview page) in place of the frame. The desktop frame draws the site at
   the column's width, up to its full 1280px and centred past it, and no
-  taller than the window leaves under the pane's top, so a short wide
-  window never cuts the pane off (`use-content-frame-fit.ts`, on the shared
+  taller than the window leaves under the pane's sticky top, so once the
+  page scrolls a short wide window never cuts the pane off (`use-content-frame-fit.ts`, on the shared
   `utils/use-stage-available-height/`); the phone frame keeps its
   page-height size. Its toolbar offers Desktop and Phone,
   and Light and Dark, or only the mode the site's Look fixes

@@ -17,6 +17,7 @@ export const pageBottomPadding = (element: Element) => {
 export type TStageRoom = {
   isScrollingWithPage: boolean;
   bottomRoom(root: Element): number;
+  stageTop?(stageRect: DOMRect, root: Element): number;
   maxHeight?: number;
 };
 
@@ -26,6 +27,7 @@ export const useStageAvailableHeight = (
   {
     isScrollingWithPage,
     bottomRoom,
+    stageTop: resolveStageTop,
     maxHeight = Number.POSITIVE_INFINITY,
   }: TStageRoom,
 ) => {
@@ -50,9 +52,9 @@ export const useStageAvailableHeight = (
       stageRect.height - viewportElement.getBoundingClientRect().height;
     const belowStage =
       rootElement.getBoundingClientRect().bottom - stageRect.bottom;
-    const stageTop = isScrollingWithPage
-      ? stageRect.top + window.scrollY
-      : stageRect.top;
+    const stageTop = resolveStageTop
+      ? resolveStageTop(stageRect, rootElement)
+      : stageRect.top + (isScrollingWithPage ? window.scrollY : 0);
     const fitted = Math.max(
       0,
       Math.floor(

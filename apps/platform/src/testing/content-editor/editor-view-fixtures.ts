@@ -111,7 +111,10 @@ export const mockContentEditorViewProps = (): TContentEditorViewProps => ({
       href: adminRoutes.dashboardContent(CONTENT_SECTION.LINKS),
       label: messages.contentEditor.sections.links.name,
     },
-    preview: adminRoutes.dashboardDraftPreview(MOCK_LINK_TITLE),
+    preview: adminRoutes.draftPreview(
+      adminRoutes.dashboardDraftPreviews(),
+      MOCK_LINK_TITLE,
+    ),
     previewBasePath: adminRoutes.dashboardDraftPreviews(),
   },
 });
