@@ -19,9 +19,7 @@ import { isDeepEqual } from 'remeda';
 import {
   CONTENT_RULE,
   CONTENT_TYPE_KIND,
-  MODULE_PACK,
   POST_PAGE_TYPE,
-  RULE_LEVEL,
   TRANSLATED_PAGES,
 } from '@shinefold/config/constants';
 import { validateContentDocument } from '@shinefold/config/content-model';
@@ -124,11 +122,37 @@ describe('pageContentTypes', () => {
     ).toBe(false);
   });
 
+  it('gives only the post a list of sections of its own', () => {
+    expect(
+      pageContentTypes
+        .filter((type) => findField(type, MODULES_FIELD))
+        .map(({ name }) => name),
+    ).toStrictEqual([POST_PAGE_TYPE]);
+  });
+
+  it('gives the post no template', () => {
+    const post = pageContentTypes.find(({ name }) => name === POST_PAGE_TYPE);
+
+    expect(post && findField(post, TEMPLATE_FIELD)).toBeUndefined();
+  });
+
   it.each(TEMPLATED_PAGE_TYPES)(
-    "accepts a module of its template's types on a %s page of its own",
+    'refuses a %s page without a template',
     (type) => {
       expect(
-        problemCodesAt(validateOwnModule(type, MOCK_ACCEPTED_TYPE), [
+        problemCodesAt(
+          validateContentDocument({ _type: type }, mockContentModelContext()),
+          [TEMPLATE_FIELD],
+        ),
+      ).toContain(CONTENT_RULE.REQUIRED);
+    },
+  );
+
+  it.each(['module_postRelated', MOCK_ACCEPTED_TYPE])(
+    'accepts a %s module on a post',
+    (moduleType) => {
+      expect(
+        problemCodesAt(validateOwnModule(POST_PAGE_TYPE, moduleType), [
           MODULES_FIELD,
           { _key: MOCK_MODULE_KEY },
         ]),
@@ -136,45 +160,20 @@ describe('pageContentTypes', () => {
     },
   );
 
-  it.each(TEMPLATED_PAGE_TYPES)(
-    "reports a module type its template does not accept on a %s page's own member",
-    (type) => {
-      expect(
-        problemCodesAt(validateOwnModule(type, MOCK_REJECTED_TYPE), [
-          MODULES_FIELD,
-          { _key: MOCK_MODULE_KEY },
-        ]),
-      ).toStrictEqual([CONTENT_RULE.MEMBER_TYPE_DECLARED]);
-    },
-  );
-
-  it("reports a page's own module outside the plan as a template's is reported", () => {
+  it('reports a module type a post does not accept', () => {
     expect(
-      validateOwnModule('page_landing', MOCK_GROWTH_TYPE).filter(
-        ({ code }) => code === CONTENT_RULE.MODULES_ENTITLED,
-      ),
-    ).toStrictEqual([
-      {
-        path: [MODULES_FIELD, { _key: MOCK_MODULE_KEY }],
-        level: RULE_LEVEL.WARNING,
-        code: CONTENT_RULE.MODULES_ENTITLED,
-        params: { modulePack: MODULE_PACK.GROWTH },
-      },
-    ]);
+      problemCodesAt(validateOwnModule(POST_PAGE_TYPE, MOCK_REJECTED_TYPE), [
+        MODULES_FIELD,
+        { _key: MOCK_MODULE_KEY },
+      ]),
+    ).toStrictEqual([CONTENT_RULE.MEMBER_TYPE_DECLARED]);
   });
 
-  it.each([
-    { case: 'with a post template', template: { _ref: MOCK_MODULE_KEY } },
-    { case: 'without a template', template: undefined },
-  ])('reports nothing on the template of a post $case', ({ template }) => {
+  it('reports a post module outside the plan', () => {
     expect(
-      problemCodesAt(
-        validateContentDocument(
-          { _type: POST_PAGE_TYPE, [TEMPLATE_FIELD]: template },
-          mockContentModelContext(),
-        ),
-        [TEMPLATE_FIELD],
+      validateOwnModule(POST_PAGE_TYPE, MOCK_GROWTH_TYPE).filter(
+        ({ code }) => code === CONTENT_RULE.MODULES_ENTITLED,
       ),
-    ).toStrictEqual([]);
+    ).toHaveLength(1);
   });
 });

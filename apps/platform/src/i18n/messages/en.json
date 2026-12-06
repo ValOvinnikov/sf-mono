@@ -5472,21 +5472,6 @@
         }
       }
     },
-    "template_post": {
-      "title": "Post template",
-      "fields": {
-        "title": {
-          "label": "Name",
-          "help": "Only you see it, when you choose a template on a page."
-        },
-        "hero": {
-          "label": "Hero"
-        },
-        "modules": {
-          "label": "Sections"
-        }
-      }
-    },
     "module_cta": {
       "title": "Call to action",
       "fieldsets": {

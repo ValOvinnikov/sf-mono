@@ -14,7 +14,6 @@ const TAXONOMY_LIST_RULES = [
 export const templateContentTypes: readonly TContentType[] = [
   templateType('template_home'),
   templateType('template_landing'),
-  templateType('template_post'),
   templateType('template_postIndex'),
   templateType('template_topicIndex', TAXONOMY_LIST_RULES),
   templateType('template_topic'),

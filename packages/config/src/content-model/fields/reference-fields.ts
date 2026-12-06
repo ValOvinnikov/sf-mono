@@ -24,17 +24,14 @@ export const linkReferenceField = ({
 
 export const TEMPLATE_FIELD = 'template';
 
-type TTemplateFieldOptions = { type: string; isRequired?: boolean };
+type TTemplateFieldOptions = { type: string };
 
-export const templateField = ({
-  type,
-  isRequired = true,
-}: TTemplateFieldOptions) =>
+export const templateField = ({ type }: TTemplateFieldOptions) =>
   field.reference(TEMPLATE_FIELD, {
     to: [type],
     isCopiedToTranslation: false,
     rules: [
-      ...(isRequired ? [rule.required()] : []),
+      rule.required(),
       rule.lookup(CONTENT_LOOKUP_RULE.TEMPLATE_MATCHES_DEFAULT_LANGUAGE, {
         level: RULE_LEVEL.WARNING,
       }),

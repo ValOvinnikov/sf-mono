@@ -13,10 +13,7 @@ import {
   field,
   rule,
 } from '@shinefold/config/content-model/format';
-import {
-  templateModulesField,
-  type TTemplateType,
-} from '@shinefold/config/content-model/templates/template-sections';
+import type { TTemplateType } from '@shinefold/config/content-model/templates/template-sections';
 
 import {
   CONTENT_LOOKUP_RULE,
@@ -62,7 +59,6 @@ export const taxonomyPage = ({ name, templateType }: TTaxonomyPageOptions) => {
       }),
       ...pageHeadingBlockField(),
       templateField({ type: templateType }),
-      templateModulesField(templateType),
       seoField(),
     ],
   });

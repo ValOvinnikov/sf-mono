@@ -12,10 +12,7 @@ import {
   type TTypeRule,
   type TNamedField,
 } from '@shinefold/config/content-model/format';
-import {
-  templateModulesField,
-  type TTemplateType,
-} from '@shinefold/config/content-model/templates/template-sections';
+import type { TTemplateType } from '@shinefold/config/content-model/templates/template-sections';
 
 import {
   CONTENT_LOOKUP_RULE,
@@ -49,7 +46,6 @@ export const indexPage = ({
       titleField(),
       ...pageHeadingBlockField(),
       templateField({ type: templateType }),
-      templateModulesField(templateType),
       seoField(),
       ...fields,
     ],

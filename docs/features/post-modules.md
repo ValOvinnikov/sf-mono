@@ -24,7 +24,7 @@ Four modules put posts on a page as cards. **Latest Posts** shows the newest pos
 ## Surfaces and routes
 
 - **Studio** — Modules → Posts: Latest Posts (`module_postLatest`), Featured Posts (`module_postFeatured`), Post List (`module_postList`), Related Reading (`module_postRelated`).
-- **Where each is allowed** — Latest Posts: every template and posts. Featured Posts: `template_home`, `template_landing`, `template_postIndex`. Post List: `template_postIndex`, `template_topic`, `template_tag`, at most once each. Related Reading: `page_post.modules[]` only, at most once.
+- **Where each is allowed** — Latest Posts: every template and posts. Featured Posts: `template_home`, `template_landing`, `template_postIndex`. Post List: `template_postIndex`, `template_topic`, `template_tag`, at most once each. Related Reading: `page_post.modules[]` only, at most once. A post accepts Latest Posts, Related Reading, Taxonomy List, Call to Action and Newsletter.
 - **Public site** — Post List drives `/blog`, `/blog/page/[page]`, `/topics/[slug]`, `/topics/[slug]/page/[page]`, `/tags/[slug]` and `/tags/[slug]/page/[page]`. The others render wherever a template places them; Related Reading renders on `/blog/[slug]`.
 
 ## Data

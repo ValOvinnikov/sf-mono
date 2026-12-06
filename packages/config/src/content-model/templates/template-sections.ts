@@ -13,7 +13,6 @@ const HERO_BLOG = 'module_heroBlog';
 const POST_LIST = 'module_postList';
 const POST_LATEST = 'module_postLatest';
 const POST_FEATURED = 'module_postFeatured';
-const POST_RELATED = 'module_postRelated';
 const CONTENT = 'module_content';
 const FAQ = 'module_faq';
 
@@ -70,11 +69,6 @@ export const TEMPLATE_SECTIONS = {
     ],
   },
   template_landing: LANDING_LAYOUT,
-  template_post: {
-    heroes: EVERY_HERO,
-    modules: [POST_RELATED, POST_LATEST, TAXONOMY_LIST_MODULE_TYPE],
-    once: [POST_RELATED],
-  },
   template_postIndex: {
     heroes: [HERO_BLOG],
     modules: [

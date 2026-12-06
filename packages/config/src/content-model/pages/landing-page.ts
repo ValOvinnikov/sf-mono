@@ -21,7 +21,6 @@ import {
   rule,
   type TFieldScope,
 } from '@shinefold/config/content-model/format';
-import { templateModulesField } from '@shinefold/config/content-model/templates/template-sections';
 
 import {
   CONTENT_LOOKUP_RULE,
@@ -96,7 +95,6 @@ export const landingPage = contentType({
     }),
     ...pageHeadingBlockField(),
     templateField({ type: LANDING_TEMPLATE_TYPE }),
-    templateModulesField(LANDING_TEMPLATE_TYPE),
     ...sectionNavigationFields,
     seoField(),
   ],

@@ -5472,21 +5472,6 @@
         }
       }
     },
-    "template_post": {
-      "title": "Beitragsvorlage",
-      "fields": {
-        "title": {
-          "label": "Name",
-          "help": "Nur du siehst ihn, wenn du auf einer Seite eine Vorlage wählst."
-        },
-        "hero": {
-          "label": "Hero"
-        },
-        "modules": {
-          "label": "Abschnitte"
-        }
-      }
-    },
     "module_cta": {
       "title": "Handlungsaufforderung",
       "fieldsets": {

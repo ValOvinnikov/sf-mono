@@ -18,15 +18,13 @@ import {
   MOCK_CONTENT_REVISION,
 } from '@platform/testing/content-editor/fixtures';
 import { mockUsePages } from '@platform/testing/content-editor/module-row-fixtures';
-import {
-  mockInPlaceActions,
-  mockLandingPageDocument,
-} from '@platform/testing/content-editor/page-editor-fixtures';
+import { mockInPlaceActions } from '@platform/testing/content-editor/page-editor-fixtures';
 import { mockContentProblem } from '@platform/testing/content-editor/problem-fixtures';
 import {
   MOCK_SECTION_DOCUMENT,
   MOCK_SECTION_ID,
   MOCK_SECTION_MEMBER,
+  MOCK_SECTION_TEMPLATE,
   MOCK_SECTION_TITLE,
   mockPublishSetActions,
 } from '@platform/testing/content-editor/publish-set-fixtures';
@@ -62,12 +60,15 @@ const SECTION_PROBLEM_NAME = {
     field: SECTION_TITLE_NAME.name,
   }),
 };
-const MOCK_PAGE = mockLandingPageDocument({ modules: [MOCK_SECTION_MEMBER] });
+const MOCK_PAGE = {
+  ...MOCK_SECTION_TEMPLATE,
+  [TITLE_FIELD]: MOCK_SECTION_TITLE,
+};
 const MOCK_VIEW_PROPS = mockContentEditorViewProps();
 const PUBLISH_NAME = { name: t('publishAction') };
 const RETRY_NAME = { name: messages.contentEditor.saveStatus.retry };
 const SECTIONS_NAME = {
-  name: messages.contentModel.page_landing.fields.modules.label,
+  name: messages.contentModel.template_landing.fields.modules.label,
 };
 
 let user: UserEvent;

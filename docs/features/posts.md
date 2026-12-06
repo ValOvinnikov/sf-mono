@@ -43,7 +43,7 @@ A post is an article written in the Studio: a heading and lead, an optional hero
 ## Data
 
 - `page_post` fields: `language`, `title` (internal), `slug`, `headingBlock` (the public title is `heading`, the lead/excerpt is `supportingText`), `contentAlignment`, `heroImage` (`imageWithAlt`, optional), `content` (`articleText`, required), `featured` (boolean), `author` (→ `person`, required), `topic` (→ `blog_topic`, required), `tags` (→ `blog_tag`, at most 6, unique), `modules` (references), `publishedAt` (required datetime), `postTakeaways` (optional) and `seo`.
-- A post's own modules render after the article; nothing from a `template_post` renders, hero or modules. The post title is the page's only `<h1>`. Its `modules[]` accepts `module_postRelated` (at most one), `module_postLatest`, `module_taxonomyList`, `module_cta` and `module_newsletter`.
+- A post has no template; its own modules render after the article. The post title is the page's only `<h1>`. Its `modules[]` accepts `module_postRelated` (at most one), `module_postLatest`, `module_taxonomyList`, `module_cta` and `module_newsletter`.
 - Derived in GROQ or the transformer: reading time from a word count of the body's text blocks, and `translations` for the language switcher.
 - `postTakeaways.summary` is the post's short rich-text summary; one with no text is treated as none (see [skim-pipeline](./skim-pipeline.md)).
 - Neon: `bookmarks` rows reference posts by Sanity id; deleting or unpublishing a post removes them through the revalidation webhook.

@@ -416,12 +416,12 @@ the sidebar's Modules section reads too, so the two stay in step.
 | `page_postIndex` (singleton)       | `heroBlog`                                 | `postList`, `cta`, `newsletter`, `postFeatured`, `taxonomyList`                                            |
 | `page_topic`, `page_tag`           | `heroBlog`                                 | `postList`, `postLatest`, `cta`, `newsletter`, `taxonomyList`                                              |
 | `page_topicIndex`, `page_tagIndex` | `heroBlog`                                 | `taxonomyList`, `postLatest`, `cta`, `newsletter`                                                          |
-| `page_post`                        | — none                                     | `postRelated`, `newsletter`, `cta`                                                                         |
+| `page_post`                        | — none                                     | `postRelated` (once), `postLatest`, `taxonomyList`, `cta`, `newsletter`                                    |
 
 **Home and landing are the composable pages** — they take all three heroes and
 every non-listing module. Everything else is a page _about_ something, so its
 hero is fixed to `heroBlog` and its module list is scoped to what makes sense
-there. `page_post` has no hero slot at all.
+there. `page_post` has no hero slot at all. In the content model (`packages/config/src/content-model/`) only `page_post` has a `modules` field of its own and no `template`; every other page type refers to a required `template` and shows that template's hero and modules.
 
 `page_topicIndex` and `page_tagIndex` are both produced by one factory,
 `taxonomyIndexPage({ kind, … })`, so they differ only in their fixed taxonomy
